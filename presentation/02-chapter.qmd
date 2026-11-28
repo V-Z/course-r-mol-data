@@ -7,8 +7,8 @@
 - Development is organized by non-governmental non-profit organization from Vienna
 - Thousands of packages extending its functionality are available - all fields of computations in any scientific discipline
 - Provides only command line interface - full control over the analysis, easy to rerun and/or modify analysis in the future, easy creation of scripts for batch analysis etc.
-- Several projects provide convenient graphical user interfaces (GUI, slide )
-- More details: <https://www.r-project.org/> <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Several projects provide convenient graphical user interfaces (GUI, [slide](02-chapter.html#graphical-user-interfaces-gui))
+- More details: <https://www.r-project.org/>
 
 ### Graphical user interfaces (GUI)
 
@@ -229,7 +229,7 @@ ls() # Lists currently available R objects
 - In Windows plain R (**File \| working directory**), in RStudio (**Session \| Set working directory**) or in RKWard (**Workspace \| Set Working Directory**) set it in menu or by the above command
 - R saves history of commands into file `.Rhistory` file within working directory (by default hidden in Linux/macOS)
 - When closing R by `q()` you can save all R data in `.RData` (and command history in `.Rhistory`) file(s) and it/they can be loaded next time (files can be renamed)
-- **Task:** Create new empty directory for this course and set R working directory there! <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- **Task:** Create new empty directory for this course and set R working directory there!
 
 ## Basic operations in R
 
@@ -255,7 +255,13 @@ ls() # Lists currently available R objects
   - Technically commonly just lists putting together various information
   - We will meet many of them...
 
-- Functions require particular object types - take care about it <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Functions require particular object types - take care about it
+
+### Get information about object classes
+
+```{r}
+getClassDef("data.frame") # Or select any other class name
+```
 
 ### Popular object classes (we are going to use)
 
@@ -311,7 +317,7 @@ ls() # Lists currently available R objects
 
 - Common task is conversion among various formats - functions commonly require different input format
 
-  - Wrong class as input is common error... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  - Wrong class as input is common error...
 
 ### Conversions among data types I
 
@@ -329,8 +335,6 @@ ls() # Lists currently available R objects
 | phylo4   | phylo     | `as(x, "phylo")`      | phylobase   |
 | matching | phylo     | `as.phylo(x)`         | ape         |
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Conversions among data types II
 
 | **From**  | **To**     | **Command**        | **Package** |
@@ -347,8 +351,6 @@ ls() # Lists currently available R objects
 | hclust    | phylo      | `as.phylo(x)`      | ape         |
 | hclust    | dendrogram | `as.dendrogram(x)` | stats       |
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Conversions among data types III
 
 | **From**  | **To**    | **Command**           | **Package** |
@@ -363,8 +365,6 @@ ls() # Lists currently available R objects
 | alignment | phyDat    | `as.phyDat(x)`        | phangorn    |
 | alignment | character | `as.matrix(x)`        | seqinr      |
 | alignment | genind    | `alignment2genind(x)` | adegenet    |
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ### Conversions among data types IV
 
@@ -382,8 +382,6 @@ ls() # Lists currently available R objects
 | data frame | genind     | `df2genind(x)`             | adegenet    |
 | matrix     | phyDat     | `as.phyDat(x)`             | phangorn    |
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Conversions among data types V
 
 | **From** | **To**   | **Command**        | **Package** |
@@ -396,33 +394,9 @@ ls() # Lists currently available R objects
 | vcfR     | DNAbin   | `vcfR2DNAbin(x)`   | vcfR        |
 | vcfR     | genlight | `vcfR2genlight(x)` | vcfR        |
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Basic operations with data I
 
 **R doesn't ask neither notifies when overwriting objects! Be careful!**
-
-```{r}
-x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
-x # Print "x" content
-c() # Is generic function to concatenate objects into new one
-length(x) # Length of the object - for matrices and DF use dim()
-str(x) # Information about structure of the object
-mode(x) # Gets type of storage mode of the object
-class(x) # Shows class of the object
-x[2] # Shows second element of the object
-x <- x[-5] # Removes fifth element
-y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-is.matrix(y) # Is it matrix? Try is.<TAB><TAB>
-# TAB key shows available functions and objects starting by typed text
-y # Prints the matrix
-dim(y) # Dimensions of "y"
-y[, 2] # Prints second column
-```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Basic operations'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Basic operations' was inserted at 6 frames; remove the unwanted duplicates. -->
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
 
@@ -504,58 +478,9 @@ y[, "C"] # Prints column C (R is case sensitive!)
 y[, c("C", "B")] # Extract columns "C" and "B"
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Basic operations'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Basic operations' was inserted at 6 frames; remove the unwanted duplicates. -->
-
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
-x # Print "x" content
-c() # Is generic function to concatenate objects into new one
-length(x) # Length of the object - for matrices and DF use dim()
-str(x) # Information about structure of the object
-mode(x) # Gets type of storage mode of the object
-class(x) # Shows class of the object
-x[2] # Shows second element of the object
-x <- x[-5] # Removes fifth element
-x # See modified object
-y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-is.matrix(y) # Is it matrix? Try is.<TAB><TAB> TAB key shows available functions and objects starting by typed text
-y # Prints the matrix
-dim(y) # Dimensions of "y"
-y[, 2] # Prints second column
-y[3, ] # Prints third row
-y[4, 3] # Prints element from fourth row and third column
-c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
-x2 <- c(x, 3, 2, 1) # Concatenate "x"and values "3", "2"and "1"
-x <- y[2, ] # Replaces "x"by second row of "y"(no warning) - R doesn't ask neither notifies when overwriting objects! Be careful!
-x # See modified object
-rm(x) # Deletes x (no warning)
-y[, 1:3] # Prints first through third column of the matrix
-y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
-y # See modified object
-y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
-y # See modified object
-summary(y) # Basic statistics - according to columns
-colnames(y) <- c("A", "B", "C", "D") # Set column names - Objects and functions are without quotation marks; files, text with
-colnames(y) # Prints column names, use rownames() in same way
-y # See modified object
-y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C"and "B"
-t(y) # Transposes the matrix
-diag(y) # Get diagonal of the matrix
-diag(y) <- rep(x = c(50, 100), times = 2) # Replace diagonal by repetition of values 50 and 100
-y # See modified object
-y <- as.data.frame(y) # Turns into DF (see other functions as.*)
-class(y) # Is it data frame now?
-y[y == 17] <- "NA"# Removes values of 17
-y # See modified object
-y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-```
 
 ```{r}
 save(list = ls(), file = "test.RData") # Saves all objects during the work
@@ -589,68 +514,9 @@ rm(y) # Removing...
 ?iris # Information about R test dataset with morphometry of Iris species
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Basic operations'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Basic operations' was inserted at 6 frames; remove the unwanted duplicates. -->
-
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
-x # Print "x" content
-c() # Is generic function to concatenate objects into new one
-length(x) # Length of the object - for matrices and DF use dim()
-str(x) # Information about structure of the object
-mode(x) # Gets type of storage mode of the object
-class(x) # Shows class of the object
-x[2] # Shows second element of the object
-x <- x[-5] # Removes fifth element
-x # See modified object
-y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-is.matrix(y) # Is it matrix? Try is.<TAB><TAB> TAB key shows available functions and objects starting by typed text
-y # Prints the matrix
-dim(y) # Dimensions of "y"
-y[, 2] # Prints second column
-y[3, ] # Prints third row
-y[4, 3] # Prints element from fourth row and third column
-c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
-x2 <- c(x, 3, 2, 1) # Concatenate "x"and values "3", "2"and "1"
-x <- y[2, ] # Replaces "x"by second row of "y"(no warning) - R doesn't ask neither notifies when overwriting objects! Be careful!
-x # See modified object
-rm(x) # Deletes x (no warning)
-y[, 1:3] # Prints first through third column of the matrix
-y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
-y # See modified object
-y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
-y # See modified object
-summary(y) # Basic statistics - according to columns
-colnames(y) <- c("A", "B", "C", "D") # Set column names - Objects and functions are without quotation marks; files, text with
-colnames(y) # Prints column names, use rownames() in same way
-y # See modified object
-y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C"and "B"
-t(y) # Transposes the matrix
-diag(y) # Get diagonal of the matrix
-diag(y) <- rep(x = c(50, 100), times = 2) # Replace diagonal by repetition of values 50 and 100
-y # See modified object
-y <- as.data.frame(y) # Turns into DF (see other functions as.*)
-class(y) # Is it data frame now?
-y[y == 17] <- "NA"# Removes values of 17
-y # See modified object
-y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-```
-
-```{r}
-save(list = ls(), file = "test.RData") # Saves all objects during the work
-load("test.RData") # Loads saved R environment with all objects
-```
-
-```{r}
-fix(y) # Use to edit matrices, data frames, functions, ...
-rm(y) # Removing...
-```
 
 ### Some basic statistics
 
@@ -673,10 +539,6 @@ abline(h = mean(setosa$Sepal.Width) + sd(setosa$Sepal.Width),
 abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width),
   col = "green", lwd = 2, lty = 3)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Some basic statistics'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Some basic statistics' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Information about R test dataset with morphometry of Iris species
 
@@ -746,8 +608,6 @@ summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 ### Figures from previous basic statistics
 
 ![figure](iris.png)
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Some basic statistics' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Information about R test dataset with morphometry of Iris species
 
@@ -836,8 +696,6 @@ Residuals         147  38.96   0.265
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## Tasks
 
 ### Practice basic operations I
@@ -858,56 +716,9 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 8.  Create repetition of five times vector of "1, 3".
 
-<!-- MERGE-REVIEW: content of the .qmd section 'Basic operations' was inserted at 6 frames; remove the unwanted duplicates. -->
-
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
-x # Print "x" content
-c() # Is generic function to concatenate objects into new one
-length(x) # Length of the object - for matrices and DF use dim()
-str(x) # Information about structure of the object
-mode(x) # Gets type of storage mode of the object
-class(x) # Shows class of the object
-x[2] # Shows second element of the object
-x <- x[-5] # Removes fifth element
-x # See modified object
-y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-is.matrix(y) # Is it matrix? Try is.<TAB><TAB> TAB key shows available functions and objects starting by typed text
-y # Prints the matrix
-dim(y) # Dimensions of "y"
-y[, 2] # Prints second column
-y[3, ] # Prints third row
-y[4, 3] # Prints element from fourth row and third column
-c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
-x2 <- c(x, 3, 2, 1) # Concatenate "x"and values "3", "2"and "1"
-x <- y[2, ] # Replaces "x"by second row of "y"(no warning) - R doesn't ask neither notifies when overwriting objects! Be careful!
-x # See modified object
-rm(x) # Deletes x (no warning)
-y[, 1:3] # Prints first through third column of the matrix
-y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
-y # See modified object
-y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
-y # See modified object
-summary(y) # Basic statistics - according to columns
-colnames(y) <- c("A", "B", "C", "D") # Set column names - Objects and functions are without quotation marks; files, text with
-colnames(y) # Prints column names, use rownames() in same way
-y # See modified object
-y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C"and "B"
-t(y) # Transposes the matrix
-diag(y) # Get diagonal of the matrix
-diag(y) <- rep(x = c(50, 100), times = 2) # Replace diagonal by repetition of values 50 and 100
-y # See modified object
-y <- as.data.frame(y) # Turns into DF (see other functions as.*)
-class(y) # Is it data frame now?
-y[y == 17] <- "NA"# Removes values of 17
-y # See modified object
-y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-```
 
 ```{r}
 save(list = ls(), file = "test.RData") # Saves all objects during the work
@@ -926,58 +737,11 @@ rm(y) # Removing...
 3.  Remove from that vector $2^nd$ element.
 4.  Concatenate previous two vectors into new vector.
 5.  What is difference between `iris["Sepal.Width"]`, `iris[2]`, `iris[["Sepal.Width"]]` and `iris$Sepal.Width`? Compare. What are the different ways good for?
-6.  Try similar tasks as on slide with another species and characters. Try to improve the plots.
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Basic operations' was inserted at 6 frames; remove the unwanted duplicates. -->
+6.  Try similar tasks as on [slide](02-chapter.html#basic-operations-with-data-iii) with another species and characters. Try to improve the plots.
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
-x # Print "x" content
-c() # Is generic function to concatenate objects into new one
-length(x) # Length of the object - for matrices and DF use dim()
-str(x) # Information about structure of the object
-mode(x) # Gets type of storage mode of the object
-class(x) # Shows class of the object
-x[2] # Shows second element of the object
-x <- x[-5] # Removes fifth element
-x # See modified object
-y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-is.matrix(y) # Is it matrix? Try is.<TAB><TAB> TAB key shows available functions and objects starting by typed text
-y # Prints the matrix
-dim(y) # Dimensions of "y"
-y[, 2] # Prints second column
-y[3, ] # Prints third row
-y[4, 3] # Prints element from fourth row and third column
-c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
-x2 <- c(x, 3, 2, 1) # Concatenate "x"and values "3", "2"and "1"
-x <- y[2, ] # Replaces "x"by second row of "y"(no warning) - R doesn't ask neither notifies when overwriting objects! Be careful!
-x # See modified object
-rm(x) # Deletes x (no warning)
-y[, 1:3] # Prints first through third column of the matrix
-y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
-y # See modified object
-y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
-y # See modified object
-summary(y) # Basic statistics - according to columns
-colnames(y) <- c("A", "B", "C", "D") # Set column names - Objects and functions are without quotation marks; files, text with
-colnames(y) # Prints column names, use rownames() in same way
-y # See modified object
-y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C"and "B"
-t(y) # Transposes the matrix
-diag(y) # Get diagonal of the matrix
-diag(y) <- rep(x = c(50, 100), times = 2) # Replace diagonal by repetition of values 50 and 100
-y # See modified object
-y <- as.data.frame(y) # Turns into DF (see other functions as.*)
-class(y) # Is it data frame now?
-y[y == 17] <- "NA"# Removes values of 17
-y # See modified object
-y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-```
 
 ```{r}
 save(list = ls(), file = "test.RData") # Saves all objects during the work
@@ -1003,13 +767,11 @@ rm(y) # Removing...
 
 - User has basically 3 options
 
-  1.  Set all repositories in R and use basic commands to install packages (slide )
-  2.  Specify non-CRAN repository every time installing from it (e.g. slide )
-  3.  Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) - slide )
+  1.  Set all repositories in R and use basic commands to install packages ([slide](02-chapter.html#set-repositories))
+  2.  Specify non-CRAN repository every time installing from it (e.g. [slide](02-chapter.html#bioconductor-and-others---differences-from-another-repositories))
+  3.  Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) - [slide](02-chapter.html#bioconductor))
 
 - Repositories work in similar way as various app stores in Android, iOS, ...
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Packages and repositories' was inserted at 4 frames; remove the unwanted duplicates. -->
 
 Set repositories for the current R session We will need extra repositories
 
@@ -1089,15 +851,13 @@ devtools::install_github("V-Z/kdetrees")
 
 ### Repositories
 
-- Repositories (internet directories full of R packages - slide ) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command (slide and onward)
+- Repositories (internet directories full of R packages - [slide](02-chapter.html#sources-of-r-packages)) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command ([slide](02-chapter.html#set-repositories) and onward)
 
-- Repositories don't have to be set as global options, e.g. Bioconductor (slide ) has its own way to manage packages
+- Repositories don't have to be set as global options, e.g. Bioconductor ([slide](02-chapter.html#bioconductor)) has its own way to manage packages
 
-- **RStudio:** set repositories by command from slide and in bottom right pane select **Packages** and click on **Install Packages...**
+- **RStudio:** set repositories by command from [slide](02-chapter.html#set-repositories) and in bottom right pane select **Packages** and click on **Install Packages...**
 
-- **RKWard:** go to menu **Settings \| Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from slide . **OK**. Go to menu **Settings \| Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Packages and repositories' was inserted at 4 frames; remove the unwanted duplicates. -->
+- **RKWard:** go to menu **Settings \| Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from [slide](02-chapter.html#set-repositories). **OK**. Go to menu **Settings \| Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
 
 Set repositories for the current R session We will need extra repositories
 
@@ -1189,9 +949,7 @@ options() # Generic function to modify various settings
 - **Keep newest version of R and and newest versions of packages!**
 - Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one - check output and examine why installation failed - commonly due to missing external dependency (read installation output and look for notes about missing libraries, etc.)
 - Avoid mixing of several R versions
-- After upgrade of R (e.g. from 4.5 to 4.6), user **must** reinstall all packages <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Packages and repositories'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Packages and repositories' was inserted at 4 frames; remove the unwanted duplicates. -->
+- After upgrade of R (e.g. from 4.5 to 4.6), user **must** reinstall all packages
 
 Set repositories for the current R session We will need extra repositories
 
@@ -1234,10 +992,6 @@ install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespa
 ```
 
 ```{r}
-update.packages(ask = FALSE)
-```
-
-```{r}
 install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
 ```
 
@@ -1271,7 +1025,7 @@ devtools::install_github("V-Z/kdetrees")
 
 ### Install packages
 
-- If repositories from slide are not set, it is possible to install in several steps packages from main repository (CRAN) and from another sources (following slides)
+- If repositories from [slide](02-chapter.html#set-repositories) are not set, it is possible to install in several steps packages from main repository (CRAN) and from another sources (following slides)
 - This is the basic and default the most common usage
 - After upgrade of R (e.g. from 4.5 to 4.6), all packages must be reinstalled
 
@@ -1286,10 +1040,6 @@ library("PackageName") # Loads installed package (we will do it on the fly)
 # Updates installed packages (by default from CRAN)
 update.packages(ask = FALSE)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Install packages from GitHub'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Install packages from GitHub' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 Needed library
 
@@ -1327,10 +1077,6 @@ install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
   repos = "https://cloud.r-project.org/", dependencies = "Imports")
 update.packages(ask = FALSE) # Regularly update installed packages
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Install packages from GitHub'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Install packages from GitHub' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 Needed library
 
@@ -1372,8 +1118,6 @@ if (!"devtools" %in% installed.packages()) { install.packages("devtools") }
 devtools::install_github("gilles-guillot/Geneland")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Install packages phyloch and kdetrees
 
 **Example of installation of package not available in any repository and simple installation from GitHub**
@@ -1390,7 +1134,7 @@ install.packages(pkgs="http://www.christophheibl.de/phyloch_1.5-3.tar.gz",
   repos=NULL, type="source")
 ```
 
-- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at slide
+- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](09-chapter.html#kdetrees---identification-of-outlying-trees-i)
 
 ```{r}
 # Ensure package 'devtools' is installed
@@ -1398,10 +1142,6 @@ if( ! 'devtools' %in% installed.packages()) {install.packages('devtools')}
 # Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
 devtools::install_github('V-Z/kdetrees')
 ```
-
-<!-- MERGE-REVIEW: 2 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Packages and repositories'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Packages and repositories' was inserted at 4 frames; remove the unwanted duplicates. -->
 
 Set repositories for the current R session We will need extra repositories
 
@@ -1499,8 +1239,6 @@ BiocManager::available() # List everything
 ?BiocManager::available # See options
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Bioconductor'. -->
-
 Install CRAN package BiocManager used to manage Bioconductor packages
 
 Install Bioconductor packages
@@ -1514,27 +1252,13 @@ Standard installation
 Installation from custom repository (ParallelStructure is not used in our course)
 
 ```{r}
-if (!requireNamespace("BiocManager")) install.packages("BiocManager")
-?BiocManager::install # See options
-```
-
-```{r}
 BiocManager::install("muscle") # Simplest usage
 BiocManager::install(pkgs = c("Biostrings", "muscle"))
 ```
 
 ```{r}
-BiocManager::install()
-```
-
-```{r}
 BiocManager::available() # List everything
 ?BiocManager::available # See options
-```
-
-```{r}
-install.packages(c("adegenet", "poppr", "phytools"))
-update.packages() # Update packages
 ```
 
 ```{r}
@@ -1563,8 +1287,6 @@ BiocManager::install(pkgs=c("Biostrings", "muscle"))
 BiocManager::install() # Update installed packages
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Non-R software
 
 - We use several software packages outside R
@@ -1575,7 +1297,7 @@ BiocManager::install() # Update installed packages
 
 - Clustal (W/X; Omega is not used in the course) <http://clustal.org/>
 
-  - Aligner of sequences (from slide )
+  - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
 
 ```{=html}
 <!--
@@ -1599,7 +1321,7 @@ BiocManager::install() # Update installed packages
 
 - MAFFT <https://mafft.cbrc.jp/alignment/software/>
 
-  - Aligner of sequences (from slide )
+  - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
 
 - MPI <http://fisher.stats.uwo.ca/faculty/yu/Rmpi/> (optional)
 
@@ -1608,7 +1330,7 @@ BiocManager::install() # Update installed packages
 
 - MUSCLE <https://www.drive5.com/muscle/>
 
-  - Aligner of sequences (from slide )
+  - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
   - Use version 3.8 from <https://drive5.com/muscle/downloads_v3.htm>, not 5.X
 
 ```{=html}
@@ -1623,5 +1345,4 @@ BiocManager::install() # Update installed packages
 
 - Rtools <https://cran.r-project.org/bin/windows/Rtools/>
 
-  - **On Windows only** - to be able to compile source packages on Windows <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
+  - **On Windows only** - to be able to compile source packages on Windows

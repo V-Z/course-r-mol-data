@@ -25,8 +25,6 @@ filename="OutFiles_%03d.png" # Returns list of files named
 ?pdf # according to graphical libraries available in the computer.
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Graphical packages
 
 - Basic plotting functions in R are very limited...
@@ -42,7 +40,7 @@ filename="OutFiles_%03d.png" # Returns list of files named
 
 - `par()` sets graphical parameters for following plots (splitting into panes, style of lines, points, text - see `pch`, `lwd`, `lty`, `cex`, `mai`, `mar`, `mfcol`, `mfrow`, ...) - see help pages...
 
-- Most important low-level functions are `points`, `lines`, `text`, `abline`, `legend`, `axis`, `axes`, `arrows`, `box` - see help pages... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Most important low-level functions are `points`, `lines`, `text`, `abline`, `legend`, `axis`, `axes`, `arrows`, `box` - see help pages...
 
 ## GitHub
 
@@ -62,10 +60,6 @@ install_github("thibautjombart/adegenet")
 dev_mode(on=FALSE)
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Install packages from GitHub'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Install packages from GitHub' was inserted at 3 frames; remove the unwanted duplicates. -->
-
 Needed library
 
 Install selected package from GitHub (user/project)
@@ -75,10 +69,6 @@ when finished go back to normal version
 ```{r}
 require(devtools)
 dev_mode(on = TRUE)
-```
-
-```{r}
-install_github("thibautjombart/adegenet")
 ```
 
 ```{r}
@@ -104,7 +94,7 @@ dev_mode(on = FALSE)
 
   - Windows and UNIX (Linux, macOS, ...) have different internal symbol for [new line](https://en.wikipedia.org/wiki/Newline)
   - Use UNIX command line utilities `dos2unix myscript.r` or `unix2dos myscript.r` to get correct ends of lines for target system
-  - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 - use advanced text editor (slide ) to convert the encoding, or use some command line tool, like `iconv` <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 - use advanced text editor ([slide](01-chapter.html#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
 
 ## MetaCentrum
 
@@ -122,7 +112,7 @@ dev_mode(on = FALSE)
 
 - Information about MetaCentrum <https://www.metacentrum.cz/en/> ([česky](https://www.metacentrum.cz/cs/)) and documentation <https://docs.metacentrum.cz/> (main information for users containing all needed documentation)
 
-- Check my special course <https://soubory.trapa.cz/linuxcourse/> <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Check my special course <https://soubory.trapa.cz/linuxcourse/>
 
 ### Running R tasks on MetaCentrum
 
@@ -134,7 +124,7 @@ dev_mode(on = FALSE)
 2.  Create somewhere new directory for R packages `mkdir rpkgs` (or use default `$$/R/`)
 3.  Start R `R` and install **all** R packages needed for the task - install them into the `rpkgs` directory `install.packages(pkgs=..., lib="rpkgs")`
 4.  In the R script `*.r` load the packages from the `rpkgs` directory `library(package=..., lib.loc="/storage/.../rpkgs")`
-5.  Ensure all needed outputs are saved from the R script <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+5.  Ensure all needed outputs are saved from the R script
 
 ### OnDemand
 
@@ -146,7 +136,7 @@ dev_mode(on = FALSE)
 
 - Applications start in `/storage/brno3-cerit/home/$USER/` - ensure to have everything needed there
 
-  ![figure](rstudio_ondemand.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  ![figure](rstudio_ondemand.png)
 
 ### Jupyter Notebook
 
@@ -160,7 +150,7 @@ dev_mode(on = FALSE)
 
 - Available also as part of OnDemand (previous slide), or bit experimental [CERIT hub](https://hub.cloud.e-infra.cz/), which allows to select custom storage and also custom docker image (see [documentation](https://docs.cerit.io/en/docs/web-apps/jupyterhub))
 
-  ![figure](jupyter.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  ![figure](jupyter.png)
 
 ## Functions
 
@@ -183,8 +173,6 @@ MF <- MyFunction(9, 15)
 MF # See it works
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## Loops
 
 ### Simple loop - for cycles
@@ -204,8 +192,6 @@ for (i in 1:5) { print(i) }
 [1] 4
 [1] 5
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### For and while loops
 
@@ -229,8 +215,6 @@ Q <- 0
 while (Q < 5) { print(Q <- Q+1) }
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## If-else branching
 
 ### If-else branching I
@@ -251,14 +235,6 @@ for (II in 1:length(XX)) {
   }
 YY # See next two slides for the end of the example
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'If-else branching'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'If-else branching' was inserted at 3 frames; remove the unwanted duplicates. -->
-
-Or (different possibility to get very same result) Note "xx"is reused from the previous variant
-
-gunnera_raxml \<- raxml(DNAbin = usflu_dna, N = "autoFC", exec = "\~/bin/") gunnera_raxml \<- phyloch::raxml(x = gunnera_nogaps, runs = 10, file = "gunnera_raxml", path = "\~/bin/") axisGeo() \# package phyloch - adds scale in geological time, has many options library("combinat") library("polysat") polysat_test \<- read.GeneMapper("https://soubory.trapa.cz/rcourse/GeneMapperExample.txt") summary(polysat_test) Loci(polysat_test) \# Information about loci class(polysat_test) Description(polysat_test) \<- "Dataset for the tutorial"\# Description of data set PopNames(polysat_test) \<- c("PopA", "PopB", "PopC") \# Population names PopInfo(polysat_test) \<- rep(x = 1:3, each = 100) \# Which individuals belong to which population PopInfo(polysat_test) \# Which individuals belong to which population Usatnts(polysat_test) \<- c(2, 3, 2) \# Ploidies Usatnts(polysat_test) \# Get information about ploidy levels for populations Samples(polysat_test) polysat_test2 \<- Samples(object = polysat_test, populations = "PopA") summary(polysat_test2) viewGenotypes(polysat_test, samples = paste("A", 1:20, sep = ""), loci = "loc1") find.missing.gen(polysat_test) summary(polysat_test) testmat \<- meandistance.matrix(polysat_test) pca \<- cmdscale(testmat) mycol \<- c("red", "green", "blue") plot(pca\[, 1\], pca\[, 2\], col = mycol\[PopInfo(polysat_test)\], + main = "PCA with Bruvo distance") testmat2 \<- meandistance.matrix(polysat_test, distmetric = Lynch.distance) pca2 \<- cmdscale(testmat2) plot(pca2\[, 1\], pca2\[, 2\], col = rep(c("red", "green", "blue"), each = 100), + main = "PCA with Lynch distance") polysat_test2 \<- deleteSamples(polysat_test, c("B59", "C30")) polysat_test2 \<- deleteLoci(polysat_test2, "loc2")
 
 ```{r}
 xx <- seq(from = -3, to = 6.5, by = 0.1)
@@ -288,67 +264,6 @@ cc # Previously, "yy"contained values to plot made by the for loop, here "cc"con
 plot(sapply(xx, cc)) # See the result
 
 ```
-
-````{=html}
-<!--
-################################################################################
-TODO more topics
-
-## RAxML
-
-```{r}
-
-```
-
-## Extra
-
-```{r}
-
-```
-
-## Polysat - microsattelites and mixed ploidies
-
-```{r}
-
-```
-
-Basic information
-
-```{r}
-
-```
-
-Add information missing in input data file
-
-```{r}
-
-```
-
-Show samples
-
-```{r}
-
-```
-
-Subsetting of populations:
-
-```{r}
-
-```
-
-View genotypes (for locus loc1) of samples A1-A20
-
-```{r}
-
-```
-
-Show missing data
-
-```{r}
-
-```
--->
-````
 
 ### If-else branching II
 
@@ -371,203 +286,62 @@ CC <- function(AA) {
 # The plot (same for both ways how to do it) is on next slide
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'If-else branching'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'If-else branching' was inserted at 3 frames; remove the unwanted duplicates. -->
-
-Or (different possibility to get very same result) Note "xx"is reused from the previous variant
-
-gunnera_raxml \<- raxml(DNAbin = usflu_dna, N = "autoFC", exec = "\~/bin/") gunnera_raxml \<- phyloch::raxml(x = gunnera_nogaps, runs = 10, file = "gunnera_raxml", path = "\~/bin/") axisGeo() \# package phyloch - adds scale in geological time, has many options library("combinat") library("polysat") polysat_test \<- read.GeneMapper("https://soubory.trapa.cz/rcourse/GeneMapperExample.txt") summary(polysat_test) Loci(polysat_test) \# Information about loci class(polysat_test) Description(polysat_test) \<- "Dataset for the tutorial"\# Description of data set PopNames(polysat_test) \<- c("PopA", "PopB", "PopC") \# Population names PopInfo(polysat_test) \<- rep(x = 1:3, each = 100) \# Which individuals belong to which population PopInfo(polysat_test) \# Which individuals belong to which population Usatnts(polysat_test) \<- c(2, 3, 2) \# Ploidies Usatnts(polysat_test) \# Get information about ploidy levels for populations Samples(polysat_test) polysat_test2 \<- Samples(object = polysat_test, populations = "PopA") summary(polysat_test2) viewGenotypes(polysat_test, samples = paste("A", 1:20, sep = ""), loci = "loc1") find.missing.gen(polysat_test) summary(polysat_test) testmat \<- meandistance.matrix(polysat_test) pca \<- cmdscale(testmat) mycol \<- c("red", "green", "blue") plot(pca\[, 1\], pca\[, 2\], col = mycol\[PopInfo(polysat_test)\], + main = "PCA with Bruvo distance") testmat2 \<- meandistance.matrix(polysat_test, distmetric = Lynch.distance) pca2 \<- cmdscale(testmat2) plot(pca2\[, 1\], pca2\[, 2\], col = rep(c("red", "green", "blue"), each = 100), + main = "PCA with Lynch distance") polysat_test2 \<- deleteSamples(polysat_test, c("B59", "C30")) polysat_test2 \<- deleteLoci(polysat_test2, "loc2")
-
-```{r}
-xx <- seq(from = -3, to = 6.5, by = 0.1)
-xx
-yy <- c()
-for (ii in seq_along(xx)) {
-  if (xx[ii] <= 2) { # Executed for xx <= 2
-    yy[ii] <- xx[ii]^2
-  } else { # if(xx[ii] > 2) # Executed for xx > 2
-    yy[ii] <- 6 - xx[ii]
-  }
-}
-yy
-plot(xx, yy) # See the result
-```
-
-```{r}
-cc <- function(aa) {
-  if (aa <= 2) { # Executed for xx <= 2
-    bb <- aa^2
-  } else { # Executed for xx > 2
-    bb <- 6 - aa
-  }
-  bb # The output value
-}
-cc # Previously, "yy"contained values to plot made by the for loop, here "cc"contains function to by used by sapply() when plotting
-plot(sapply(xx, cc)) # See the result
-
-```
-
-````{=html}
-<!--
-################################################################################
-TODO more topics
-
-## RAxML
-
-```{r}
-
-```
-
-## Extra
-
-```{r}
-
-```
-
-## Polysat - microsattelites and mixed ploidies
-
-```{r}
-
-```
-
-Basic information
-
-```{r}
-
-```
-
-Add information missing in input data file
-
-```{r}
-
-```
-
-Show samples
-
-```{r}
-
-```
-
-Subsetting of populations:
-
-```{r}
-
-```
-
-View genotypes (for locus loc1) of samples A1-A20
-
-```{r}
-
-```
-
-Show missing data
-
-```{r}
-
-```
--->
-````
-
 ### Output of the if-else branching example
 
 ![figure](if-else.png)
 
-<!-- MERGE-REVIEW: content of the .qmd section 'If-else branching' was inserted at 3 frames; remove the unwanted duplicates. -->
+## TODO more topics
 
-Or (different possibility to get very same result) Note "xx"is reused from the previous variant
-
-gunnera_raxml \<- raxml(DNAbin = usflu_dna, N = "autoFC", exec = "\~/bin/") gunnera_raxml \<- phyloch::raxml(x = gunnera_nogaps, runs = 10, file = "gunnera_raxml", path = "\~/bin/") axisGeo() \# package phyloch - adds scale in geological time, has many options library("combinat") library("polysat") polysat_test \<- read.GeneMapper("https://soubory.trapa.cz/rcourse/GeneMapperExample.txt") summary(polysat_test) Loci(polysat_test) \# Information about loci class(polysat_test) Description(polysat_test) \<- "Dataset for the tutorial"\# Description of data set PopNames(polysat_test) \<- c("PopA", "PopB", "PopC") \# Population names PopInfo(polysat_test) \<- rep(x = 1:3, each = 100) \# Which individuals belong to which population PopInfo(polysat_test) \# Which individuals belong to which population Usatnts(polysat_test) \<- c(2, 3, 2) \# Ploidies Usatnts(polysat_test) \# Get information about ploidy levels for populations Samples(polysat_test) polysat_test2 \<- Samples(object = polysat_test, populations = "PopA") summary(polysat_test2) viewGenotypes(polysat_test, samples = paste("A", 1:20, sep = ""), loci = "loc1") find.missing.gen(polysat_test) summary(polysat_test) testmat \<- meandistance.matrix(polysat_test) pca \<- cmdscale(testmat) mycol \<- c("red", "green", "blue") plot(pca\[, 1\], pca\[, 2\], col = mycol\[PopInfo(polysat_test)\], + main = "PCA with Bruvo distance") testmat2 \<- meandistance.matrix(polysat_test, distmetric = Lynch.distance) pca2 \<- cmdscale(testmat2) plot(pca2\[, 1\], pca2\[, 2\], col = rep(c("red", "green", "blue"), each = 100), + main = "PCA with Lynch distance") polysat_test2 \<- deleteSamples(polysat_test, c("B59", "C30")) polysat_test2 \<- deleteLoci(polysat_test2, "loc2")
+### RAxML
 
 ```{r}
-xx <- seq(from = -3, to = 6.5, by = 0.1)
-xx
-yy <- c()
-for (ii in seq_along(xx)) {
-  if (xx[ii] <= 2) { # Executed for xx <= 2
-    yy[ii] <- xx[ii]^2
-  } else { # if(xx[ii] > 2) # Executed for xx > 2
-    yy[ii] <- 6 - xx[ii]
-  }
-}
-yy
-plot(xx, yy) # See the result
+gunnera_raxml <- raxml(DNAbin = usflu_dna, N = "autoFC", exec = "~/bin/")
+gunnera_raxml <- phyloch::raxml(x = gunnera_nogaps, runs = 10, file = "gunnera_raxml", path = "~/bin/")
 ```
+
+### Extra
 
 ```{r}
-cc <- function(aa) {
-  if (aa <= 2) { # Executed for xx <= 2
-    bb <- aa^2
-  } else { # Executed for xx > 2
-    bb <- 6 - aa
-  }
-  bb # The output value
-}
-cc # Previously, "yy"contained values to plot made by the for loop, here "cc"contains function to by used by sapply() when plotting
-plot(sapply(xx, cc)) # See the result
-
+axisGeo() # package phyloch - adds scale in geological time, has many options
 ```
 
-````{=html}
-<!--
-################################################################################
-TODO more topics
-
-## RAxML
+### Polysat - microsatellites and mixed ploidies
 
 ```{r}
-
+library("combinat")
+library("polysat")
+polysat_test <- read.GeneMapper("https://soubory.trapa.cz/rcourse/GeneMapperExample.txt")
+# Basic information
+summary(polysat_test)
+Loci(polysat_test) # Information about loci
+class(polysat_test)
+# Add information missing in input data file
+Description(polysat_test) <- "Dataset for the tutorial" # Description of data set
+PopNames(polysat_test) <- c("PopA", "PopB", "PopC") # Population names
+PopInfo(polysat_test) <- rep(x = 1:3, each = 100) # Which individuals belong to which population
+PopInfo(polysat_test) # Which individuals belong to which population
+Usatnts(polysat_test) <- c(2, 3, 2) # Ploidies
+Usatnts(polysat_test) # Get information about ploidy levels for populations
+# Show samples
+Samples(polysat_test)
+# Subsetting of populations:
+polysat_test2 <- Samples(object = polysat_test, populations = "PopA")
+summary(polysat_test2)
+# View genotypes (for locus loc1) of samples A1-A20
+viewGenotypes(polysat_test, samples = paste("A", 1:20, sep = ""), loci = "loc1")
+# Show missing data
+find.missing.gen(polysat_test)
+summary(polysat_test)
+testmat <- meandistance.matrix(polysat_test)
+pca <- cmdscale(testmat)
+mycol <- c("red", "green", "blue")
+plot(pca[, 1], pca[, 2], col = mycol[PopInfo(polysat_test)], + main = "PCA with Bruvo distance")
+testmat2 <- meandistance.matrix(polysat_test, distmetric = Lynch.distance)
+pca2 <- cmdscale(testmat2)
+plot(pca2[, 1], pca2[, 2], col = rep(c("red", "green", "blue"), each = 100), + main = "PCA with Lynch distance")
+polysat_test2 <- deleteSamples(polysat_test, c("B59", "C30"))
+polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 ```
-
-## Extra
-
-```{r}
-
-```
-
-## Polysat - microsattelites and mixed ploidies
-
-```{r}
-
-```
-
-Basic information
-
-```{r}
-
-```
-
-Add information missing in input data file
-
-```{r}
-
-```
-
-Show samples
-
-```{r}
-
-```
-
-Subsetting of populations:
-
-```{r}
-
-```
-
-View genotypes (for locus loc1) of samples A1-A20
-
-```{r}
-
-```
-
-Show missing data
-
-```{r}
-
-```
--->
-````
 
 ## Solving problems
 
@@ -576,7 +350,7 @@ Show missing data
 - Something was not found (object, function, file, ...)
 
   - Check spelling of all methods, parameters, etc.
-  - Check all paths (slide )
+  - Check all paths ([slide](03-chapter.html#notes-about-paths-to-import-the-data))
   - Check if all required objects were correctly created in previous steps
   - Check if all required libraries are loaded
 
@@ -594,18 +368,18 @@ Show missing data
 
   - R is waiting for some user input
   - If command line starts with `+`, previous line was not completed correctly (e.g. missing closing bracket `)`) - check syntax, add it and hit `Enter`
-  - Some functions show plots and ask user for decision what to do (e.g DAPC, slide ) - write the answer into command line or special window and hit `Enter`
+  - Some functions show plots and ask user for decision what to do (e.g. DAPC, [slide](07-chapter.html#dapc)) - write the answer into command line or special window and hit `Enter`
 
 - Some functions are not (without extra work) usable on all operating systems, some don't work correctly in GUI
 
-  - Check manual and/or some on-line forum (slide and onward)
+  - Check manual and/or some on-line forum ([slide](12-chapter.html#where-to-look-for-the-help) and onward)
 
 - R and packages are more or less changing from version to version
 
   - Old methods can became outdated and not working anymore
-  - Check release notes and change logs for new versions, manual pages and on-line forums (slide and onward)
+  - Check release notes and change logs for new versions, manual pages and on-line forums ([slide](12-chapter.html#where-to-look-for-the-help) and onward)
   - Generally, follow news for your topic (appropriate mailing list, ...)
-  - Unmaintained packages are archived, new created... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  - Unmaintained packages are archived, new created...
 
 ### How to ask for help
 
@@ -634,7 +408,7 @@ Show missing data
   - It requires some training and experience to be quickly able to find what is going on
   - Always carefully read error messages and think about them
 
-- Imagine you should answer - which information do you need? <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Imagine you should answer - which information do you need?
 
 ### ChatGPT and others
 
@@ -644,11 +418,11 @@ Show missing data
 - Good for adaptation of existing code for user's needs
 - Limited usage to generate new code - can misunderstand request, code can be technically wrong, but not well working, can be incomplete or limited in corner-cases
 - Without at least basic understanding of subject it is hard to realize if ChatGPT solution is correct - user should be at least basically able to work without AI, otherwise there is high risk of failures
-- One should never rely on tool with unclear functionality and problematic usage of of users' data and copyrighted content <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- One should never rely on tool with unclear functionality and problematic usage of of users' data and copyrighted content
 
 ### Where to look for the help
 
-Before asking, **ensure your question is in answerable form** - slide .
+Before asking, **ensure your question is in answerable form** - [slide](12-chapter.html#how-to-ask-for-help).
 
 - Sloppily asked question can't be answered at all...
 
@@ -684,7 +458,7 @@ Before asking, **ensure your question is in answerable form** - slide .
 
 - Do not hesitate to ask on the forum or contact author of package with which you have problem, preferably through some public forum or mailing list, they usually respond quickly and helpfully... - they wish their packages to be working and useful
 
-- [Uncle Google](https://rseek.org/) is your friend here (*"how to XXX in R*")... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- [Uncle Google](https://rseek.org/) is your friend here (*"how to XXX in R*")...
 
 ## Resources
 
@@ -694,7 +468,7 @@ Before asking, **ensure your question is in answerable form** - slide .
 - Cite used packages - launch `citation("PackageName")` - if this information is missing, go to its manual page and/or homepage and find the information there
 - Most of packages implementing methods are created by scientists - they like to be cited :-)
 - Packages/functions commonly provide various methods to calculate desired task - check function's help page (`?**FunctionName`) and find references there and cite them accordingly
-- Check original papers to fully understand respective method <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Check original papers to fully understand respective method
 
 ### Further reading
 
@@ -716,8 +490,6 @@ Anthony R. Ives
  Leanpub, 2018
  <https://leanpub.com/correlateddata> (free to read on-line)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ### Learning resources
 
@@ -761,7 +533,7 @@ Anthony R. Ives
 - Visualizing and annotating phylogenetic trees with ggtree <https://4va.github.io/biodatasci/r-ggtree.html>
 - [Uncle Google](https://rseek.org/) is your friend (*"how to XXX in R*")...
 - R packages commonly contain vignettes (tutorials) - list them by `vignette()` and load selected by `vignette("VignetteName")`
-- And finally: **Reading documentation is not wasting of time!** ;-) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- And finally: **Reading documentation is not wasting of time!** ;-)
 
 ## Summary
 
@@ -820,7 +592,7 @@ Anthony R. Ives
 - [TeachingDemos](https://CRAN.R-project.org/package=TeachingDemos): demonstrations for teaching and learning, enhanced plotting of text
 - [tripack](https://CRAN.R-project.org/package=tripack): constrained two-dimensional Delaunay triangulation
 - [vcfR](https://CRAN.R-project.org/package=vcfR): import/export, basic checking and manipulations of VCF
-- [vegan](https://CRAN.R-project.org/package=vegan): community ecology <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- [vegan](https://CRAN.R-project.org/package=vegan): community ecology
 
 ### Another interesting packages (we did not use)...
 
@@ -1052,7 +824,7 @@ Anthony R. Ives
 - [VariantAnnotation](https://bioconductor.org/packages/VariantAnnotation/): annotation of genetic variants (useful to filter VCF)
 - [XVector](https://bioconductor.org/packages/release/bioc/html/XVector.html): representation and manipulation of external sequences
 
-And more... R is continuously evolving and new packages are arising... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+And more... R is continuously evolving and new packages are arising...
 
 ### Orientation in so many packages...
 
@@ -1070,7 +842,7 @@ And more... R is continuously evolving and new packages are arising... <!-- MERG
 
 - Follow news on R sites, mailing lists, journal articles introducing new packages, etc.
 
-- Be open for new tools, explore, try, share your experience <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Be open for new tools, explore, try, share your experience
 
 ## The end
 
@@ -1078,7 +850,7 @@ And more... R is continuously evolving and new packages are arising... <!-- MERG
 
 - We went in more or less details through plenty of methods to work with molecular data to analyze phylogeny, population genetics, evolution and so on in R
 - There are many more methods to try...
-- It is nearly impossible to go in reasonable time through all relevant R tools - a lot of space for you <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- It is nearly impossible to go in reasonable time through all relevant R tools - a lot of space for you
 
 ### The end
 
@@ -1092,5 +864,4 @@ And more... R is continuously evolving and new packages are arising... <!-- MERG
 
 ... any final questions?
 
-[Typesetting](https://en.wikipedia.org/wiki/XeTeX) using on [openSUSE](https://www.opensuse.org/) [GNU](https://en.wikipedia.org/wiki/GNU)/[Linux](https://en.wikipedia.org/wiki/Linux), . <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
+[Typesetting](https://en.wikipedia.org/wiki/XeTeX) using on [openSUSE](https://www.opensuse.org/) [GNU](https://en.wikipedia.org/wiki/GNU)/[Linux](https://en.wikipedia.org/wiki/Linux), .

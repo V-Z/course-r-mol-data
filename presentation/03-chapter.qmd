@@ -44,7 +44,7 @@
 
   - Explore more options yourselves
 
-- For details about the molecular markers check specialized course like [Use of molecular markers in plant systematics and population biology](https://is.cuni.cz/studium/eng/predmety/index.php?do=predmet&kod=MB120P44) ([česky](https://is.cuni.cz/studium/predmety/index.php?do=predmet&kod=MB120P44)) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- For details about the molecular markers check specialized course like [Use of molecular markers in plant systematics and population biology](https://is.cuni.cz/studium/eng/predmety/index.php?do=predmet&kod=MB120P44) ([česky](https://is.cuni.cz/studium/predmety/index.php?do=predmet&kod=MB120P44))
 
 ### Our data and R
 
@@ -56,15 +56,27 @@
 - SNPs in small VCF $$ `vcfR` $$ `genind`
 - SNPs in large VCF $$ `vcfR` $$ `genlight`
 - Phylogenetic tree(s) in NEWICK or NEXUS file(s) \$\$ `phylo` (phylogenomics, evolutionary studies, drawing trees with another data, ...)
-- Any generic data (spatial coordinates, morphological, ecologial or physiological traits, ...) \$\$ `data.frame` (used together with any of the above) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Any generic data (spatial coordinates, morphological, ecologial or physiological traits, ...) \$\$ `data.frame` (used together with any of the above)
+
+### Libraries for loading data and population genetic analysis
+
+Load needed libraries
+
+```{r}
+library("ape")
+library("ade4")
+library("adegenet")
+library("pegas")
+library("poppr")
+```
 
 ### Examples of data and formats I - AFLP (presence/absence) gel and microsatellites from sequencing machine
 
-![figure](aflp_ssrs.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](aflp_ssrs.png)
 
 ### Examples of data and formats II - Aligned DNA sequences displayed in Geneious
 
-![figure](alignment_geneious.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](alignment_geneious.png)
 
 ### Examples of data and formats III - FASTA and FASTQ sequences, text view
 
@@ -89,19 +101,17 @@ TCGATTCACTGAACTGAATGTCCGACAAACTTTAGTTTGTCGTTTCTACCTCACCAAAGTTCGGAGCTTCGA
 ... # FASTQ continues...
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Examples of data and formats IV - BAM displayed in IGV
 
 **It contains Illumina short reads mapped to reference**
 
-![figure](bam_igv.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](bam_igv.png)
 
 ### Examples of data and formats V - VCF with 5 samples displayed in IGV
 
 **Variants of alleles and depth of coverage for each sample, mapped to reference**
 
-![figure](vcf_igv.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](vcf_igv.png)
 
 ### Examples of data and formats VI - Parts of VCF in text view
 
@@ -123,8 +133,6 @@ scaffold_4      22846291        .       C       T       325.58  PASS ...
 ...DP=4046;ExcessHet=3.0302;FS=0.000;InbreedingCoeff=-0.0096;MQ=79.24...
 ... # More data...
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Input/output data formats
 
@@ -198,7 +206,7 @@ scaffold_4      22846291        .       C       T       325.58  PASS ...
   - Complex structure, sequences are not stored as in FASTA, but as SNP variants on respective positions - useful to store processed NGS/HTS data (e.g. from Illumina machines)
   - Commonly compressed by `gzip` (`*.gz`), sometimes by other compression methods
   - Several versions and variants (including binary BCF, `*.bcf`), sometimes there are problems with interoperability
-  - Extension usually `*.vcf` or `*.vcf.gz` <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  - Extension usually `*.vcf` or `*.vcf.gz`
 
 ### R training data
 
@@ -221,10 +229,6 @@ data(shorebird) # Loading the data
 ?adegenet::rupica
 ?ape::carnivora
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Exporting data'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Exporting data' was inserted at 5 frames; remove the unwanted duplicates. -->
 
 Convert genind into DF using genind2df()
 
@@ -383,9 +387,9 @@ data(shorebird) # Loading the data
 
 - Some R functions have problems with spaces and special (non-alphanumeric and accented) characters - Avoid them!
 
-- One of the most common source of errors - **when the command fails, double check paths** (and Internet connection, if applicable) - for another common problems see slide
+- One of the most common source of errors - **when the command fails, double check paths** (and Internet connection, if applicable) - for another common problems see [slide](12-chapter.html#most-common-problems-and-their-solutions)
 
-  **R** always work in some directory (see by `getwd()`) and by default load input files from there (see them by `dir()`) and save output there - relative paths starts there. This is common source of confusion and errors for beginners. <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  **R** always work in some directory (see by `getwd()`) and by default load input files from there (see them by `dir()`) and save output there - relative paths starts there. This is common source of confusion and errors for beginners.
 
 ### Population genetics and phylogenetics in R
 
@@ -410,8 +414,6 @@ library(poppr)
 # Now let's start to work...
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## Microsatellites
 
 ### Microsatellites
@@ -423,7 +425,7 @@ library(poppr)
 - Commonly used in population genetics due to their very high mutation rate (high diversity) and possibility to distinguish heterozygots from dominant homozygots
 - Suitable for fine-scale population genetics, relationships among closely related species, not for phylogeny
 - Cheap, easy to sequence, but species-specific primers are required
-- Stored mostly as `loci` (package pegas) or `genind` (package adegenet) objects <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Stored mostly as `loci` (package pegas) or `genind` (package adegenet) objects
 
 ### Load microsatellite data into loci object
 
@@ -442,7 +444,7 @@ hauss.loci # Data control
 print(hauss.loci, details=TRUE)
 ```
 
-First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB `t`) and `allele.sep` (here `/`) - **according to data formatting**. <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB `t`) and `allele.sep` (here `/`) - **according to data formatting**.
 
 ### Prepare genind object for analysis and load coordinates
 
@@ -466,7 +468,7 @@ hauss.coord
 
 - Coordinates can be in any projection or scale - according to aim
 - Take care about parameters of `read.csv()`! See `?read.csv`
-- `pegas::geod` calculates geodesic distances (on Earth surface) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- `pegas::geod` calculates geodesic distances (on Earth surface)
 
 ### Add coordinates to genind and create genpop object
 
@@ -490,8 +492,6 @@ write.loci(hauss.loci.cor, file="hauss.loci.cor.txt", loci.sep="\t",
   allele.sep="/")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Import of polyploid microsatellites
 
 - `adegenet`, `poppr` and related packages can for most of functions handle any ploidy level (including mixing of ploidy levels, but not for all analysis)
@@ -508,7 +508,7 @@ ala4 124/124/124 237/237/237 164/164/172 136/136/138 ...
  ...         ...         ...         ...         ... ...
 ```
 
-Triploid species of *Taraxacum* sect. *Taraxacum* <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+Triploid species of *Taraxacum* sect. *Taraxacum*
 
 ### How to import polyploid microsatellites
 
@@ -532,8 +532,6 @@ tarax3n.genind
 summary(tarax3n.genind)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## AFLP/PA
 
 ### Amplified Fragment Length Polymorphism
@@ -546,7 +544,7 @@ summary(tarax3n.genind)
 - Resulting fragments are visualized and recorded as presence/absence (1/0) matrix of fragment of particular length
 - Highly variable, no prior knowledge of target genome required, suitable for fine-scale population genetics, relationships among closely related species (not for phylogeny)
 - Technically relatively demanding, nowadays people use to prefer RAD-Seq or similar
-- **Same methods are used also for another presence/absence data** <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- **Same methods are used also for another presence/absence data**
 
 ### Import of presence/absence (e.g. AFLP) data - background
 
@@ -578,7 +576,7 @@ Just list of populations for respective individuals...
 - Keep names of loci as simple as possible, there are some issues when they contain dots
 - As soon as one line of data = one individual, ploidies and their mixing doesn't matter
 - Not all methods introduced later are available/meaningful for PA
-- Basically `matrix`/`DF` is imported, usually converted into `genind` <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Basically `matrix`/`DF` is imported, usually converted into `genind`
 
 ### Import of AFLP data - the code
 
@@ -602,8 +600,6 @@ aflp.genind
 # You can add any other variables into genind$other$XXX
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## Notes about data
 
 ### Import existing data set from popular software
@@ -617,7 +613,7 @@ aflp.genind
 ?import2genind # adegenet - more automated version of above functions
 ```
 
-All these functions (including e.g. `read.loci()` and `read.csv()`) are only modifications of `read.table()`. You can use it directly to import any data. Look at `?read.table` and play with it. Take care about parameters. Does the table use quotes to mark cell (e.g. `quote=" ""`)? How are columns separated (e.g. `sep=" t"`)? Is there a header with names of populations/loci/whatever (`header=T/F`)? What is decimal separator (e.g. `dec="."`)? Are there row names (used typically as names of individuals; e.g. `row.names=1`)? **Always check data after import!** <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+All these functions (including e.g. `read.loci()` and `read.csv()`) are only modifications of `read.table()`. You can use it directly to import any data. Look at `?read.table` and play with it. Take care about parameters. Does the table use quotes to mark cell (e.g. `quote=" ""`)? How are columns separated (e.g. `sep=" t"`)? Is there a header with names of populations/loci/whatever (`header=T/F`)? What is decimal separator (e.g. `dec="."`)? Are there row names (used typically as names of individuals; e.g. `row.names=1`)? **Always check data after import!**
 
 ### Another data manipulation
 
@@ -636,7 +632,7 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 ```
 
 - SNPs can be into genind imported in same way as AFLP (PA)
-- `alleles2loci()` is very useful when each allele is in separated columns (not like in our case where one column contains one loci with all alleles) - saves time needed to change input file formatting <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- `alleles2loci()` is very useful when each allele is in separated columns (not like in our case where one column contains one loci with all alleles) - saves time needed to change input file formatting
 
 ### Notes about getting data into R
 
@@ -645,7 +641,7 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 - When importing microsatellites, all alleles **must** have same number of digits (use trailing zeros). Separate alleles by "`/`", "`|`" or something similar and correctly specify it in `read.loci()` or `df2genind()` (or read the data with `read.table()`, convert into matrix and use `alleles2loci()`)
 - **Do not use** dashes (minuses) ("`-`") to name objects in R (sometimes there are problems with underscores ("`_`")) - only numbers, Latin letters or dots
 - `read.loci()` sometimes doesn't work correctly on AFLP or polyploid microsatellites - try `read.table()` instead...
-- Genind object is able to store mixed ploidy data, but not all analysis are able to handle it <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Genind object is able to store mixed ploidy data, but not all analysis are able to handle it
 
 ## DNA sequences, SNP
 
@@ -657,7 +653,7 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 - Examples are shown for DNA, but same apply for RNA and mostly also for protein sequences (use class `AAbin` instead of `DNAbin`)
 - Same methods are used for single nucleotide polymorphism extracted from larger-scale sequencing, including from modern sequencing methods (Illumina etc.)
 - Data use to be stored in FASTA or NEXUS format - can contain any sequences of any origin
-- Outputs of modern high-throughput sequencing use to be stored in FASTQ and later BAM and VCF (see next chapter) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Outputs of modern high-throughput sequencing use to be stored in FASTQ and later BAM and VCF (see next chapter)
 
 ### Import of DNA sequence data I
 
@@ -681,8 +677,6 @@ usflu.annot <- read.csv("https://adegenet.r-forge.r-project.org/files/
 head(usflu.annot) # See result
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Import of DNA sequence data II
 
 ```{r}
@@ -696,7 +690,7 @@ usflu.genind # Check it
 
 - RNA or protein sequences can be handed in same way - see `?read.dna` and `?read.FASTA`
 - For nucleic acid sequences there is R class `DNAbin`, for protein sequences `AAbin` - they are handled in same way
-- Do not confuse `read.nexus.data` (reads sequences) and `read.nexus` (reads trees) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Do not confuse `read.nexus.data` (reads sequences) and `read.nexus` (reads trees)
 
 ### Import sequences from GenBank
 
@@ -713,8 +707,8 @@ gunnera.dna
 class(gunnera.dna)
 ```
 
-- To be converted into `genind` (useful for many population genetic analysis), sequences in `DNAbin` must be aligned (from slide )
-- To query on-line database as through web we use [seqinr](https://CRAN.R-project.org/package=seqinr) (next slide) or [rentrez](https://CRAN.R-project.org/package=rentrez) (slide after) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- To be converted into `genind` (useful for many population genetic analysis), sequences in `DNAbin` must be aligned (from [slide](04-chapter.html#multiple-sequence-alignment))
+- To query on-line database as through web we use [seqinr](https://CRAN.R-project.org/package=seqinr) (next slide) or [rentrez](https://CRAN.R-project.org/package=rentrez) (slide after)
 
 ### Query on-line sequence databases
 
@@ -738,8 +732,6 @@ nothofagus.dna <- as.DNAbin.list(nothofagus.sequences)
 nothofagus.dna # See it
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Query NCBI databases
 
 ```{r}
@@ -762,8 +754,6 @@ nothofagus.dna <- read.dna(file="nothofagus.fasta", format="fasta")
 nothofagus.dna
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Importing large SNP
 
 - Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["--](https://zzz.bwh.harvard.edu/plink/dataman.shtml)recodeA"
@@ -784,7 +774,7 @@ usflu.genlight # See genlight
 ```
 
 - For small data sets, keep data as DNAbin or genind as they are more information-rich - genlight is more efficient for large data (\> \$\$100,000 SNPs)
-- Adegenet has custom format to store SNP as plain text file and function `read.snp` to import it into `genlight` object - check [Adegenet tutorial](https://github.com/thibautjombart/adegenet/wiki/Tutorials) **genomics**, `?read.snp` <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Adegenet has custom format to store SNP as plain text file and function `read.snp` to import it into `genlight` object - check [Adegenet tutorial](https://github.com/thibautjombart/adegenet/wiki/Tutorials) **genomics**, `?read.snp`
 
 ### Checking SNPs
 
@@ -806,7 +796,7 @@ usflu.genind2 <- DNAbin2genind(x=
 usflu.genind2 # See it
 ```
 
-![figure](snpposi.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](snpposi.png)
 
 ### Checking sequences
 
@@ -828,11 +818,9 @@ image.DNAbin(x=usflu.dna)
 image.DNAbin(x=as.matrix.DNAbin(usflu.dna))
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### U.S. flu sequences
 
-![figure](sequences_usflu.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](sequences_usflu.png)
 
 ### Notes about using genlight (vs. genind)
 
@@ -848,7 +836,7 @@ image.DNAbin(x=as.matrix.DNAbin(usflu.dna))
 
 - Genlight as well as genind allow varying ploidy level
 
-- Functions working with genlight use to use parallelization to speed up operations - this commonly doesn't work properly on MS Windows <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Functions working with genlight use to use parallelization to speed up operations - this commonly doesn't work properly on MS Windows
 
 ## VCF
 
@@ -867,7 +855,7 @@ image.DNAbin(x=as.matrix.DNAbin(usflu.dna))
 
 - Contains plenty of "meta information" - depth of coverage (ow many times was each site sequenced), mapping quality, ... used for quality filtering of SNPs
 
-- Can handle any ploidy level, including mixing of ploidy levels, but not every application can work with that - this can easily lead into issues <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Can handle any ploidy level, including mixing of ploidy levels, but not every application can work with that - this can easily lead into issues
 
 ### Reading VCF using vcfR
 
@@ -884,8 +872,6 @@ arabidopsis.vcf <- read.vcfR(file=file.choose())
 arabidopsis.vcf <- read.vcfR
   (file="https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz")
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Checking VCF
 
@@ -909,8 +895,6 @@ arabidopsis.vcf@gt[1:10, 1:4]
 strwrap(x=grep(pattern="ID=DP,", x=arabidopsis.vcf@meta, value=TRUE))
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Checking depth of coverage (DP)
 
 ```{r}
@@ -933,19 +917,17 @@ heatmap.bp(x=arabidopsis.vcf.dp[1:100,1:100], col.ramp=rainbow(n=100,
 title("DP per specimens and loci")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### DP per specimen
 
-![figure](vcf_dp.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](vcf_dp.png)
 
 ### Bar plot of mean DP
 
-![figure](vcf_dp_mean.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](vcf_dp_mean.png)
 
 ### Heat map of DP
 
-![figure](vcf_dp_heatmap.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](vcf_dp_heatmap.png)
 
 ### Extract the genotype quality (GQ)
 
@@ -967,8 +949,6 @@ abline(h=seq(from=0, to=100, by=5), col="grey")
 # Basically same as work with DP...
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Missing data
 
 ```{r}
@@ -989,10 +969,6 @@ hist(x=arabidopsis.vcf.missg, xlab="Missingness (%)")
 # Set abline parameters according to your data
 abline(h=seq(from=0, to=350, by=25), col="grey")
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Exporting data'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Exporting data' was inserted at 5 frames; remove the unwanted duplicates. -->
 
 Convert genind into DF using genind2df()
 
@@ -1047,7 +1023,7 @@ arabidopsis.vcf
 ```
 
 - vcfR has relatively limited possibilities to filter VCF when comparing to specialized software like [GATK](https://gatk.broadinstitute.org/)
-- More options are in [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html), but it uses different R class, so it's not handy for future work in this workflow <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- More options are in [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html), but it uses different R class, so it's not handy for future work in this workflow
 
 ### ChromR - filtration of VCF I
 
@@ -1071,8 +1047,6 @@ variant.table(arabidopsis.chrom.mask)
 arabidopsis.chrom.fin <- proc.chromR(x=arabidopsis.chrom.mask)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### ChromR - filtration of VCF II
 
 ```{r}
@@ -1082,7 +1056,7 @@ chromoqc(chrom=arabidopsis.chrom.fin)
 # The plot is bit empty as we have only single gene
 ```
 
-![figure](chrom.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](chrom.png)
 
 ### Convert VCF into various objects for later processing
 
@@ -1104,8 +1078,6 @@ arabidopsis.loci <- vcfR2loci(x=arabidopsis.chrom.fin) # Loci
 arabidopsis.loci # Check it
 print(x=arabidopsis.loci, details=TRUE)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Convert vcfR into DNAbin
 
@@ -1129,7 +1101,7 @@ snpposi.test.DNAbin
   (arabidopsis.dnabin)
 ```
 
-![figure](vcf_dna.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](vcf_dna.png)
 
 ## Export
 
@@ -1154,10 +1126,6 @@ write.vcf(x=arabidopsis.vcf, file="arabidopsis.vcf.gz") # Export VCF
 write.tree(phy=hauss.nj.bruvo, file="haussknechtii.nwk") # In NEWICK
 write.nexus(hauss.nj.bruvo, file="haussknechtii.nexus") # In NEXUS
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Exporting data'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Exporting data' was inserted at 5 frames; remove the unwanted duplicates. -->
 
 Convert genind into DF using genind2df()
 
@@ -1211,5 +1179,4 @@ write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus") # Writes tree(s) in NE
 3.  **Check your data after import** to ensure they were correctly read
 
 - Upcoming chapters can serve like inspiration (not exhaustive) how to process your data in R, what is possible to do with them...
-- Previous examples are not covering all possibilities... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
+- Previous examples are not covering all possibilities...

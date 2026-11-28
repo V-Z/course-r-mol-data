@@ -14,7 +14,7 @@
 
 - Plenty of options with plotting maps, including interactive maps (e.g. with [R Leaflet](https://rstudio.github.io/leaflet/))
 
-- There are unlimited possibilities with connections with GIS software - check specialized courses and literature... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- There are unlimited possibilities with connections with GIS software - check specialized courses and literature...
 
 ## Moran's\~I
 
@@ -31,8 +31,6 @@
 - Pay attention which hypothesis is tested (i.e. if lower, greater or two-sided) - similar to T-test
 
   ![figure](choosecn.png)
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Moran's I' was inserted at 4 frames; remove the unwanted duplicates. -->
 
 Load required libraries
 
@@ -95,10 +93,6 @@ Moran I statistic       Expectation          Variance
     -0.5232003724     -0.0217391304      0.0007336276
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Moran's I'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Moran's I' was inserted at 4 frames; remove the unwanted duplicates. -->
-
 Load required libraries
 
 Creates connection network
@@ -157,10 +151,6 @@ plot(hauss.pcoa1.mctest) # Plot of densitiy of permutations
 moran.plot(x=hauss.pcoa$li[,1], listw=hauss.connectivity) # PC plot
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Moran's I'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Moran's I' was inserted at 4 frames; remove the unwanted duplicates. -->
-
 Load required libraries
 
 Creates connection network
@@ -205,7 +195,7 @@ moran.plot(x = hauss_pcoa[["li"]][, 2], listw = hauss_connectivity) # PC plot
 ![figure](moran1.png)
 
 - Tested hypothesis "greater" - **no** significant **positive** autocorrelation
-- If testing for hypothesis "less" - significant **negative** autocorrelation - individuals are significantly different <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- If testing for hypothesis "less" - significant **negative** autocorrelation - individuals are significantly different
 
 ### Calculation of Moran's *I* (2$^{nd}$ axis)
 
@@ -228,20 +218,18 @@ plot(hauss.pcoa2.mctest) # Plot of densitiy of permutations
 moran.plot(x=hauss.pcoa$[,2], listw=hauss.connectivity) # PC plot
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Second axis is surprisingly significant
 
 ![figure](moran2.png)
 
-- Tested hypothesis "greater" - there **is** significant positive autocorrelation - individuals are genetically similar over space <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Tested hypothesis "greater" - there **is** significant positive autocorrelation - individuals are genetically similar over space
 
 ### Reading and limits of Moran's *I*
 
 - 1$^st$ and 2$^nd$ PC axes are orthogonal to each other, so they show different patterns
 - Moran's *I* shows single index over all data (whole space), but different processes might be ongoing on large or small scale - commonly negative autocorrelation on large scale (distant individuals are significantly dissimilar) and positive autocorrelation on small scale (individuals, which are close to each other are significantly similar)
 - Single number isn't always the best description of complex biological situation...
-- Calculations using `moran.test` are done in connectivity network created by `chooseCN` - it's crucial to select connectivity network reflecting biological features of studied species and its geographic situation - different networks lead into different results... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Calculations using `moran.test` are done in connectivity network created by `chooseCN` - it's crucial to select connectivity network reflecting biological features of studied species and its geographic situation - different networks lead into different results...
 
 ## sPCA
 
@@ -261,8 +249,6 @@ library(adespatial) # Part of sPCA calculations are in adespatial
 chooseCN(xy=rupica$other$xy, ask=TRUE, type=5/6/7, plot.nb=TRUE,
   edit.nb=FALSE, ...) # Task: play with settings little bit...
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Calculations of sPCA
 
@@ -285,8 +271,6 @@ title("sPCA - colorplot of PC 1 and 2 (lagged scores)", line=1, cex=1.5)
 # Spatial and variance components of the eigenvalues
 screeplot.spca(x=hauss.spca, main=NULL)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### sPCA outputs
 
@@ -412,7 +396,7 @@ hauss.spca.loc
 plot(hauss.spca.loc)
 ```
 
-![figure](spca-glob-loc.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](spca-glob-loc.png)
 
 ### Map of genetic clines
 
@@ -423,8 +407,6 @@ TODO Genetic clines
 
 -->
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ### sPCA outputs II
 
@@ -438,8 +420,6 @@ TODO Genetic clines
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Loading plots - which alleles contribute the most?
 
 ```{r}
@@ -452,7 +432,7 @@ boxplot(formula=hauss.spca.loadings~hauss.genind$loc.fac, las=3,
   the first global score", col="gray")
 ```
 
-![figure](spca-loading.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](spca-loading.png)
 
 ## Mantel test
 
@@ -468,8 +448,6 @@ boxplot(formula=hauss.spca.loadings~hauss.genind$loc.fac, las=3,
 ```{r}
 library(pegas) # Geodesic distance
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Mantel test - isolation by distance
 
@@ -492,8 +470,6 @@ hauss.mantel.cor <- mantel.correlog(D.eco=hauss.dist, D.geo=hauss.gdist,
 hauss.mantel.cor # See results for respective classes
 summary(hauss.mantel.cor)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Mantel test - isolation by distance'. -->
 
 Geodesic distance
 
@@ -565,13 +541,11 @@ Alternative hypothesis: greater
 plot(hauss.mantel.cor)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Plot of Mantel Correlogram Analysis
 
 ![figure](mantel-cor.png)
 
-Correlation (genetic similarity) in several distance classes (positive **\[up\]** in short distance **\[left\]**, negative **\[down\]** in long **\[right\]**; **\[full\]** - significant, **\[empty\]** - not significant) - see `?mantel.correlog` for details <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+Correlation (genetic similarity) in several distance classes (positive **\[up\]** in short distance **\[left\]**, negative **\[down\]** in long **\[right\]**; **\[full\]** - significant, **\[empty\]** - not significant) - see `?mantel.correlog` for details
 
 ### Mantel correlogram - text output
 
@@ -595,8 +569,6 @@ D.cl.7    61.063140  36.000000  -0.027890     0.2547      0.254745
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## Monmonier
 
 ### Monmonier's algorithm - genetic boundaries
@@ -605,7 +577,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 - Detects genetic boundaries among georeferenced genotypes (or populations)
 - For more information see `adegenetTutorial("basics")`
 - Requires every point to have unique coordinates - in case of population data it is better to work with populations, not individuals (but it is not ideal)
-- It uses [Voronoi tessellation](https://en.wikipedia.org/wiki/Voronoi_diagram) - it is used by a lot of spatial analysis, especially by tools relying on Bayesian statistics (like Geneland, slide )
+- It uses [Voronoi tessellation](https://en.wikipedia.org/wiki/Voronoi_diagram) - it is used by a lot of spatial analysis, especially by tools relying on Bayesian statistics (like Geneland, [slide](02-chapter.html#install-geneland-package))
 
 ```{r}
 # Calculates Monmonier's function (for threshold use 'd')
@@ -614,10 +586,6 @@ hauss.monmonier <- monmonier(xy=hauss.genpop$other$xy, dist=rogers.dist
   k=2, plot.nb=FALSE, edit.nb=FALSE), nrun=1)
 coords.monmonier(hauss.monmonier) # See result as text
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Monmonier - genetic boundaries'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Monmonier - genetic boundaries' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 It requires every point to have unique coordinates (one can use jitter() or difference in scale of meters). Example here is on population level, which is not ideal. Calculates Monmonier's function (for threshold use 'd')
 
@@ -649,7 +617,7 @@ legend("bottomright", legend = "Genetic boundaries\namong populations")
 
 - In simplest case, all points have certain area and all points within this area are closer to the respective "main" point than to any other "neighbor" point
 - Extreme differences among size of areas make computational problems and results are unstable - this typically occurs when calculations are done on individual level and there are large distances among populations
-- The more similar sizes of polygons and the more even distribution of samples, the more stable and reliable results we get <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- The more similar sizes of polygons and the more even distribution of samples, the more stable and reliable results we get
 
 ### Plot genetic boundaries
 
@@ -674,10 +642,6 @@ legend("bottomright",
 ?legend
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Monmonier - genetic boundaries'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Monmonier - genetic boundaries' was inserted at 3 frames; remove the unwanted duplicates. -->
-
 It requires every point to have unique coordinates (one can use jitter() or difference in scale of meters). Example here is on population level, which is not ideal. Calculates Monmonier's function (for threshold use 'd')
 
 Plot genetic boundaries
@@ -696,12 +660,6 @@ text(x = hauss_genpop$other$xy$lon, y = hauss_genpop$other$xy$lat, labels = popN
 legend("bottomright", legend = "Genetic boundaries\namong populations")
 ```
 
-```{r}
-?points
-?text
-?legend
-```
-
 ### Monmonier notes
 
 - Sometimes it is needed to get rid of (random) noise in data. To do so use as parameter `dist` of `monmonier()` table from PCA (`pcaObject$li`) by something like:
@@ -714,9 +672,7 @@ monmonier(..., dist=dudi.pco(d=dist.gene(x=GenindObject$tab),
 - Generally (when dataset is bigger and more diverse) it is recommended to run it several times (parameter `nrun`) - there will be several iterations
 - When running `monmonier(...)` when it asks for threshold of sorted local distances, try several values and see differences in output
 - See `?plot.monmonier` for various graphical parameters to customize the plot
-- Use `points()` to add for example colored symbols of samples and/or `text()` to add text labels <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Monmonier - genetic boundaries'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Monmonier - genetic boundaries' was inserted at 3 frames; remove the unwanted duplicates. -->
+- Use `points()` to add for example colored symbols of samples and/or `text()` to add text labels
 
 It requires every point to have unique coordinates (one can use jitter() or difference in scale of meters). Example here is on population level, which is not ideal. Calculates Monmonier's function (for threshold use 'd')
 
@@ -746,7 +702,7 @@ legend("bottomright", legend = "Genetic boundaries\namong populations")
 
 ### About Geneland
 
-- For installation see slide
+- For installation see [slide](02-chapter.html#install-geneland-package)
 - Works with haploid and diploid co-dominant markers (microsatellites or SNPs)
 - Spatially explicit Bayesian clustering
 - Produces maps of distribution of inferred genetic clusters
@@ -760,10 +716,6 @@ library(Geneland)
 # Graphical interface is available, we will use only command line...
 Geneland.GUI()
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Geneland'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Geneland' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Haploid and diploid codominant markers (microsattelites or SNPs) Load needed libraries
 
@@ -802,10 +754,6 @@ Sorts runs according to decreasing posterior probability - the first one is the 
 ```{r}
 library("PBSmapping") # Required to transform coordinates
 library("Geneland")
-```
-
-```{r}
-Geneland.GUI()
 ```
 
 ```{r}
@@ -942,8 +890,6 @@ hauss_geneland_lpd
 
   ![figure](geneland_gui.png)
 
-<!-- MERGE-REVIEW: content of the .qmd section 'Geneland' was inserted at 2 frames; remove the unwanted duplicates. -->
-
 Haploid and diploid codominant markers (microsattelites or SNPs) Load needed libraries
 
 Graphical interface available for Geneland - we will use only command line
@@ -988,18 +934,6 @@ Geneland.GUI()
 ```
 
 ```{r}
-hauss_geneland_coord <- as.matrix(hauss_coord) # hauss_cord is DF, we need just plain matrix
-colnames(hauss_geneland_coord) <- c("X", "Y")
-attr(hauss_geneland_coord, "projection") <- "LL"
-attr(hauss_geneland_coord, "zone") <- NA
-hauss_geneland_coord_utm <- convUL(hauss_geneland_coord)
-dim(hauss_geneland_coord)
-hauss_geneland_coord
-dim(hauss_geneland_coord_utm)
-hauss_geneland_coord_utm # Final coordinates
-```
-
-```{r}
 hauss_geneland_data <- read.table(file = "https://soubory.trapa.cz/rcourse/haussknechtii_geneland.txt", na.strings = "-999", header = FALSE, sep = "\t")
 dim(hauss_geneland_data)
 hauss_geneland_data
@@ -1023,24 +957,6 @@ hauss_geneland_nit <- 10000
 
 ```{r}
 hauss_geneland_thinning <- 10
-```
-
-```{r}
-for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
-  hauss_geneland_path_mcmc <- paste("geneland/", hauss_geneland_irun, "/", sep = "") # paste is good especially for joining several text chains into one
-  # On Windows, remove following line and create subdirectories from 1 to max K manually (creating subdirs in Windows in R is complicated)
-  system(paste("mkdir ", hauss_geneland_path_mcmc)) # Creates subdirectory
-  # Inferrence - MCMC chain - see ?MCMC for details
-  MCMC(coordinates = hauss_geneland_coord_utm, geno.dip.codom = hauss_geneland_data, path.mcmc = hauss_geneland_path_mcmc, delta.coord = 0.001, varnpop = TRUE, npopmin = 1, npopmax = hauss_geneland_maxpop, nit = hauss_geneland_nit, thinning = hauss_geneland_thinning, freq.model = "Uncorrelated", spatial = TRUE)
-  # Post-process chains
-  PostProcessChain(coordinates = hauss_geneland_coord_utm, path.mcmc = hauss_geneland_path_mcmc, nxdom = 500,    # Output
-  # Simulated number of populations
-  Plotnpop(path.mcmc = hauss_geneland_path_mcmc, printit = TRUE, file = paste(hauss_geneland_path_mcmc, "/geneland-number_of_clusters.pdf", sep = ""), format = "pdf", burnin = hauss_geneland_burnin)
-  dev.off() # We must close graphical device manually
-  # Map of estimated population membership
-  PosteriorMode(coordinates = hauss_geneland_coord_utm, path.mcmc = hauss_geneland_path_mcmc, printit = TRUE, format = "pdf", file = paste(hauss_geneland_path_mcmc, "/geneland-map.pdf", sep = ""))
-  dev.off() # We must close graphical device manually
-}
 ```
 
 ```{r}
@@ -1071,17 +987,6 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
     }
 Produce maps of respective inferred clusters
 -->
-```
-
-```{r}
-for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
-  hauss_geneland_path_mcmc <- paste("geneland/", hauss_geneland_irun, "/", sep = "")
-  # Maps - tesselations
-  PlotTessellation(coordinates = hauss_geneland_coord_utm, path.mcmc = hauss_geneland_path_mcmc, printit = TRUE, path = hauss_geneland_path_mcmc)
-  for (hauss_geneland_irun_img in 1:hauss_geneland_maxpop) {
-    dev.off()
-  } # We must close graphical device manually
-}
 ```
 
 ```{r}
@@ -1133,8 +1038,6 @@ dim(hauss.geneland.data)
 hauss.geneland.data
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Before running MCMC
 
 - Monte Carlo Markov Chains (MCMC) require usually **millions** of generations (iterations, `nit)` to find optimal solution
@@ -1149,7 +1052,7 @@ hauss.geneland.data
 
   Directory structure for Geneland:
 
-  ![figure](genelad_dirs.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  ![figure](genelad_dirs.png)
 
 ### Settings MCMC
 
@@ -1166,8 +1069,6 @@ hauss.geneland.maxpop <- 10 # Set maximal K (number of populations)
 hauss.geneland.nit <- 10000 # Number of iterations (MCMC steps)
 hauss.geneland.thinning <- 10 # Sampling (thinning)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Running MCMC I
 
@@ -1190,8 +1091,6 @@ for (hauss.geneland.irun in 1:hauss.geneland.nrun) {
     spatial=TRUE) # Loop continues on next slide...
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Running MCMC II
 
 ```{r}
@@ -1212,8 +1111,6 @@ for (hauss.geneland.irun in 1:hauss.geneland.nrun) {
   } # End of FOR loop from previous slide
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Estimate F$_{ST}$
 
 ```{r}
@@ -1233,7 +1130,7 @@ for (hauss.geneland.irun in 1:hauss.geneland.nrun) {
 hauss.geneland.fstat # Print Fst output
 ```
 
-- Probably one of few implementations of F$_ST$ using Bayesian statistics (and geographically explicit model) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Probably one of few implementations of F$_ST$ using Bayesian statistics (and geographically explicit model)
 
 ### MCMC inference under the admixture model
 
@@ -1247,8 +1144,6 @@ TODO Admixture
 
 -->
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ### Produce maps of respective inferred clusters
 
@@ -1267,7 +1162,7 @@ for (hauss.geneland.irun in 1:hauss.geneland.nrun) {
 
 - Maps are produced as PS (PostScript) files in output directories
 - Not every graphical software can handle PS (try for example [GIMP](https://www.gimp.org/))
-- There are as many plots as was maximal K, but only those up to inferred number of clusters have some content (the others are empty) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- There are as many plots as was maximal K, but only those up to inferred number of clusters have some content (the others are empty)
 
 ### Estimate frequencies of null alleles
 
@@ -1285,7 +1180,7 @@ hauss.geneland.fna
 ```
 
 - Each item of the `list` object `hauss.geneland.fna` (from 1 to number of runs) contains vector of estimated frequencies of null alleles for every locus
-- Estimation on null alleles (one from two alleles is missing, behaving like homozygote - `A-` instead of `AA`) is generally difficult, so this is nice and unique feature <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Estimation on null alleles (one from two alleles is missing, behaving like homozygote - `A-` instead of `AA`) is generally difficult, so this is nice and unique feature
 
 ### Determine which run is the best
 
@@ -1306,17 +1201,17 @@ hauss.geneland.lpd # Here the runs are unsorted
 ```
 
 - We will use figures and F$_ST$ outputs only from the best run
-- It is useful to keep all runs especially for comparison if there are different solutions with similar posterior probability <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- It is useful to keep all runs especially for comparison if there are different solutions with similar posterior probability
 
 ### MCMC chain, number of clusters and their map
 
 **MCMC did not converge yet - too few generations, the most likely solution is K=4 followed by K=5. Final product is map of distribution of genetic clusters.**
 
-![figure](geneland1.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](geneland1.png)
 
 ### Map of posterior probability of belonging into cluster 1
 
-![figure](geneland2.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](geneland2.png)
 
 ### When using Geneland, remember...
 
@@ -1326,7 +1221,7 @@ hauss.geneland.lpd # Here the runs are unsorted
 - To obtain structure-like plots, file `proba.pop.membership.indiv.txt` in Geneland output directory can be used as input file for [distruct](https://web.stanford.edu/group/rosenberglab/distruct.html)
 - To use SNPs, ATCG bases must be recoded as `1, 2, 3, 4`, fixed alleles must be removed
 - Geneland can handle only haploids and diploids (no ploidy mixing)
-- When unsure, consult [manual](https://github.com/gilles-guillot/Geneland/blob/master/vignettes/Geneland.pdf) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- When unsure, consult [manual](https://github.com/gilles-guillot/Geneland/blob/master/vignettes/Geneland.pdf)
 
 ## Plotting maps
 
@@ -1338,7 +1233,7 @@ hauss.geneland.lpd # Here the runs are unsorted
 - [Shapefiles](https://en.wikipedia.org/wiki/Shapefile) (SHP) used in specialized GIS software can be used as base layer to plot points etc. to that map
 - Interactive maps can be created with libraries like [leaflet](https://CRAN.R-project.org/package=leaflet)
 - It is possible to plot to maps not only point and/or text labels, but also pie charts, bar charts, or e.g. [plot phylogeny to the map](https://blog.phytools.org/2019/03/projecting-phylogenetic-tree-onto-map.html)
-- Much more options are available in specialized mapping packages, especially with connections with GIS (e.g. [QGIS](https://qgis.org/) or [GRASS GIS](https://grass.osgeo.org/)) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Much more options are available in specialized mapping packages, especially with connections with GIS (e.g. [QGIS](https://qgis.org/) or [GRASS GIS](https://grass.osgeo.org/))
 
 ### Very basic mapping in R
 
@@ -1362,8 +1257,6 @@ shadowtext(x=hauss.genpop@other$xy[["lon"]], y=hauss.genpop@other$xy
   3, 2, 4, 4), offset=0.75, cex=1.5)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Basic map
 
 ```{r}
@@ -1373,58 +1266,11 @@ legend(x="topright", inset=1/50, legend=c("He", "Oh", "Pr", "Ne", "Sk"),
   box.lwd=1.5, cex=1.5, title="Populations")
 ```
 
-![figure](map.png) <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Basic operations'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Basic operations' was inserted at 6 frames; remove the unwanted duplicates. -->
+![figure](map.png)
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
 
 When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
-x # Print "x" content
-c() # Is generic function to concatenate objects into new one
-length(x) # Length of the object - for matrices and DF use dim()
-str(x) # Information about structure of the object
-mode(x) # Gets type of storage mode of the object
-class(x) # Shows class of the object
-x[2] # Shows second element of the object
-x <- x[-5] # Removes fifth element
-x # See modified object
-y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-is.matrix(y) # Is it matrix? Try is.<TAB><TAB> TAB key shows available functions and objects starting by typed text
-y # Prints the matrix
-dim(y) # Dimensions of "y"
-y[, 2] # Prints second column
-y[3, ] # Prints third row
-y[4, 3] # Prints element from fourth row and third column
-c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
-x2 <- c(x, 3, 2, 1) # Concatenate "x"and values "3", "2"and "1"
-x <- y[2, ] # Replaces "x"by second row of "y"(no warning) - R doesn't ask neither notifies when overwriting objects! Be careful!
-x # See modified object
-rm(x) # Deletes x (no warning)
-y[, 1:3] # Prints first through third column of the matrix
-y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
-y # See modified object
-y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
-y # See modified object
-summary(y) # Basic statistics - according to columns
-colnames(y) <- c("A", "B", "C", "D") # Set column names - Objects and functions are without quotation marks; files, text with
-colnames(y) # Prints column names, use rownames() in same way
-y # See modified object
-y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C"and "B"
-t(y) # Transposes the matrix
-diag(y) # Get diagonal of the matrix
-diag(y) <- rep(x = c(50, 100), times = 2) # Replace diagonal by repetition of values 50 and 100
-y # See modified object
-y <- as.data.frame(y) # Turns into DF (see other functions as.*)
-class(y) # Is it data frame now?
-y[y == 17] <- "NA"# Removes values of 17
-y # See modified object
-y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-```
 
 ```{r}
 save(list = ls(), file = "test.RData") # Saves all objects during the work
@@ -1458,8 +1304,6 @@ for (L in 1:5) { add.pie(z=hauss.pie[L,], x=as.vector(
   radius=0.1, col=topo.colors(3)) }
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Adding pie charts to map II
 
 ```{r}
@@ -1475,7 +1319,7 @@ text(
 
 - As usually, play with colors and display options...
 
-  ![figure](map_pie.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+  ![figure](map_pie.png)
 
 ### Google map basics
 
@@ -1493,7 +1337,7 @@ text(
 
 - Many on-line map services do require (paid) API key...
 
-  ![figure](gmap.jpg) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+  ![figure](gmap.jpg)
 
 ### Plotting Google map
 
@@ -1514,8 +1358,6 @@ PlotOnStaticMap(MyMap=hauss.gmap, lat=hauss.genpop@other$xy[["lat"]],
 # Google maps have their own internal scaling, adding of points by
 # standard functions will not work correctly
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Pie charts on Google map I
 
@@ -1539,8 +1381,6 @@ for (LF in 1:5) { plotrix::floating.pie(xpos=hauss.gmap.coord[[LF]]
   col=heat.colors(n=3, alpha=0.5) ) }
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Pie charts on Google map II
 
 ```{r}
@@ -1550,7 +1390,7 @@ PlotOnStaticMap(MyMap=hauss.gmap, lat=hauss.genpop@other$xy[["lat"]],
   labels=as.vector(popNames(hauss.genind)), cex=2.5, col="white")
 ```
 
-![figure](map_pie_google.jpg) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](map_pie_google.jpg)
 
 ### Datasets from mapproj
 
@@ -1572,8 +1412,6 @@ points(x=hauss.genpop@other$xy[["lon"]], y=hauss.genpop@other$xy[["lat"]],
   pch=15:19, col="red", cex=3)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Plotting on SHP files I
 
 ```{=html}
@@ -1589,8 +1427,6 @@ FIXME Plot SHP map
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Plotting on SHP files II
 
 ```{=html}
@@ -1600,8 +1436,6 @@ FIXME Plot SHP map
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Plotting on SHP files III
 
 ```{=html}
@@ -1610,8 +1444,6 @@ FIXME Plot SHP map
 
 -->
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ### Plotting on SHP files IV and maps from mapproj
 
@@ -1624,8 +1456,6 @@ FIXME Plot SHP map
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ## Tasks
 
 ### Practicing work with spatial data
@@ -1635,8 +1465,6 @@ FIXME Plot SHP map
 3.  Which problems can you encounter when doing spatial analysis or plotting maps over large spatial scale (level of continents and above), close to equator or in polar regions?
 4.  What are possible problems when computing distances among sampling sites?
 5.  Search the Internet for another options how to plot maps in R which could be suitable for your data.
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Work with data' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Load training data
 
@@ -2210,10 +2038,6 @@ arabidopsis_vcf <- arabidopsis_vcf[is.biallelic(x = arabidopsis_vcf), ]
 ```
 
 ```{r}
-arabidopsis_vcf
-```
-
-```{r}
 arabidopsis_dna <- read.dna(file = "alygenomes.fasta", format = "fasta")
 arabidopsis_dna
 ```
@@ -2280,4 +2104,3 @@ image.DNAbin(arabidopsis_dnabin)
 snpposi.plot.DNAbin(arabidopsis_dnabin)
 snpposi.test.DNAbin(arabidopsis_dnabin)
 ```
-

@@ -17,8 +17,6 @@
 
   - User must install this software manually - R is just using external applications (in the examples shown)
 
-<!-- MERGE-REVIEW: content of the .qmd section 'Multiple sequence alignment' was inserted at 4 frames; remove the unwanted duplicates. -->
-
 Libraries
 
 Requires path to MAFFT binary - set it according to your installation Read ?mafft and mafft's documentation
@@ -198,10 +196,6 @@ class(gunnera.mafft)
 image.DNAbin(gunnera.mafft)
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Multiple sequence alignment'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Multiple sequence alignment' was inserted at 4 frames; remove the unwanted duplicates. -->
-
 Libraries
 
 Requires path to MAFFT binary - set it according to your installation Read ?mafft and mafft's documentation
@@ -254,17 +248,6 @@ gunnera_mafft <- ips::mafft(x = gunnera_dna, method = "localpair", maxiterate = 
 gunnera_mafft # See results, compare with 'gunnera'
 class(gunnera_mafft)
 image.DNAbin(gunnera_mafft) # Plot the alignment
-```
-
-```{r}
-gunnera_clustal <- ape::clustal(x = gunnera_dna, pw.gapopen = 10, pw.gapext = 0.1, gapopen = 10, gapext = 0.2, exec = "/usr/bin/clustalw2", quiet = FALSE, original.ordering = TRUE) # Change "exec"to fit your path to clustal!
-gunnera_clustal # See results
-class(gunnera_clustal)
-image.DNAbin(gunnera_clustal) # Plot the alignment
-gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle", quiet = FALSE, original.ordering = TRUE) # Change "exec"to fit your path to muscle!
-gunnera_muscle # See results
-class(gunnera_muscle)
-image.DNAbin(gunnera_muscle) # Plot the alignment
 ```
 
 ```{r}
@@ -381,8 +364,6 @@ gunnera.muscle <- muscle(x=gunnera.dna, exec="muscle", quiet=FALSE,
 gunnera.muscle # And "class(gunnera.muscle)"
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Multiple sequence alignment with MUSCLE
 
 ```{r}
@@ -396,10 +377,6 @@ image.DNAbin(gunnera.muscle)
 gunnera.nogaps <- del.gaps(gunnera.muscle)
 ?del.gaps # See for details
 ```
-
-<!-- MERGE-REVIEW: 2 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Multiple sequence alignment'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Multiple sequence alignment' was inserted at 4 frames; remove the unwanted duplicates. -->
 
 Libraries
 
@@ -453,17 +430,6 @@ gunnera_mafft <- ips::mafft(x = gunnera_dna, method = "localpair", maxiterate = 
 gunnera_mafft # See results, compare with 'gunnera'
 class(gunnera_mafft)
 image.DNAbin(gunnera_mafft) # Plot the alignment
-```
-
-```{r}
-gunnera_clustal <- ape::clustal(x = gunnera_dna, pw.gapopen = 10, pw.gapext = 0.1, gapopen = 10, gapext = 0.2, exec = "/usr/bin/clustalw2", quiet = FALSE, original.ordering = TRUE) # Change "exec"to fit your path to clustal!
-gunnera_clustal # See results
-class(gunnera_clustal)
-image.DNAbin(gunnera_clustal) # Plot the alignment
-gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle", quiet = FALSE, original.ordering = TRUE) # Change "exec"to fit your path to muscle!
-gunnera_muscle # See results
-class(gunnera_muscle)
-image.DNAbin(gunnera_muscle) # Plot the alignment
 ```
 
 ```{r}
@@ -582,8 +548,6 @@ multialign.aln[[1]]
 lapply(X=multialign.aln, FUN=class)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Align multiple genes in parallel
 
 - There are plenty of implementations of parallelization and using of computer clusters, see <https://CRAN.R-project.org/web/views/HighPerformanceComputing.html>
@@ -603,8 +567,6 @@ lapply(X=multialign.aln2, FUN=class)
 ?mclapply # See more options
 ?clusterApply # See more options (parLapply should work on Windows)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ## Checking
 
@@ -627,11 +589,9 @@ as.list.DNAbin()
 # (sequences do no have to have same lengths)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Checking the alignment
 
-![figure](checkalignment.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](checkalignment.png)
 
 ## Cleanup
 
@@ -657,8 +617,6 @@ gunnera.mafft.ng <- del.colgapsonly(x=gunnera.mafft.ng, threshold=0.2,
 gunnera.mafft.ng
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Cleaning the alignment
 
 ```{r}
@@ -674,7 +632,7 @@ lapply(X=multialign.aln.ng, FUN=image.DNAbin)
 
 - "Strictness" of alignment cleaning depends on following steps - NJ (and another distance-based methods) doesn't like more than \$\$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
 - Automated cleanup is useful especially if batch processing plenty of genes
-- `lapply` or `mclapply` can be used in the same way for any batch processing of alignments <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- `lapply` or `mclapply` can be used in the same way for any batch processing of alignments
 
 ## Tasks
 
@@ -687,8 +645,6 @@ lapply(X=multialign.aln.ng, FUN=image.DNAbin)
 5.  Trim the alignment - delete columns/rows with too much missing data. Think about various thresholds and their implications.
 6.  Compare outputs of several aligners and/or different parameters (gap penalty etc.).
 7.  Obtain nice alignment suitable for any subsequent analysis.
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Multiple sequence alignment' was inserted at 4 frames; remove the unwanted duplicates. -->
 
 Libraries
 
@@ -742,17 +698,6 @@ gunnera_mafft <- ips::mafft(x = gunnera_dna, method = "localpair", maxiterate = 
 gunnera_mafft # See results, compare with 'gunnera'
 class(gunnera_mafft)
 image.DNAbin(gunnera_mafft) # Plot the alignment
-```
-
-```{r}
-gunnera_clustal <- ape::clustal(x = gunnera_dna, pw.gapopen = 10, pw.gapext = 0.1, gapopen = 10, gapext = 0.2, exec = "/usr/bin/clustalw2", quiet = FALSE, original.ordering = TRUE) # Change "exec"to fit your path to clustal!
-gunnera_clustal # See results
-class(gunnera_clustal)
-image.DNAbin(gunnera_clustal) # Plot the alignment
-gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle", quiet = FALSE, original.ordering = TRUE) # Change "exec"to fit your path to muscle!
-gunnera_muscle # See results
-class(gunnera_muscle)
-image.DNAbin(gunnera_muscle) # Plot the alignment
 ```
 
 ```{r}
@@ -847,4 +792,3 @@ multialign_aln_ng <- lapply(X = multialign_aln, FUN = deleteGaps, gap.max = 5)
 multialign_aln_ng
 lapply(X = multialign_aln_ng, FUN = image.DNAbin)
 ```
-

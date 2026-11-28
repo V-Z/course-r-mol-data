@@ -30,4 +30,3 @@ author: "Vojtěch Zeisek"
 
 {{< include 12-chapter.qmd >}}
 
-{{< include 13-chapter.qmd >}}

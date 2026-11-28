@@ -6,7 +6,7 @@ project:
   render:
     - slides.qmd
   post-render:
-    - sh -c "mkdir -p slides && mv slides.html slides/slides.html 2>/dev/null; mv slides_files slides/slides_files 2>/dev/null; mv slides.pdf slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; cp -n *.png *.jpg slides.css slides/ 2>/dev/null; true"
+    - sh -c "mkdir -p slides && mv -f slides.html slides/slides.html 2>/dev/null; rm -rf slides/slides_files && mv slides_files slides/slides_files 2>/dev/null; mv -f slides.pdf slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; cp -n *.png *.jpg slides.css slides/ 2>/dev/null; true"
 format:
   revealjs:
     theme: solarized

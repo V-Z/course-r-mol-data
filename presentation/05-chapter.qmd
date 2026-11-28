@@ -8,14 +8,14 @@
   - Think if the method answers your question
   - Always be opened for new possibilities coming with new methods and packages developed...
 
-- [**Population-genetic**](https://en.wikipedia.org/wiki/Population_genetics) **indices** - from slide
+- [**Population-genetic**](https://en.wikipedia.org/wiki/Population_genetics) **indices** - from [slide](05-chapter.html#descriptive-statistics-i)
 
   - Huge number...
   - Characterize differences among individuals/groups or genetic variability on various levels (within/among individuals/populations, ...)
   - One number tries to describe whole situation - always very rough
   - Description of heterozygosity, allelic richness, distribution of multi locus genotypes among populations, level of inbreeding, ...
 
-- [**Distance**](https://en.wikipedia.org/wiki/Genetic_distance)**-based methods** - from slide
+- [**Distance**](https://en.wikipedia.org/wiki/Genetic_distance)**-based methods** - from [slide](05-chapter.html#distances)
 
   - **It is crucial to select appropriate distance method for given data type**
 
@@ -30,24 +30,24 @@
     - Based on similarity (described by the matrix), not on any (evolutionary) model
     - The matrix based on genetic data is supposed to well reflect the genetic similarity, thus real relationships among individuals/populations
 
-  - [**Hierarchical clustering**](https://en.wikipedia.org/wiki/Hierarchical_clustering) - from slide
+  - [**Hierarchical clustering**](https://en.wikipedia.org/wiki/Hierarchical_clustering) - from [slide](05-chapter.html#heat-maps)
 
     - Several methods clustering individuals according to their (dis)similarity from top (i.e. starts by division into 2 groups etc.) or down (starts by grouping of the closest pair of samples) into clusters
     - (Un)weighted per-group mean average (**U/WPGMA**) and others
     - Used more in ecology, for genetic data not so much anymore (following methods use to produce better results)
 
-  - [**Neighbor-Joining (NJ)**](https://en.wikipedia.org/wiki/Neighbor_joining) - from slide
+  - [**Neighbor-Joining (NJ)**](https://en.wikipedia.org/wiki/Neighbor_joining) - from [slide](05-chapter.html#neighbor-joining-tree)
 
     - A tree starting from the two most similar individuals and connecting in the next steps next and next the most similar individuals
     - In some cases artificially chains individuals
-    - Several methods try to improve it - slide
+    - Several methods try to improve it - [slide](05-chapter.html#nj-is-death.-long-live-nj)
 
-  - **Principal Coordinates Analysis (PCoA)** - from slide
+  - **Principal Coordinates Analysis (PCoA)** - from [slide](05-chapter.html#principal-coordinate-analysis-pcoa-principal-component-analysis-pca-and-relatives)
 
     - The most common method of [multivariate statistics](https://en.wikipedia.org/wiki/Multidimensional_scaling) for genetic data
     - Shows individuals in 2D scatter plot to retain maximum variability (starts with matrix of similarity indices)
 
-- [**Minimum Spanning Network (MSN)**](https://en.wikipedia.org/wiki/Minimum_spanning_tree) - slide
+- [**Minimum Spanning Network (MSN)**](https://en.wikipedia.org/wiki/Minimum_spanning_tree) - [slide](05-chapter.html#minimum-spanning-network)
 
   - Simple network connecting the most similar genotypes/haplotypes
   - Useful for clones, cpDNA, mtDNA, ...
@@ -68,7 +68,7 @@
 
   - Data are commonly scaled - all variables are in same scale
 
-- [**Maximum Parsimony (MP)**](https://en.wikipedia.org/wiki/Maximum_parsimony) - from slide
+- [**Maximum Parsimony (MP)**](https://en.wikipedia.org/wiki/Maximum_parsimony) - from [slide](09-chapter.html#maximum-parsimony---theory)
 
   - Generally, the methods are looking for the most simple solution under given model, e.g. to construct phylogenetic tree requiring the lowest number of evolutionary changes (DNA mutations) under given alignment
   - It is easy to score how good the solution is (comparing to another solution), but computationally demanding to find the best one
@@ -97,7 +97,7 @@
   - It is necessary to test statistical significance of the obtained results
   - Most common methods somehow shuffle the data (drop one column, ...) and repeat the calculation to see how stable is the result (it might be driven by one or few loci, ...)
   - Whole process is repeated \$\$100--1000 times and output is shown as histogram of simulations vs. the observed value, in how many percents the same result was obtained (e.g. bootstrap) or as p-value (what is probability that the pattern was created by random process)
-  - p = 0.05 means 95% probability that the data are non-random <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  - p = 0.05 means 95% probability that the data are non-random
 
 ### Questions and data
 
@@ -115,7 +115,7 @@
 - Nearly all data types are processed in similar/same way
 
   - It's important to select correct genetic index, distance method, etc. for particular data types and/or question
-  - Only some examples are shown, try more yourselves <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  - Only some examples are shown, try more yourselves
 
 ## First look at the data
 
@@ -137,7 +137,7 @@ library(philentropy) # Various genetic distances
 
 - Of course, there are plenty of another options...
 
-  - Representative, but not exhaustive examples are shown - **try more yourselves, adjust shown methods for your data** <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+  - Representative, but not exhaustive examples are shown - **try more yourselves, adjust shown methods for your data**
 
 ### Descriptive statistics I
 
@@ -159,10 +159,6 @@ bartlett.test(list(hauss.summ$Hexp, hauss.summ$Hobs))
 data:  list(hauss.summ$Hexp, hauss.summ$Hobs)
 Bartlett's K-squared = 0.069894, df = 1, p-value = 0.7915
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Descriptive statistics'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Descriptive statistics' was inserted at 5 frames; remove the unwanted duplicates. -->
 
 Load needed libraries
 
@@ -372,10 +368,6 @@ mean of the differences
               0.1600083
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Descriptive statistics'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Descriptive statistics' was inserted at 5 frames; remove the unwanted duplicates. -->
-
 Load needed libraries
 
 Get summary - names and sizes of populations, heterozygosity, some info about loci
@@ -433,18 +425,6 @@ Correlation plot of pairwise Fst
 Display in similar way also another Fst tables
 
 TODO Estimates of population theta according to Kimmel et al. 1998 theta.msat(hauss_loci)
-
-```{r}
-library("ape") # Analysis of phylogenetics and evolution
-library("ade4") # Analysis of ecological data, multivariate methods
-library("adegenet") # Exploratory analysis of genetic and genomic data
-library("pegas") # Population and evolutionary genetics
-library("poppr") # Population genetic analysis, including populations with mixed reproduction
-library("hierfstat") # Hierarchical F-statistics
-library("corrplot") # Visualization of correlation matrix
-library("StAMPP") # Statistical analysis of mixed ploidy populations
-library("philentropy") # Various genetic distances
-```
 
 ```{r}
 hauss_summ <- summary(hauss_genind)
@@ -586,10 +566,6 @@ barplot(height=hauss.summ[["n.by.pop"]], main="Sample sizes per
 dev.off() # Closes graphical device to reset graphical settings
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Descriptive statistics'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Descriptive statistics' was inserted at 5 frames; remove the unwanted duplicates. -->
-
 Load needed libraries
 
 Get summary - names and sizes of populations, heterozygosity, some info about loci
@@ -647,18 +623,6 @@ Correlation plot of pairwise Fst
 Display in similar way also another Fst tables
 
 TODO Estimates of population theta according to Kimmel et al. 1998 theta.msat(hauss_loci)
-
-```{r}
-library("ape") # Analysis of phylogenetics and evolution
-library("ade4") # Analysis of ecological data, multivariate methods
-library("adegenet") # Exploratory analysis of genetic and genomic data
-library("pegas") # Population and evolutionary genetics
-library("poppr") # Population genetic analysis, including populations with mixed reproduction
-library("hierfstat") # Hierarchical F-statistics
-library("corrplot") # Visualization of correlation matrix
-library("StAMPP") # Statistical analysis of mixed ploidy populations
-library("philentropy") # Various genetic distances
-```
 
 ```{r}
 hauss_summ <- summary(hauss_genind)
@@ -780,7 +744,7 @@ corrplot(corr = arabidopsis_fst[["Fsts"]], method = "circle", type = "lower", co
 
 ### Graphs from previous slides
 
-![figure](heterozygosity.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](heterozygosity.png)
 
 ## Statistics
 
@@ -831,7 +795,7 @@ corrplot(corr = arabidopsis_fst[["Fsts"]], method = "circle", type = "lower", co
 
 - `p.rD` - P-value for `rbarD` from the number of reshuffles indicated in `sample`
 
-  Generally, there are plenty of different population indices (and distances and another statistics) with different assumptions and usage in many packages - it can be complicated to pick the best one... The course shows many examples, but the list is far from being exhaustive... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  Generally, there are plenty of different population indices (and distances and another statistics) with different assumptions and usage in many packages - it can be complicated to pick the best one... The course shows many examples, but the list is far from being exhaustive...
 
 ### Population statistics by poppr()
 
@@ -850,13 +814,13 @@ poppr(dat=hauss.genind, total=TRUE, sample=1000, method=4,
 Total 47  43 2.00 6.07e-02 3.732 40.16  0.975 0.961 0.742 1.88 ...
 ```
 
-- If `plot=TRUE`, histogram of simulations (`sample` must be \> 1) is plotted for each population for `rbarD` or `Ia` (according to selected `index` - see following slides for details) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- If `plot=TRUE`, histogram of simulations (`sample` must be \> 1) is plotted for each population for `rbarD` or `Ia` (according to selected `index` - see following slides for details)
 
 ### Histograms of simulations of rbarD for each population
 
 **The populations are significantly far from being clonal**
 
-![figure](poppr.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](poppr.png)
 
 ### Departure from Hardy-Weinberg equilibrium
 
@@ -875,7 +839,7 @@ msta103   77.1819098   45  1.998865e-03     0.000
 ```
 
 - Pr.exact shows significance of the departure (i.e. non-equilibrium distribution of alleles within population - calculated per loci)
-- $^2$ [test](https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test) (without or with the permutations) test the departure - if it is significant or not - not how much it is departing <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- $^2$ [test](https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test) (without or with the permutations) test the departure - if it is significant or not - not how much it is departing
 
 ### Departure from HWE
 
@@ -894,7 +858,7 @@ hauss.pops.loci <- lapply(X=hauss.pops, FUN=genind2loci)
 lapply(X=hauss.pops.loci, FUN=hw.test, B=1000)
 ```
 
-- If there is significant departure from HWE, think about biological process (with respect to life traits of species studied) which could cause such structuring <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- If there is significant departure from HWE, think about biological process (with respect to life traits of species studied) which could cause such structuring
 
 ### F-statistics I
 
@@ -916,10 +880,6 @@ msta93   0.31835291 0.17867087  0.17006829
    ...          ...        ...         ...
 summary(Fst(x=hauss.loci, pop=1)) # Summary across loci
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Descriptive statistics'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Descriptive statistics' was inserted at 5 frames; remove the unwanted duplicates. -->
 
 Load needed libraries
 
@@ -978,18 +938,6 @@ Correlation plot of pairwise Fst
 Display in similar way also another Fst tables
 
 TODO Estimates of population theta according to Kimmel et al. 1998 theta.msat(hauss_loci)
-
-```{r}
-library("ape") # Analysis of phylogenetics and evolution
-library("ade4") # Analysis of ecological data, multivariate methods
-library("adegenet") # Exploratory analysis of genetic and genomic data
-library("pegas") # Population and evolutionary genetics
-library("poppr") # Population genetic analysis, including populations with mixed reproduction
-library("hierfstat") # Hierarchical F-statistics
-library("corrplot") # Visualization of correlation matrix
-library("StAMPP") # Statistical analysis of mixed ploidy populations
-library("philentropy") # Various genetic distances
-```
 
 ```{r}
 hauss_summ <- summary(hauss_genind)
@@ -1128,9 +1076,7 @@ heatmap(x=pairwise.neifst(dat=genind2hierfstat(dat=hauss.genind)),
 ```
 
 - Check also another functions of [hierfstat](https://CRAN.R-project.org/package=hierfstat) package, there are more options
-- Hierfstat package implements F$_ST$ only for haploid and diploid populations, [StAMPP](https://CRAN.R-project.org/package=StAMPP) (next slide) also for another ploidies and mixed ploidy data <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Descriptive statistics'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Descriptive statistics' was inserted at 5 frames; remove the unwanted duplicates. -->
+- Hierfstat package implements F$_ST$ only for haploid and diploid populations, [StAMPP](https://CRAN.R-project.org/package=StAMPP) (next slide) also for another ploidies and mixed ploidy data
 
 Load needed libraries
 
@@ -1189,18 +1135,6 @@ Correlation plot of pairwise Fst
 Display in similar way also another Fst tables
 
 TODO Estimates of population theta according to Kimmel et al. 1998 theta.msat(hauss_loci)
-
-```{r}
-library("ape") # Analysis of phylogenetics and evolution
-library("ade4") # Analysis of ecological data, multivariate methods
-library("adegenet") # Exploratory analysis of genetic and genomic data
-library("pegas") # Population and evolutionary genetics
-library("poppr") # Population genetic analysis, including populations with mixed reproduction
-library("hierfstat") # Hierarchical F-statistics
-library("corrplot") # Visualization of correlation matrix
-library("StAMPP") # Statistical analysis of mixed ploidy populations
-library("philentropy") # Various genetic distances
-```
 
 ```{r}
 hauss_summ <- summary(hauss_genind)
@@ -1342,8 +1276,6 @@ popNames(arabidopsis.genlight)
 ?StAMPP::stamppFst # See method details
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### F-statistics for mixed ploidy data II
 
 ```{r}
@@ -1365,8 +1297,6 @@ corrplot(corr=arabidopsis.fst[["Fsts"]], method="circle", type="lower",
 # Display in similar way also another Fst tables
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Multi locus genotypes and inbreeding coefficient
 
 - Especially when working with clonal species or species with low genetic structure it is beneficial to know how many unique genotypes there are and how they are distributed across populations
@@ -1378,8 +1308,6 @@ corrplot(corr=arabidopsis.fst[["Fsts"]], method="circle", type="lower",
 - Reliable estimation of such parameters also require high number of individuals from each population
 
   - 10 is usually considered as minimum, but more is recommended
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Multi locus genotypes' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Total number of MLGs (simple value)
 
@@ -1427,9 +1355,7 @@ mlg.vector(hauss.genind)
 mlg.id(hauss.genind)
 ```
 
-Functions from poppr package - the best for microsatellites, although available also for another data types <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Multi locus genotypes'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Multi locus genotypes' was inserted at 2 frames; remove the unwanted duplicates. -->
+Functions from poppr package - the best for microsatellites, although available also for another data types
 
 Total number of MLGs (simple value)
 
@@ -1480,8 +1406,6 @@ hist(x=microbov.bar, col=
   inbreeding in Salers cattle")
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Inbreeding'. -->
-
 Load training data
 
 Separate populations of Salers cattle
@@ -1491,10 +1415,6 @@ Calculate the inbreeding
 Prepare population means for plotting
 
 Plot it
-
-```{r}
-data(microbov)
-```
 
 ```{r}
 microbov_pops <- seppop(microbov)[["Salers"]]
@@ -1527,7 +1447,7 @@ hist(x = microbov_bar, col = "firebrick", main = "Average inbreeding in Salers c
 
 - Suitable for less variable datasets, e.g. some mitochondrial or plastide genes (or SSRs for less variable species) - otherwise the figure is messy
 
-  ![figure](msn-bruvo_no_labels.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  ![figure](msn-bruvo_no_labels.png)
 
 ### Minimum Spanning Network
 
@@ -1552,8 +1472,6 @@ bruvo.msn(gid=hauss.genind,
 ?imsn
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## Genetic distances
 
 ### Distances
@@ -1575,8 +1493,6 @@ bruvo.msn(gid=hauss.genind,
 - If resulting distance matrix is not [Euclidean](https://en.wikipedia.org/wiki/Euclidean_distance_matrix) (see also further), following analysis can be misleading
 
 - For DNA sequences use `phangorn::modelTest` to select appropriate mutational model for particular sequence
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Genetic distances' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 Simple dissimilarity distance matrix
 
@@ -1689,10 +1605,6 @@ hauss_dist_pop <- cailliez(distmat = hauss_dist_pop, print = FALSE, tol = 1e-07,
 
 ```{r}
 is.euclid(hauss_dist_pop, plot = TRUE, print = TRUE, tol = 1e-10)
-```
-
-```{r}
-hauss_dist_pop
 ```
 
 ```{r}
@@ -1914,9 +1826,7 @@ hauss.dist.pop <- cailliez(distmat=hauss.dist.pop, print=FALSE, tol=1e-07,
 is.euclid(hauss.dist.pop, plot=TRUE, print=TRUE, tol=1e-10) # TRUE = OK
 ```
 
-Most of analysis based on distances more or less require [Euclidean distances](https://en.wikipedia.org/wiki/Euclidean_distance_matrix) (non-negative vales only, Pythagorean theorem is valid, etc.). If the distance matrix contains non-Euclidean distances, the result can be misleading... <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Genetic distances'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Genetic distances' was inserted at 3 frames; remove the unwanted duplicates. -->
+Most of analysis based on distances more or less require [Euclidean distances](https://en.wikipedia.org/wiki/Euclidean_distance_matrix) (non-negative vales only, Pythagorean theorem is valid, etc.). If the distance matrix contains non-Euclidean distances, the result can be misleading...
 
 Simple dissimilarity distance matrix
 
@@ -2032,10 +1942,6 @@ is.euclid(hauss_dist_pop, plot = TRUE, print = TRUE, tol = 1e-10)
 ```
 
 ```{r}
-hauss_dist_pop
-```
-
-```{r}
 hauss_dist_bruvo <- bruvo.dist(pop = hauss_genind, replen = rep(x = 2, times = 12), loss = TRUE)
 ```
 
@@ -2078,18 +1984,6 @@ is.euclid(distmat = as.dist(m = hauss_dist_diss), plot = TRUE, print = TRUE, tol
 
 ```{r}
 hauss_dist_diss
-```
-
-```{r}
-my_dist <- read.csv("distances.txt", header = TRUE, sep = "\t", dec = ".", row.names = 1) # Or so...
-my_dist <- as.dist(my_dist)
-class(my_dist)
-is.euclid(my_dist, plot = TRUE, print = TRUE, tol = 1e-10)
-dim(my_dist)
-my_dist
-my_dist <- cailliez(my_dist, print = TRUE, tol = 1e-10, cor.zero = TRUE)
-is.euclid(my_dist, plot = TRUE, print = TRUE, tol = 1e-10)
-my_dist
 ```
 
 ```{r}
@@ -2141,30 +2035,6 @@ head(usflu_models[order(usflu_models[["AIC"]]), ], n = 15L)
 ```{r}
 gunnera_models <- modelTest(object = as.phyDat(gunnera_mafft_ng))
 head(gunnera_models[order(gunnera_models[["AIC"]]), ], n = 15L)
-```
-
-```{r}
-?dist.dna
-usflu_dist <- dist.dna(x = usflu_dna, model = "F84")
-usflu_dist
-class(usflu_dist)
-dim(as.matrix(usflu_dist))
-gunnera_dist <- dist.dna(x = gunnera_mafft_ng, model = "TN93")
-gunnera_dist
-class(gunnera_dist)
-dim(as.matrix(gunnera_dist))
-```
-
-```{r}
-usflu_dists_l <- seploc(usflu_genlight, n.block = 10, parallel = FALSE)
-class(usflu_dists_l)
-usflu_dists <- lapply(X = usflu_dists_l, FUN = function(DDD) dist(as.matrix(DDD)))
-class(usflu_dists)
-names(usflu_dists)
-class(usflu_dists[[1]])
-usflu_distr <- Reduce(f = "+", x = usflu_dists)
-class(usflu_distr)
-usflu_distr
 ```
 
 ```{r}
@@ -2255,7 +2125,7 @@ hauss.dist.bruvo  # Show it
 ```
 
 - See poppr's manual and manual pages of the functions for details and different possibilities of settings
-- Be careful when changing non-Euclidean distances to Euclidean - **the transformation more or less changes meaning of the distances!** <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Be careful when changing non-Euclidean distances to Euclidean - **the transformation more or less changes meaning of the distances!**
 
 ### Turning distance matrix into Euclidean is controversial...
 
@@ -2263,7 +2133,7 @@ hauss.dist.bruvo  # Show it
 
 - How to deal with zero distances in original matrix? There is no really good solution...
 
-  ![figure](bruvodist.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  ![figure](bruvodist.png)
 
 ### More distances...
 
@@ -2299,10 +2169,6 @@ class(MyDistance)
 dim(MyDistance)
 MyDistance
 ```
-
-<!-- MERGE-REVIEW: 3 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Genetic distances'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Genetic distances' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 Simple dissimilarity distance matrix
 
@@ -2418,10 +2284,6 @@ is.euclid(hauss_dist_pop, plot = TRUE, print = TRUE, tol = 1e-10)
 ```
 
 ```{r}
-hauss_dist_pop
-```
-
-```{r}
 hauss_dist_bruvo <- bruvo.dist(pop = hauss_genind, replen = rep(x = 2, times = 12), loss = TRUE)
 ```
 
@@ -2464,18 +2326,6 @@ is.euclid(distmat = as.dist(m = hauss_dist_diss), plot = TRUE, print = TRUE, tol
 
 ```{r}
 hauss_dist_diss
-```
-
-```{r}
-my_dist <- read.csv("distances.txt", header = TRUE, sep = "\t", dec = ".", row.names = 1) # Or so...
-my_dist <- as.dist(my_dist)
-class(my_dist)
-is.euclid(my_dist, plot = TRUE, print = TRUE, tol = 1e-10)
-dim(my_dist)
-my_dist
-my_dist <- cailliez(my_dist, print = TRUE, tol = 1e-10, cor.zero = TRUE)
-is.euclid(my_dist, plot = TRUE, print = TRUE, tol = 1e-10)
-my_dist
 ```
 
 ```{r}
@@ -2527,30 +2377,6 @@ head(usflu_models[order(usflu_models[["AIC"]]), ], n = 15L)
 ```{r}
 gunnera_models <- modelTest(object = as.phyDat(gunnera_mafft_ng))
 head(gunnera_models[order(gunnera_models[["AIC"]]), ], n = 15L)
-```
-
-```{r}
-?dist.dna
-usflu_dist <- dist.dna(x = usflu_dna, model = "F84")
-usflu_dist
-class(usflu_dist)
-dim(as.matrix(usflu_dist))
-gunnera_dist <- dist.dna(x = gunnera_mafft_ng, model = "TN93")
-gunnera_dist
-class(gunnera_dist)
-dim(as.matrix(gunnera_dist))
-```
-
-```{r}
-usflu_dists_l <- seploc(usflu_genlight, n.block = 10, parallel = FALSE)
-class(usflu_dists_l)
-usflu_dists <- lapply(X = usflu_dists_l, FUN = function(DDD) dist(as.matrix(DDD)))
-class(usflu_dists)
-names(usflu_dists)
-class(usflu_dists[[1]])
-usflu_distr <- Reduce(f = "+", x = usflu_dists)
-class(usflu_distr)
-usflu_distr
 ```
 
 ```{r}
@@ -2643,8 +2469,6 @@ heatmap(x = as.matrix(usflu_dist), Rowv = NA, Colv = NA, symm = TRUE)
 vignette("algo", package="poppr")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Comparison of different matrices
 
 ```{r}
@@ -2667,13 +2491,11 @@ x <- lapply(names(dists), function(x) { plot(njs(dists[[x]]), main=x,
 dev.off() # Close graphical device to reset settings
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Neighbor-Joining of same dataset under different matrices
 
 **The results are very different...**
 
-![figure](distances.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](distances.png)
 
 ### Selecting model for calculating distances among DNA sequences
 
@@ -2697,8 +2519,6 @@ gunnera.models <- modelTest(object=as.phyDat(gunnera.mafft.ng)) # Same for
 head(gunnera.models[order(gunnera.models[["AIC"]]),], n=15L)    # Gunnera
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Distances among DNA sequences
 
 - **The sequences must be aligned before calculating distances among them!**
@@ -2720,10 +2540,6 @@ gunnera.dist
 class(gunnera.dist)
 dim(as.matrix(gunnera.dist))
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Topographical distances among trees'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Topographical distances among trees' was inserted at 7 frames; remove the unwanted duplicates. -->
 
 Compute matrix of topological distances among phylogenetic trees
 
@@ -2852,7 +2668,7 @@ usflu.distr
 usflu.distg <- dist.gene(as.matrix(usflu.genlight))
 ```
 
-Rationale of this approach is to save resources when dividing whole data set into smaller blocks - useful for huge data, not for all of the cases <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+Rationale of this approach is to save resources when dividing whole data set into smaller blocks - useful for huge data, not for all of the cases
 
 ### Distances in mixed-ploidy data sets I
 
@@ -2877,8 +2693,6 @@ dim(arabidopsis.dist.pop)
 class(arabidopsis.dist.pop)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Distances in mixed-ploidy data sets II
 
 ```{r}
@@ -2895,7 +2709,7 @@ class(arabidopsis.genomat)
 ```
 
 - If there are plenty of missing data and/or the distance is far from being Euclidean, it will not work very well... - sanitize missing data prior calculating distance (e.g. using `poppr::missingno`)
-- Always check created distances <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Always check created distances
 
 ### Over 40 distances from philentropy package
 
@@ -2916,8 +2730,6 @@ amara.jac
 amara.jac <- as.dist(m=amara.jac, diag=TRUE, upper=TRUE)
 amara.jac
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Visualize pairwise genetic similarities
 
@@ -2940,7 +2752,7 @@ heatmap(x=as.matrix(usflu.dist),
 
 - Another possibility is to use `corrplot::corrplot()` for correlation plots
 
-  ![figure](dna-dists.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+  ![figure](dna-dists.png)
 
 ## Hierarchical clustering
 
@@ -2968,7 +2780,17 @@ heatmap(as.matrix(hauss.dist.
 ?heatmap
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Maps'. -->
+### Heatmaps
+
+Based on various distances
+
+```{r}
+heatmap(as.matrix(hauss_dist), symm = TRUE, labRow = rownames(as.matrix(hauss_dist_bruvo)), labCol = colnames(as.matrix(hauss_dist_bruvo))) # hauss_dist doesn't contain names of individuals - we have to add them here
+heatmap(as.matrix(hauss_dist_pop), symm = TRUE)
+heatmap(as.matrix(hauss_dist_bruvo), symm = TRUE)
+heatmap(as.matrix(hauss_dist_diss), symm = TRUE)
+?heatmap # Other options
+```
 
 Load libraries
 
@@ -3162,6 +2984,26 @@ legend(x = "topright", inset = 1/50, legend = c("He", "Oh", "Pr", "Ne", "Sk"), c
 -->
 ```
 
+### Clustering analysis
+
+Needed library
+
+Tutorial, more information about DAPC
+
+Graphical web interface for DAPC
+
+```{r}
+library("adegenet")
+```
+
+```{r}
+adegenetTutorial("dapc")
+```
+
+```{r}
+adegenetServer("DAPC")
+```
+
 ### Hierarchical clustering - UPGMA and others
 
 ![figure](hierclust.png)
@@ -3180,8 +3022,8 @@ plot(hclust(d=hauss.dist.bruvo,
 ```
 
 - This is very basic function to make clustering dendrogram
-- There are better possibilities (NJ etc - see slide and onward)
-- More popular in ecology than in genetics <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Hierarchical clustering'. -->
+- There are better possibilities (NJ etc - see [slide](05-chapter.html#neighbor-joining-tree) and onward)
+- More popular in ecology than in genetics
 
 According to distance used
 
@@ -3214,13 +3056,30 @@ abline(lm(as.vector(as.dist(cophenetic(usflu.upgma)))~
 # See NJ chapter for testing of this correlation
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### UPGMA is not the best choice here...
 
 **All points in the right graph should be clustered along the red line...**
 
-![figure](upgma.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](upgma.png)
+
+### UPGMA
+
+Calculate it Saving as phylo object (and not hclust) gives more possibilities for further plotting and manipulations
+
+Test quality - tests correlation of original distance in the matrix and reconstructed distance from hclust object
+
+See NJ chapter for testing of this correlation
+
+```{r}
+usflu_upgma <- as.phylo(hclust(d = usflu_dist, method = "average"))
+plot.phylo(x = usflu_upgma, cex = 0.75)
+title("UPGMA tree")
+```
+
+```{r}
+plot(x = as.vector(usflu_dist), y = as.vector(as.dist(cophenetic(usflu_upgma))), xlab = "Original pairwise distances", ylab = "Pairwise distances on the tree", main = "Is UPGMA appropriate?", pch = 20, col = transp(col = "black", alpha = 0.1), cex = 2)
+abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(usflu_dist)), col = "red")
+```
 
 ## NJ (and UPGMA) tree
 
@@ -3232,7 +3091,7 @@ abline(lm(as.vector(as.dist(cophenetic(usflu.upgma)))~
 - Usually much better than hierarchical clustering (UPGMA and similar), can be constructed from any data (this universality is big advantage)
 - Super fast to compute, easy to do bootstrap test, but usually not so accurate as MP, ML or Bayesian methods
 - Suffers of some issues like chaining of individuals in case of low signal in data
-- Several method try to reimplement and improve it (see slide ) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Several method try to reimplement and improve it (see [slide](05-chapter.html#nj-is-death.-long-live-nj))
 
 ### Calculate and test NJ tree
 
@@ -3256,11 +3115,9 @@ plot.phylo(x=hauss.nj, type="radial", edge.color="red", edge.width=2,
   edge.lty=3, cex=2) # There are enormous graphical possibilities...
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Choose your tree...
 
-![figure](nj1.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](nj1.png)
 
 ### Bootstrap
 
@@ -3285,8 +3142,6 @@ hauss.aboot <- aboot(x=hauss.genind, tree="nj", distance=nei.dist,
 ?aboot # Package poppr
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Plotting bootstrap and nicer trees
 
 ```{r}
@@ -3308,8 +3163,6 @@ axisPhylo() # Add axis with distances
 nodelabels(text=round(hauss.boot/10), frame="none", bg="white")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Nicer trees
 
 ```{r}
@@ -3327,11 +3180,11 @@ legend(x="topleft", legend=c("He", "Oh", "Pr", "Ne", "Sk"),
 ?axisPhylo
 ```
 
-- Functions in [ape](https://CRAN.R-project.org/package=ape) (`plot.phylo` and others), [adegenet](https://CRAN.R-project.org/package=adegenet) and another packages provide plenty of options to manipulate and display trees, for users of [ggplot2](https://CRAN.R-project.org/package=ggplot2), [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html) is an interesting alternative <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Functions in [ape](https://CRAN.R-project.org/package=ape) (`plot.phylo` and others), [adegenet](https://CRAN.R-project.org/package=adegenet) and another packages provide plenty of options to manipulate and display trees, for users of [ggplot2](https://CRAN.R-project.org/package=ggplot2), [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html) is an interesting alternative
 
 ### Choose your tree...
 
-![figure](nj2.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](nj2.png)
 
 ### Trees based on Bruvo's distance
 
@@ -3355,8 +3208,6 @@ nodelabels(hauss.upgma[["node.labels"]])
 tiplabels(hauss.upgma[["tip.label"]], bg=fac2col(x=hauss.genind@pop,
   col.pal=nj.rainbow))
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'MSN based on Bruvo's distance'. -->
 
 See details and options...
 
@@ -3384,7 +3235,7 @@ bruvo.msn(gid = hauss_genind, replen = rep(x = 2, times = 12), loss = TRUE, pale
 
 ### Choose your tree...
 
-![figure](nj-upgma-bruvo.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](nj-upgma-bruvo.png)
 
 ### NJ tree of populations
 
@@ -3400,7 +3251,7 @@ plot.phylo(x=hauss.nj.pop, type="radial", show.node.label=TRUE,
   cex=1.2, edge.width=3, main="Neighbor-Joining tree of populations")
 ```
 
-![figure](nj_pop.png) <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Tree manipulations'. -->
+![figure](nj_pop.png)
 
 Library
 
@@ -3536,31 +3387,11 @@ plot.phylo(hauss_nj_fossil)
 ```
 
 ```{r}
-plot.phylo(hauss_nj)
-```
-
-```{r}
-nodelabels()
-```
-
-```{r}
 hauss_nj_extracted <- extract.clade(phy = hauss_nj, node = 60)
 ```
 
 ```{r}
-plot.phylo(hauss_nj_extracted)
-```
-
-```{r}
-plot.phylo(hauss_nj)
-```
-
-```{r}
 hauss_nj_extracted <- extract.clade(phy = hauss_nj, interactive = TRUE)
-```
-
-```{r}
-plot.phylo(hauss_nj_extracted)
 ```
 
 ```{r}
@@ -3576,10 +3407,6 @@ plot.phylo(hauss_nj_extracted)
 nodelabels()
 hauss_nj_bind <- bind.tree(x = hauss_nj_fossil, y = hauss_nj_extracted, where = "root", position = 0, interactive = FALSE)
 plot.phylo(hauss_nj_bind)
-```
-
-```{r}
-plot.phylo(hauss_nj_fossil)
 ```
 
 ```{r}
@@ -3619,10 +3446,6 @@ hauss_nj_drop <- drop.tip(phy = hauss_nj, tip = 47) # Or
 hauss_nj_drop <- drop.tip(phy = hauss_nj, tip = "H31") # Or
 hauss_nj_drop <- drop.tip(phy = hauss_nj, tip = c("H18", "H29", "H31"))
 plot.phylo(hauss_nj_drop)
-```
-
-```{r}
-plot(x = oxalis_trees)
 ```
 
 ```{r}
@@ -3683,8 +3506,6 @@ legend(x="bottomright", fill=num2col(x=pretty(x=1993:2008, n=8),
   col.pal=usflu.pal), leg=pretty(x=1993:2008, n=8), ncol=1)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Root the tree
 
 ```{r}
@@ -3705,8 +3526,6 @@ axisPhylo()
 legend(x="topright", fill=num2col(x=pretty(x=1993:2008, n=8),
   col.pal=usflu.pal), leg=pretty(x=1993:2008, n=8), ncol=1)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Bootstrap rooted tree
 
@@ -3730,8 +3549,6 @@ legend(x="topright", fill=num2col(x=pretty(x=1993:2008, n=8),
 nodelabels(text=round(usflu.boot/10), cex=0.75)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Collapse branches with low bootstrap support
 
 ```{r}
@@ -3754,11 +3571,9 @@ legend(x="topright", fill=num2col(x=pretty(x=1993:2008, n=8),
   col.pal=usflu.pal), leg=pretty(x=1993:2008, n=8), ncol=1)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### The trees
 
-![figure](nj_dna.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](nj_dna.png)
 
 ### NJ is death. Long live NJ!
 
@@ -3767,7 +3582,298 @@ legend(x="topright", fill=num2col(x=pretty(x=1993:2008, n=8),
 - Package `ape` has functions `njs()` and `bionjs()` which are designed to perform well on distances with (more) missing values
 - Function `bionj()` from `ape` implements BIONJ algorithm
 - FastME functions (package `ape`) perform the minimum evolution algorithm and aim to be replacement of NJ - read `?fastme` before use
-- All those functions read distance matrix and their usage is same as with "classical" `nj()` (read manual pages before using them) - it is also from package `ape` <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- All those functions read distance matrix and their usage is same as with "classical" `nj()` (read manual pages before using them) - it is also from package `ape`
+
+### Replacements of NJ
+
+Usage is same as nj() Check
+
+```{r}
+?njs
+?bionj
+?bionjs
+?NJ
+?UNJ
+?FastME
+```
+
+### NJ
+
+Calculates the tree (try with various distances)
+
+Test tree quality - plot original vs. reconstructed distance
+
+Plot a basic tree - see ?plot.phylo for details
+
+Bootstrap
+
+boot.phylo() resamples all columns - remove population column first
+
+Calculate the bootstrap - repeat EXACTLY ALL STEPS from data to tree
+
+boot.phylo returns NUMBER of replicates - NO PERCENTAGE Plot the tree
+
+Labels for nodes - bootstrap - see ?nodelabels for graphical settings
+
+Another bootstrap possibility
+
+Plot the tree, explicitly display node labels
+
+Plot a nice tree with colored tips
+
+Labels for nodes - bootstrap - see ?nodelabels for graphical settings
+
+Coloured labels - creates vector of colors according to population information in genind object
+
+Colored tips
+
+Plot BW tree with tip symbols and legend
+
+Add axis with distances
+
+From node labels let's remove unneeded frame
+
+As tip label we use only symbols - see ?points for graphical details
+
+Plot a legend explainindg symbols
+
+Bruvo's distance - NJ
+
+bruvo.boot() writes all needed information into resulting object, so there is no need for external bootstrap function
+
+Bruvo's distance - UPGMA
+
+Populations aboot() can use distances implemented in poppr:
+
+Calculations
+
+Information about result
+
+Plot a tree
+
+Make a tree based on DNA sequences
+
+Plot it
+
+Coloured tips
+
+Tip labels
+
+Legend - describing years - pretty() automatically shows best values from given range, num2col() selects colors from color scale
+
+Root the tree - "outgroup"is name of accession (in quotation marks) or number (position within phy object) Here, outgroup is the oldes (first) sample as viruses were sampled continuously during seveal years
+
+Plot it
+
+Labeling of tips
+
+Add axis with phylogenetic distance
+
+Legend - describing years - pretty() automatically shows best values from given range, num2col() selects colors from color scale
+
+Bootstrap rooted tree Calculate it
+
+Plot the tree
+
+Legend - describing years - pretty() automatically shows best values from given range, num2col() selects colors from color scale
+
+Plots bootstrap support - note usflu_boot contains raw numbers - transform it into percent
+
+Collapse branches with low bootstrap support
+
+Determine branches with low support - note BS values are in raw numbers - use desired percentage with respect to number of bootstraps
+
+Set length of bad branches to zero
+
+Create new tree
+
+Plot the consensus tree
+
+```{r}
+hauss_nj <- nj(hauss_dist)
+```
+
+```{r}
+plot(as.vector(hauss_dist), as.vector(as.dist(cophenetic(hauss_nj))), xlab = "Original distance", ylab = "Reconstructed distance")
+abline(lm(as.vector(hauss_dist) ~ as.vector(as.dist(cophenetic(hauss_nj)))), col = "red")
+cor.test(x = as.vector(hauss_dist), y = as.vector(as.dist(cophenetic(hauss_nj))), alternative = "two.sided") # Testing the correlation
+summary(lm(as.vector(hauss_dist) ~ as.vector(as.dist(cophenetic(hauss_nj))))) # Prints summary text
+```
+
+```{r}
+plot.phylo(x = hauss_nj, type = "phylogram")
+plot.phylo(x = hauss_nj, type = "cladogram", edge.width = 2)
+plot.phylo(x = hauss_nj, type = "fan", edge.width = 2, edge.lty = 2)
+plot.phylo(x = hauss_nj, type = "radial", edge.color = "red", edge.width = 2, edge.lty = 3, cex = 2)
+```
+
+```{r}
+hauss_loci_nopop <- hauss_loci
+hauss_loci_nopop[["population"]] <- NULL
+```
+
+```{r}
+hauss_boot <- boot.phylo(phy = hauss_nj, x = hauss_loci_nopop, FUN = function(xxX) nj(dist.gene(loci2genind(xxX)@tab, method = "pairwise")), B = 1000)
+```
+
+```{r}
+plot.phylo(x = hauss_nj, type = "unrooted", main = "Neighbour-Joining tree")
+```
+
+```{r}
+nodelabels(text = round(hauss_boot / 10))
+?boot.phylo # See details
+```
+
+```{r}
+hauss_aboot <- aboot(x = hauss_genind, tree = nj, distance = nei.dist, sample = 100) # Bootstrap values are in slot node.label
+```
+
+```{r}
+plot.phylo(x = hauss_aboot, show.node.label = TRUE)
+?aboot # See details...
+?plot.phylo
+```
+
+```{r}
+plot.phylo(x = hauss_nj, type = "unrooted", show.tip = FALSE, edge.width = 3, main = "Neighbour-Joining tree")
+```
+
+```{r}
+nj_rainbow <- colorRampPalette(rainbow(length(popNames(hauss_genind))))
+```
+
+```{r}
+tiplabels(text = indNames(hauss_genind), bg = fac2col(x = pop(hauss_genind), col.pal = nj_rainbow))
+```
+
+```{r}
+plot.phylo(x = hauss_nj, type = "cladogram", show.tip = FALSE, edge.width = 3, main = "Neighbour-Joining tree")
+```
+
+```{r}
+nodelabels(text = round(hauss_boot / 10), frame = "none", bg = "white")
+```
+
+```{r}
+tiplabels(frame = "none", pch = rep(x = 0:4, times = c(13, 17, 2, 6, 9)), lwd = 2, cex = 2)
+```
+
+```{r}
+legend(x = "topleft", legend = c("He", "Oh", "Pr", "Ne", "Sk"), border = "black", pch = 0:4, pt.lwd = 2, pt.cex = 2, bty = "o", bg = "lightgrey", box.lwd = 2, cex = 1.2, title = "Populations")
+?plot.phylo
+?nodelabels
+?legend
+?axisPhylo
+```
+
+```{r}
+hauss_nj_bruvo <- bruvo.boot(pop = hauss_genind, replen = rep(2, 12), sample = 1000, tree = "nj", showtree = TRUE, cutoff = 1, quiet = FALSE)
+plot.phylo(x = hauss_nj_bruvo, type = "unrooted", show.tip = FALSE, edge.width = 3, main = "Neighbor-Joining tree")
+```
+
+```{r}
+nodelabels(hauss_nj_bruvo[["node.labels"]]) # Note you can call node labels from phylo object as phylo$node.labels or phylo[["node.labels"]]
+tiplabels(hauss_nj_bruvo[["tip.label"]], bg = fac2col(x = hauss_genind$pop, col.pal = nj_rainbow))
+```
+
+```{r}
+hauss_upgma <- bruvo.boot(pop = hauss_genind, replen = rep(2, 12), sample = 1000, tree = "upgma", showtree = TRUE, cutoff = 1, quiet = FALSE)
+plot.phylo(hauss_upgma, type = "unrooted", show.tip = FALSE, edge.width = 3, main = "UPGMA tree")
+nodelabels(hauss_upgma[["node.labels"]])
+tiplabels(hauss_upgma[["tip.label"]], bg = fac2col(x = hauss_genind@pop, col.pal = nj_rainbow))
+```
+
+```{r}
+?poppr::aboot
+?poppr::nei.dist
+```
+
+```{r}
+hauss_nj_pop <- aboot(x = hauss_genpop, tree = "nj", distance = "nei.dist", sample = 1000, showtree = FALSE)
+```
+
+```{r}
+print.phylo(hauss_nj_pop)
+```
+
+```{r}
+plot.phylo(x = hauss_nj_pop, type = "radial", show.node.label = TRUE, cex = 1.2, edge.width = 3, main = "Neighbor-Joining tree of populations")
+
+```
+
+```{r}
+usflu_tree <- nj(X = usflu_dist)
+```
+
+```{r}
+plot.phylo(x = usflu_tree, type = "unrooted", show.tip = FALSE)
+title("Unrooted NJ tree")
+```
+
+```{r}
+usflu_pal <- colorRampPalette(topo.colors(length(levels(as.factor(usflu_annot[["year"]])))))
+```
+
+```{r}
+tiplabels(text = usflu_annot$year, bg = num2col(usflu_annot$year, col.pal = usflu_pal), cex = 0.75)
+```
+
+```{r}
+legend(x = "bottomright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
+```
+
+```{r}
+usflu_tree_rooted <- root.phylo(phy = usflu_tree, outgroup = 1)
+```
+
+```{r}
+plot.phylo(x = usflu_tree_rooted, show.tip = FALSE, edge.width = 2)
+title("Rooted NJ tree")
+```
+
+```{r}
+tiplabels(text = usflu_annot$year, bg = transp(num2col(x = usflu_annot$year, col.pal = usflu_pal), alpha = 0.7), cex = 0.75, fg = "transparent")
+```
+
+```{r}
+usflu_boot <- boot.phylo(phy = usflu_tree_rooted, x = usflu_dna, FUN = function(EEE) root.phylo(nj(dist.dna(EEE, model = "TN93")), outgroup = 1), B = 1000)
+```
+
+```{r}
+plot.phylo(x = usflu_tree_rooted, show.tip = FALSE, edge.width = 2)
+title("NJ tree + bootstrap values")
+tiplabels(frame = "none", pch = 20, col = transp(num2col(x = usflu_annot$year, col.pal = usflu_pal), alpha = 0.7), cex = 3.5, fg = "transparent")
+axisPhylo()
+```
+
+```{r}
+nodelabels(text = round(usflu_boot / 10), cex = 0.75)
+```
+
+```{r}
+usflu_tree_usflu_na_density <- usflu_tree_rooted
+```
+
+```{r}
+usflu_tocollapse <- match(x = which(usflu_boot < 700) + length(usflu_tree_rooted$tip.label), table = usflu_tree_usflu_na_density$edge[, 2])
+```
+
+```{r}
+usflu_tree_usflu_na_density$edge.length[usflu_tocollapse] <- 0
+```
+
+```{r}
+usflu_tree_collapsed <- di2multi(phy = usflu_tree_usflu_na_density, tol = 0.00001)
+```
+
+```{r}
+plot.phylo(x = usflu_tree_collapsed, show.tip = FALSE, edge.width = 2)
+title("NJ tree after collapsing weak nodes")
+tiplabels(text = usflu_annot$year, bg = transp(num2col(x = usflu_annot$year, col.pal = usflu_pal), alpha = 0.7), cex = 0.5, fg = "transparent")
+axisPhylo()
+legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
+```
 
 ## PCoA
 
@@ -3791,7 +3897,7 @@ legend(x="topright", fill=num2col(x=pretty(x=1993:2008, n=8),
 
 - There are variants of PCA for spatial data, for analysis of traits, etc.
 
-- More such multivariate methods are used in another fields, like NMDS in ecology, ... <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- More such multivariate methods are used in another fields, like NMDS in ecology, ...
 
 ### PCoA I
 
@@ -3814,10 +3920,6 @@ add.scatter.eig(w=hauss.pcoa$eig, nf=3, xax=1, yax=2, posi="bottomleft",
   sub="Eigenvalues")
 title("Principal Coordinates Analysis") # Adds title to the graph
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'PCoA'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'PCoA' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Calculate it - based on various distance matrix
 
@@ -3898,10 +4000,6 @@ title(main="PCoA, axes 1 and 2")
 abline(v=0, h=0, col="gray", lty=2)
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'PCoA'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'PCoA' was inserted at 2 frames; remove the unwanted duplicates. -->
-
 Calculate it - based on various distance matrix
 
 Basic display
@@ -3959,7 +4057,7 @@ abline(v = 0, h = 0, col = "grey", lty = 2)
 
 ### PCoA - Bruvo and colorplot
 
-![figure](pcoa-dalsi.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](pcoa-dalsi.png)
 
 ## AMOVA
 
@@ -3971,8 +4069,6 @@ abline(v = 0, h = 0, col = "grey", lty = 2)
 - See `sigma2` column for how much of the variance is on which level - percentage can be calculated as percentage of each level from total
 - For more complicated hierarchy see `?poppr::poppr.amova`
 - For mixed-ploidy dat sets see `?StAMPP::stamppAmova`
-
-<!-- MERGE-REVIEW: content of the .qmd section 'AMOVA' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 From package pegas (doesn't directly show percentage of variance)
 
@@ -4020,10 +4116,6 @@ Error     286.24         # 100 * 133.37 / (133.37 + 286.24) = 31.78 %
 ...
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'AMOVA'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'AMOVA' was inserted at 2 frames; remove the unwanted duplicates. -->
-
 From package pegas (doesn't directly show percentage of variance)
 
 See results
@@ -4062,5 +4154,4 @@ hauss_amova
 - Of course, following chapters will show more possible analysis...
 - Previous examples are not covering all possibilities...
 - It is crucial to be able to edit the introduced commands to be able to handle your data
-- Check help pages of the functions for more options what to do with your data <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
+- Check help pages of the functions for more options what to do with your data

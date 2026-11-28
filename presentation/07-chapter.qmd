@@ -16,10 +16,6 @@ adegenetServer("DAPC") # Recommended to open in Google Chrome/Chromium
 adegenetTutorial("dapc") # Tutorial, more information about DAPC
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'DAPC'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'DAPC' was inserted at 3 frames; remove the unwanted duplicates. -->
-
 K = 2 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 1 - only one is available - it won't produce PCA graph).
 
 Information
@@ -120,11 +116,11 @@ optim.a.score(hauss_dapc3)
 
 ### Principal difference between PCA and DA
 
-![figure](dapc-da-pca.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](dapc-da-pca.png)
 
 ### DAPC example of almost 500 samples of *Nuphar lutea*
 
-![figure](dapc.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](dapc.png)
 
 ## Bayesian clustering
 
@@ -149,8 +145,6 @@ hauss.kfind3 <- find.clusters(x=hauss.genind, n.pca=35, n.clust=3,
   stat="BIC", choose.n.clust=FALSE, n.iter=100000, n.start=100,
   scale=FALSE, truenames=TRUE)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### K-find outputs
 
@@ -180,8 +174,6 @@ table.value(
 # parameter col.lab=c("...", "...")
 # as many labels as inferred groups
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'K-find'. -->
 
 Bayesian K-means clustering Retain all informative PC (here about 35). According to second graph select best K (here 2 or 3).
 
@@ -244,10 +236,6 @@ compoplot(x=hauss.dapc, xlab="Individuals", leg=FALSE)
 # Loadingplot - alleles the most adding to separation of individuals
 loadingplot(x=hauss.dapc$var.contr)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'DAPC'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'DAPC' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 K = 2 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 1 - only one is available - it won't produce PCA graph).
 
@@ -349,7 +337,7 @@ optim.a.score(hauss_dapc3)
 
 ### DAPC for K=2
 
-![figure](dapc2.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](dapc2.png)
 
 ### DAPC code II
 
@@ -371,11 +359,11 @@ scatter(x=hauss.dapc3, main="DAPC, Taraxacum haussknechtii",
 ```
 
 - Especially graphical parameters have huge possibilities...
-- See `?scatter` and play with it... <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- See `?scatter` and play with it...
 
 ### DAPC for K=3
 
-![figure](dapc3.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](dapc3.png)
 
 ### DAPC code III
 
@@ -399,11 +387,9 @@ loadingplot(hauss.dapc3$var.contr)
 optim.a.score(hauss.dapc3)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### DAPC for K=3, extra information
 
-![figure](dapc3-extra.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](dapc3-extra.png)
 
 ## Tasks
 
@@ -422,8 +408,6 @@ optim.a.score(hauss.dapc3)
 6.  When is DAPC good tool and when should you avoid it?
 
 7.  Which data can you cluster using K-means clustering?
-
-<!-- MERGE-REVIEW: content of the .qmd section 'DAPC' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 K = 2 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 1 - only one is available - it won't produce PCA graph).
 
@@ -522,4 +506,3 @@ loadingplot(hauss_dapc3$var.contr)
 optim.a.score(hauss_dapc3)
 
 ```
-

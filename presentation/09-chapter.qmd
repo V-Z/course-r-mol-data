@@ -26,7 +26,7 @@
 
 - Plenty of packages available...
 
-- Users of [ggplot2](https://ggplot2.tidyverse.org/) can e.g. use [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- Users of [ggplot2](https://ggplot2.tidyverse.org/) can e.g. use [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html)
 
 ## Manipulations
 
@@ -51,8 +51,6 @@ print.phylo(hauss.nj.rooted)
 plot.phylo(hauss.nj.rooted)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Rooting and unrooting trees II & swap clade
 
 ```{r}
@@ -75,8 +73,6 @@ plot.phylo(hauss.nj.rotated)
 nodelabels()
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Ladderize tree, drop fossil (extinct) tips
 
 - Trees are printed in exactly same order of tips as is written in source file - common tasks are various rearrangements for better display
@@ -96,8 +92,6 @@ plot.phylo(hauss.nj.fossil)
 # See details
 ?drop.fossil
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Extract clade, part of tree
 
@@ -121,8 +115,6 @@ plot.phylo(hauss.nj.extracted)
 ?keep.tip # Does the opposite - keeps only selected tip(s)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Bind two trees into one
 
 ```{r}
@@ -143,8 +135,6 @@ hauss.nj.bind <- bind.tree(x=hauss.nj.fossil, y=hauss.nj.extracted,
   interactive=TRUE)
 plot.phylo(hauss.nj.bind)
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Work with multiple trees
 
@@ -167,10 +157,6 @@ oxalis.trees.rooted <- root(phy=oxalis.trees, outgroup="O._fibrosa_S159",
 lapply(X=oxalis.trees.rooted, FUN=print.phylo)
 plot(x=oxalis.trees) # See all trees
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Work with data'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Work with data' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Load training data
 
@@ -458,17 +444,6 @@ summary(amara_aflp)
 ```
 
 ```{r}
-?genind2df # adegenet - export into data frame
-?genind2genalex # poppr - export for genalex
-?popsub # poppr - extracts only selected population(s)
-?clonecorrect # poppr - corrects for clones
-?informloci # poppr - removes uninformative loci
-?seppop # adegenet - separates populations from genind or genlight object
-?seploc # adegenet - splits genind, genpop or genlight by markers
-?alleles2loci # pegas - transforms a matrix of alleles into "loci"
-```
-
-```{r}
 usflu_dna <- read.dna(file = "https://adegenet.r-forge.r-project.org/files/usflu.fasta", format = "fasta")
 ```
 
@@ -650,21 +625,6 @@ arabidopsis_vcf <- read.vcfR(file = "https://soubory.trapa.cz/rcourse/arabidopsi
 ```
 
 ```{r}
-arabidopsis_vcf
-head(arabidopsis_vcf)
-arabidopsis_vcf@fix[1:10, 1:5]
-strwrap(arabidopsis_vcf@meta[1:21])
-queryMETA(x = arabidopsis_vcf)
-queryMETA(x = arabidopsis_vcf, element = "DP")
-queryMETA(x = arabidopsis_vcf, element = "FORMAT.+DP")
-queryMETA(x = arabidopsis_vcf, element = "FORMAT = <ID = DP")
-head(x = getFIX(x = arabidopsis_vcf))
-head(x = is.polymorphic(x = arabidopsis_vcf, na.omit = TRUE))
-head(x = is.biallelic(x = arabidopsis_vcf))
-arabidopsis_vcf@gt[1:10, 1:4]
-```
-
-```{r}
 strwrap(x = grep(pattern = "ID = DP, ", x = arabidopsis_vcf@meta, value = TRUE))
 ```
 
@@ -836,8 +796,6 @@ plot(x=oxalis.trees.drop)
 lapply(X=oxalis.trees.drop, FUN=print.phylo)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Branch lengths and ultrametricity of the tree
 
 ```{r}
@@ -854,7 +812,7 @@ is.ultrametric(oxalis.trees)
 ?compute.brtime
 ```
 
-- Class `multiPhylo` is just a `list` of `phylo` objects to store multiple trees - you can perform most of analysis on it as on `phylo`, commonly using `lapply` (afterward use `class(x) <- "multiPhylo"`) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- Class `multiPhylo` is just a `list` of `phylo` objects to store multiple trees - you can perform most of analysis on it as on `phylo`, commonly using `lapply` (afterward use `class(x) <- "multiPhylo"`)
 
 ## MP
 
@@ -863,11 +821,9 @@ is.ultrametric(oxalis.trees)
 - [Maximum parsimony](https://en.wikipedia.org/wiki/Maximum_parsimony) finds optimal topology of the phylogenetic tree by minimizing of the total number of character-state changes
 - It minimizes homoplasy (convergent evolution, parallel evolution, evolutionary reversals)
 - Very simple criterion, easy to score the tree, but not to find it - exhaustive search to explore all possible trees is realistic until $$9 taxa, branch-and-bound swapping (guaranteeing finding the best tree) until $$`<!-- -->`{=html}20 taxa, for more taxa heuristic search is needed - it doesn't always guarantee to find the most probable (parsimonious) tree
-- To speed up calculations, initial tree (usually NJ - slide ) is used to start the search
+- To speed up calculations, initial tree (usually NJ - [slide](05-chapter.html#neighbor-joining-tree)) is used to start the search
 - With rising performance of computers, it uses to be replaced maximum likelihood or Bayesian methods
 - Still underlying plenty of analysis, not only reconstruction of phylogeny
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Maximum parsimony' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Conversion to phyDat for phangorn
 
@@ -927,7 +883,7 @@ for (i in seq(from=5, to=90, by=5)) {
   }
 ```
 
-- You can find different variants of the above equation depending which cases are taken into account <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- You can find different variants of the above equation depending which cases are taken into account
 
 ### Maximum parsimony - code and result
 
@@ -952,10 +908,6 @@ gunnera.tre.pars <- optim.parsimony
 plot.phylo(x=gunnera.tre.pars,
   type="cladogram", edge.width=2)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Maximum parsimony'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Maximum parsimony' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Conversion to phyDat for phangorn
 
@@ -982,10 +934,6 @@ gunnera_tre_ini <- nj(dist.dna(x = gunnera_mafft_ng, model = "raw"))
 ```
 
 ```{r}
-?parsimony
-```
-
-```{r}
 parsimony(tree = gunnera_tre_ini, data = gunnera_phydat)
 ```
 
@@ -1000,6 +948,7 @@ title("Maximum-parsimony tree of Gunnera spp.")
 ```
 
 ## Seeing trees in the forest
+### Seeing trees in the forest
 
 ### Topographical distances among trees I - implementations
 
@@ -1026,8 +975,6 @@ title("Maximum-parsimony tree of Gunnera spp.")
 - Other approach are phylogenetic networks searching consensus among phylogenetic trees
 
 - In any case, there are plenty of options how to display the differences among the trees
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Topographical distances among trees' was inserted at 7 frames; remove the unwanted duplicates. -->
 
 Compute matrix of topological distances among phylogenetic trees
 
@@ -1154,9 +1101,7 @@ head.matrix(as.matrix(oxalis.trees.d))
 ```
 
 - There are more options how to display the differences and identify (and possibly exclude) outlying trees - heatmap, PCoA, hierarchical clustering (e.g. package [dbscan](https://CRAN.R-project.org/package=dbscan)), ...
-- Sources of incongruencies among trees: low-quality DNA/laboratory mistake, problem with alignment/gene tree reconstruction, gene duplication and [paralogy](https://en.wikipedia.org/wiki/Sequence_homology) (e.g. in polyploids), [ILS](https://en.wikipedia.org/wiki/Incomplete_lineage_sorting), [HGT](https://en.wikipedia.org/wiki/Horizontal_gene_transfer), ... - such problems must be inspected <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Topographical distances among trees'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Topographical distances among trees' was inserted at 7 frames; remove the unwanted duplicates. -->
+- Sources of incongruencies among trees: low-quality DNA/laboratory mistake, problem with alignment/gene tree reconstruction, gene duplication and [paralogy](https://en.wikipedia.org/wiki/Sequence_homology) (e.g. in polyploids), [ILS](https://en.wikipedia.org/wiki/Incomplete_lineage_sorting), [HGT](https://en.wikipedia.org/wiki/Horizontal_gene_transfer), ... - such problems must be inspected
 
 Compute matrix of topological distances among phylogenetic trees
 
@@ -1283,10 +1228,6 @@ heatmap.2(x=as.matrix(x=oxalis.trees.d), Rowv=FALSE, Colv="Rowv",
   keysize=2, density.info="density", symkey=FALSE, main="Correlation
   matrix of topographical distances", xlab="Trees", ylab="Trees")
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Topographical distances among trees'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Topographical distances among trees' was inserted at 7 frames; remove the unwanted duplicates. -->
 
 Compute matrix of topological distances among phylogenetic trees
 
@@ -1418,10 +1359,6 @@ corrplot(corr=oxalis.trees.d.rf, method="number", type="lower",
   outline=FALSE, order="alphabet", tl.pos="ld", cl.pos="n")
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Topographical distances among trees'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Topographical distances among trees' was inserted at 7 frames; remove the unwanted duplicates. -->
-
 Compute matrix of topological distances among phylogenetic trees
 
 Basic information about the distance matrix
@@ -1533,8 +1470,6 @@ oxalis_trees
 ### Topographical distances among trees V - the matrices
 
 ![figure](oxalis-dist.png)
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Topographical distances among trees' was inserted at 7 frames; remove the unwanted duplicates. -->
 
 Compute matrix of topological distances among phylogenetic trees
 
@@ -1664,8 +1599,6 @@ title("PCoA of matrix of pairwise trees distances")
 scatter(x=oxalis.trees.pcoa, posieig="topleft") # Alternative plotting PCA
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### PCoA from distance matrices of topographical differences among trees - the plot
 
 ![figure](pcoa-trees.png)
@@ -1684,11 +1617,11 @@ oxalis.trees
 
   - Problem in lab?
   - Paralog? ILS? HGT? ... ?
-  - Try to BLAST the gene <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+  - Try to BLAST the gene
 
 ### kdetrees - identification of outlying trees I
 
-- See slide for installation
+- See [slide](02-chapter.html#install-packages-phyloch-and-kdetrees) for installation
 - Distance-based method of identification of trees with significantly different topology
 - Function `kdetrees` has plenty of options...
 - Parameter `k` sets threshold for trees to be removed - it requires repeated running with different `k` (and plotting the figures) to decide which trees to remove and which to keep
@@ -1706,11 +1639,9 @@ plot(oxalis.kde)
 hist(oxalis.kde)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### kdetrees - identification of outlying trees II
 
-![figure](kdetrees.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](kdetrees.png)
 
 ### kdetrees - identification of outlying trees III
 
@@ -1732,8 +1663,6 @@ oxalis.trees.good
 write.tree(phy=oxalis.trees.good, file="trees_good.nwk")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Consensus tree
 
 ![figure](oxalis-cons.png)
@@ -1753,8 +1682,6 @@ plot.phylo(oxalis.tree.con,
 axisPhylo(side=1)
 # What a nice tree... :-P
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Species tree - all trees must be ultrametric
 
@@ -1780,8 +1707,6 @@ edgelabels(text=round(oxalis.
 axisPhylo(side=1)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Parsimony super tree
 
 ![figure](oxalis-pars.png)
@@ -1804,8 +1729,6 @@ axisPhylo(side=1)
 ?phangorn::coalSpeciesTree
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Species trees from phybase
 
 ```{=html}
@@ -1819,7 +1742,116 @@ TODO phybase, STAR, STEAC
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+### Species tree out of bunch of gene trees
+
+Consenus tree (50% rule)
+
+Plot the tree
+
+Species tree All trees must be ultrametric - chronos scale them
+
+Mean distances
+
+Plot the tree
+
+Parsimony super tree
+
+TODO STAR and STEAC species trees https://github.com/lliu1871/phybase
+
+Networks All tips must be in all trees
+
+Density tree Prepare list of trees to show
+
+The trees should be (otherwise plotting works, but may be more ugly)...
+
+Plotting has various options, play with it
+
+Another version for comparing several trees
+
+Plot all trees on same scale
+
+Close graphical device to cancel division of plotting device
+
+```{r}
+oxalis_tree_con <- ape::consensus(oxalis_trees_rooted, p = 0.5, check.labels = TRUE)
+print.phylo(oxalis_tree_con)
+```
+
+```{r}
+plot.phylo(oxalis_tree_con, edge.width = 2, label.offset = 0.3)
+axisPhylo(side = 1)
+```
+
+```{r}
+oxalis_trees_ultra <- lapply(X = oxalis_trees_rooted, FUN = chronos, model = "correlated")
+class(oxalis_trees_ultra) <- "multiPhylo"
+```
+
+```{r}
+?speciesTree # See underlying method
+oxalis_tree_sp_mean <- speciesTree(x = oxalis_trees_ultra, FUN = mean)
+print.phylo(oxalis_tree_sp_mean)
+```
+
+```{r}
+plot.phylo(oxalis_tree_sp_mean, edge.width = 2, label.offset = 0.01)
+edgelabels(text = round(oxalis_tree_sp_mean[["edge.length"]], digits = 2), frame = "none", col = "red", bg = "none")
+axisPhylo(side = 1)
+
+```
+
+```{r}
+library("phytools")
+?mrp.supertree # See details
+oxalis_tree_sp <- mrp.supertree(tree = oxalis_trees_rooted, method = "optim.parsimony", rooted = TRUE)
+print.phylo(oxalis_tree_sp)
+plot.phylo(oxalis_tree_sp, edge.width = 2, label.offset = 0.01)
+axisPhylo(side = 1)
+?phangorn::superTree # Similar function
+?phangorn::coalSpeciesTree # Has coalescence model to handle multiple individuals per species
+```
+
+```{r}
+library("phangorn")
+oxalis_tree_net <- consensusNet(oxalis_trees_rooted, prob = 0.25)
+plot(x = oxalis_tree_net, planar = FALSE, type = "2D", use.edge.length = TRUE, show.tip.label = TRUE, show.edge.label = TRUE, show.node.label = TRUE, show.nodes = TRUE, edge.color = "black", tip.color = "blue") # 2D
+plot(x = oxalis_tree_net, planar = FALSE, type = "3D", use.edge.length = TRUE, show.tip.label = TRUE, show.edge.label = TRUE, show.node.label = TRUE, show.nodes = TRUE, edge.color = "black", tip.color = "blue") # 3D
+```
+
+```{r}
+hauss_nj_trees <- list(hauss_nj, hauss_nj_bruvo, hauss_nj_rooted)
+hauss_nj_trees <- lapply(X = hauss_nj_trees, FUN = compute.brlen)
+hauss_nj_trees <- lapply(X = hauss_nj_trees, FUN = chronos)
+class(hauss_nj_trees) <- "multiPhylo"
+```
+
+```{r}
+is.rooted(hauss_nj_trees) # rooted,
+is.ultrametric(hauss_nj_trees) # ultrametric and
+is.binary(hauss_nj_trees) # binary bifurcating.
+```
+
+```{r}
+phangorn::densiTree(x = hauss_nj_trees, direction = "downwards", scaleX = TRUE, col = rainbow(3), width = 5, cex = 1.5)
+densiTree(x = hauss_nj_trees, direction = "upwards", scaleX = TRUE, width = 5)
+densiTree(x = hauss_nj_trees, scaleX = TRUE, width = 5, cex = 1.5)
+?phangorn::densiTree
+?phytools::densityTree
+```
+
+```{r}
+phytools::densityTree(trees = oxalis_trees_ultra, fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4) # Probably to much noise... :-?
+phytools::densityTree(trees = oxalis_trees_ultra[1:3], fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4) # Nice selection
+phytools::densityTree(trees = oxalis_trees_ultra[c(2, 4, 6, 7)], fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4) # Nice selection
+```
+
+```{r}
+kronoviz(x = oxalis_trees_rooted, layout = length(oxalis_trees_rooted), horiz = TRUE)
+```
+
+```{r}
+dev.off()
+```
 
 ### Networks
 
@@ -1834,7 +1866,7 @@ plot(x=oxalis.tree.net, planar=FALSE, type="3D", use.edge.length=TRUE,
   show.nodes=TRUE, edge.color= "black", tip.color="blue") # 3D
 ```
 
-![figure](oxalis-net.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](oxalis-net.png)
 
 ## Comparisons
 
@@ -1860,11 +1892,9 @@ densiTree(x=hauss.nj.trees, scaleX=TRUE, width=5, cex=1.5)
 ?phytools::densityTree
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Density tree II
 
-![figure](oxalis_density_phangorn.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](oxalis_density_phangorn.png)
 
 ### Density tree III
 
@@ -1877,7 +1907,7 @@ phytools::densityTree(trees=oxalis.trees.ultra[c(2,4,6,7)],
   fix.depth=TRUE, use.gradient=TRUE, alpha=0.5, lwd=4) # Nice selection
 ```
 
-![figure](oxalis_density_phytools.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](oxalis_density_phytools.png)
 
 ### Kronoviz - see all trees on same scale
 
@@ -1895,7 +1925,7 @@ dev.off()
 ```
 
 - The plot can be very long and it can be hard to see details
-- But one can get impression if all trees are more or less in same scale (have comparable length) or not <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+- But one can get impression if all trees are more or less in same scale (have comparable length) or not
 
 ### Compare two trees
 
@@ -1917,10 +1947,6 @@ title("Comparing the trees\nParsimony super tree\tSpecies tree")
 legend("topleft", legend="Red lines\nconnect tips", text.col="red",
   cex=0.75, bty="n", x.intersp=-2, y.intersp=-2)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Compare two trees'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Compare two trees' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Compare topology of the species trees - basically outputs TRUE/FALSE
 
@@ -1961,8 +1987,6 @@ title("Comparisson of species tree (left) and parsimony supertree (right)")
 - Automatic plot is usually not perfect - there use to be unneeded crossing lines - `rotate=TRUE` is recommended to can fix this manually by clicking to the nodes
 - `cophyloplot()` has similar parameters like `plot.phylo()` - play with it and/or adjust in graphical editor
 - Other options are in package [dendextend](https://CRAN.R-project.org/package=dendextend)
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Compare two trees' was inserted at 2 frames; remove the unwanted duplicates. -->
 
 Compare topology of the species trees - basically outputs TRUE/FALSE
 
@@ -2006,7 +2030,7 @@ plot.cophylo(x=oxalis.cophylo, lwd=2, link.type="curved") # Plot it
 title("Comparison of species tree (left) and parsimony supertree (right)")
 ```
 
-![figure](cophylo.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](cophylo.png)
 
 ## Notes about plotting the trees
 
@@ -2024,7 +2048,7 @@ plot.phylo(x=hauss.nj, type="cladogram", use.edge.length=FALSE,
 dev.off() # Close graphical device to cancel par() settings
 ```
 
-![figure](lr.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](lr.png)
 
 ### Highlighted labels
 
@@ -2050,7 +2074,49 @@ add.scale.bar() # Add scale bar
 # Note vectors for tip/node labels
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+### More about plotting the trees
+
+Nice tiplabels and higlighted tiplabel Load tree in text format
+
+Plot the tree
+
+Add colored tip labels
+
+Add colored node labels
+
+Add scale bar
+
+Note vectors for tip/node labels
+
+```{r}
+?plot.phylo # check it for various possibilities what to influence
+?par
+?points
+par(mfrow = c(1, 2)) # Plot two plots in one row
+plot.phylo(x = hauss_nj, type = "cladogram", use.edge.length = FALSE, direction = "rightwards")
+plot.phylo(x = hauss_nj, type = "cladogram", use.edge.length = FALSE, direction = "leftwards")
+dev.off() # Close graphical device to cancel par() settings
+```
+
+```{r}
+trape <- read.tree(text = "((Homo, Pan), Gorilla);")
+```
+
+```{r}
+plot.phylo(x = trape, show.tip.label = FALSE)
+```
+
+```{r}
+tiplabels(trape[["tip.label"]], bg = c("white", "black", "white"), col = c("black", "white", "black"), cex = 2)
+```
+
+```{r}
+nodelabels(text = c("6.4 Ma", "5.4 Ma"), frame = "circle", bg = "yellow")
+```
+
+```{r}
+add.scale.bar()
+```
 
 ## Tasks
 
@@ -2059,5 +2125,4 @@ add.scale.bar() # Add scale bar
 1.  Import/export some tree(s), preferably your data you are working with. Try various plotting options.
 2.  Try various displays of some tree(s) from phytools dataset (see `data(package="phytools")`).
 3.  Use some method to analyze Apicomplexa trees (see `?kdetrees::apicomplexa`) or some your data. Find discordant trees and try to construct species tree from the set of gene trees.
-4.  Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your or test data. <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
+4.  Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your or test data.

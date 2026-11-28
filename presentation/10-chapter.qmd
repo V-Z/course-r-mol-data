@@ -26,7 +26,7 @@
 - Always read manual and original papers explaining the methods
 
   - Some methods match values and tips according to labels, some according to order (**!**)
-  - Functions often require input in specific form <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+  - Functions often require input in specific form
 
 ## PIC
 
@@ -46,8 +46,6 @@ plot.phylo(shorebird.tree)
 shorebird.tree <- multi2di(phy=shorebird.tree)
 plot.phylo(shorebird.tree) # See result
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Phylogenetic PCA'. -->
 
 Calculate pPCA
 
@@ -164,8 +162,6 @@ cor(x=shorebird.pic.fmass, y=shorebird.pic.eggmass, method="pearson")
 [1] 0.879019
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Plot of PIC (on the tree) and test the correlation
 
 ```{r}
@@ -174,7 +170,111 @@ cor.test(x=shorebird.pic.fmass, y=shorebird.pic.eggmass,
   alternative="greater", method="pearson")
 ```
 
-![figure](pic.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](pic.png)
+
+### PIC
+
+Load library
+
+Load training data
+
+See it
+
+See the data part
+
+See the phylogeny
+
+The tree must be fully bifurcating for most of methods multi2di randomly splits polytomies into bifurcating topology
+
+See result
+
+PIC - phylogenetically independent contrasts
+
+Plot a tree with PIC values
+
+Plot PIC
+
+Correlation of PIC of body mass and longevity
+
+Correlation test
+
+Linear model of both PICs
+
+Because PICs have expected mean zero - such linear regressions should be done through the origin (i.e. the intercept is set to zero)
+
+Permutation procedure to test PIC
+
+Intraspecific variation PIC - orthonormal contrasts List of numerical vectors is required as an input, otherwise usage is same as with pic()
+
+```{r}
+library("ape")
+```
+
+```{r}
+data(shorebird, package = "caper")
+```
+
+```{r}
+?caper::shorebird
+```
+
+```{r}
+head(shorebird.data)
+```
+
+```{r}
+shorebird.tree
+plot.phylo(shorebird.tree)
+```
+
+```{r}
+shorebird_tree <- multi2di(phy = shorebird.tree)
+```
+
+```{r}
+plot.phylo(shorebird_tree)
+```
+
+```{r}
+shorebird_pic_fmass <- pic(x = shorebird.data[["F.Mass"]], phy = shorebird_tree, scaled = TRUE, var.contrasts = FALSE, rescaled.tree = FALSE)
+shorebird_pic_eggmass <- pic(x = shorebird.data[["Egg.Mass"]], phy = shorebird_tree, scaled = TRUE, var.contrasts = FALSE, rescaled.tree = FALSE)
+```
+
+```{r}
+plot.phylo(x = shorebird_tree, edge.width = 2, cex = 0.8)
+nodelabels(round(shorebird_pic_fmass, digits = 3), adj = c(0, -0.5), frame = "none", col = "red")
+nodelabels(round(shorebird_pic_eggmass, digits = 3), adj = c(0, 1), frame = "none", col = "red")
+add.scale.bar()
+```
+
+```{r}
+plot(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, pch = 16, cex = 1.5)
+abline(a = 0, b = 1, lty = 2) # x = y line
+```
+
+```{r}
+cor(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, method = "pearson")
+```
+
+```{r}
+cor.test(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, alternative = "greater", method = "pearson")
+```
+
+```{r}
+lm(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass)
+```
+
+```{r}
+lm(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass - 1)
+```
+
+```{r}
+lmorigin(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass, nperm = 1000)
+```
+
+```{r}
+?pic.ortho
+```
 
 ### Test it
 
@@ -197,8 +297,6 @@ Coefficients and parametric test results
 shorebird.pic.eggmass     9.14518   0.60274  15.173 < 2.2e-16 ***
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Intraspecific variation
 
 - `pic.ortho()` requires list of measurements (numeric vectors) for all taxa - their lengths can differ
@@ -209,8 +307,6 @@ shorebird.pic.eggmass     9.14518   0.60274  15.173 < 2.2e-16 ***
 # See help
 ?pic.ortho
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ## Autocorrelation
 
@@ -230,8 +326,6 @@ head(shorebird.weights)
 # Set diagonal to 0
 diag(shorebird.weights) <- 0
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Phylogenetic autocorrelation'. -->
 
 Autocorrelation coefficient to quantify whether the distribution of a trait among a set of species is affected or not by their phylogenetic relationships In the absence of phylogenetic autocorrelation, the mean expected value of I and its variance are known - it is thus possible to test the null hypothesis of the absence of dependence among observations Let's choose weights as wij = 1/dij, where the d’s is the distances measured on the tree - cophenetic() calculates cophenetic distances
 
@@ -354,10 +448,6 @@ abouheif.moran(x=shorebird.data[,2:5], W=shorebird.weights,
   method="oriAbouheif", nrepet=1000, alter="greater")
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Moran's I'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Moran's I' was inserted at 4 frames; remove the unwanted duplicates. -->
-
 Load required libraries
 
 Creates connection network
@@ -418,11 +508,9 @@ plot(x=carnivora.correlogram2, lattice=TRUE, legend=TRUE, test.level=0.05)
 plot(x=carnivora.correlogram2, lattice=FALSE, legend=TRUE, test.level=0.05)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Correlograms of SW and SW+FW (in one or two graphs) depending on taxonomic level with marked significance
 
-![figure](correlog.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](correlog.png)
 
 ## pPCA
 
@@ -436,7 +524,7 @@ plot(x=carnivora.correlogram2, lattice=FALSE, legend=TRUE, test.level=0.05)
 - Together with nodes (taxa), PCA scores for PC axes are plotted - **not** the characters - it shows trends of character evolution on the tree, not positions of taxa in PC space
 - Other graphs show global vs. local structure, eigenvalues decomposition and positions of characters in virtual space (if they correlate or not)
 - From package [adephylo](https://doi.org/10.1093/bioinformatics/btq292) by [Jombart et al. 2010](https://doi.org/10.1016/j.jtbi.2010.03.038)
-- It doesn't contain any test, it is more method of data exploration or dealing with big data sets, it is not for verifying hypothesis <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- It doesn't contain any test, it is more method of data exploration or dealing with big data sets, it is not for verifying hypothesis
 
 ### Phylogenetic principal component analysis - the code
 
@@ -460,11 +548,9 @@ screeplot(shorebird.ppca)
 plot(shorebird.ppca)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Plot pPCA results - global vs. local structure, decomposition of pPCA eigenvalues, PCA plot of variables and PCA scores for variables on phylogenetic tree
 
-![figure](ppca.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](ppca.png)
 
 ## Decomposition
 
@@ -479,8 +565,6 @@ plot(shorebird.ppca)
 
 -->
 ```
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Topographical distances among trees' was inserted at 7 frames; remove the unwanted duplicates. -->
 
 Compute matrix of topological distances among phylogenetic trees
 
@@ -607,8 +691,6 @@ oxalis_trees
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Orthonormal decomposition - phylogenetic eigenvector regression
 
 ```{=html}
@@ -621,8 +703,6 @@ oxalis_trees
 
 -->
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ### Orthonormal decomposition of variance of a quantitative variable on an orthonormal basis
 
@@ -639,8 +719,6 @@ oxalis_trees
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ### Orthogram
 
 ```{=html}
@@ -654,8 +732,6 @@ oxalis_trees
 
 -->
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ## PGLS
 
@@ -676,8 +752,6 @@ summary(gls(model=F.Mass ~ Egg.Mass, data=shorebird.data,
 (Intercept) -2.384233  73.54508 -0.032419  0.9742
 Egg.Mass     9.145185   0.60274 15.172606  0.0000
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ### Implementation in caper package
 
@@ -701,8 +775,6 @@ anova(shorebird.pgls)
 AIC(shorebird.pgls)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Results of PGLS
 
 ![figure](shorebirds.png)
@@ -710,7 +782,7 @@ AIC(shorebird.pgls)
 - `pgls()` uses maximum likelihood to test for phylogenetic signal
 - The signal is clearly presented
 - Usually, tuning the model (possible data transformations and/or changing model parameters) is necessary to find the best model - AIC helps (lower is better)
-- See [caper manual](https://CRAN.R-project.org/package=caper) for details <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+- See [caper manual](https://CRAN.R-project.org/package=caper) for details
 
 ## GEE
 
@@ -730,8 +802,6 @@ compar.gee(formula=shorebird.data[["F.Mass"]] ~
 # for corStruct there are similar functions corBlomberg, corMartins,
 # corPagel, corBrownian - see manuals for differences
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Generalized Estimating Equations'. -->
 
 Calculate the model
 
@@ -792,8 +862,6 @@ Estimated Scale Parameter:  6515.203
 "Phylogenetic" df (dfP):  16.3298
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ## Partitioning
 
 ### Variance partitioning
@@ -804,8 +872,6 @@ Estimated Scale Parameter:  6515.203
 
 -->
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
 
 ## Phylosignal
 
@@ -824,8 +890,6 @@ shorebird.mmass <- shorebird.data[["M.Mass"]]
 names(shorebird.mmass) <- rownames(shorebird.data)
 shorebird.mmass
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Phylogenetic Signal'. -->
 
 If Blomberg's values of 1 correspond to a Brownian motion process, which implies some degree of phylogenetic signal or conservatism. K values closer to zero correspond to a random or convergent pattern of evolution, while K values greater than 1 indicate strong phylogenetic signal and conservatism of traits. It requires named vector of trait values
 
@@ -901,8 +965,6 @@ Cl.size  0.673523     8.397776e-03          3.323744e-02    0.000999001...
 ?multiPhylosignal
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### When there are vectors with standard errors of measurements
 
 - Functions for testing of phylogenetic signal do not work with more measurements per taxon
@@ -923,8 +985,6 @@ phylosig(tree=shorebird.tree, x=shorebird.mmass, method="lambda",
   test=TRUE)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Alternative testing for phylogenetic signal with GLM
 
 - It is possible to use intercept-only (`model/formula` will be something like `variable $$ 1` instead of `variable1 $$ variable2`) GLM to quantify phylogenetic signal in trait
@@ -939,8 +999,6 @@ summary(pgls(formula=shorebird.mmass ~ 1,
   data=as.data.frame(cbind(shorebird.data[["M.Mass"]],
   shorebird.data[["Species"]])), names.col=V2, vcv=TRUE)))
 ```
-
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
 
 ## Ancestral state
 
@@ -965,10 +1023,6 @@ is.binary.phylo(maples.tree)
 is.rooted.phylo(maples.tree)
 is.ultrametric.phylo(maples.tree)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Exporting data'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Exporting data' was inserted at 5 frames; remove the unwanted duplicates. -->
 
 Convert genind into DF using genind2df()
 
@@ -1030,10 +1084,6 @@ names(maples.lfpt) <- rownames(maples[["tab"]])
 maples.lfpt
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Exporting data'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Exporting data' was inserted at 5 frames; remove the unwanted duplicates. -->
-
 Convert genind into DF using genind2df()
 
 Save microsatellites to disk - check settings of write.table
@@ -1092,10 +1142,6 @@ tiplabels(maples.height, adj=c(1, 0), frame="none", col="blue", cex=0.75)
 nodelabels(round(maples.height.ace[["ace"]], digits=1), frame="none",
   col="red", cex=0.75)
 ```
-
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Ancestral state reconstruction'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Ancestral state reconstruction' was inserted at 3 frames; remove the unwanted duplicates. -->
 
 Loading data - morphological characteristics of Acer species Ackerly & Donoghue (1998) https://doi.org/10.1086/286208
 
@@ -1323,10 +1369,6 @@ plot(maples_contmap)
 ?phangorn::ancestral.pml
 ```
 
-<!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Ancestral state reconstruction'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Ancestral state reconstruction' was inserted at 3 frames; remove the unwanted duplicates. -->
-
 Loading data - morphological characteristics of Acer species Ackerly & Donoghue (1998) https://doi.org/10.1086/286208
 
 Process the phylogenetic tree maples data provide tree as plain text in NEWICK, must be imported into the phylo object
@@ -1446,22 +1488,6 @@ round(x = ..., digits = 3) # "x"is vector with ACE values
 ```
 
 ```{r}
-?ape::MPR
-```
-
-```{r}
-?geiger::fitContinuous
-```
-
-```{r}
-?geiger::fitContinuousMCMC
-```
-
-```{r}
-?geiger::fitDiscrete
-```
-
-```{r}
 ?phangorn::ancestral.pml
 library("phytools")
 ```
@@ -1565,8 +1591,6 @@ maples.height.ml <- anc.ML(tree=
   maxit=1000000, model="BM")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Bayesian ancestral character estimation I
 
 ```{r}
@@ -1587,8 +1611,6 @@ maples.height.bayes.anc <- colMeans(maples.height.bayes[["mcmc"]][2001:
 plot(maples.height.bayes)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Bayesian ancestral character estimation II
 
 ```{r}
@@ -1608,13 +1630,11 @@ tiplabels(maples.height, adj=c(1, 0), col="blue", bg="yellow", cex=1.5)
 nodelabels(round(x=maples.height.bayes.anc, digits=2), cex=1.5)
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Bayesian ancestral character estimation III
 
 **Likelihood of Bayesian posterior probability and the tree with reconstructions**
 
-![figure](ancbayes.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](ancbayes.png)
 
 ### Continuous map
 
@@ -1633,7 +1653,7 @@ plot(maples.contmap)
 # See ?par for more settings
 ```
 
-![figure](contmapbw.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](contmapbw.png)
 
 ## Phenogram
 
@@ -1647,7 +1667,7 @@ table.phylo4d(x=phylo4d(x=maples.tree, tip.data=maples.data),
   treetype="cladogram", symbol="circles", scale=TRUE, ratio.tree=0.5)
 ```
 
-![figure](phylotable.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](phylotable.png)
 
 ### Phenogram
 
@@ -1660,7 +1680,7 @@ fancyTree(tree=maples.tree, type="phenogram95", x=maples.height,
   ftype="i", main="95-percentile of Maples adult heights")
 ```
 
-![figure](phenogram.png) <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Phenogram'. -->
+![figure](phenogram.png)
 
 2 characters on 2 axis
 
@@ -1749,7 +1769,7 @@ phylomorphospace3d(
   label=TRUE)
 ```
 
-![figure](phylomorphospace.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](phylomorphospace.png)
 
 ### Combine phenograms and ancestral state reconstructions
 
@@ -1772,9 +1792,7 @@ fancyTree(tree=shorebird.tree,
 ?plot
 ```
 
-![figure](phenogram-ace.png) <!-- MERGE-REVIEW: 1 old code block(s) in TEX frame were dropped in favor of the .qmd section 'Ancestral state reconstruction'. -->
-
-<!-- MERGE-REVIEW: content of the .qmd section 'Ancestral state reconstruction' was inserted at 3 frames; remove the unwanted duplicates. -->
+![figure](phenogram-ace.png)
 
 Loading data - morphological characteristics of Acer species Ackerly & Donoghue (1998) https://doi.org/10.1086/286208
 
@@ -1991,11 +2009,9 @@ dotTree(tree=shorebird.tree, x=shorebird.mmass, tip.labels=TRUE,
   type="cladogram")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Plotting traits on trees - plots
 
-![figure](treeval.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](treeval.png)
 
 ## Disparity
 
@@ -2008,12 +2024,9 @@ dotTree(tree=shorebird.tree, x=shorebird.mmass, tip.labels=TRUE,
 -->
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
 ## Tasks
 
 ### Evolutionary tasks
 
 1.  Browse <https://blog.phytools.org/> and see if you find some interesting method to display your data. If so, try it with any suitable data.
-2.  See relevant training datasets `data(package=c("adephylo", "caper", "geiger","phytools"))` and select some training data set (or use your own data) to try at least 1--2 of the above methods. <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
-
+2.  See relevant training datasets `data(package=c("adephylo", "caper", "geiger","phytools"))` and select some training data set (or use your own data) to try at least 1--2 of the above methods.

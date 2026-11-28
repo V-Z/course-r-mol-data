@@ -18,8 +18,6 @@ lines(x=density(usflu.freq)$x, y=density(usflu.freq)$y*1.5, col="red",
   lwd=3 )
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Number of missing values in each locus
 
 ```{r}
@@ -42,11 +40,9 @@ points(glNA(usflu.genlight), rep(0, nLoc(usflu.genlight)), pch="|", cex=2,
   col="blue")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### Basic information about SNP: distribution of 2$^{nd}$ allele frequencies, missing data and number of 2$^{nd}$ allele, distribution of allele frequencies, and number of missing values in each locus
 
-![figure](flu_alleles.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; content from TEX kept as-is. -->
+![figure](flu_alleles.png)
 
 ## PCA and NJ
 
@@ -72,8 +68,6 @@ tiplabels(pch=20, col=num2col(usflu.annot[["year"]], col.pal=usflu.pal),
 title("NJ tree of the US influenza data")
 ```
 
-<!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
-
 ### PCA, NJ and genlight objects
 
 ```{r}
@@ -81,5 +75,101 @@ legend(x="topright", fill=num2col(x=pretty(x=1993:2008, n=8),
   col.pal=usflu.pal), leg=pretty(x=1993:2008, n=8), ncol=1)
 ```
 
-![figure](flu_pcoa_nj.png) <!-- MERGE-REVIEW: no counterpart section found in QMD; code below comes from the old TEX version. -->
+![figure](flu_pcoa_nj.png)
+### SNP
 
+Plot of missing data (white) and number of 2nd alleles
+
+Sum of the number of second allele in each SNP
+
+Plot distribution of (second) allele frequencies
+
+Mean number of second allele in each SNP
+
+Plot distribution of allele frequencies - play with parameters to get nice image
+
+Number of missing values in each locus
+
+Set range of xlim parameter from 0 to the length of original alignment
+
+PCA - select number of retained PC axes, about 10 here
+
+Plot PCA
+
+Loading plot - contribution of variables to the pattern observed
+
+Coloured plot
+
+Calculate phylogenetic tree
+
+Plot colored phylogenetic tree
+
+Add legend
+
+```{r}
+glPlot(x = usflu_genlight, legend = TRUE, posi = "topleft")
+```
+
+```{r}
+usflu_freq <- glSum(usflu_genlight)
+```
+
+```{r}
+hist(x = usflu_freq, proba = TRUE, col = "gold", xlab = "Allele frequencies", main = "Distribution of (second) allele frequencies")
+lines(x = density(usflu_freq)$x, y = density(usflu_freq)$y * 1.5, col = "red", lwd = 3)
+```
+
+```{r}
+usflu_mean <- glMean(usflu_genlight)
+usflu_mean <- c(usflu_mean, 1 - usflu_mean)
+```
+
+```{r}
+hist(x = usflu_mean, proba = TRUE, col = "darkseagreen3", xlab = "Allele frequencies", main = "Distribution of allele frequencies", nclass = 20)
+lines(x = density(usflu_mean, bw = 0.05)$x, y = density(usflu_mean, bw = 0.05)$y * 2, lwd = 3)
+
+```
+
+```{r}
+usflu_na_density <- density(glNA(usflu_genlight), bw = 10) # Play with bw parameter to get optimal image
+```
+
+```{r}
+plot(x = usflu_na_density, type = "n", xlab = "Position in the alignment", main = "Location of the missing values (NA)", xlim = c(0, 1701))
+polygon(c(usflu_na_density$x, rev(usflu_na_density$x)), c(usflu_na_density$y, rep(0, length(usflu_na_density$x))), col = transp("blue", alpha = 0.3))
+points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|", cex = 2, col = "blue")
+```
+
+```{r}
+usflu_pca <- glPca(x = usflu_genlight, center = TRUE, scale = FALSE, loadings = TRUE)
+```
+
+```{r}
+scatter.glPca(x = usflu_pca, posi = "topright")
+title("PCA of the US influenza data")
+```
+
+```{r}
+loadingplot.glPca(x = usflu_pca)
+```
+
+```{r}
+colorplot(usflu_pca$scores, usflu_pca$scores, transp = TRUE, cex = 4)
+title("PCA of the US influenza data")
+abline(h = 0, v = 0, col = "grey")
+add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright", inset = 0.05, ratio = 0.3)
+```
+
+```{r}
+usflu_tree_genlight <- nj(dist.gene(as.matrix(usflu_genlight)))
+```
+
+```{r}
+plot.phylo(x = usflu_tree_genlight, typ = "fan", show.tip = FALSE)
+tiplabels(pch = 20, col = num2col(usflu_annot[["year"]], col.pal = usflu_pal), cex = 4)
+title("NJ tree of the US influenza data")
+```
+
+```{r}
+legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
+```
