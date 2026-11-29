@@ -29,19 +29,19 @@
 
 ### RKWard
 
-![RKWard](rkward.jpg)
+![RKWard](rkward.jpg){height=70%}
 
 ### When using RKWard, consider change of settings of text editor for more comfortable work
 
-![Recommended RKWard settings.](rkward_settings.png)
+![Recommended RKWard settings.](rkward_settings.png){height=60%}
 
 ### RStudio
 
-![RStudio](rstudio.jpg)
+![RStudio](rstudio.jpg){height=70%}
 
 ### When using RStudio, turn on soft line wrap, select Czech mirror to download packages and consider change of appearance for more comfortable work
 
-![Recommended RStudio settings.](rstudio_settings.png)
+![Recommended RStudio settings.](rstudio_settings.png){height=60%}
 
 ## Installation
 
@@ -114,7 +114,7 @@
 
 ### CRAN keeps growing...
 
-![Number of packages in CRAN.](cran.png)
+![Number of packages in CRAN.](cran.png){height=60%}
 
 <https://journal.r-project.org/news/RJ-2026-2-cran/>
 
@@ -134,7 +134,7 @@
 
 ### Plain R in Linux command line
 
-![R in Linux command line.](rkonsole.png)
+![R in Linux command line.](rkonsole.png){height=70%}
 
 ### How it works
 
@@ -185,6 +185,7 @@ help.search("analysis of variance")
 - Reference(s) to cite
 - Related functions
 - Example code
+:::
 :::
 
 ### Importance of working directory
@@ -459,7 +460,7 @@ abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green",
 
 ### Figures from previous basic statistics
 
-![*Iris* sepal length and width](iris.png)
+![*Iris* sepal length and width](iris.png){height=70%}
 
 ### Analysis of Variance (ANOVA) of *Iris* I
 
@@ -604,8 +605,8 @@ install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
 # Geneland reguires some packages to be installed - install them first
 # Needed is PBSmapping or mapproj for conversion of coordinates
 # GUI uses for parallelization snow and Rmpi
-# RgoogleMaps can be used to plot output on top of Google map, sf and related
-#  tools on GIS layer
+# RgoogleMaps can be used to plot output on top of Google map, sf and
+# related tools on GIS layer
 install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps",
   "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"),
   repos = "https://cloud.r-project.org", dependencies = "Imports")
@@ -625,7 +626,7 @@ if (!"devtools" %in% installed.packages()) {
 devtools::install_github("gilles-guillot/Geneland")
 ```
 
-### Install package phyloch from custom web and kdetrees
+### Install package phyloch from custom web
 
 - Example of installation of package not available in any repository and simple installation from GitHub
 - [Phyloch](http://www.christophheibl.de/Rpackages.html) is similar to [ips](https://CRAN.R-project.org/package=ips) from same author --- both are great for usage of external applications within R, ips seems to develop more and phyloch will probably be deprecated...
@@ -636,7 +637,8 @@ devtools::install_github("gilles-guillot/Geneland")
 install.packages(pkgs = c("ape", "colorspace", "XML"),
   dependencies = "Imports")
 # It is possible to specify direct path (local or web URL) to package source
-install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz",
+install.packages(
+  pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz",
   repos = NULL, type = "source")
 ```
 
@@ -695,7 +697,7 @@ install.packages(pkgs = "ParallelStructure",
 ?install.packages # See help for details
 ```
 
-### Non-R software
+### Non-R software {.allowframebreaks}
 
 - We use several software packages outside R
   - R functions can use this software

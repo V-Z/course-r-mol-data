@@ -173,12 +173,12 @@ scaffold_4      22846289        .       C       A       91.5...
 
 ```{r}
 # R training data
-# List data available in currently loaded packages
-data()
+data() # List data available in currently loaded packages
 # List data available in all installed packages (can be very long)
 data(package = rownames(installed.packages()))
 # Load selected data set
-# For example phylogeny and species traits of shorebirds from package caper (we will use it much later)
+# For example phylogeny and species traits of shorebirds from package
+# caper (we will use it much later)
 data(shorebird, package = "caper")
 # Optional method (load respective library and then data)
 library("caper") # Library containing (among others) desired data
@@ -244,15 +244,15 @@ data(shorebird) # Loading the data
 - Local paths (within one computer) can be absolute or relative
   - Absolute paths start from the top of files hierarchy: on UNIX (Linux, macOS, ...) it use to look like `/home/USER/...`, on Windows like `C:/...` (e.g. `file_parameter = "/path/to/some/file.txt"`)
   - Relative paths start in current directory (so **no** with `/` or `C:`)
-    - In the easiest case the input file is in same directory as is R's working directory - verify by `getwd()` and `dir()` - you then need to specify only the filename (e.g. `file_parameter = "some_file.txt"`)
+    - In the easiest case the input file is in same directory as is R's working directory --- verify by `getwd()` and `dir()` --- you then need to specify only the filename (e.g. `file_parameter = "some_file.txt"`)
     - For subdirectory start with its name (**no** with `/` or `C:`), e.g. `file_parameter = "subdirectory/another/dir/file.txt"`
     - When going directory up, use one `..` for each level, e.g. `file_parameter = "../upper/directory/file.txt"`
     - On UNIX (macOS, Linux, ...) tilde $\textasciitilde$ means user's home directory (e.g.`/home/USER/`), so `file_parameter = "~/some/file.txt"`is same as`file_parameter = "/home/USER/some/file.txt"`
-  - If loading data from computer, carefully check the paths or **use function `file.choose()** to interactively pick up the file anywhere in the computer - it can replace nearly any filename parameter (e.g. `file_parameter = file.choose()`)
+  - If loading data from computer, carefully check the paths or **use function** `file.choose()` to interactively pick up the file anywhere in the computer --- it can replace nearly any filename parameter (e.g. `file_parameter = file.choose()`)
 - Some R functions have problems with spaces and special (non-alphanumeric and accented) characters - Avoid them!
-- One of the most common source of errors - **when the command fails, double check paths** (and Internet connection, if applicable) - for another common problems see [slide](#most-common-problems-and-their-solutions)
+- One of the most common source of errors --- **when the command fails, double check paths** (and Internet connection, if applicable) --- for another common problems see [slide](#most-common-problems-and-their-solutions)
 
-**R** always work in some directory (see by `getwd()`) and by default load input files from there (see them by `dir()`) and save output there - relative paths starts there. This is common source of confusion and errors for beginners.
+**R** always work in some directory (see by `getwd()`) and by default load input files from there (see them by `dir()`) and save output there --- relative paths starts there. This is common source of confusion and errors for beginners.
 
 ## Microsatellites
 
@@ -271,14 +271,20 @@ data(shorebird) # Loading the data
 
 First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB $\textbackslash t$) and `allele.sep` (here `/`) --- **according to data formatting**.
 
+```
+# Source data
+    pop  msta93 msta101 msta102 msta103 msta105 msta131 ...
+H01  He 269/269 198/198 221/223 419/419 197/197 196/196 ...
+... ...     ...     ...     ...     ...     ...     ... ...
+```
+
 ```{r}
 # Load Taraxacum haussknechtii training microsatellite data
 hauss_loci <-
   read.loci("https://soubory.trapa.cz/rcourse/haussknechtii_ssrs.txt",
     header = TRUE, loci.sep = "\t", allele.sep = "/", col.pop = 2,
   col.loci = 3:14, row.names = 1)
-# Data control
-hauss_loci
+hauss_loci # Data control
 print(hauss_loci, details = TRUE)
 ```
 
@@ -293,7 +299,9 @@ H01  21.3333  41.1
 
 ```{r}
 # Read coordinates
-hauss_coord <- read.csv("https://soubory.trapa.cz/rcourse/haussknechtii_coordinates.csv", header = TRUE, sep = "\t", quote = "", dec = ".", row.names = 1)
+hauss_coord <- read.csv(
+  "https://soubory.trapa.cz/rcourse/haussknechtii_coordinates.csv",
+  header = TRUE, sep = "\t", quote = "", dec = ".", row.names = 1)
 hauss_coord
 ```
 
@@ -329,12 +337,15 @@ hauss_genpop
 
 ```{r}
 # Removes missing data - see ?missingno for types of dealing with them
-hauss_genind_cor <- missingno(pop = hauss_genind, type = "mean", cutoff = 0.1, quiet = FALSE) # Use with caution! It modifies original data!
+# Use with caution! It modifies original data!
+hauss_genind_cor <- missingno(pop = hauss_genind, type = "mean",
+  cutoff = 0.1, quiet = FALSE)
 ?missingno # See other options of handling missing data
 # Convert corrected genind to loci
 hauss_loci_cor <- genind2loci(hauss_genind_cor)
 # Writes loci file to the disk
-write.loci(hauss_loci_cor, file = "hauss_loci_cor.txt", loci.sep = "\t", allele.sep = "/")
+write.loci(hauss_loci_cor, file = "hauss_loci_cor.txt", loci.sep = "\t",
+  allele.sep = "/")
 ```
 
 ### Import of polyploid microsatellites
@@ -386,7 +397,7 @@ IndG  0  0  1  1  0  0  0  0  0 ...
  ...   ...                      ...
 ```
 
-```{r}
+```
 POP
 pop1
 popZ
@@ -405,7 +416,7 @@ Just list of populations for respective individuals...
 - Not all methods introduced later are available/meaningful for PA
 - Basically `matrix`/`DF` is imported, usually converted into `genind`
 
-### Import of PA data - the code
+### Import of PA data --- the code
 
 ```{r}
 # Import of PA (AFLP) data of Cardamine amara

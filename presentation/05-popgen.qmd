@@ -1,5 +1,45 @@
 # Population genetics
 
+<!--
+
+### Libraries for loading data and population genetic analysis
+
+```{r}
+# Load needed libraries
+library("ape")
+library("ade4")
+library("adegenet")
+library("pegas")
+library("poppr")
+```
+
+### Export data
+
+```{r}
+# Convert genind into DF using genind2df()
+hauss_df <- genind2df(x = hauss_genind, pop = NULL, sep = "/",
+  usepop = TRUE, oneColPerAll = FALSE)
+# Save microsatellites to disk - check settings of write.table
+write.table(x = hauss_df, file = "haussdata.txt", quote = FALSE,
+  sep = "\t", na = "NA", dec = ".", row.names = TRUE, col.names = TRUE)
+# Export of DNA sequences into FASTA format
+write.dna(x = usflu_dna, file = "usflu.fasta", format = "fasta",
+  append = FALSE, nbcol = 6)
+seqinr::write.fasta(sequences = as.character.DNAbin(gunnera_dna),
+  names = names(gunnera_dna), file.out = "gunnera.fasta", open = "w")
+# Export DNA sequnces as NEXUS
+write.nexus.data(x = gunnera_dna, file = "gunnera.nexus", format = "dna")
+# Export VCF
+vcfR::write.vcf(x = arabidopsis_vcf, file = "arabidopsis.vcf.gz")
+# Export trees (objects of class phylo) - will be introduced later
+# Writes tree(s) in NEWICK format
+write.tree(phy = hauss_nj_bruvo, file = "haussknechtii.nwk")
+# Writes tree(s) in NEXUS format
+write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus")
+```
+
+-->
+
 ## Population genetics and phylogenetics in R
 
 **Microsatellites, PA, SNP & sequences**

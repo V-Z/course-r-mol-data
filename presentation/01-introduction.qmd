@@ -53,25 +53,29 @@
 - Check spelling
 - Debug source code
 :::
+:::
 
 ::: {.columns}
-::: {.column}
+::: {.column width="20%"}
 - [Kate](https://kate-editor.org/)
 - [KWrite](https://apps.kde.org/kwrite/)
 - [Vim](https://www.vim.org/)
-- [GNU Emacs](https://en.wikipedia.org/wiki/Emacs)
 :::
-::: {.column}
+::: {.column width="20%"}
+- [GNU Emacs](https://en.wikipedia.org/wiki/Emacs)
 - [Geany](https://www.geany.org/)
 - [Bluefish](https://bluefish.openoffice.nl/)
+:::
+::: {.column width="20%"}
 - [Gedit](https://gedit-text-editor.org/)
 - [Notepad++](https://notepad-plus-plus.org/)
-:::
-::: {.column}
 - [Sublime](https://www.sublimetext.com/)
+:::
+::: {.column width="20%"}
 - [VS Code](https://code.visualstudio.com/)
 - [Nano](https://www.nano-editor.org/)
 - And [more](https://en.wikipedia.org/wiki/List_of_text_editors)...
+:::
 :::
 
 - The best option is to use text editor of selected R GUI ([slide](#graphical-user-interfaces-gui))...
