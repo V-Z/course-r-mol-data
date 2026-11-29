@@ -196,7 +196,7 @@ is.ultrametric(oxalis_trees)
 - [Maximum parsimony](https://en.wikipedia.org/wiki/Maximum_parsimony) finds optimal topology of the phylogenetic tree by minimizing of the total number of character-state changes
 - It minimizes homoplasy (convergent evolution, parallel evolution, evolutionary reversals)
 - Very simple criterion, easy to score the tree, but not to find it --- exhaustive search to explore all possible trees is realistic until $\sim$9 taxa, branch-and-bound swapping (guaranteeing finding the best tree) until $\sim$20 taxa, for more taxa heuristic search is needed --- it doesn't always guarantee to find the most probable (parsimonious) tree
-- To speed up calculations, initial tree (usually NJ --- [slide](05-chapter.html#neighbor-joining-tree)) is used to start the search
+- To speed up calculations, initial tree (usually NJ --- [slide](#neighbor-joining-tree)) is used to start the search
 - With rising performance of computers, it uses to be replaced maximum likelihood or Bayesian methods
 - Still underlying plenty of analysis, not only reconstruction of phylogeny
 
@@ -353,7 +353,7 @@ oxalis_trees
 
 ### kdetrees --- identification of outlying trees I
 
-- See [slide](02-chapter.html#install-packages-phyloch-and-kdetrees) for installation
+- See [slide](#install-packages-phyloch-and-kdetrees) for installation
 - Distance-based method of identification of trees with significantly different topology
 - Function `kdetrees` has plenty of options...
 - Parameter `k` sets threshold for trees to be removed --- it requires repeated running with different `k` (and plotting the figures) to decide which trees to remove and which to keep

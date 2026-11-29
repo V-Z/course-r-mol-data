@@ -7,7 +7,7 @@
 - Development is organized by non-governmental non-profit organization from Vienna
 - Thousands of packages extending its functionality are available --- all fields of computations in any scientific discipline
 - Provides only command line interface --- full control over the analysis, easy to rerun and/or modify analysis in the future, easy creation of scripts for batch analysis etc.
-- Several projects provide convenient graphical user interfaces (GUI, [slide](02-chapter.html#graphical-user-interfaces-gui))
+- Several projects provide convenient graphical user interfaces (GUI, [slide](#graphical-user-interfaces-gui))
 - More details: <https://www.r-project.org/>
 
 ### Graphical user interfaces (GUI)
@@ -475,7 +475,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 11. Remove from that vector $2^nd$ element.
 12. Concatenate previous two vectors into new vector.
 13. What is difference between `iris["Sepal.Width"]`, `iris[2]`, `iris[["Sepal.Width"]]` and `iris$Sepal.Width`? Compare. What are the different ways good for?
-14. Try similar tasks as on [slide](02-chapter.html#basic-operations-with-data-iii) with another species and characters. Try to improve the plots.
+14. Try similar tasks as on [slide](#basic-operations-with-data-iii) with another species and characters. Try to improve the plots.
 
 ## Packages for our work
 
@@ -486,17 +486,17 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 - R has infrastructure for maintaining (for developers) and installing (for users) packages --- the [CRAN](https://CRAN.R-project.org/) repository (comprehensive R archive network)
 - For various reasons, some people build their own infrastructures to maintain and install R packages - compatible with R, bud separated (not in CRAN)
 - User has basically 3 options
-  1. Set all repositories in R and use basic commands to install packages ([slide](02-chapter.html#set-repositories))
-  2. Specify non-CRAN repository every time installing from it (e.g. [slide](02-chapter.html#bioconductor-and-others---differences-from-another-repositories))
-  3. Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) --- [slide](02-chapter.html#bioconductor))
+  1. Set all repositories in R and use basic commands to install packages ([slide](#set-repositories))
+  2. Specify non-CRAN repository every time installing from it (e.g. [slide](#bioconductor-and-others---differences-from-another-repositories))
+  3. Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) --- [slide](#bioconductor))
 - Repositories work in similar way as various app stores in Android, iOS, ...
 
 ### Repositories
 
-- Repositories (internet directories full of R packages --- [slide](02-chapter.html#sources-of-r-packages)) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command ([slide](02-chapter.html#set-repositories) and onward)
-- Repositories don't have to be set as global options, e.g. Bioconductor ([slide](02-chapter.html#bioconductor)) has its own way to manage packages
-- **RStudio:** set repositories by command from [slide](02-chapter.html#set-repositories) and in bottom right pane select **Packages** and click on **Install Packages...**
-- **RKWard:** go to menu **Settings | Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from [slide](02-chapter.html#set-repositories). **OK**. Go to menu **Settings | Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
+- Repositories (internet directories full of R packages --- [slide](#sources-of-r-packages)) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command ([slide](#set-repositories) and onward)
+- Repositories don't have to be set as global options, e.g. Bioconductor ([slide](#bioconductor)) has its own way to manage packages
+- **RStudio:** set repositories by command from [slide](#set-repositories) and in bottom right pane select **Packages** and click on **Install Packages...**
+- **RKWard:** go to menu **Settings | Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from [slide](#set-repositories). **OK**. Go to menu **Settings | Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
 
 ### Set repositories
 
@@ -517,7 +517,7 @@ options() # Generic function to modify various settings
 
 ### Install packages
 
-- If repositories from [slide](02-chapter.html#set-repositories) are not set, it is possible to install in several steps packages from main repository (CRAN) and from another sources (following slides)
+- If repositories from [slide](#set-repositories) are not set, it is possible to install in several steps packages from main repository (CRAN) and from another sources (following slides)
 - This is the basic and default the most common usage
 - After upgrade of R (e.g. from 4.5 to 4.6), all packages must be reinstalled
 
@@ -580,7 +580,7 @@ install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
 install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
 ```
 
-- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](09-chapter.html#kdetrees---identification-of-outlying-trees-i)
+- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](#kdetrees-identification-of-outlying-trees-i)
 
 ```{r}
 # Install kdetrees package (removed from CRAN)
@@ -636,7 +636,7 @@ BiocManager::install(pkgs = c("Biostrings", "muscle"))
   - External software can be used (depending on R package) to create/modify R object, or just as different method for (batch) usage of the software (similarly to BASH, Python, etc.)
   - User must install this software manually
 - Clustal (W/X; Omega is not used in the course) <http://clustal.org/>
-  - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
+  - Aligner of sequences (from [slide](#multiple-sequence-alignment))
   
 <!--
 - Gdal <https://gdal.org/>
@@ -651,12 +651,12 @@ BiocManager::install(pkgs = c("Biostrings", "muscle"))
   - Vector drawing, free open-source alternative to products of Adobe or Corel
   - Optional, one of possibilities to view and edit output graphics from R
 - MAFFT <https://mafft.cbrc.jp/alignment/software/>
-  - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
+  - Aligner of sequences (from [slide](#multiple-sequence-alignment))
 - MPI <http://fisher.stats.uwo.ca/faculty/yu/Rmpi/> (optional)
   - Library for parallelization used by [Rmpi](https://CRAN.R-project.org/package=Rmpi) package (optional, recommended especially on Windows; macOS and Linux have more options for parallelization)
   - If it is not available, respective function can sometimes use different parallelization backend or user can turn off parallelization for respective function
 - MUSCLE <https://www.drive5.com/muscle/>
-  - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
+  - Aligner of sequences (from [slide](#multiple-sequence-alignment))
   - Use version 3.8 from <https://drive5.com/muscle/downloads_v3.htm>, not 5.X
 
 <!--

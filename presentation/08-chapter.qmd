@@ -293,7 +293,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 - Detects genetic boundaries among georeferenced genotypes (or populations)
 - For more information see `adegenetTutorial("basics")`
 - Requires every point to have unique coordinates --- in case of population data it is better to work with populations, not individuals (but it is not ideal)
-- It uses [Voronoi tessellation](https://en.wikipedia.org/wiki/Voronoi_diagram) --- it is used by a lot of spatial analysis, especially by tools relying on Bayesian statistics (like Geneland, [slide](02-chapter.html#install-geneland-package))
+- It uses [Voronoi tessellation](https://en.wikipedia.org/wiki/Voronoi_diagram) --- it is used by a lot of spatial analysis, especially by tools relying on Bayesian statistics (like Geneland, [slide](#install-geneland-package))
 
 ```{r}
 # It requires every point to have unique coordinates (one can use jitter() or difference in scale of meters). Example here is on population level, which is not ideal.
@@ -343,7 +343,7 @@ monmonier(..., dist=dudi.pco(d=dist.gene(x=GenindObject$tab), scannf=FALSE, nf=1
 
 ### About Geneland
 
-- For installation see [slide](02-chapter.html#install-geneland-package)
+- For installation see [slide](#install-geneland-package)
 - Works with haploid and diploid co-dominant markers (microsatellites or SNPs)
 - Spatially explicit Bayesian clustering
 - Produces maps of distribution of inferred genetic clusters

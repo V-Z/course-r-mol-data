@@ -26,7 +26,7 @@
 - Download the presentation from <https://soubory.trapa.cz/rcourse/r_mol_data_phylogen.pdf>
 - Download the script from <https://soubory.trapa.cz/rcourse/course_commands.r>, use it and write your comments and notes to it during the course
   - **Note:** Open the R script in some **good** [text editor](https://texteditors.org/cgi-bin/wiki.pl?PickingATextEditor) (next slide) --- showing syntax highlight, line numbers, etc. (**NO** Windows Notepad); the file is in UTF-8 encoding and with UNIX end of lines (so that too silly programs like Windows Notepad won't be able to open it correctly)
-  - The best is to open the script (or copy-paste the text) in e.g. RStudio or any other R GUI ([slide](02-chapter.html#graphical-user-interfaces-gui)) and directly work with it
+  - The best is to open the script (or copy-paste the text) in e.g. RStudio or any other R GUI ([slide](#graphical-user-interfaces-gui)) and directly work with it
   - \*\*Downloaded file must have extension `.r`, not `.txt`
   - **Never ever** open `R` script in software like MS Word - it destroys quotation marks and other things making script unusable
 
@@ -62,7 +62,7 @@
 - [Nano](https://www.nano-editor.org/)
 - And [more](https://en.wikipedia.org/wiki/List_of_text_editors)...
 
-- The best option is to use text editor of selected R GUI ([slide](02-chapter.html#graphical-user-interfaces-gui))...
+- The best option is to use text editor of selected R GUI ([slide](#graphical-user-interfaces-gui))...
 
 ### Think before you type (and hit Enter)...
 

@@ -62,7 +62,7 @@ dev_mode(on = FALSE)
 - When working on both Windows and macOS/Linux, take care about end of lines, and in case of usage of accented characters (e.g. for labels) also about encoding
   - Windows and UNIX (Linux, macOS, ...) have different internal symbol for [new line](https://en.wikipedia.org/wiki/Newline)
   - Use UNIX command line utilities `dos2unix myscript.r` or `unix2dos myscript.r` to get correct ends of lines for target system
-  - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 --- use advanced text editor ([slide](01-chapter.html#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
+  - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 --- use advanced text editor ([slide](#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
 
 ## MetaCentrum
 
@@ -292,7 +292,7 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 
 - Something was not found (object, function, file, ...)
   - Check spelling of all methods, parameters, etc.
-  - Check all paths ([slide](03-chapter.html#notes-about-paths-to-import-the-data))
+  - Check all paths ([slide](#notes-about-paths-to-import-the-data))
   - Check if all required objects were correctly created in previous steps
   - Check if all required libraries are loaded
 - Unknown parameter, method, etc.
@@ -304,12 +304,12 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 - R does nothing (but CPU is not extensively used)
   - R is waiting for some user input
   - If command line starts with `+`, previous line was not completed correctly (e.g. missing closing bracket `)`) --- check syntax, add it and hit `Enter`
-  - Some functions show plots and ask user for decision what to do (e.g. DAPC, [slide](07-chapter.html#dapc)) --- write the answer into command line or special window and hit `Enter`
+  - Some functions show plots and ask user for decision what to do (e.g. DAPC, [slide](#dapc)) --- write the answer into command line or special window and hit `Enter`
 - Some functions are not (without extra work) usable on all operating systems, some don't work correctly in GUI
-  - Check manual and/or some on-line forum ([slide](12-chapter.html#where-to-look-for-the-help) and onward)
+  - Check manual and/or some on-line forum ([slide](#where-to-look-for-the-help) and onward)
 - R and packages are more or less changing from version to version
   - Old methods can became outdated and not working anymore
-  - Check release notes and change logs for new versions, manual pages and on-line forums ([slide](12-chapter.html#where-to-look-for-the-help) and onward)
+  - Check release notes and change logs for new versions, manual pages and on-line forums ([slide](#where-to-look-for-the-help) and onward)
   - Generally, follow news for your topic (appropriate mailing list, ...)
   - Unmaintained packages are archived, new created...
 
@@ -346,7 +346,7 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 
 ### Where to look for the help
 
-Before asking, **ensure your question is in answerable form** --- [slide](12-chapter.html#how-to-ask-for-help).
+Before asking, **ensure your question is in answerable form** --- [slide](#how-to-ask-for-help).
 
 - Sloppily asked question can't be answered at all...
 - Check documentation, manuals and search the Internet before asking

@@ -6,12 +6,12 @@
   - Check assumptions and requirements of the methods before usage
   - Think if the method answers your question
   - Always be opened for new possibilities coming with new methods and packages developed...
-- **[Population-genetic](https://en.wikipedia.org/wiki/Population_genetics) indices** - from [slide](05-chapter.html#descriptive-statistics-i)
+- **[Population-genetic](https://en.wikipedia.org/wiki/Population_genetics) indices** - from [slide](#descriptive-statistics-i)
   - Huge number...
   - Characterize differences among individuals/groups or genetic variability on various levels (within/among individuals/populations, ...)
   - One number tries to describe whole situation --- always very rough
   - Description of heterozygosity, allelic richness, distribution of multi locus genotypes among populations, level of inbreeding, ...
-- **[Distance](https://en.wikipedia.org/wiki/Genetic_distance)-based methods** --- from [slide](05-chapter.html#distances)
+- **[Distance](https://en.wikipedia.org/wiki/Genetic_distance)-based methods** --- from [slide](#distances)
   - **It is crucial to select appropriate distance method for given data type**
   - Usually require the distance matrix to be Euclidean
   - Distance matrix has one single number (index) for each pair of comparisons (individuals, populations) --- rough
@@ -19,18 +19,18 @@
   - Distance-based methods are phenetic
     - Based on similarity (described by the matrix), not on any (evolutionary) model
     - The matrix based on genetic data is supposed to well reflect the genetic similarity, thus real relationships among individuals/populations
-  - **[Hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering)** --- from [slide](05-chapter.html#heat-maps)
+  - **[Hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering)** --- from [slide](#heat-maps)
     - Several methods clustering individuals according to their (dis)similarity from top (i.e. starts by division into 2 groups etc.) or down (starts by grouping of the closest pair of samples) into clusters
     - (Un)weighted per-group mean average (**U/WPGMA**) and others
     - Used more in ecology, for genetic data not so much anymore (following methods use to produce better results)
-  - **[Neighbor-Joining (NJ)](https://en.wikipedia.org/wiki/Neighbor_joining)** --- from [slide](05-chapter.html#neighbor-joining-tree)
+  - **[Neighbor-Joining (NJ)](https://en.wikipedia.org/wiki/Neighbor_joining)** --- from [slide](#neighbor-joining-tree)
     - A tree starting from the two most similar individuals and connecting in the next steps next and next the most similar individuals
     - In some cases artificially chains individuals
-    - Several methods try to improve it --- [slide](05-chapter.html#nj-is-death.-long-live-nj)
-  - **Principal Coordinates Analysis (PCoA)** --- from [slide](05-chapter.html#principal-coordinate-analysis-pcoa-principal-component-analysis-pca-and-relatives)
+    - Several methods try to improve it --- [slide](#nj-is-death.-long-live-nj)
+  - **Principal Coordinates Analysis (PCoA)** --- from [slide](#principal-coordinate-analysis-pcoa-principal-component-analysis-pca-and-relatives)
     - The most common method of [multivariate statistics](https://en.wikipedia.org/wiki/Multidimensional_scaling) for genetic data
     - Shows individuals in 2D scatter plot to retain maximum variability (starts with matrix of similarity indices)
-- **[Minimum Spanning Network (MSN)](https://en.wikipedia.org/wiki/Minimum_spanning_tree)** --- [slide](05-chapter.html#minimum-spanning-network)
+- **[Minimum Spanning Network (MSN)](https://en.wikipedia.org/wiki/Minimum_spanning_tree)** --- [slide](#minimum-spanning-network)
   - Simple network connecting the most similar genotypes/haplotypes
   - Useful for clones, cpDNA, mtDNA, ...
 - **[Multivariate statistics](https://en.wikipedia.org/wiki/Multivariate_statistics)**
@@ -41,7 +41,7 @@
   - New variables are sorted according amount of variability they show (the decrease is very steep --- first 1--4 axes are usually enough) --- it is possible to display xy-scatter plot showing most of variability of the data
   - Good for data display and creation of hypotheses --- not to verify them (there is no statistical test) --- researchers use to use them as *proof*, which is incorrect
   - Data are commonly scaled --- all variables are in same scale
-- **[Maximum Parsimony (MP)](https://en.wikipedia.org/wiki/Maximum_parsimony)** --- from [slide](09-chapter.html#maximum-parsimony---theory)
+- **[Maximum Parsimony (MP)](https://en.wikipedia.org/wiki/Maximum_parsimony)** --- from [slide](#maximum-parsimony-theory)
   - Generally, the methods are looking for the most simple solution under given model, e.g. to construct phylogenetic tree requiring the lowest number of evolutionary changes (DNA mutations) under given alignment
   - It is easy to score how good the solution is (comparing to another solution), but computationally demanding to find the best one
 - **[Maximum Likelihood (ML)](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation)**
@@ -705,7 +705,7 @@ plot(hclust(d = hauss_dist_bruvo, method = "complete"))
 ```
 
 - This is very basic function to make clustering dendrogram
-- There are better possibilities (NJ etc --- see [slide](05-chapter.html#neighbor-joining-tree) and onward)
+- There are better possibilities (NJ etc --- see [slide](#neighbor-joining-tree) and onward)
 - More popular in ecology than in genetics
 
 ### UPGMA and its test
@@ -738,7 +738,7 @@ abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(usflu_dist)), 
 - Usually much better than hierarchical clustering (UPGMA and similar), can be constructed from any data (this universality is big advantage)
 - Super fast to compute, easy to do bootstrap test, but usually not so accurate as MP, ML or Bayesian methods
 - Suffers of some issues like chaining of individuals in case of low signal in data
-- Several method try to reimplement and improve it (see [slide](05-chapter.html#nj-is-death.-long-live-nj))
+- Several method try to reimplement and improve it (see [slide](#nj-is-death.-long-live-nj))
 
 ### Calculate and test NJ tree
 

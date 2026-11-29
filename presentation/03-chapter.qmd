@@ -257,7 +257,7 @@ data(shorebird) # Loading the data
     - On UNIX (macOS, Linux, ...) tilde $\textasciitilde$ means user's home directory (e.g.`/home/USER/`), so `file_parameter = "~/some/file.txt"`is same as`file_parameter = "/home/USER/some/file.txt"`
   - If loading data from computer, carefully check the paths or **use function `file.choose()** to interactively pick up the file anywhere in the computer - it can replace nearly any filename parameter (e.g. `file_parameter = file.choose()`)
 - Some R functions have problems with spaces and special (non-alphanumeric and accented) characters - Avoid them!
-- One of the most common source of errors - **when the command fails, double check paths** (and Internet connection, if applicable) - for another common problems see [slide](12-chapter.html#most-common-problems-and-their-solutions)
+- One of the most common source of errors - **when the command fails, double check paths** (and Internet connection, if applicable) - for another common problems see [slide](#most-common-problems-and-their-solutions)
 
 **R** always work in some directory (see by `getwd()`) and by default load input files from there (see them by `dir()`) and save output there - relative paths starts there. This is common source of confusion and errors for beginners.
 
@@ -549,7 +549,7 @@ gunnera_dna
 class(gunnera_dna)
 ```
 
-- To be converted into `genind` (useful for many population genetic analysis), sequences in `DNAbin` must be aligned (from [slide](04-chapter.html#multiple-sequence-alignment))
+- To be converted into `genind` (useful for many population genetic analysis), sequences in `DNAbin` must be aligned (from [slide](#multiple-sequence-alignment))
 - To query on-line database as through web we use [seqinr](https://CRAN.R-project.org/package=seqinr) (next slide) or [rentrez](https://CRAN.R-project.org/package=rentrez) (slide after)
 
 ### Query on-line sequence databases
