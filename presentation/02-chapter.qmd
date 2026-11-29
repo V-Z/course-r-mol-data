@@ -3,18 +3,18 @@
 ### About R
 
 - Project for Statistical Computing
-- Open-source - freely available with source code - anyone can use and modify it and contribute its development
+- Open-source --- freely available with source code --- anyone can use and modify it and contribute its development
 - Development is organized by non-governmental non-profit organization from Vienna
-- Thousands of packages extending its functionality are available - all fields of computations in any scientific discipline
-- Provides only command line interface - full control over the analysis, easy to rerun and/or modify analysis in the future, easy creation of scripts for batch analysis etc.
+- Thousands of packages extending its functionality are available --- all fields of computations in any scientific discipline
+- Provides only command line interface --- full control over the analysis, easy to rerun and/or modify analysis in the future, easy creation of scripts for batch analysis etc.
 - Several projects provide convenient graphical user interfaces (GUI, [slide](02-chapter.html#graphical-user-interfaces-gui))
 - More details: <https://www.r-project.org/>
 
 ### Graphical user interfaces (GUI)
 
-- Most users use some GUI - it is more convenient than plain command line
+- Most users use some GUI --- it is more convenient than plain command line
 - Provide more comfortable interface for work with scripts (source code highlight, ...), overview of loaded packages and variables, easier work with figures, ...
-- RStudio <https://posit.co/products/open-source/rstudio/> - probably the most common, multi-platform, very powerful
+- RStudio <https://posit.co/products/open-source/rstudio/> --- probably the most common, multi-platform, very powerful
   - For Linux it is commonly available in distribution repository
 - RKWard <https://rkward.kde.org/> - feature very rich, developed mainly for Linux, available also for another operating systems
   - RKWard must be compiled for the same version of R as you use
@@ -50,18 +50,18 @@
 - Go to <https://CRAN.R-project.org/>
 - Download appropriate version and install as usual
 - Download and install selected GUI (not required, but highly recommended)
-- Most of packages are available as pre-compiled and can be immediately installed from R - it is convenient, but usually not tuned for particular computer architecture (type of CPU)
-- Usually there are some problems every time new version of OS is released - it takes time to modify and recompile packages for new version of OS
+- Most of packages are available as pre-compiled and can be immediately installed from R --- it is convenient, but usually not tuned for particular computer architecture (type of CPU)
+- Usually there are some problems every time new version of OS is released --- it takes time to modify and recompile packages for new version of OS
 - You have to check for new version of R manually
 - RStudio is available from its [download page](https://posit.co/products/open-source/rstudio/)
 - RKWard is also available for [Windows](https://rkward.kde.org/rkward-on-windows/) and [macOS](https://rkward.kde.org/rkward-on-mac/), but it requires some work to install it
 
 ### Linux - general
 
-- R, and usually also GUI, is available in repositories - use standard package management according to distribution
+- R, and usually also GUI, is available in repositories --- use standard package management according to distribution
 - Linux repositories provide automatic updates
 - Packages are also partially available in repositories and can be installed and updated as usual application or from R
-- Packages commonly have to be compiled - R will do it automatically, but install basic Linux packages for building of C, C++, FORTRAN, ...
+- Packages commonly have to be compiled --- R will do it automatically, but install basic Linux packages for building of C, C++, FORTRAN, ...
 - Compilation takes longer time and there are sometimes issues with missing dependencies (tools required by particular packages), but it can then provide higher performance...
 
 ### Linux - Debian/Ubuntu and derivatives like Linux Mint or Kali Linux
@@ -78,6 +78,7 @@
 <!--
 - See instructions at <https://CRAN.R-project.org/bin/linux/suse/>
 -->
+
 - Add repository/ies for appropriate version of your distribution
   - <https://download.opensuse.org/repositories/devel:/languages:/R:/patched/> (daily updated) or/and
   - <https://download.opensuse.org/repositories/devel:/languages:/R:/released/> (updated with new R release)
@@ -89,7 +90,7 @@
 ### Linux - RedHat, Fedora and derivatives like CENTOS, Scientific Linux, etc.
 
 - See instructions for Red Hat at <https://CRAN.R-project.org/bin/linux/redhat/> and Fedora at <https://cran.r-project.org/bin/linux/fedora/>
-- Install packages `R-core` (the R), `R-core-devel` (required to compile additional R packages - only some are available in repositories) and optionally `rkward`
+- Install packages `R-core` (the R), `R-core-devel` (required to compile additional R packages --- only some are available in repositories) and optionally `rkward`
 - Install group packages `"Development Tools"` and `"C Development Tools and Libraries"`
 - Various R packages can require their own build dependencies (packages `*XXX*-dev(el)`)
 - RStudio is available from its [download page](https://posit.co/products/open-source/rstudio/)
@@ -103,8 +104,8 @@
 
 ### Sources of R packages
 
-- R CRAN <https://CRAN.R-project.org/> - main and largest source of R packages (over 25,000 packages + many orphaned and archived - abandoned by developers, might be working)
-- Bioconductor <https://bioconductor.org/> - mainly bioinformatics packages, genomic data (over 2,400 packages)
+- R CRAN <https://CRAN.R-project.org/> --- main and largest source of R packages (over 25,000 packages + many orphaned and archived --- abandoned by developers, might be working)
+- Bioconductor <https://bioconductor.org/> --- mainly bioinformatics packages, genomic data (over 2,400 packages)
 - R-Forge <https://r-forge.r-project.org/> (over 2,100 packages)
 - RForge <https://www.rforge.net/> (much smaller)
 - And more ([GitHub](https://github.com/)), custom webs, ...
@@ -121,7 +122,7 @@
 
 ### First steps in R
 
-**Recommended is usage of GUI (RKWard or RStudio)**
+**Recommended is usage of GUI (e.g. RKWard or RStudio)**
 
 - Linux (UNIX): open any terminal, type `R` and hit Enter
 - Windows and Mac: find it as normal application in menu
@@ -129,32 +130,25 @@
 - **Ever wished to be Harry Potter? Secret spells make magic operations :-)**
 - Learning new language is always hard...
 - Use arrows up and down to navigate in history
-- `Ctrl+R` works as reverse search - searches text in history
+- `Ctrl+R` works as reverse search --- searches text in history
 
 ![R in Linux command line.](rkonsole.png)
 
 ### How it works
 
-- General look of R commands:
-
-```{r}
-function(argument1 = "SomeName", argument2 = SomeVariable, argument3 = 8)
-ModifiedObject <- SomeFunction(argument1 = MyData, argument2 = TRUE)
-```
-
-```{r}
-SomeFunction(MyData, TRUE, 123, "SomeName")
-```
-
-```{r}
-SomeFunction(argument2 = TRUE, argument3 = 123, argument1 = MyData)
-```
-
-- New/modified object (with data, ...) is on the left: "`<-`" says to insert result of the function `SomeFunction` on the right into the object `ModifiedObject` on the left
-- Functions have various parameters/arguments (in brackets, separated by comas): `argument=ItsValue`
-- Arguments are named - if you keep default order (as in help page), no need to name them:
-- When only some of the arguments are in use, use the names (order doesn't matter)
+- New/modified object (with data, ...) is on the left: "`<-`" says to insert result of the function `some_function` on the right into the object `new_object` on the left
+- Functions have various parameters/arguments (in brackets, separated by comas): `argument = its_value`
 - Some arguments are required, some optional
+
+```{r}
+# General look of R commands
+some_function(argument1 = "some_name", argument2 = some_variable, argument3 = 8)
+new_object <- some_function(argument1 = my_data, argument2 = TRUE)
+# Arguments are named - if you keep default order (as in help page), no need to name them
+some_function(my_data, TRUE, 123, "some_name")
+# When only some of the arguments are in use, use the names (order doesn't matter)
+some_function(argument2 = TRUE, argument3 = 123, argument1 = MyData)
+```
 
 ### Get help in R
 
@@ -186,29 +180,28 @@ help.search("analysis of variance")
 
 - Very important point to get familiar with paths in R
 - Default place to load/save, import/export data/results
-  - It changes paths - one of the most common mistakes - something (input file, ...) is not found because of wrong path
+  - It changes paths --- one of the most common mistakes --- something (input file, ...) is not found because of wrong path
   - Private folder for particular R project (task) prevents unwanted inferences with another tools/projects
 - Without saving and loading the R data next time, it is not possible to do any longer work or to check the work in the future
 - **Get used that R always work in some directory and by default saves/loads files there** (R usually starts in user's home directory)
-- RStudio and RKWard also save session information (list of opened files, ...) - very convenient
+- RStudio and RKWard also save session information (list of opened files, ...) --- very convenient
 - Regularly save your work to prevent looses in case of crash or any other accident
 - **There must not be any space or accented characters in the path/directory name!**
 
 ### Where we are?
 
 - In Linux/UNIX, R starts in current directory (use `cd` to change it before launching R)
-- **Set and check working directory** in R:
 
 ```{r}
+# Set and check working directory in R
 # NOTE Create YOUR OWN empty directory and modify the path accordingly!
-
 setwd("~/dokumenty/vyuka/r_mol_data/examples/")
 getwd() # Verifies where we are
 dir() # Lists files and folders on the disk
 ls() # Lists currently available R objects
 ```
 
-- In Windows plain R (**File \| working directory**), in RStudio (**Session \| Set working directory**) or in RKWard (**Workspace \| Set Working Directory**) set it in menu or by the above command
+- In Windows plain R (**File | working directory**), in RStudio (**Session | Set working directory**) or in RKWard (**Workspace | Set Working Directory**) set it in menu or by the above command
 - R saves history of commands into file `.Rhistory` file within working directory (by default hidden in Linux/macOS)
 - When closing R by `q()` you can save all R data in `.RData` (and command history in `.Rhistory`) file(s) and it/they can be loaded next time (files can be renamed)
 - **Task:** Create new empty directory for this course and set R working directory there!
@@ -218,52 +211,47 @@ ls() # Lists currently available R objects
 ### Types of objects
 
 - As any programming language, R has plenty of types of objects (variables) with different features, usage and aims
-- **Vectors** - numbers, characters, boolean
-- **Matrices** - columns are of same type (numeric, character, etc.) and same length
-- **Arrays** - like matrices, but with possibly more dimensions
-- **Data frames** - more general - columns can be of different type ("sheet of Excel")
-- **Lists** - ordered collections of objects (vectors, matrices, ...) - not necessarily of same type
-- **Factors** - a vector of levels, e.g. populations, colors, etc.
+- **Vectors** --- numbers, characters, boolean
+- **Matrices** --- columns are of same type (numeric, character, etc.) and same length
+- **Arrays** --- like matrices, but with possibly more dimensions
+- **Data frames** --- more general --- columns can be of different type ("sheet of Excel")
+- **Lists** --- ordered collections of objects (vectors, matrices, ...) --- not necessarily of same type
+- **Factors** --- a vector of levels, e.g. populations, colors, etc.
 - More "advanced" objects to store plots, genetic data, ...
   - Commonly called "**S3**" and "**S4**" objects in R terminology
   - Technically commonly just lists putting together various information
   - We will meet many of them...
-- Functions require particular object types - take care about it
-
-### Get information about object classes
-
-```{r}
-getClassDef("data.frame") # Or select any other class name
-```
+- Functions require particular object types --- take care about it
+- To get information about content of each data type see e.g. `getClassDef("data.frame")` (or any other class name of loaded package) --- there are information about slots within that classes you can access
 
 ### Popular object classes (we are going to use)
 
-- `AAbin` - stores amino acid sequences (aligned or not)
-- `alignment` - aligned sequences (package seqinr)
-- `dapc` - results of DAPC
-- `dist` - distance matrices
-- `DNAbin` - stores DNA sequences (aligned or not)
-- `genind` - stores various genetic information for individuals
-- `genlight` - variant of genind to store large multiple genomes
-- `genpop` - like genind, but on population level
-- `haplonet` - networks without reticulation
-- `haplotype` - unique sequences from DNAbin
-- `hclust` - output of hierarchical clustering, can be converted to phylo
-- `loci` - extension of data frame (DF), stores information about loci
-- `matching` - binary phylogenetic trees
-- `matrix` - general matrix (numeric or not)
-- `pco`; `dudi` - results of PCA, PCoA, ...
-- `phyDat` - "preparation" of data for some phylogenetic analysis (usually sequences and characters)
-- `phylo` - phylogenetic information, typically trees
-- `phylo4` - derived from phylo (more data), S4 instead of S3
-- `SNPbin` - stores large SNP data for single genome
-- `spca` - results of sPCA
-- `treeshape` - derived from hclust
-- `vcfR` - imported (and possibly edited) VCF
+- `AAbin` --- stores amino acid sequences (aligned or not)
+- `alignment` --- aligned sequences (package seqinr)
+- `dapc` --- results of DAPC
+- `dist` --- distance matrices
+- `DNAbin` --- stores DNA sequences (aligned or not)
+- `genind` --- stores various genetic information for individuals
+- `genlight` --- variant of genind to store large multiple genomes
+- `genpop` --- like genind, but on population level
+- `haplonet` --- networks without reticulation
+- `haplotype` --- unique sequences from DNAbin
+- `hclust` --- output of hierarchical clustering, can be converted to phylo
+- `loci` --- extension of data frame (DF), stores information about loci
+- `matching` --- binary phylogenetic trees
+- `matrix` --- general matrix (numeric or not)
+- `pco`; `dudi` --- results of PCA, PCoA, ...
+- `phyDat` --- "preparation" of data for some phylogenetic analysis (usually sequences and characters)
+- `phylo` --- phylogenetic information, typically trees
+- `phylo4` --- derived from phylo (more data), S4 instead of S3
+- `SNPbin` --- stores large SNP data for single genome
+- `spca` --- results of sPCA
+- `treeshape` --- derived from hclust
+- `vcfR` --- imported (and possibly edited) VCF
 - and more... common task is converting among formats...
 - ... not all formats are (easily) convertible among each other...
-- To get information about content of each data type see e.g. `getClassDef("data.frame")` (Or any other class name of loaded package) - there are information about slots within that classes you can access
-- Common task is conversion among various formats - functions commonly require different input format
+- To get information about content of each data type see e.g. `getClassDef("data.frame")` (Or any other class name of loaded package) --- there are information about slots within that classes you can access
+- Common task is conversion among various formats --- functions commonly require different input format
   - Wrong class as input is common error...
 
 ### Conversions among data types I
@@ -407,29 +395,19 @@ fix(y) # Use to edit matrices, data frames, functions, ...
 rm(y) # Removing...
 ```
 
+### Some basic statistics
+
+Example wiht *Iris* spp. test dataset
+
 ```{r}
 # Information about R test dataset with morphometry of Iris species
 ?iris
-```
-
-### Some basic statistics
-
-```{r}
 # Basic summary statistics
 summary(iris)
-```
-
-```{r}
 # Boxplot comparing sepal lengths of the three species
 boxplot(formula = iris$Sepal.Length ~ iris$Species)
-```
-
-```{r}
 # Extract only setosa
 setosa <- iris[which(iris$Species == "setosa"), ]
-```
-
-```{r}
 # Testing correlation between sepal length and width of setosa
 cor.test(x = setosa$Sepal.Length, y = setosa$Sepal.Width)
 # Plot correlation between sepal length and width of setosa
@@ -444,62 +422,81 @@ abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green", lwd
 
 ### Figures from previous basic statistics
 
-![figure](iris.png)
+![*Iris* sepal length and width](iris.png)
 
 ### Analysis of Variance (ANOVA)
 
 - [ANOVA](https://en.wikipedia.org/wiki/Analysis_of_variance) tells us if there is significant difference among means of samples (here sepal lengths among species)
 
 ```{r}
-# ANOVA
-# Basic analysis of variance
-aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
-# Wrapping aov() by summary() gives output which is easier to read (this is common practice for plenty of outputs)
-summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
+# ANOVA - basic analysis of variance
+aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]) # Output:
+```
+```
+Call:
+    aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
+Terms:
+                iris[["Species"]] Residuals
+Sum of Squares           63.21213  38.95620
+Deg. of Freedom                 2       147
+Residual standard error: 0.5147894
+Estimated effects may be unbalanced
+```
+```{r}
+# Wrapping aov() by summary() gives output which is easier to read
+#  (this is common practice for plenty of outputs)
+summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])) # Output:
+```
+```
+                    Df Sum Sq Mean Sq F value Pr(>F)    
+iris[["Species"]]   2  63.21  31.606   119.3 <2e-16 ***
+Residuals         147  38.96   0.265                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 
 ## Tasks
 
 ### Practice basic operations I
 
-1.  Load R training dataset `iris` (`data(iris)`) and read about it (`?iris`).
-2.  Explore it - print it, display only beginning of data (`head()`). How many rows and columns does it have (`dim()`)? Which variables? Which species (`levels()`)?
-3.  Extract from `iris` dataset only sepal lengths and save it as new vector.
-4.  Extract from `iris` dataset petal length and species and save it as new data frame.
-5.  Extract from `iris` dataset lines 10--20.
-6.  Read help of `rep` function and
-7.  Create repetition of five times value of "A".
-8.  Create repetition of five times vector of "1, 3".
+1. Load R training dataset `iris` (`data(iris)`) and read about it (`?iris`).
+2. Explore it - print it, display only beginning of data (`head()`). How many rows and columns does it have (`dim()`)? Which variables? Which species (`levels()`)?
+3. Extract from `iris` dataset only sepal lengths and save it as new vector.
+4. Extract from `iris` dataset petal length and species and save it as new data frame.
+5. Extract from `iris` dataset lines 10--20.
+6. Read help of `rep` function and
+7. Create repetition of five times value of "A".
+8. Create repetition of five times vector of "1, 3".
 
 ### Practice basic operations II
 
-1.  Read help of `seq` function and create sequence from 5 to 20 with steps of 0.5 and save it as new vector.
-2.  Extract from that vector $2^nd$, $4^th$ and $8^th$ position and save it as new vector.
-3.  Remove from that vector $2^nd$ element.
-4.  Concatenate previous two vectors into new vector.
-5.  What is difference between `iris["Sepal.Width"]`, `iris[2]`, `iris[["Sepal.Width"]]` and `iris$Sepal.Width`? Compare. What are the different ways good for?
-6.  Try similar tasks as on [slide](02-chapter.html#basic-operations-with-data-iii) with another species and characters. Try to improve the plots.
+9. Read help of `seq` function and create sequence from 5 to 20 with steps of 0.5 and save it as new vector.
+10. Extract from that vector $2^nd$, $4^th$ and $8^th$ position and save it as new vector.
+11. Remove from that vector $2^nd$ element.
+12. Concatenate previous two vectors into new vector.
+13. What is difference between `iris["Sepal.Width"]`, `iris[2]`, `iris[["Sepal.Width"]]` and `iris$Sepal.Width`? Compare. What are the different ways good for?
+14. Try similar tasks as on [slide](02-chapter.html#basic-operations-with-data-iii) with another species and characters. Try to improve the plots.
 
 ## Packages for our work
 
 ### Packages, repositories and their management
 
-- Standalone plain R doesn't have enough tools for most of scientific disciplines - only basic methods and tools for programmers, including for package management
-- Users/developers contribute by making extra packages extending computational possibilities - one of biggest R advantages - it then has unlimited possibilities
-- R has infrastructure for maintaining (for developers) and installing (for users) packages - the [CRAN](https://CRAN.R-project.org/) repository (comprehensive R archive network)
+- Standalone plain R doesn't have enough tools for most of scientific disciplines --- only basic methods and tools for programmers, including for package management
+- Users/developers contribute by making extra packages extending computational possibilities --- one of biggest R advantages --- it then has unlimited possibilities
+- R has infrastructure for maintaining (for developers) and installing (for users) packages --- the [CRAN](https://CRAN.R-project.org/) repository (comprehensive R archive network)
 - For various reasons, some people build their own infrastructures to maintain and install R packages - compatible with R, bud separated (not in CRAN)
 - User has basically 3 options
-  1.  Set all repositories in R and use basic commands to install packages ([slide](02-chapter.html#set-repositories))
-  2.  Specify non-CRAN repository every time installing from it (e.g. [slide](02-chapter.html#bioconductor-and-others---differences-from-another-repositories))
-  3.  Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) - [slide](02-chapter.html#bioconductor))
+  1. Set all repositories in R and use basic commands to install packages ([slide](02-chapter.html#set-repositories))
+  2. Specify non-CRAN repository every time installing from it (e.g. [slide](02-chapter.html#bioconductor-and-others---differences-from-another-repositories))
+  3. Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) --- [slide](02-chapter.html#bioconductor))
 - Repositories work in similar way as various app stores in Android, iOS, ...
 
 ### Repositories
 
-- Repositories (internet directories full of R packages - [slide](02-chapter.html#sources-of-r-packages)) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command ([slide](02-chapter.html#set-repositories) and onward)
+- Repositories (internet directories full of R packages --- [slide](02-chapter.html#sources-of-r-packages)) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command ([slide](02-chapter.html#set-repositories) and onward)
 - Repositories don't have to be set as global options, e.g. Bioconductor ([slide](02-chapter.html#bioconductor)) has its own way to manage packages
 - **RStudio:** set repositories by command from [slide](02-chapter.html#set-repositories) and in bottom right pane select **Packages** and click on **Install Packages...**
-- **RKWard:** go to menu **Settings \| Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from [slide](02-chapter.html#set-repositories). **OK**. Go to menu **Settings \| Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
+- **RKWard:** go to menu **Settings | Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from [slide](02-chapter.html#set-repositories). **OK**. Go to menu **Settings | Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
 
 ### Set repositories
 
@@ -514,7 +511,7 @@ options() # Generic function to modify various settings
 ?options # Gives details
 ```
 
-- Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one - check output and examine why installation failed - commonly due to missing external dependency (read installation output and look for notes about missing libraries, etc.)
+- Installation of multiple packages may sometimes fail --- install then packages in smaller groups or one by one --- check output and examine why installation failed --- commonly due to missing external dependency (read installation output and look for notes about missing libraries, etc.)
 - Avoid mixing of several R versions
 - After upgrade of R (e.g. from 4.5 to 4.6), user **must** reinstall all packages
 
@@ -526,12 +523,9 @@ options() # Generic function to modify various settings
 
 ```{r}
 # Simplest usage
-
 install.packages("PackageName") # Case sensitive!
-install.packages(pkgs = c("pkg1", "pkg2", "pkg3", ...),
-  dependencies = "Imports")
+install.packages(pkgs = c("pkg1", "pkg2", "pkg3", ...), dependencies = "Imports")
 # Installed packages are "inactive" - the must by loaded to use them:
-
 library("PackageName") # Loads installed package (we will do it on the fly)
 # Updates installed packages (by default from CRAN)
 
@@ -575,9 +569,8 @@ devtools::install_github("gilles-guillot/Geneland")
 
 ### Install packages phyloch and kdetrees
 
-**Example of installation of package not available in any repository and simple installation from GitHub**
-
-- [Phyloch](http://www.christophheibl.de/Rpackages.html) is similar to [ips](https://CRAN.R-project.org/package=ips) from same author - both are great for usage of external applications within R, ips seems to develop more and phyloch will probably be deprecated...
+- Example of installation of package not available in any repository and simple installation from GitHub
+- [Phyloch](http://www.christophheibl.de/Rpackages.html) is similar to [ips](https://CRAN.R-project.org/package=ips) from same author --- both are great for usage of external applications within R, ips seems to develop more and phyloch will probably be deprecated...
 
 ```{r}
 # Install package phyloch not available in any repository
@@ -586,6 +579,8 @@ install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
 # It is possible to specify direct path (local or web URL) to package source
 install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
 ```
+
+- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](09-chapter.html#kdetrees---identification-of-outlying-trees-i)
 
 ```{r}
 # Install kdetrees package (removed from CRAN)
@@ -598,8 +593,6 @@ devtools::install_github("V-Z/kdetrees")
 # When needed, the package can be loaded as "library("kdetrees")"
 # We will load packages by library("package") one by one when needed...
 ```
-
-- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](09-chapter.html#kdetrees---identification-of-outlying-trees-i)
 
 ### Bioconductor
 
@@ -623,18 +616,17 @@ BiocManager::available() # List everything
 
 ### Bioconductor and others - differences from another repositories
 
-**Bioconductor has its own installation method, little comparison**
+Bioconductor has its own installation method, little comparison
 
 ```{r}
 # Standard installation
 install.packages(c("adegenet", "poppr", "phytools"))
 update.packages() # Update packages
-```
-
-```{r}
 # Installation from custom repository (ParallelStructure is not used in our course)
 install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
 ?install.packages # See help for details
+# Install Bioconductor packages
+BiocManager::install(pkgs = c("Biostrings", "muscle"))
 ```
 
 ### Non-R software
@@ -645,11 +637,13 @@ install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
   - User must install this software manually
 - Clustal (W/X; Omega is not used in the course) <http://clustal.org/>
   - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
+  
 <!--
 - Gdal <https://gdal.org/>
   - Recommended for conversion of coordinates for Geneland, loading of SHP files, etc.
   - Optional for Windows users, Linux users should use `gdal` and respective development `-dev(el)` packages
 -->
+
 - GIMP <https://www.gimp.org/> (optional)
   - Image manipulation, free open-source alternative to products of Adobe or Corel
   - Optional, one of possibilities to view and edit output graphics from R
@@ -664,10 +658,12 @@ install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
 - MUSCLE <https://www.drive5.com/muscle/>
   - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
   - Use version 3.8 from <https://drive5.com/muscle/downloads_v3.htm>, not 5.X
+
 <!--
 - proj <https://proj.org/>
   - Required for conversion of coordinates for Geneland
   - Optional for Windows users, Linux users should use `proj` and respective development `-dev(el)` packages
 -->
+
 - Rtools <https://cran.r-project.org/bin/windows/Rtools/>
-  - **On Windows only** - to be able to compile source packages on Windows
+  - **On Windows only** --- to be able to compile source packages on Windows

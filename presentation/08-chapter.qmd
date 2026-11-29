@@ -6,9 +6,9 @@ Genes in spatial context...
 
 **Basic approaches**
 
-- [Moran's *I*](https://en.wikipedia.org/wiki/Moran%27s_I) - several implementations, generally it is autocorrelation coefficient with broader use (also in evolutionary studies)
+- [Moran's *I*](https://en.wikipedia.org/wiki/Moran%27s_I) --- several implementations, generally it is autocorrelation coefficient with broader use (also in evolutionary studies)
   - As "classical" correlation index, spatial PCA, Monmonier's algorithm searching for genetic boundaries, ...
-- [Mantel test](https://en.wikipedia.org/wiki/Mantel_test) - several implementations, popular, although recently criticized as biologically irrelevant, generally correlation of two matrices (here genetic and geographical)
+- [Mantel test](https://en.wikipedia.org/wiki/Mantel_test) --- several implementations, popular, although recently criticized as biologically irrelevant, generally correlation of two matrices (here genetic and geographical)
 - Bayesian clustering using geographical information as a proxy and showing results in geographical context (here as implemented in Geneland)
 - Plenty of options with plotting maps, including interactive maps (e.g. with [R Leaflet](https://rstudio.github.io/leaflet/))
 - There are unlimited possibilities with connections with GIS software - check specialized courses and literature...
@@ -17,13 +17,13 @@ Genes in spatial context...
 
 ### Moran's *I*
 
-- "Only" autocorrelation index - no genetic/evolutionary model involved - sometimes criticized as biologically irrelevant mechanism
+- "Only" autocorrelation index --- no genetic/evolutionary model involved --- sometimes criticized as biologically irrelevant mechanism
 - Used in many variants for plenty of applications
 - This (or similar) approach can be used to test correlation between another characteristics (typically used in ecology or evolutionary studies)
-- Calculations are done according to matrix of geographic distances, or connectivity network connecting individuals/populations (created by `chooseCN`) - carefully check its options and try several parameters
-- Pay attention which hypothesis is tested (i.e. if lower, greater or two-sided) - similar to T-test
+- Calculations are done according to matrix of geographic distances, or connectivity network connecting individuals/populations (created by `chooseCN`) --- carefully check its options and try several parameters
+- Pay attention which hypothesis is tested (i.e. if lower, greater or two-sided) --- similar to T-test
 
-![figure](choosecn.png)
+![Connectivity network.](choosecn.png)
 
 ### Calculation of Moran's *I* I
 
@@ -36,13 +36,26 @@ hauss_connectivity <- chooseCN(xy = hauss_genind$other$xy, type = 5, d1 = 0, d2 
 hauss_connectivity
 # Test of Moran's I for 1st PCoA axis
 moran.test(x = hauss_pcoa$li[, 1], listw = hauss_connectivity, alternative = "greater", randomisation = TRUE)
+Moran I test under randomisation
+data:  hauss_pcoa$li[, 1]
+Moran I statistic standard deviate = -18.514, p-value = 1
+alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance
+    -0.5232003724     -0.0217391304      0.0007336276
 ```
 
 ### Calculation of Moran's *I* II
 
 ```{r}
 hauss_pcoa1_mctest <- moran.mc(x = hauss_pcoa[["li"]][, 1], listw = hauss_connectivity, alternative = "greater", nsim = 1000)
-hauss_pcoa1_mctest
+hauss_pcoa1_mctest # Output:
+  Monte-Carlo simulation of Moran I
+data:  hauss_pcoa$li[, 1]
+weights: hauss_connectivity
+number of simulations + 1: 1001
+statistic = -0.5163, observed rank = 1, p-value = 0.999
+alternative hypothesis: greater
 # Plot the results
 plot(hauss_pcoa1_mctest) # Plot of densitiy of permutations
 moran.plot(x = hauss_pcoa$li[, 1], listw = hauss_connectivity) # PC plot
@@ -50,10 +63,10 @@ moran.plot(x = hauss_pcoa$li[, 1], listw = hauss_connectivity) # PC plot
 
 ### Moran's *I* for our 1$^{st}$ axis isn't significant
 
-![figure](moran1.png)
+![Moran test for 1st axis.](moran1.png)
 
-- Tested hypothesis "greater" - **no** significant **positive** autocorrelation
-- If testing for hypothesis "less" - significant **negative** autocorrelation - individuals are significantly different
+- Tested hypothesis "greater" --- **no** significant **positive** autocorrelation
+- If testing for hypothesis "less" --- significant **negative** autocorrelation --- individuals are significantly different
 
 ### Calculation of Moran's *I* (2$^{nd}$ axis)
 
@@ -61,23 +74,29 @@ moran.plot(x = hauss_pcoa$li[, 1], listw = hauss_connectivity) # PC plot
 # Test of Moran's I for 2nd PCoA axis
 moran.test(x = hauss_pcoa$li[, 2], listw = hauss_connectivity, alternative = "greater", randomisation = TRUE)
 hauss_pcoa2_mctest <- moran.mc(x = hauss_pcoa$li[, 2], listw = hauss_connectivity, alternative = "greater", nsim = 1000)
-hauss_pcoa2_mctest
+hauss_pcoa2_mctest # Output:
+  Monte-Carlo simulation of Moran I
+data:  hauss_pcoa$li[, 2]
+weights: hauss_connectivity
+number of simulations + 1: 1001
+statistic = 0.0545, observed rank = 1001, p-value = 0.000999
+alternative hypothesis: greater
 plot(hauss_pcoa2_mctest) # Plot of densitiy of permutations
 moran.plot(x = hauss_pcoa[["li"]][, 2], listw = hauss_connectivity) # PC plot
 ```
 
 ### Second axis is surprisingly significant
 
-![figure](moran2.png)
+![Moran test for 2nd axis.](moran2.png)
 
-- Tested hypothesis "greater" - there **is** significant positive autocorrelation - individuals are genetically similar over space
+- Tested hypothesis "greater" --- there **is** significant positive autocorrelation --- individuals are genetically similar over space
 
 ### Reading and limits of Moran's *I*
 
 - 1$^st$ and 2$^nd$ PC axes are orthogonal to each other, so they show different patterns
-- Moran's *I* shows single index over all data (whole space), but different processes might be ongoing on large or small scale - commonly negative autocorrelation on large scale (distant individuals are significantly dissimilar) and positive autocorrelation on small scale (individuals, which are close to each other are significantly similar)
+- Moran's *I* shows single index over all data (whole space), but different processes might be ongoing on large or small scale --- commonly negative autocorrelation on large scale (distant individuals are significantly dissimilar) and positive autocorrelation on small scale (individuals, which are close to each other are significantly similar)
 - Single number isn't always the best description of complex biological situation...
-- Calculations using `moran.test` are done in connectivity network created by `chooseCN` - it's crucial to select connectivity network reflecting biological features of studied species and its geographic situation - different networks lead into different results...
+- Calculations using `moran.test` are done in connectivity network created by `chooseCN` --- it's crucial to select connectivity network reflecting biological features of studied species and its geographic situation --- different networks lead into different results...
 
 ## sPCA
 
@@ -85,7 +104,7 @@ moran.plot(x = hauss_pcoa[["li"]][, 2], listw = hauss_connectivity) # PC plot
 
 - Implemented in adegenet, see `adegenetTutorial("spca")`
 - Analyzes matrix of relative allele frequencies of genotypes/populations and spatial weighting matrix
-- The geographical matrix is usually (as for Moran's *I*) created by `chooseCN()` - creates connectivity network among entities (genotypes/populations) - spatial coordinates are not directly used
+- The geographical matrix is usually (as for Moran's *I*) created by `chooseCN()` --- creates connectivity network among entities (genotypes/populations) - spatial coordinates are not directly used
 - When using `chooseCN()`, look at the documentation and try various methods with changing settings to see differences
 
 ```{r}
@@ -124,11 +143,11 @@ screeplot.spca(x = hauss_spca, main = NULL)
 
 ### sPCA outputs
 
-![figure](spca.png)
+![sPCA](spca.png)
 
 ### Test if global/local structure is significant
 
-![figure](spca-glob-loc.png)
+![sPCA global and local structure.](spca-glob-loc.png)
 
 ```{r}
 # Test if global/local structure is significant
@@ -146,7 +165,7 @@ plot(hauss_spca_loc)
 
 ### Loading plots - which alleles contribute the most?
 
-![figure](spca-loading.png)
+![sPCA loading plot.](spca-loading.png)
 
 ```{r}
 # Loading plots - which alleles contribute the most?
@@ -185,9 +204,9 @@ filled.contour(hauss_spca_temp, color.pal = colorRampPalette(lightseasun(100)), 
 
 - Originally created for biomedicine to test correlation between treatment and diseases
 - It is universal method usable for plenty of tasks
-- "Only" correlation of two matrices - no biologically relevant underlying model - because of that it is heavily criticized (mainly in ecology)
+- "Only" correlation of two matrices --- no biologically relevant underlying model --- because of that it is heavily criticized (mainly in ecology)
 - Test of spatial and genetic relationships is probably one of few biologically relevant applications
-- Package [vegan](https://CRAN.R-project.org/package=vegan) (set of ecological tools) has implementation to test genetic similarity in various distance classes - not only overall result - very useful
+- Package [vegan](https://CRAN.R-project.org/package=vegan) (set of ecological tools) has implementation to test genetic similarity in various distance classes --- not only overall result --- very useful
 - Distance matrix can be calculated as simple Euclidean geometric distance by `dist()`, or for larger areas by geodesic distance along Earth surface (e.g. `pegas::geod()`), or using special package like [geosphere](https://CRAN.R-project.org/package=geosphere)
 
 ```{r}
@@ -215,20 +234,56 @@ hauss_mantel_cor
 summary(hauss_mantel_cor)
 ```
 
-### Mantel test outputs - strongly significant
+### Mantel test outputs --- strongly significant
 
-![figure](mantel.png)
+![Mantel test.](mantel.png)
 
 ```{r}
 # Plot it
 plot(hauss_mantel_cor)
 ```
 
+```
+hauss.mantel # See output
+Monte-Carlo test
+Call: mantel.randtest(m1 =
+  hauss.dist, m2 =
+  hauss.gdist, nrepet = 1000)
+Observation: 0.35409
+Based on 1000 replicates
+Simulated p-value: 0.000999001
+Alternative hypothesis: greater
+    Std.Obs Expectation  Variance
+7.61967545 0.001687140 0.0021389
+```
+
 ### Plot of Mantel Correlogram Analysis
 
-![figure](mantel-cor.png)
+![Mantel correlogram.](mantel-cor.png)
 
 Correlation (genetic similarity) in several distance classes (positive **\[up\]** in short distance **\[left\]**, negative **\[down\]** in long **\[right\]**; **\[full\]** - significant, **\[empty\]** - not significant) - see `?mantel.correlog` for details
+
+### Mantel correlogram --- text output
+
+```
+hauss.mantel.cor # See the text output:
+Mantel Correlogram Analysis
+Call:
+mantel.correlog(D.eco = hauss.dist, D.geo = hauss.gdist, XY = NULL,
+  n.class = 0, break.pts = NULL, cutoff = FALSE, r.type = "pearson",
+  nperm = 1000, mult = "holm", progressive = TRUE)
+        class.index     n.dist Mantel.cor Pr(Mantel) Pr(corrected)
+D.cl.1     4.697165 532.000000   0.400101     0.0010      0.000999 ***
+D.cl.2    14.091494   0.000000         NA         NA            NA
+D.cl.3    23.485823   0.000000         NA         NA            NA
+D.cl.4    32.880153  52.000000   0.079433     0.0490      0.048951 *
+D.cl.5    42.274482 466.000000  -0.128236     0.0010      0.002997 **
+D.cl.6    51.668811   0.000000         NA         NA            NA
+D.cl.7    61.063140  36.000000  -0.027890     0.2547      0.254745
+    ...          ...        ...        ...        ...           ...
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+```
 
 ## Monmonier
 
@@ -237,8 +292,8 @@ Correlation (genetic similarity) in several distance classes (positive **\[up\]*
 - Finds boundaries of maximum differences between contiguous polygons of a tessellation
 - Detects genetic boundaries among georeferenced genotypes (or populations)
 - For more information see `adegenetTutorial("basics")`
-- Requires every point to have unique coordinates - in case of population data it is better to work with populations, not individuals (but it is not ideal)
-- It uses [Voronoi tessellation](https://en.wikipedia.org/wiki/Voronoi_diagram) - it is used by a lot of spatial analysis, especially by tools relying on Bayesian statistics (like Geneland, [slide](02-chapter.html#install-geneland-package))
+- Requires every point to have unique coordinates --- in case of population data it is better to work with populations, not individuals (but it is not ideal)
+- It uses [Voronoi tessellation](https://en.wikipedia.org/wiki/Voronoi_diagram) --- it is used by a lot of spatial analysis, especially by tools relying on Bayesian statistics (like Geneland, [slide](02-chapter.html#install-geneland-package))
 
 ```{r}
 # It requires every point to have unique coordinates (one can use jitter() or difference in scale of meters). Example here is on population level, which is not ideal.
@@ -249,15 +304,15 @@ coords.monmonier(hauss_monmonier) # See result as text
 
 ### Voronoi tessellation
 
-![figure](voronoi_diagram.png)
+![Voronoi tessellation](voronoi_diagram.png)
 
 - In simplest case, all points have certain area and all points within this area are closer to the respective "main" point than to any other "neighbor" point
-- Extreme differences among size of areas make computational problems and results are unstable - this typically occurs when calculations are done on individual level and there are large distances among populations
+- Extreme differences among size of areas make computational problems and results are unstable --- this typically occurs when calculations are done on individual level and there are large distances among populations
 - The more similar sizes of polygons and the more even distribution of samples, the more stable and reliable results we get
 
 ### Plot genetic boundaries
 
-![figure](monmonier.png)
+![Monmonier plot](monmonier.png)
 
 ```{r}
 # Plot genetic boundaries
@@ -310,7 +365,7 @@ Geneland.GUI()
 - Command line is great for its repeatability...
 - Always read manual! It is not the simplest tool...
 
-![figure](geneland_gui.png)
+![Geneland GUI and map of distribution of genetic clusters.](geneland_gui.png)
 
 ### Loading and conversions of coordinates
 
@@ -334,20 +389,20 @@ hauss_geneland_data
 ### Before running MCMC
 
 - Monte Carlo Markov Chains (MCMC) require usually **millions** of generations (iterations, `nit)` to find optimal solution
-- Beginning (\$\$10--25%) of the steps (`burnin`) use to be very unstable and useless for following analysis and it is discarded
-- Geneland allows to set density of sampling among generations (`thinning`) - it is not necessary to sample (save) every generation
+- Beginning ($\sim$10--25%) of the steps (`burnin`) use to be very unstable and useless for following analysis and it is discarded
+- Geneland allows to set density of sampling among generations (`thinning`) --- it is not necessary to sample (save) every generation
 - Within millions of generations we can sample every 1000--10000$^th$ generation
 - Denser sampling produces smoother data, but can consume too much disk space...
 
 Directory structure for Geneland:
 
-![figure](genelad_dirs.png)
+![Geneland directory structure.](genelad_dirs.png)
 
 ### Settings MCMC
 
-- For real analysis, Baysian tools require millions of MCMC steps (generations, iterations) - Here we use only 10000 to speed up processing
-- Not every generation (step) is sampled, in case of millions of iterations, sampling (thinning) can be \$\$thousands
-- Whole MCMC step is repeated several (usually \$\$10 times) using `for` loop (following 2 slides) to select the best run and compare them (MCMC process is by it's nature random)
+- For real analysis, Baysian tools require millions of MCMC steps (generations, iterations) --- Here we use only 10000 to speed up processing
+- Not every generation (step) is sampled, in case of millions of iterations, sampling (thinning) can be $\sim$thousands
+- Whole MCMC step is repeated several (usually $\sim$10 times) using `for` loop (following 2 slides) to select the best run and compare them (MCMC process is by it's nature random)
 
 ```{r}
 # Set number of independent runs
@@ -368,7 +423,7 @@ hauss_geneland_nit <- 10000
 hauss_geneland_thinning <- 10
 ```
 
-### Running MCMC I
+### Running MCMC
 
 ```{r}
 # FOR loop will run several independent runs and produce output maps of genetic clusters - outputs are written into subdirectory within geneland directory
@@ -378,11 +433,6 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   system(paste("mkdir ", hauss_geneland_path_mcmc)) # Creates subdirectory
   # Inferrence - MCMC chain - see ?MCMC for details
   MCMC(coordinates = hauss_geneland_coord_utm, geno.dip.codom = hauss_geneland_data, path.mcmc = hauss_geneland_path_mcmc, delta.coord = 0.001, varnpop = TRUE, npopmin = 1, npopmax = hauss_geneland_maxpop, nit = hauss_geneland_nit, thinning = hauss_geneland_thinning, freq.model = "Uncorrelated", spatial = TRUE)
-```
-
-### Running MCMC II
-
-```{r}
   # Post-process chains
   PostProcessChain(coordinates = hauss_geneland_coord_utm, path.mcmc = hauss_geneland_path_mcmc, nxdom = 500, nydom = 500, burnin = hauss_geneland_burnin)
   # Output
@@ -460,7 +510,7 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
 hauss_geneland_fna
 ```
 
-- Estimation on null alleles (one from two alleles is missing, behaving like homozygote - `A-` instead of `AA`) is generally difficult, so this is nice and unique feature
+- Estimation on null alleles (one from two alleles is missing, behaving like homozygote --- `A-` instead of `AA`) is generally difficult, so this is nice and unique feature
 
 ### Determine which run is the best
 
@@ -483,17 +533,17 @@ hauss_geneland_lpd
 
 ### MCMC chain, number of clusters and their map
 
-**MCMC did not converge yet - too few generations, the most likely solution is K=4 followed by K=5. Final product is map of distribution of genetic clusters.**
+**MCMC did not converge yet --- too few generations, the most likely solution is K=4 followed by K=5. Final product is map of distribution of genetic clusters.**
 
-![figure](geneland1.png)
+![Geneland results.](geneland1.png)
 
 ### Map of posterior probability of belonging into cluster 1
 
-![figure](geneland2.png)
+![Frequency of genetic cluster 1.](geneland2.png)
 
 ### When using Geneland, remember...
 
-- Within `MCMC()`, there must be at least hundreds thousands or millions of generations (`nit`) and appropriate sampling (thousands or higher, `thinning` - not to fill whole disk)
+- Within `MCMC()`, there must be at least hundreds thousands or millions of generations (`nit`) and appropriate sampling (thousands or higher, `thinning` --- not to fill whole disk)
 - To analyze geo-referenced data with a non-spatial prior set in `MCMC()` `spatial=FALSE`
 - To analyze non-spatial data remove parameter `coordinates` from `MCMC()` function
 - To obtain structure-like plots, file `proba.pop.membership.indiv.txt` in Geneland output directory can be used as input file for [distruct](https://web.stanford.edu/group/rosenberglab/distruct.html)
@@ -570,7 +620,7 @@ for (pc in 1:5) {
 text(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[["lat"]], labels = as.vector(popNames(hauss_genind)), col = "red", cex = 2)
 ```
 
-![figure](map_pie.png)
+![Plain map with pie charts.](map_pie.png)
 
 ### Google map basics
 
@@ -587,7 +637,7 @@ text(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[["lat"]], lab
 - Map is first downloaded with `GetMap()` into R object, and then plotted with `PlotOnStaticMap()` or with another function
 - Many on-line map services do require (paid) API key...
 
-![figure](gmap.jpg)
+![Google map.](gmap.jpg)
 
 ### Plotting Google map
 
@@ -626,7 +676,7 @@ for (lf in 1:5) {
 
 ### Pie charts on Google map II
 
-![figure](map_pie_google.jpg)
+![Google maps with pie charts.](map_pie_google.jpg)
 
 ```{r}
 # Add population text labels
@@ -691,8 +741,8 @@ legend(x = "topright", inset = 1/50, legend = c("He", "Oh", "Pr", "Ne", "Sk"), c
 
 ### Practicing work with spatial data
 
-1.  Try some spatial analysis with adegenet's alpine *Rupicapra* dataset (see `?adegenet::rupica`), or cats from Nancy (see `?adegenet::nancycats` *(Note it has coordinates only for populations, not for individuals.)*), or with any other (your) data.
-2.  Plot some of the above dataset, or some your data to map. Try several mapping options.
-3.  Which problems can you encounter when doing spatial analysis or plotting maps over large spatial scale (level of continents and above), close to equator or in polar regions?
-4.  What are possible problems when computing distances among sampling sites?
-5.  Search the Internet for another options how to plot maps in R which could be suitable for your data.
+1. Try some spatial analysis with adegenet's alpine *Rupicapra* dataset (see `?adegenet::rupica`), or cats from Nancy (see `?adegenet::nancycats` *(Note it has coordinates only for populations, not for individuals.)*), or with any other (your) data.
+2. Plot some of the above dataset, or some your data to map. Try several mapping options.
+3. Which problems can you encounter when doing spatial analysis or plotting maps over large spatial scale (level of continents and above), close to equator or in polar regions?
+4. What are possible problems when computing distances among sampling sites?
+5. Search the Internet for another options how to plot maps in R which could be suitable for your data.

@@ -9,10 +9,10 @@
 - [ape](https://CRAN.R-project.org/package=ape) has plenty of `*.multiPhylo` functions to handle tree sets (e.g. `root.phylo` vs. `root.multiPhylo`)
 - If the function needed does not work with multiple trees, use `lapply()` (see further examples)
 - Typical operations with trees in R
-  - Calculation of individual phylogenetic trees - NJ, MP, ML, ...
+  - Calculation of individual phylogenetic trees --- NJ, MP, ML, ...
   - Plotting, including various highlights and information on tips, nodes, labels, ...
   - Plotting two or more trees together to compare topologies (trees from various methods/genes, tree of plants vs. pollinators, ...)
-  - Preparing trees for subsequent analysis (e.g. character evolution) - removal of outgroup(s), binding of trees (e.g. crown group from one gene and and stem lineages from another), removal of certain taxa, ...
+  - Preparing trees for subsequent analysis (e.g. character evolution) --- removal of outgroup(s), binding of trees (e.g. crown group from one gene and and stem lineages from another), removal of certain taxa, ...
   - Comparison and evaluation of multiple gene trees, identification of trees with outlying topology
   - Construction of species tree or network from set of multiple gene trees
   - And more...
@@ -57,9 +57,6 @@ plot.phylo(hauss_nj_rooted)
 # Unroot the tree
 ?unroot.phylo
 # root(), unroot() and is.rooted() works with single or multiple trees (class phylo or multiPhylo)
-```
-
-```{r}
 # Rotate (swap) clade
 # plot.phylo plots tree in exact order as it is in the phylo object
 plot.phylo(hauss_nj)
@@ -71,16 +68,13 @@ nodelabels()
 
 ### Ladderize tree, drop fossil (extinct) tips
 
-- Trees are printed in exactly same order of tips as is written in source file - common tasks are various rearrangements for better display
+- Trees are printed in exactly same order of tips as is written in source file --- common tasks are various rearrangements for better display
 
 ```{r}
 # Ladderize the tree - step-wise rotation of nodes
 plot.phylo(hauss_nj)
 hauss_nj_ladderized <- ladderize(hauss_nj)
 plot.phylo(hauss_nj_ladderized)
-```
-
-```{r}
 # Drop "extinct"tips - those who don't reach end the tree
 # tolerance is respective to the used metrics
 plot.phylo(hauss_nj)
@@ -182,7 +176,7 @@ lapply(X = oxalis_trees_drop, FUN = print.phylo)
 
 ### Branch lengths and ultrametricity of the tree
 
-- Class `multiPhylo` is just a `list` of `phylo` objects to store multiple trees - you can perform most of analysis on it as on `phylo`, commonly using `lapply` (afterward use `class(x) <- "multiPhylo"`)
+- Class `multiPhylo` is just a `list` of `phylo` objects to store multiple trees --- you can perform most of analysis on it as on `phylo`, commonly using `lapply` (afterward use `class(x) <- "multiPhylo"`)
 
 ```{r}
 # Check if the tree is ultrametric - is variance of distances of all tips to node 0? It is required for some analysis
@@ -197,12 +191,12 @@ is.ultrametric(oxalis_trees)
 
 ## MP
 
-### Maximum parsimony - theory
+### Maximum parsimony --- theory
 
 - [Maximum parsimony](https://en.wikipedia.org/wiki/Maximum_parsimony) finds optimal topology of the phylogenetic tree by minimizing of the total number of character-state changes
 - It minimizes homoplasy (convergent evolution, parallel evolution, evolutionary reversals)
-- Very simple criterion, easy to score the tree, but not to find it - exhaustive search to explore all possible trees is realistic until $$9 taxa, branch-and-bound swapping (guaranteeing finding the best tree) until $$`<!-- -->`{=html}20 taxa, for more taxa heuristic search is needed - it doesn't always guarantee to find the most probable (parsimonious) tree
-- To speed up calculations, initial tree (usually NJ - [slide](05-chapter.html#neighbor-joining-tree)) is used to start the search
+- Very simple criterion, easy to score the tree, but not to find it --- exhaustive search to explore all possible trees is realistic until $\sim$9 taxa, branch-and-bound swapping (guaranteeing finding the best tree) until $\sim$20 taxa, for more taxa heuristic search is needed --- it doesn't always guarantee to find the most probable (parsimonious) tree
+- To speed up calculations, initial tree (usually NJ --- [slide](05-chapter.html#neighbor-joining-tree)) is used to start the search
 - With rising performance of computers, it uses to be replaced maximum likelihood or Bayesian methods
 - Still underlying plenty of analysis, not only reconstruction of phylogeny
 
@@ -210,7 +204,7 @@ is.ultrametric(oxalis_trees)
 
 Number of possible rooted topologies for bifurcating tree with *n* tips:
 
-$f(n) = 2^{n-2}(n-2)!$
+$$f\left(n\right) = \frac{(2n-3)!}{2^{(n-2)}(n-2)!}$$
 
 ```{r}
 # Function to calculate number of possible topologies for rooted fully bifurcating phylogenetic trees
@@ -225,9 +219,9 @@ for (i in seq(from = 5, to = 90, by = 5)) {
 
 - You can find different variants of the above equation depending which cases are taken into account
 
-### Maximum parsimony - code and result
+### Maximum parsimony --- code and result
 
-![figure](parsimony.png)
+![Maxim parsimony tree.](parsimony.png)
 
 ```{r}
 library("phangorn")
@@ -248,17 +242,17 @@ title("Maximum-parsimony tree of Gunnera spp.")
 
 ## Seeing trees in the forest
 
-### Topographical distances among trees I - implementations
+### Topographical distances among trees I --- implementations
 
 - Comparing plenty of individual gene trees, finding different topologies, construction of consensual species tree topology
 - Robinsons-Foulds distance in `phytools::multiRF`
   - The index adds 1 for each difference between pair of trees
-  - Well defined only for fully bifurcating trees - if not fulfilled, some results might be misleading
+  - Well defined only for fully bifurcating trees --- if not fulfilled, some results might be misleading
   - Allow comparison of trees created by different methods
-  - If the difference is very close to root, RF value can be large, even there are not much differences in the tree at all - `dist.multiPhylo` from package [distory](https://CRAN.R-project.org/package=distory) can be an alternative, although interpretation of that geodesic distance is sometimes not so straightforward as simple logic of RF
+  - If the difference is very close to root, RF value can be large, even there are not much differences in the tree at all --- `dist.multiPhylo` from package [distory](https://CRAN.R-project.org/package=distory) can be an alternative, although interpretation of that geodesic distance is sometimes not so straightforward as simple logic of RF
 - Methods implemented in `ape::dist.topo` allow comparison of trees with polytomies (`method="PH85"`) or use of squared lengths of internal branches (`method="score"`)
-- Final matrices are commonly not [Euclidean](https://en.wikipedia.org/wiki/Euclidean_distance_matrix) - may be problematic for usage in methods like PCoA
-  - Test it with `ade4::is.euclid`, can be scaled (forced to became Euclidean) by functions like `quasieuclid` or `cailliez` in `ade4` - carefully, it can damage meaning of the data
+- Final matrices are commonly not [Euclidean](https://en.wikipedia.org/wiki/Euclidean_distance_matrix) --- may be problematic for usage in methods like PCoA
+  - Test it with `ade4::is.euclid`, can be scaled (forced to became Euclidean) by functions like `quasieuclid` or `cailliez` in `ade4` --- carefully, it can damage meaning of the data
   - We get matrix of pairwise differences among trees (from multiple genes), we need display and analyze it
 - Set of tools for identifying discordant phylogenetic trees are e.g. in package [kdetrees](https://github.com/V-Z/kdetrees)
 - Filtered trees (with removed outlying topologies) are input for further species tree reconstruction method
@@ -273,28 +267,22 @@ title("Maximum-parsimony tree of Gunnera spp.")
 library("gplots")
 library("corrplot")
 library("phytools")
-```
-
-```{r}
 # Compute matrix of topological distances among phylogenetic trees
 ?dist.topo # See details of available computing methods
 oxalis_trees_d <- dist.topo(x = oxalis_trees, method = "score")
-```
-
-```{r}
 # Basic information about the distance matrix
 dim(as.matrix(oxalis_trees_d))
 head.matrix(as.matrix(oxalis_trees_d))
 ```
 
-- There are more options how to display the differences and identify (and possibly exclude) outlying trees - heatmap, PCoA, hierarchical clustering (e.g. package [dbscan](https://CRAN.R-project.org/package=dbscan)), ...
-- Sources of incongruencies among trees: low-quality DNA/laboratory mistake, problem with alignment/gene tree reconstruction, gene duplication and [paralogy](https://en.wikipedia.org/wiki/Sequence_homology) (e.g. in polyploids), [ILS](https://en.wikipedia.org/wiki/Incomplete_lineage_sorting), [HGT](https://en.wikipedia.org/wiki/Horizontal_gene_transfer), ... - such problems must be inspected
+- There are more options how to display the differences and identify (and possibly exclude) outlying trees --- heatmap, PCoA, hierarchical clustering (e.g. package [dbscan](https://CRAN.R-project.org/package=dbscan)), ...
+- Sources of incongruencies among trees: low-quality DNA/laboratory mistake, problem with alignment/gene tree reconstruction, gene duplication and [paralogy](https://en.wikipedia.org/wiki/Sequence_homology) (e.g. in polyploids), [ILS](https://en.wikipedia.org/wiki/Incomplete_lineage_sorting), [HGT](https://en.wikipedia.org/wiki/Horizontal_gene_transfer), ... --- such problems must be inspected
 
 ### Topographical distances among trees III
 
 **Post process the matrix and plot it**
 
-- There are several methods for calculating distance matrices among the trees - some take branch lengths into account, some only topology
+- There are several methods for calculating distance matrices among the trees --- some take branch lengths into account, some only topology
 - There are plenty of heatmap functions, like `heatmap`, `heatmap2` (from [gplots](https://cran.r-project.org/package=gplots)), `heatmap.plus` ([archived](https://cran.r-project.org/package=heatmap.plus)), and more...
 
 ```{r}
@@ -310,15 +298,9 @@ heatmap.2(x = as.matrix(x = oxalis_trees_d), Rowv = FALSE, Colv = "Rowv", dendro
 # Robinsons-Foulds distance
 ?multiRF # See help first...
 oxalis_trees_d_rf <- multiRF(oxalis_trees)
-```
-
-```{r}
 # Add names of columns and rows
 colnames(oxalis_trees_d_rf) <- names(oxalis_trees)
 rownames(oxalis_trees_d_rf) <- names(oxalis_trees)
-```
-
-```{r}
 # Create heatmap using corrplot function from corrplot package
 corrplot(corr = oxalis_trees_d_rf, method = "circle", type = "upper", col = rainbow(15), title = "Correlation matrix of topographical distances", is.corr = FALSE, diag = FALSE, outline = TRUE, order = "alphabet", tl.pos = "lt", tl.col = "black")
 corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower", add = TRUE, col = rainbow(15), title = "Correlation matrix of topographical distances", is.corr = FALSE, diag = FALSE, outline = FALSE, order = "alphabet", tl.pos = "ld", cl.pos = "n")
@@ -326,11 +308,11 @@ corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower", add = TRUE
 
 ### Topographical distances among trees V - the matrices
 
-![figure](oxalis-dist.png)
+![Matrix of topographical distances among trees.](oxalis-dist.png)
 
-### PCoA from distance matrices of topographical differences among trees - the code
+### PCoA from distance matrices of topographical differences among trees --- the code
 
-**PC plots help to identify outliers - trees with noticeably different topology**
+**PC plots help to identify outliers --- trees with noticeably different topology**
 
 ```{r}
 # PCoA from distance matrices of topographical differences among trees
@@ -351,9 +333,9 @@ title("PCoA of matrix of pairwise trees distances")
 scatter(x = oxalis_trees_pcoa, posieig = "topleft")
 ```
 
-### PCoA from distance matrices of topographical differences among trees - the plot
+### PCoA from distance matrices of topographical differences among trees --- the plot
 
-![figure](pcoa-trees.png)
+![PCoA from topographical distances.](pcoa-trees.png)
 
 ```{r}
 # See current state
@@ -369,12 +351,12 @@ oxalis_trees
   - Paralog? ILS? HGT? ... ?
   - Try to BLAST the gene
 
-### kdetrees - identification of outlying trees I
+### kdetrees --- identification of outlying trees I
 
 - See [slide](02-chapter.html#install-packages-phyloch-and-kdetrees) for installation
 - Distance-based method of identification of trees with significantly different topology
 - Function `kdetrees` has plenty of options...
-- Parameter `k` sets threshold for trees to be removed - it requires repeated running with different `k` (and plotting the figures) to decide which trees to remove and which to keep
+- Parameter `k` sets threshold for trees to be removed --- it requires repeated running with different `k` (and plotting the figures) to decide which trees to remove and which to keep
 
 ```{r}
 # Load library
@@ -388,11 +370,11 @@ plot(oxalis_kde)
 hist(oxalis_kde)
 ```
 
-### kdetrees - identification of outlying trees II
+### kdetrees --- identification of outlying trees II
 
-![figure](kdetrees.png)
+![Kdetrees figures.](kdetrees.png)
 
-### kdetrees - identification of outlying trees III
+### kdetrees --- identification of outlying trees III
 
 - Value of `k` is multiplication index: 1 is default, below 1 is more strict (more trees removed), above 1 more permissive (more trees kept)
 
@@ -412,7 +394,7 @@ write.tree(phy = oxalis_trees_good, file = "trees_good.nwk")
 
 ### Consensus tree
 
-![figure](oxalis-cons.png)
+![Simple consensus tree.](oxalis-cons.png)
 
 - Very basic method simply collapsing all nodes with lower than required (typically 50--75%) identity
 - There is no underlying model, only comparison of topologies
@@ -426,9 +408,9 @@ plot.phylo(oxalis_tree_con, edge.width = 2, label.offset = 0.3)
 axisPhylo(side = 1)
 ```
 
-### Species tree - all trees must be ultrametric
+### Species tree --- all trees must be ultrametric
 
-![figure](oxalis-sp.png)
+![Species tree.](oxalis-sp.png)
 
 ```{r}
 # Species tree
@@ -447,7 +429,7 @@ axisPhylo(side = 1)
 
 ### Parsimony super tree
 
-![figure](oxalis-pars.png)
+![Parsimony super tree](oxalis-pars.png)
 
 ```{r}
 # Parsimony super tree
@@ -462,19 +444,19 @@ axisPhylo(side = 1)
 ```
 
 <!--
+# TODO STAR and STEAC species trees
+# https://github.com/lliu1871/phybase
+
 ### Species trees from phybase
 
-phybase, STAR, STEAC
-- Package [phybase](https://github.com/lliu1871/phybase) ([citation](https://academic.oup.com/bioinformatics/article/26/7/962/212978)) implements several methods of building of species tree ouf of list of gene trees (and some functions to manipulate trees, data, etc.) --- we try [STAR](https://www.liebertpub.com/doi/abs/10.1089/cmb.2012.0101) and [STEAC](https://academic.oup.com/sysbio/article/58/5/468/1635625)
+phybase, STAR, STEAC --- Package [phybase](https://github.com/lliu1871/phybase) ([citation](https://academic.oup.com/bioinformatics/article/26/7/962/212978)) implements several methods of building of species tree ouf of list of gene trees (and some functions to manipulate trees, data, etc.) --- we try [STAR](https://www.liebertpub.com/doi/abs/10.1089/cmb.2012.0101) and [STEAC](https://academic.oup.com/sysbio/article/58/5/468/1635625)
 -->
 
 ### Networks
 
-![figure](oxalis-net.png)
+![Phylogenetic network.](oxalis-net.png)
 
 ```{r}
-# TODO STAR and STEAC species trees
-# https://github.com/lliu1871/phybase
 # Networks
 # All tips must be in all trees
 library("phangorn")
@@ -508,11 +490,11 @@ densiTree(x = hauss_nj_trees, scaleX = TRUE, width = 5, cex = 1.5)
 
 ### Density tree II
 
-![figure](oxalis_density_phangorn.png)
+![Density trees.](oxalis_density_phangorn.png)
 
 ### Density tree III
 
-![figure](oxalis_density_phytools.png)
+![Density tree.](oxalis_density_phytools.png)
 
 ```{r}
 # Another version for comparing several trees
@@ -521,7 +503,7 @@ phytools::densityTree(trees = oxalis_trees_ultra[1:3], fix.depth = TRUE, use.gra
 phytools::densityTree(trees = oxalis_trees_ultra[c(2, 4, 6, 7)], fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4) # Nice selection
 ```
 
-### Kronoviz - see all trees on same scale
+### Kronoviz --- see all trees on same scale
 
 ![figure](kronoviz.png)
 
@@ -554,17 +536,17 @@ legend("topleft", legend = "Red lines\nconnect tips", text.col = "red", cex = 0.
 
 ### Cophyloplot comparing two trees
 
-![figure](cophyloplot.png)
+![Cophylo plot.](cophyloplot.png)
 
-- `ladderize()` pre-sorts tips in the tree - it can help to `cophyloplot()` to reduce crossings
+- `ladderize()` pre-sorts tips in the tree --- it can help to `cophyloplot()` to reduce crossings
 - `cophyloplot()` has not any optimization to plot the lines
-- Automatic plot is usually not perfect - there use to be unneeded crossing lines - `rotate=TRUE` is recommended to can fix this manually by clicking to the nodes
-- `cophyloplot()` has similar parameters like `plot.phylo()` - play with it and/or adjust in graphical editor
+- Automatic plot is usually not perfect --- there use to be unneeded crossing lines --- `rotate = TRUE` is recommended to can fix this manually by clicking to the nodes
+- `cophyloplot()` has similar parameters like `plot.phylo()` --- play with it and/or adjust in graphical editor
 - Other options are in package [dendextend](https://CRAN.R-project.org/package=dendextend)
 
-### Alternative implementation - phytools::cophylo
+### Alternative implementation --- phytools::cophylo
 
-![figure](cophylo.png)
+![Phytools cophylo plot.](cophylo.png)
 
 ```{r}
 # Alternative implementation
@@ -577,7 +559,7 @@ title("Comparisson of species tree (left) and parsimony supertree (right)")
 
 ### Change orientation of plots
 
-- `plot.phylo()` has plenty of possibilities to influence - check `?plot.phylo`, `?par`, `?points`, ...\*\*
+- `plot.phylo()` has plenty of possibilities to influence --- check `?plot.phylo`, `?par`, `?points`, ...
 
 ```{r}
 ?plot.phylo # check it for various possibilities what to influence
@@ -589,11 +571,11 @@ plot.phylo(x = hauss_nj, type = "cladogram", use.edge.length = FALSE, direction 
 dev.off() # Close graphical device to cancel par() settings
 ```
 
-![figure](lr.png)
+![Options to plot the tree.](lr.png)
 
 ### Highlighted labels
 
-![figure](highlight.png)
+![Higlight tip labels.](highlight.png)
 
 ```{r}
 # Nice tiplabels and higlighted tiplabel
@@ -610,16 +592,11 @@ add.scale.bar()
 # Note vectors for tip/node labels
 ```
 
-```{r}
-# Load library
-library("ape")
-```
-
 ## Tasks
 
 ### Trees tasks
 
-1.  Import/export some tree(s), preferably your data you are working with. Try various plotting options.
-2.  Try various displays of some tree(s) from phytools dataset (see `data(package="phytools")`).
-3.  Use some method to analyze Apicomplexa trees (see `?kdetrees::apicomplexa`) or some your data. Find discordant trees and try to construct species tree from the set of gene trees.
-4.  Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your or test data.
+1. Import/export some tree(s), preferably your data you are working with. Try various plotting options.
+2. Try various displays of some tree(s) from phytools dataset (see `data(package="phytools")`).
+3. Use some method to analyze Apicomplexa trees (see `?kdetrees::apicomplexa`) or some your data. Find discordant trees and try to construct species tree from the set of gene trees.
+4. Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your or test data.

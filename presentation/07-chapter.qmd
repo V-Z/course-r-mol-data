@@ -9,9 +9,9 @@
 
 - Discriminant Analysis of Principal components ([Jombart et al. 2010](https://bmcgenet.biomedcentral.com/articles/10.1186/1471-2156-11-94))
 - Runs K-means Bayesian clustering on data transformed with PCA (reduces number of variables, speeds up process)
-- User selects best **K** - number of clusters; according to scores shown
+- User selects best **K** --- number of clusters; according to scores shown
 - Finally it runs discriminant analysis (DA) to maximize differences among groups
-- Various modes of displaying of results - "Structure-like", "PCA-like" and more
+- Various modes of displaying of results --- "Structure-like", "PCA-like" and more
 - More information at <https://adegenet.r-forge.r-project.org/>
 - If following commands would seem too complicated, try web interface
 
@@ -26,15 +26,15 @@ adegenetServer("DAPC")
 
 ### Principal difference between PCA and DA
 
-![figure](dapc-da-pca.png)
+![DAPC vs. PCA.](dapc-da-pca.png)
 
 ### DAPC example of almost 500 samples of *Nuphar lutea*
 
-![figure](dapc.png)
+![DAPC of *Nuphar lutea*.](dapc.png)
 
 ## Bayesian clustering
 
-### K-find - Bayesian K-means clustering
+### K-find --- Bayesian K-means clustering
 
 ```{r}
 # Bayesian K-means clustering
@@ -55,7 +55,7 @@ hauss_kfind3 <- find.clusters(x = hauss_genind, n.pca = 35, n.clust = 3, stat = 
 - BIC helps to select the best K
 - Original and inferred groups
 
-  ![figure](kmeans.png)
+![K-means clustering.](kmeans.png)
 
 ```{r}
 # See results as text
@@ -88,7 +88,7 @@ loadingplot(x = hauss_dapc$var.contr)
 
 ### DAPC for K=2
 
-![figure](dapc2.png)
+![DAPC for K=2.](dapc2.png)
 
 ### DAPC code II
 
@@ -97,9 +97,6 @@ loadingplot(x = hauss_dapc$var.contr)
 ```{r}
 # alfa-score - according to number of PC axis
 optim.a.score(x = hauss_dapc)
-```
-
-```{r}
 # K = 3
 # Create DAPC
 # Number of informative PC (Here 15, adegenet recommends < N/3). Select number of informative DA (here 2).
@@ -114,7 +111,7 @@ scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", c
 
 ### DAPC for K=3
 
-![figure](dapc3.png)
+![DAPC for K=3.](dapc3.png)
 
 ### DAPC code III
 
@@ -135,16 +132,16 @@ optim.a.score(hauss_dapc3)
 
 ### DAPC for K=3, extra information
 
-![figure](dapc3-extra.png)
+![DAPC scatter plots.](dapc3-extra.png)
 
 ## Tasks
 
 ### Try DAPC
 
-1.  Try DAPC with `microbov` dataset (`data(microbov)`, see `?microbov`), the U.S. flu dataset (the `usflu.genind` object), or some other data according to your choice.
-2.  Try K-means clustering as well as DAPC itself (think which highest `max.n.clust` to use - check data size and number of populations).
-3.  Try various Ks (if appropriate).
-4.  Try various displays.
-5.  Interpret the results.
-6.  When is DAPC good tool and when should you avoid it?
-7.  Which data can you cluster using K-means clustering?
+1. Try DAPC with `microbov` dataset (`data(microbov)`, see `?microbov`), the U.S. flu dataset (the `usflu.genind` object), or some other data according to your choice.
+2. Try K-means clustering as well as DAPC itself (think which highest `max.n.clust` to use - check data size and number of populations).
+3. Try various Ks (if appropriate).
+4. Try various displays.
+5. Interpret the results.
+6. When is DAPC good tool and when should you avoid it?
+7. Which data can you cluster using K-means clustering?

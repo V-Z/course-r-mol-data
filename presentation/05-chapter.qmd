@@ -2,71 +2,71 @@
 
 ### Introductory overview of statistics and methods
 
-- **Selected method depends on data type, question to answer, ...** - see further chapters
+- **Selected method depends on data type, question to answer, ...** --- see further chapters
   - Check assumptions and requirements of the methods before usage
   - Think if the method answers your question
   - Always be opened for new possibilities coming with new methods and packages developed...
 - **[Population-genetic](https://en.wikipedia.org/wiki/Population_genetics) indices** - from [slide](05-chapter.html#descriptive-statistics-i)
   - Huge number...
   - Characterize differences among individuals/groups or genetic variability on various levels (within/among individuals/populations, ...)
-  - One number tries to describe whole situation - always very rough
+  - One number tries to describe whole situation --- always very rough
   - Description of heterozygosity, allelic richness, distribution of multi locus genotypes among populations, level of inbreeding, ...
-- **[Distance](https://en.wikipedia.org/wiki/Genetic_distance)-based methods** - from [slide](05-chapter.html#distances)
+- **[Distance](https://en.wikipedia.org/wiki/Genetic_distance)-based methods** --- from [slide](05-chapter.html#distances)
   - **It is crucial to select appropriate distance method for given data type**
   - Usually require the distance matrix to be Euclidean
-  - Distance matrix has one single number (index) for each pair of comparisons (individuals, populations) - rough
+  - Distance matrix has one single number (index) for each pair of comparisons (individuals, populations) --- rough
   - Generally, the matrices describe pairwise similarities among the individuals/populations
   - Distance-based methods are phenetic
     - Based on similarity (described by the matrix), not on any (evolutionary) model
     - The matrix based on genetic data is supposed to well reflect the genetic similarity, thus real relationships among individuals/populations
-  - **[Hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering)** - from [slide](05-chapter.html#heat-maps)
+  - **[Hierarchical clustering](https://en.wikipedia.org/wiki/Hierarchical_clustering)** --- from [slide](05-chapter.html#heat-maps)
     - Several methods clustering individuals according to their (dis)similarity from top (i.e. starts by division into 2 groups etc.) or down (starts by grouping of the closest pair of samples) into clusters
     - (Un)weighted per-group mean average (**U/WPGMA**) and others
     - Used more in ecology, for genetic data not so much anymore (following methods use to produce better results)
-  - **[Neighbor-Joining (NJ)](https://en.wikipedia.org/wiki/Neighbor_joining)** - from [slide](05-chapter.html#neighbor-joining-tree)
+  - **[Neighbor-Joining (NJ)](https://en.wikipedia.org/wiki/Neighbor_joining)** --- from [slide](05-chapter.html#neighbor-joining-tree)
     - A tree starting from the two most similar individuals and connecting in the next steps next and next the most similar individuals
     - In some cases artificially chains individuals
-    - Several methods try to improve it - [slide](05-chapter.html#nj-is-death.-long-live-nj)
-  - **Principal Coordinates Analysis (PCoA)** - from [slide](05-chapter.html#principal-coordinate-analysis-pcoa-principal-component-analysis-pca-and-relatives)
+    - Several methods try to improve it --- [slide](05-chapter.html#nj-is-death.-long-live-nj)
+  - **Principal Coordinates Analysis (PCoA)** --- from [slide](05-chapter.html#principal-coordinate-analysis-pcoa-principal-component-analysis-pca-and-relatives)
     - The most common method of [multivariate statistics](https://en.wikipedia.org/wiki/Multidimensional_scaling) for genetic data
     - Shows individuals in 2D scatter plot to retain maximum variability (starts with matrix of similarity indices)
-- **[Minimum Spanning Network (MSN)](https://en.wikipedia.org/wiki/Minimum_spanning_tree)** - [slide](05-chapter.html#minimum-spanning-network)
+- **[Minimum Spanning Network (MSN)](https://en.wikipedia.org/wiki/Minimum_spanning_tree)** --- [slide](05-chapter.html#minimum-spanning-network)
   - Simple network connecting the most similar genotypes/haplotypes
   - Useful for clones, cpDNA, mtDNA, ...
 - **[Multivariate statistics](https://en.wikipedia.org/wiki/Multivariate_statistics)**
   - Two variables are easily displayable in 2D xy-scatter plot (we can calculate correlation, whatever)
-  - In molecular data, each locus is more or less independent variable - 1000 bp alignment has 1000 variables: How to display plot with 1000 axes to be able to really see something?
-  - Methods like Principal Component Analysis (**PCA**), Non-Metric Multidimensional Scaling (**NMDS**) or **PCoA** look for correlations between pairs of variables to reduce them into new variables - after many steps new uncorrelated variables retaining maximum of original variability are constructed
+  - In molecular data, each locus is more or less independent variable --- 1000 bp alignment has 1000 variables: How to display plot with 1000 axes to be able to really see something?
+  - Methods like Principal Component Analysis (**PCA**), Non-Metric Multidimensional Scaling (**NMDS**) or **PCoA** look for correlations between pairs of variables to reduce them into new variables --- after many steps new uncorrelated variables retaining maximum of original variability are constructed
     - PCoA requires as input distance matrix; PCA, NMDS and others source data matrix
-  - New variables are sorted according amount of variability they show (the decrease is very steep - first 1--4 axes are usually enough) - it is possible to display xy-scatter plot showing most of variability of the data
-  - Good for data display and creation of hypotheses - not to verify them (there is no statistical test) - researchers use to use them as *proof*, which is incorrect
-  - Data are commonly scaled - all variables are in same scale
-- **[Maximum Parsimony (MP)](https://en.wikipedia.org/wiki/Maximum_parsimony)** - from [slide](09-chapter.html#maximum-parsimony---theory)
+  - New variables are sorted according amount of variability they show (the decrease is very steep --- first 1--4 axes are usually enough) --- it is possible to display xy-scatter plot showing most of variability of the data
+  - Good for data display and creation of hypotheses --- not to verify them (there is no statistical test) --- researchers use to use them as *proof*, which is incorrect
+  - Data are commonly scaled --- all variables are in same scale
+- **[Maximum Parsimony (MP)](https://en.wikipedia.org/wiki/Maximum_parsimony)** --- from [slide](09-chapter.html#maximum-parsimony---theory)
   - Generally, the methods are looking for the most simple solution under given model, e.g. to construct phylogenetic tree requiring the lowest number of evolutionary changes (DNA mutations) under given alignment
   - It is easy to score how good the solution is (comparing to another solution), but computationally demanding to find the best one
 - **[Maximum Likelihood (ML)](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation)**
   - Methods look for the most likely (probable) solution of the data under given model, e.g. the most likely phylogenetic tree under given mutational model (and alignment)
   - It is easy to score how good the solution is (comparing to another solution), but computationally demanding to find the best one
 - **[Bayesian statistics](https://en.wikipedia.org/wiki/Bayesian_statistics)**
-  - Based on [Bayesian theorem](https://en.wikipedia.org/wiki/Bayes_theorem) - probability of model under given data
-  - Methods are looking for the best (e.g. evolutionary) **model** (e.g. phylogenetic tree) **explaining the data** (e.g. DNA sequences) - reversed logic comparing to MP and ML
+  - Based on [Bayesian theorem](https://en.wikipedia.org/wiki/Bayes_theorem) --- probability of model under given data
+  - Methods are looking for the best (e.g. evolutionary) **model** (e.g. phylogenetic tree) **explaining the data** (e.g. DNA sequences) --- reversed logic comparing to MP and ML
   - Algorithm exploring possible models, scoring them and approaching the best runs in steps (iterative generations)
     - After some time it converges to find optimal solution (usually described by logarithms of likelihood of given model)
-    - Usually, \$\$millions (or even more) of generations (iterative steps) are required
-    - Beginning use to be very unstable - it is discarded as burn-in ("heating" of [Markov Chain Monte Carlo (MCMC)](https://en.wikipedia.org/wiki/Markov_chain_Monte_Carlo) doing the exploration and optimization of models), usually \$\$10--25% of steps
-- MP, ML and Bayesian statistics contain (evolutionary) **models** - they are not based on similarity (as matrix-based methods), so that they are supposed to reveal real structure in the data, on the other hand they are computationally demanding
+    - Usually, $\sim$millions (or even more) of generations (iterative steps) are required
+    - Beginning use to be very unstable --- it is discarded as burn-in ("heating" of [Markov Chain Monte Carlo (MCMC)](https://en.wikipedia.org/wiki/Markov_chain_Monte_Carlo) doing the exploration and optimization of models), usually $\sim$10--25% of steps
+- MP, ML and Bayesian statistics contain (evolutionary) **models** --- they are not based on similarity (as matrix-based methods), so that they are supposed to reveal real structure in the data, on the other hand they are computationally demanding
 - **Permutations**, **bootstraps** and another [tests](https://en.wikipedia.org/wiki/Resampling_(statistics))
   - It is necessary to test statistical significance of the obtained results
   - Most common methods somehow shuffle the data (drop one column, ...) and repeat the calculation to see how stable is the result (it might be driven by one or few loci, ...)
-  - Whole process is repeated \$\$100--1000 times and output is shown as histogram of simulations vs. the observed value, in how many percents the same result was obtained (e.g. bootstrap) or as p-value (what is probability that the pattern was created by random process)
+  - Whole process is repeated $\sim$100--1000 times and output is shown as histogram of simulations vs. the observed value, in how many percents the same result was obtained (e.g. bootstrap) or as p-value (what is probability that the pattern was created by random process)
   - p = 0.05 means 95% probability that the data are non-random
 
 ### Questions and data
 
 - Methods in this section answer questions about genetic characteristics of individuals/populations
-  - Overall genetic similarity of individuals/populations (without spatial or another context) - various population-genetic indices, PCoA, ...
+  - Overall genetic similarity of individuals/populations (without spatial or another context) --- various population-genetic indices, PCoA, ...
   - Distribution of genotypes within/among populations
-  - Description of genetic characteristics of populations - heterozygosity, Hardy-Weinberg equilibrium, F-statistics, ...
+  - Description of genetic characteristics of populations --- heterozygosity, Hardy-Weinberg equilibrium, F-statistics, ...
   - Hierarchical relationships among individuals/populations (UPGMA, NJ, ...)
 - Any data can be used
   - Population genetic studies use to use as variable genetic markers as possible (depending on scale, e.g. SSRs, AFLP, RAD-Seq, highly variable introns like ITS, ...)
@@ -79,6 +79,7 @@
 ### Load needed libraries
 
 - Of course, there are plenty of another options...
+  - Representative, but not exhaustive examples are shown --- **try more yourselves, adjust shown methods for your data**
 
 ```{r}
 # Load needed libraries
@@ -92,8 +93,6 @@ library("corrplot") # Visualization of correlation matrix
 library("StAMPP") # Statistical analysis of mixed ploidy populations
 library("philentropy") # Various genetic distances
 ```
-
-- Representative, but not exhaustive examples are shown - **try more yourselves, adjust shown methods for your data**
 
 ### Descriptive statistics I
 
@@ -109,18 +108,30 @@ abline(0, 1, col = "red")
 # Test normality of the vector - can we use bartlett.test() or t.test(), or do we have to use weaker kruskal.test() or wilcox.test()?
 shapiro.test(hauss_summ$Hexp)
 # Bartlett's K-squared test of difference between observed and expected heterozygosity - not significant
-bartlett.test(list(hauss_summ$Hexp, hauss_summ$Hobs))
+bartlett.test(list(hauss_summ$Hexp, hauss_summ$Hobs)) # Output:
+              Bartlett test of homogeneity of variances
+data:  list(hauss.summ$Hexp, hauss.summ$Hobs)
+Bartletts K-squared = 0.069894, df = 1, p-value = 0.7915
 ```
 
 ### Descriptive statistics II
 
-- `t.test` and `bartlett.test` require data to have normal distribution - if the condition is not met, it is necessary to use some weaker non-parametric test (`kruskal.test`, `wilcox.test`, ...)
+- `t.test` and `bartlett.test` require data to have normal distribution --- if the condition is not met, it is necessary to use some weaker non-parametric test (`kruskal.test`, `wilcox.test`, ...)
 - See respective manual pages for details
 - `shapiro.test()` tests the normality of given vector
 
 ```{r}
 # T-test of difference between observed and expected heterozygosity - strongly significant
-t.test(x = hauss_summ$Hexp, y = hauss_summ$Hobs, paired = TRUE, var.equal = TRUE)
+t.test(x = hauss_summ$Hexp, y = hauss_summ$Hobs, paired = TRUE, var.equal = TRUE) # Output
+              Paired t-test
+data:  hauss.summ$Hexp and hauss.summ$Hobs
+t = 3.5622, df = 11, p-value = 0.004456 # strongly significant
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+  0.06114303 0.25887357
+sample estimates:
+mean of the differences
+              0.1600083
 ```
 
 ### Descriptive statistics III
@@ -141,7 +152,7 @@ dev.off() # Closes graphical device - otherwise following graphs would still be 
 
 ### Graphs from previous slides
 
-![figure](heterozygosity.png)
+![Heterozygosity etc.](heterozygosity.png)
 
 ## Statistics
 
@@ -149,30 +160,30 @@ dev.off() # Closes graphical device - otherwise following graphs would still be 
 
 - Package poppr has central function returning plenty of statistics
 - See [poppr's manual](https://grunwaldlab.github.io/Population_Genetics_in_R/) and `vignette("algo", package="poppr")` for details
-- `Pop` - Population analyzed
+- `Pop` --- Population analyzed
   - If `total=TRUE`, there are also statistics for whole dataset
-- `N` - Number of individuals/isolates in the specified population
-- `MLG` - Number of multilocus genotypes found in the specified population (see `?mlg`)
-- `eMLG` - The expected number of MLG at the lowest common sample size (set by `minsamp`)
-- `SE` - The standard error for the rarefaction analysis (assets species richness - how it grows with growing sample size)
+- `N` --- Number of individuals/isolates in the specified population
+- `MLG` --- Number of multilocus genotypes found in the specified population (see `?mlg`)
+- `eMLG` --- The expected number of MLG at the lowest common sample size (set by `minsamp`)
+- `SE` --- The standard error for the rarefaction analysis (assets species richness --- how it grows with growing sample size)
   - Big difference between `MLG` and `eMLG` indicate some process lowering/increasing genetic diversity
-- `H` - [Shannon-Wiener Diversity index](https://en.wikipedia.org/wiki/Diversity_index#Shannon_index) - evaluates number of genotypes and their distribution, takes entropy into account, grows with higher richness and diversity, sensitive to uneven sample size (is population sizes are very different, indices are not comparable)
+- `H` --- [Shannon-Wiener Diversity index](https://en.wikipedia.org/wiki/Diversity_index#Shannon_index) --- evaluates number of genotypes and their distribution, takes entropy into account, grows with higher richness and diversity, sensitive to uneven sample size (is population sizes are very different, indices are not comparable)
   - One of the most common diversity indices (used elsewhere, not only in biology)
-- `G` - [Stoddard and Taylor's Index](https://doi.org/10.1093/genetics/118.4.705) - roughly, similar approach as the previous one, highly enhanced
-- `lambda` - [Simpson's index](https://en.wikipedia.org/wiki/Diversity_index#Simpson_index) \$\$ = 1 minus the sum of squared genotype frequencies - estimation of the probability that two randomly selected genotypes are different and scales from 0 (no genotypes are different) to 1 (all genotypes are different)
+- `G` --- [Stoddard and Taylor's Index](https://doi.org/10.1093/genetics/118.4.705) --- roughly, similar approach as the previous one, highly enhanced
+- `lambda` --- [Simpson's index](https://en.wikipedia.org/wiki/Diversity_index#Simpson_index) $\lambda$ = 1 minus the sum of squared genotype frequencies --- estimation of the probability that two randomly selected genotypes are different and scales from 0 (no genotypes are different) to 1 (all genotypes are different)
   - Commonly used in ecology to compare sites, communities, etc.
-- `E.5` - Evenness - measure of the distribution of genotype abundances, wherein a population with equally abundant genotypes yields a value equal to 1 and a population dominated by a single genotype is closer to 0
-- `Hexp` - [Nei's gene diversity](https://doi.org/10.1093/genetics/89.3.583) (expected heterozygosity) - unbiased gene diversity (from 0 = no diversity to 1 = highest diversity)
-- `Ia` - Index of Association (`?ia`) - widely used to detect clonal reproduction within populations
+- `E.5` --- Evenness - measure of the distribution of genotype abundances, wherein a population with equally abundant genotypes yields a value equal to 1 and a population dominated by a single genotype is closer to 0
+- `Hexp` --- [Nei's gene diversity](https://doi.org/10.1093/genetics/89.3.583) (expected heterozygosity) --- unbiased gene diversity (from 0 = no diversity to 1 = highest diversity)
+- `Ia` --- Index of Association (`?ia`) --- widely used to detect clonal reproduction within populations
   - Populations whose members are undergoing sexual reproduction will produce gametes via meiosis, and thus have a chance to shuffle alleles in the next generation
-  - Populations whose members are undergoing clonal reproduction generally do so via mitosis - most likely mechanism for a change in genotype is via mutation - the rate of mutation varies from species to species, but it is rarely sufficiently high to approximate a random shuffling of alleles
+  - Populations whose members are undergoing clonal reproduction generally do so via mitosis --- most likely mechanism for a change in genotype is via mutation --- the rate of mutation varies from species to species, but it is rarely sufficiently high to approximate a random shuffling of alleles
   - The index of association is a calculation based on the ratio of the variance of the raw number of differences between individuals and the sum of those variances over each locus
-  - It as the observed variance over the expected variance - if they are the same, then the index is zero (=prevailing clonal reproduction) after subtracting one - it rises with with increasing differences
-- `p.Ia` - P-value for `Ia` from the number of reshuffling indicated in `sample`
-- `rbarD` - Standardized Index of Association for each population (see `?ia`) - corrected for higher number of loci not to rise so steeply
-- `p.rD` - P-value for `rbarD` from the number of reshuffles indicated in `sample`
+  - It as the observed variance over the expected variance --- if they are the same, then the index is zero (=prevailing clonal reproduction) after subtracting one --- it rises with with increasing differences
+- `p.Ia` --- P-value for `Ia` from the number of reshuffling indicated in `sample`
+- `rbarD` --- Standardized Index of Association for each population (see `?ia`) --- corrected for higher number of loci not to rise so steeply
+- `p.rD` --- P-value for `rbarD` from the number of reshuffles indicated in `sample`
 
-Generally, there are plenty of different population indices (and distances and another statistics) with different assumptions and usage in many packages - it can be complicated to pick the best one... The course shows many examples, but the list is far from being exhaustive...
+Generally, there are plenty of different population indices (and distances and another statistics) with different assumptions and usage in many packages --- it can be complicated to pick the best one... The course shows many examples, but the list is far from being exhaustive...
 
 ### Population statistics by poppr()
 
@@ -186,13 +197,13 @@ poppr(dat = hauss_genind, total = TRUE, sample = 1000, method = 4, missing = "ge
 vignette("algo", package = "poppr")
 ```
 
-- If `plot=TRUE`, histogram of simulations (`sample` must be \> 1) is plotted for each population for `rbarD` or `Ia` (according to selected `index` - see following slides for details)
+- If `plot=TRUE`, histogram of simulations (`sample` must be \> 1) is plotted for each population for `rbarD` or `Ia` (according to selected `index` --- see following slides for details)
 
 ### Histograms of simulations of rbarD for each population
 
 **The populations are significantly far from being clonal**
 
-![figure](poppr.png)
+![Poppr rbarD.](poppr.png)
 
 ### Departure from Hardy-Weinberg equilibrium
 
@@ -203,7 +214,13 @@ vignette("algo", package = "poppr")
 # According to loci
 hauss_hwe_test <- hw.test(x = hauss_loci, B = 1000)
 # Results per-locus
-hauss_hwe_test
+hauss.hwe.test
+               chi^2   df   Pr(chi^2 >)  Pr.exact
+ msta93  383.5519728  190  3.552714e-15     0.000
+msta101    0.6927242    1  4.052393e-01     0.657
+msta102   83.0741964   10  1.250111e-13     0.000
+msta103   77.1819098   45  1.998865e-03     0.000
+    ...          ...  ...           ...       ... # Another loci...
 # Summary across all loci
 summary(hauss_hwe_test)
 ```
@@ -213,7 +230,7 @@ summary(hauss_hwe_test)
 
 ### Departure from HWE
 
-- Calculation is always done per-locus - see differences, possibly do statistics like `summary(hauss.hwe.test)` or so
+- Calculation is always done per-locus --- see differences, possibly do statistics like `summary(hauss.hwe.test)` or so
 
 ```{r}
 # According to populations
@@ -230,11 +247,11 @@ lapply(X = hauss_pops_loci, FUN = hw.test, B = 1000)
 
 ### F-statistics I
 
-- Functions return tables of F-statistics values for populations/loci (roughly 0 - no structure, 1 - fully structured)
+- Functions return tables of F-statistics values for populations/loci (roughly 0 --- no structure, 1 --- fully structured)
 - The different [F-statistics](https://en.wikipedia.org/wiki/F-statistics) look at different levels of population structure:
-  - F$_IT$ is the inbreeding coefficient of an individual relative to the total population (all samples)
-  - F$_IS$ is the inbreeding coefficient of an individual relative to the subpopulation ("population" in common terminology) and averaging them
-  - F$_ST$ is the effect of subpopulations ("populations") compared to the total population (all samples across all populations)
+  - F$_{IT}$ is the inbreeding coefficient of an individual relative to the total population (all samples)
+  - F$_{IS}$ is the inbreeding coefficient of an individual relative to the subpopulation ("population" in common terminology) and averaging them
+  - F$_{ST}$ is the effect of subpopulations ("populations") compared to the total population (all samples across all populations)
 - For `Fst`, `theta.msat` and another similar functions the data object **must** contain population column (see manual of respective function)
 
 ```{r}
@@ -248,14 +265,13 @@ summary(Fst(x = hauss_loci, pop = 1)) # Summary across loci
 ### F-statistics II
 
 - Check also another functions of [hierfstat](https://CRAN.R-project.org/package=hierfstat) package, there are more options
+- Hierfstat package implements F$_{ST}$ only for haploid and diploid populations, [StAMPP](https://CRAN.R-project.org/package=StAMPP) (next slide) also for another ploidies and mixed ploidy data
 
 ```{r}
 # Nei's pairwise Fst between all pairs of populations - most common usage
 pairwise.neifst(dat = genind2hierfstat(dat = hauss_genind))
 heatmap(x = pairwise.neifst(dat = genind2hierfstat(dat = hauss_genind)), Rowv = NA, Colv = NA) # Simple visualization
 ```
-
-- Hierfstat package implements F$_ST$ only for haploid and diploid populations, [StAMPP](https://CRAN.R-project.org/package=StAMPP) (next slide) also for another ploidies and mixed ploidy data
 
 ### F-statistics for mixed ploidy data I
 
@@ -302,7 +318,7 @@ theta.msat(hauss_loci)
 ### Multi locus genotypes and inbreeding coefficient
 
 - Especially when working with clonal species or species with low genetic structure it is beneficial to know how many unique genotypes there are and how they are distributed across populations
-- Inbreeding coefficient estimates level of mating among individuals with (nearly) identical genotypes - important e.g. for conservation studies or work with agricultural species
+- Inbreeding coefficient estimates level of mating among individuals with (nearly) identical genotypes --- important e.g. for conservation studies or work with agricultural species
 - Such studies require sufficiently variable marker (e.g. SSRs) so that results show real genetic structuring and not "just" low variability of selected marker
 - Reliable estimation of such parameters also require high number of individuals from each population
   - 10 is usually considered as minimum, but more is recommended
@@ -352,13 +368,13 @@ hist(x = microbov_bar, col = "firebrick", main = "Average inbreeding in Salers c
 - Shows relationships among haplotypes (unique genotypes), can be labeled by population, haplotype, ...
   - Size of pie is proportional to number of individuals assigned
   - Lines connect haplotypes according to their similarity
-- Suitable for less variable datasets, e.g. some mitochondrial or plastide genes (or SSRs for less variable species) - otherwise the figure is messy
+- Suitable for less variable datasets, e.g. some mitochondrial or plastide genes (or SSRs for less variable species) --- otherwise the figure is messy
 
-  ![figure](msn-bruvo_no_labels.png)
+  ![MSN](msn-bruvo_no_labels.png)
 
 ### Minimum Spanning Network
 
-![figure](msn.png)
+![MSN](msn.png)
 
 ```{r}
 # See details and options...
@@ -379,7 +395,7 @@ bruvo.msn(gid = hauss_genind, replen = rep(x = 2, times = 12), loss = TRUE, pale
 
 - Distance-based methods are among the most popular in biology
 - Huge number of applications
-- A lot of different distances - it is crucial to select correct distance matrix for particular task
+- A lot of different distances --- it is crucial to select correct distance matrix for particular task
   - Which input data?
   - Which purpose?
   - Selecting wrong distance method can lead in misleading results in PCoA, NJ, ...
@@ -432,7 +448,7 @@ is.euclid(hauss_dist_bruvo, plot = TRUE, print = TRUE, tol = 1e-10)
 hauss_dist_bruvo
 ```
 
-- Be careful when changing non-Euclidean distances to Euclidean - **the transformation more or less changes meaning of the distances!**
+- Be careful when changing non-Euclidean distances to Euclidean --- **the transformation more or less changes meaning of the distances!**
 
 ### Turning distance matrix into Euclidean is controversial...
 
@@ -440,11 +456,9 @@ hauss_dist_bruvo
 
 - How to deal with zero distances in original matrix? There is no really good solution...
 
-  ![figure](bruvodist.png)
+  ![(Non-)Euclidean Bruvo distance...](bruvodist.png)
 
 ### More distances...
-
-**Import own distance matrix from another software:**
 
 ```{r}
 # Nei's distance (very popular, but not Euclidean) for individuals (other methods are available, see "?poppr::nei.dist")
@@ -488,7 +502,7 @@ my_dist
 |  |  | Genetic Drift |  |
 | [Edwards 1971](https://doi.org/10.2307/2528824) | `edwards.dist` | Genetic Drift | Yes |
 | [Reynolds 1983](https://doi.org/10.1093/genetics/106.3.575) | `reynolds.dist` | Genetic Drift | Yes |
-| Rogers 1972 *(Rogers (1972): Measures of genetic similarity and genetic distances. Pp. 145-153 of Studies in Genetics. University of Texas Publishers)* | `rogers.dist` | \- | Yes |
+| [Rogers 1972](https://en.wikipedia.org/wiki/Genetic_distance#Roger's_Distance_1972) | `rogers.dist` | \- | Yes |
 | [Bruvo 2004](https://doi.org/10.1111/j.1365-294X.2004.02209.x) | `bruvo.dist` | Step-wise Mutation | **No** |
 
 ```{r}
@@ -526,7 +540,7 @@ dev.off() # Close graphical device to reset settings
 
 **The results are very different...**
 
-![figure](distances.png)
+![Smae NJ based on different distance matrix.](distances.png)
 
 ### Selecting model for calculating distances among DNA sequences
 
@@ -567,9 +581,8 @@ dim(as.matrix(gunnera_dist))
 
 ### Distances and genlight object
 
-Pairwise genetic distances for each data block (genlight objects with whole genome data) - sensitive to missing data (not useful in every case)
-
-Rationale of this approach is to save resources when dividing whole data set into smaller blocks - useful for huge data, not for all of the cases
+- Pairwise genetic distances for each data block (genlight objects with whole genome data) --- sensitive to missing data (not useful in every case)
+- Rationale of this approach is to save resources when dividing whole data set into smaller blocks --- useful for huge data, not for all of the cases
 
 ```{r}
 # Distances and genlight object. Pairwise genetic distances for each data block (genlight objects with whole genome data) - sensitive to missing data
@@ -590,7 +603,7 @@ usflu_distg <- dist.gene(as.matrix(usflu_genlight))
 
 **Nei's distance**
 
-- Package [StAMPP](https://CRAN.R-project.org/package=StAMPP) implements Nei's distance and F$_ST$ for mixed-ploidy data
+- Package [StAMPP](https://CRAN.R-project.org/package=StAMPP) implements Nei's distance and F$_{ST}$ for mixed-ploidy data
 - It is highly sensitive to missing data
 
 ```{r}
@@ -612,7 +625,8 @@ class(arabidopsis_dist_pop)
 
 ### Distances in mixed-ploidy data sets II
 
-- If there are plenty of missing data and/or the distance is far from being Euclidean, it will not work very well... - sanitize missing data prior calculating distance (e.g. using `poppr::missingno`)
+- If there are plenty of missing data and/or the distance is far from being Euclidean, it will not work very well... --- sanitize missing data prior calculating distance (e.g. using `poppr::missingno`)
+- Always check created distances
 
 ```{r}
 # Export the distance matrix as Phylip format for usage in external software (e.g. SplitsTree)
@@ -625,8 +639,6 @@ head(arabidopsis_genomat)
 dim(arabidopsis_genomat)
 class(arabidopsis_genomat)
 ```
-
-- Always check created distances
 
 ### Over 40 distances from philentropy package
 
@@ -650,6 +662,7 @@ amara_jac
 ### Visualize pairwise genetic similarities
 
 - Colored according to value
+- Another possibility is to use `corrplot::corrplot()` for correlation plots
 
 ```{r}
 # Visualize pairwise genetic similarities
@@ -662,15 +675,13 @@ heatmap(x = as.matrix(usflu_dist), Rowv = NA, Colv = NA, symm = TRUE)
 ?corrplot::corrplot
 ```
 
-- Another possibility is to use `corrplot::corrplot()` for correlation plots
-
-  ![figure](dna-dists.png)
+![DNA distance displayed as heatmap.](dna-dists.png)
 
 ## Hierarchical clustering
 
 ### Heat maps
 
-![figure](heatmap.png)
+![Heatmap with dendrogram.](heatmap.png)
 
 ```{r}
 # Based on various distances
@@ -683,7 +694,7 @@ heatmap(as.matrix(hauss_dist_diss), symm = TRUE)
 
 ### Hierarchical clustering - UPGMA and others
 
-![figure](hierclust.png)
+![UPGMA dendrogram.](hierclust.png)
 
 ```{r}
 # According to distance used
@@ -694,7 +705,7 @@ plot(hclust(d = hauss_dist_bruvo, method = "complete"))
 ```
 
 - This is very basic function to make clustering dendrogram
-- There are better possibilities (NJ etc - see [slide](05-chapter.html#neighbor-joining-tree) and onward)
+- There are better possibilities (NJ etc --- see [slide](05-chapter.html#neighbor-joining-tree) and onward)
 - More popular in ecology than in genetics
 
 ### UPGMA and its test
@@ -715,15 +726,15 @@ abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(usflu_dist)), 
 
 **All points in the right graph should be clustered along the red line...**
 
-![figure](upgma.png)
+![UPGMA and its test.](upgma.png)
 
 ## NJ (and UPGMA) tree
 
 ### Neighbor-Joining tree
 
 - One of the oldest methods to reconstruct tree-like relationships among samples/populations, still commonly used
-- Quality relies on good distance matrix (must be Euclidean etc.) - choose it well according to your data
-- Relatively sensitive to amount of missing data - keep under ca. 10--15% missingness in input data
+- Quality relies on good distance matrix (must be Euclidean etc.) --- choose it well according to your data
+- Relatively sensitive to amount of missing data --- keep under ca. 10--15% missingness in input data
 - Usually much better than hierarchical clustering (UPGMA and similar), can be constructed from any data (this universality is big advantage)
 - Super fast to compute, easy to do bootstrap test, but usually not so accurate as MP, ML or Bayesian methods
 - Suffers of some issues like chaining of individuals in case of low signal in data
@@ -734,17 +745,11 @@ abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(usflu_dist)), 
 ```{r}
 # Calculates the tree (try with various distances)
 hauss_nj <- nj(hauss_dist)
-```
-
-```{r}
 # Test tree quality - plot original vs. reconstructed distance
 plot(as.vector(hauss_dist), as.vector(as.dist(cophenetic(hauss_nj))), xlab = "Original distance", ylab = "Reconstructed distance")
 abline(lm(as.vector(hauss_dist) ~ as.vector(as.dist(cophenetic(hauss_nj)))), col = "red")
 cor.test(x = as.vector(hauss_dist), y = as.vector(as.dist(cophenetic(hauss_nj))), alternative = "two.sided") # Testing the correlation
 summary(lm(as.vector(hauss_dist) ~ as.vector(as.dist(cophenetic(hauss_nj))))) # Prints summary text
-```
-
-```{r}
 # Plot a basic tree - see ?plot.phylo for details
 plot.phylo(x = hauss_nj, type = "phylogram")
 plot.phylo(x = hauss_nj, type = "cladogram", edge.width = 2)
@@ -754,7 +759,7 @@ plot.phylo(x = hauss_nj, type = "radial", edge.color = "red", edge.width = 2, ed
 
 ### Choose your tree...
 
-![figure](nj1.png)
+![NJ trees.](nj1.png)
 
 ### Bootstrap
 
@@ -773,9 +778,6 @@ plot.phylo(x = hauss_nj, type = "unrooted", main = "Neighbour-Joining tree")
 # Labels for nodes - bootstrap - see ?nodelabels for graphical settings
 nodelabels(text = round(hauss_boot / 10))
 ?boot.phylo # See details
-```
-
-```{r}
 # Another bootstrap possibility
 hauss_aboot <- aboot(x = hauss_genind, tree = nj, distance = nei.dist, sample = 100) # Bootstrap values are in slot node.label
 ?aboot # See details...
@@ -816,7 +818,7 @@ legend(x = "topleft", legend = c("He", "Oh", "Pr", "Ne", "Sk"), border = "black"
 
 ### Choose your tree...
 
-![figure](nj2.png)
+![Nicer NJ trees.](nj2.png)
 
 ### Trees based on Bruvo's distance
 
@@ -825,23 +827,14 @@ legend(x = "topleft", legend = c("He", "Oh", "Pr", "Ne", "Sk"), border = "black"
 ```{r}
 # Plot a nice tree with colored tips
 plot.phylo(x = hauss_nj, type = "unrooted", show.tip = FALSE, edge.width = 3, main = "Neighbour-Joining tree")
-```
-
-```{r}
 # Plot BW tree with tip symbols and legend
 plot.phylo(x = hauss_nj, type = "cladogram", show.tip = FALSE, edge.width = 3, main = "Neighbour-Joining tree")
-```
-
-```{r}
 # Bruvo's distance - NJ
 hauss_nj_bruvo <- bruvo.boot(pop = hauss_genind, replen = rep(2, 12), sample = 1000, tree = "nj", showtree = TRUE, cutoff = 1, quiet = FALSE)
 plot.phylo(x = hauss_nj_bruvo, type = "unrooted", show.tip = FALSE, edge.width = 3, main = "Neighbor-Joining tree")
 # bruvo.boot() writes all needed information into resulting object, so there is no need for external bootstrap function
 nodelabels(hauss_nj_bruvo[["node.labels"]]) # Note you can call node labels from phylo object as phylo$node.labels or phylo[["node.labels"]]
 tiplabels(hauss_nj_bruvo[["tip.label"]], bg = fac2col(x = hauss_genind$pop, col.pal = nj_rainbow))
-```
-
-```{r}
 # Bruvo's distance - UPGMA
 hauss_upgma <- bruvo.boot(pop = hauss_genind, replen = rep(2, 12), sample = 1000, tree = "upgma", showtree = TRUE, cutoff = 1, quiet = FALSE)
 plot.phylo(hauss_upgma, type = "unrooted", show.tip = FALSE, edge.width = 3, main = "UPGMA tree")
@@ -851,11 +844,11 @@ tiplabels(hauss_upgma[["tip.label"]], bg = fac2col(x = hauss_genind@pop, col.pal
 
 ### Choose your tree...
 
-![figure](nj-upgma-bruvo.png)
+![NJ and UPGMA tree based on Bruvo distance.](nj-upgma-bruvo.png)
 
 ### NJ tree of populations
 
-![figure](nj_pop.png)
+![Population NJ tree.](nj_pop.png)
 
 ```{r}
 # Populations
@@ -943,16 +936,16 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal 
 
 ### The trees
 
-![figure](nj_dna.png)
+![NJ trees from DNA sequences.](nj_dna.png)
 
 ### NJ is death. Long live NJ!
 
-- "Basic" NJ has many limitations (problems with missing data, chaining of individuals, ...) - there are several tries to overcome them
+- "Basic" NJ has many limitations (problems with missing data, chaining of individuals, ...) --- there are several tries to overcome them
 - Package `phangorn` has functions `NJ()` and unweighted version `UNJ()`
 - Package `ape` has functions `njs()` and `bionjs()` which are designed to perform well on distances with (more) missing values
 - Function `bionj()` from `ape` implements BIONJ algorithm
-- FastME functions (package `ape`) perform the minimum evolution algorithm and aim to be replacement of NJ - read `?fastme` before use
-- All those functions read distance matrix and their usage is same as with "classical" `nj()` (read manual pages before using them) - it is also from package `ape`
+- FastME functions (package `ape`) perform the minimum evolution algorithm and aim to be replacement of NJ --- read `?fastme` before use
+- All those functions read distance matrix and their usage is same as with "classical" `nj()` (read manual pages before using them) --- it is also from package `ape`
 
 ### Replacements of NJ
 
@@ -973,7 +966,7 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal 
 - Create 2-D scatter plot (mostly) showing relationships among samples and their grouping
 - PCoA is variant of PCA using distance matrix as input (not primary data as PCA)
   - It's crucial to select correct Euclidean distance matrix
-- PCA is using as input data frame with any data type, but results are unstable for large number of variables (typical case for molecular data - each locus is one variable)
+- PCA is using as input data frame with any data type, but results are unstable for large number of variables (typical case for molecular data --- each locus is one variable)
   - In genetic data, each locus (position in alignment, SSRs locus, ...) is separate variable from technical point of view
   - PCA is unstable if there are more variables than samples
 - These methods are exploratory
@@ -996,9 +989,6 @@ s.kde2d(dfxy = hauss_pcoa$li, cpoint = 0, add.plot = TRUE)
 add.scatter.eig(w = hauss_pcoa$eig, nf = 3, xax = 1, yax = 2, posi = "topleft", sub = "Eigenvalues")
 # Percentage of variance explained by each PC axis
 100 * hauss_pcoa$eig / sum(hauss_pcoa$eig)
-```
-
-```{r}
 # Colored display according to populations
 hauss_pcoa_col <- rainbow(length(popNames(hauss_genind))) # Creates vector of colors according to populations
 s.class(dfxy = hauss_pcoa$li, fac = pop(hauss_genind), col = hauss_pcoa_col)
@@ -1008,7 +998,7 @@ title("Principal Coordinates Analysis") # Adds title to the graph
 
 ### PCoA II
 
-![figure](pcoa.png)
+![Basic PCoA.](pcoa.png)
 
 ```{r}
 # Based on Bruvo's distance
@@ -1021,9 +1011,9 @@ title(main = "PCoA, axes 1 and 2")
 abline(v = 0, h = 0, col = "grey", lty = 2)
 ```
 
-### PCoA - Bruvo and colorplot
+### PCoA --- Bruvo and colorplot
 
-![figure](pcoa-dalsi.png)
+![PCoA from Bruvo distance.](pcoa-dalsi.png)
 
 ## AMOVA
 
@@ -1032,7 +1022,7 @@ abline(v = 0, h = 0, col = "grey", lty = 2)
 - Analysis of molecular variance tests if there are significant differences among populations (and/or another levels)
 - Some implementations can partition variance into various levels
 - `pegas::amova` returns a table of sums of square deviations (`SSD`), mean square deviations (`MSD`), and the number of degrees of freedom (`df`), and a vector of variance components (`sigma2`)
-- See `sigma2` column for how much of the variance is on which level - percentage can be calculated as percentage of each level from total
+- See `sigma2` column for how much of the variance is on which level --- percentage can be calculated as percentage of each level from total
 - For more complicated hierarchy see `?poppr::poppr.amova`
 - For mixed-ploidy dat sets see `?StAMPP::stamppAmova`
 
@@ -1044,10 +1034,17 @@ hauss_pop <- pop(hauss_genind)
 hauss_amova <- pegas::amova(hauss_dist ~ hauss_pop, data = NULL, nperm = 1000, is.squared = FALSE)
 # See results
 hauss_amova
-# For more complicated hierarchy
-?poppr::poppr.amova
-# For mixed-ploidy dat sets
-?StAMPP::stamppAmova
+...
+                SSD       MSD df
+hauss.pop  5770.446 1442.6116  4
+Error     12022.022  286.2386 42
+Total     17792.468  386.7928 46
+...
+Variance components:
+          sigma2 P.value
+hauss.pop 133.37       0 # From here we can calculate the percentage
+Error     286.24         # 100 * 133.37 / (133.37 + 286.24) = 31.78 %
+...
 ```
 
 ## Tasks
@@ -1056,7 +1053,7 @@ hauss_amova
 
 **Not all combinations and possibilities were shown...**
 
-1.  Most of examples of basic analysis were shown with the *Taraxacum haussknechtii* microsatellite dataset - try to do some analysis with another imported data
+1.  Most of examples of basic analysis were shown with the *Taraxacum haussknechtii* microsatellite dataset --- try to do some analysis with another imported data
 2.  Try some of the introduced analysis with your own custom imported data
 3.  Try at least 2--3 analysis according to your interests
 

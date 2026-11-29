@@ -1,20 +1,3 @@
-\hypersetup{
-	unicode=true,
-	colorlinks=true,
-	pdftitle={Molecular data in R},
-	plainpages=false,
-	pdfauthor={Vojtech Zeisek},
-	pdfsubject={Course about phylogeny and evolution in R},
-	pdfcreator={XeLaTeX},
-	pdfkeywords={R, evolution, phylogeny, molecular data},
-	linkcolor=Crimson, % Navigation menu links on pages and in navigation menus
-	anchorcolor=Magenta, % Not in use?
-	citecolor=Magenta, % Not in use?
-	filecolor=Magenta, % Not in use?
-	menucolor=Magenta, % Not in use?
-	urlcolor=DodgerBlue, % Links with \href and \url
-	}
-
 % Theme settings
 \usetheme[secheader]{Boadilla}
 \usecolortheme{whale}
@@ -34,14 +17,24 @@
 % Other packages
 \usepackage{multicol}
 
+% Scale images to fit the slide: limit width AND height (keep aspect ratio),
+% otherwise wide images at natural size overflow the bottom of the frame
+\makeatletter
+\providecommand{\maxwidth}{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\providecommand{\maxheight}{\ifdim\Gin@nat@height>0.85\textheight 0.85\textheight\else\Gin@nat@height\fi}
+\setkeys{Gin}{width=\maxwidth, height=\maxheight, keepaspectratio}
+\makeatother
+
 % Add background for \texttt{}
 \renewcommand{\texttt}[1]{\colorbox{Beige}{{\ttfamily #1}}}
 
 % TeX logos
 \usepackage{dtk-logos}
 
-% Code highlight: šedé pozadí bloku a čísla řádků jako u původního minted
-\definecolor{shadecolor}{gray}{0.5}
+% Code highlight
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{255,248,220}
+\renewenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}, numbers=left, numbersep=-3pt, fontsize=\footnotesize}
 % Change line number style
 \renewcommand{\theFancyVerbLine}{
@@ -54,17 +47,17 @@
 		}
 	}
 
-% Fixing space before and after block of code higlight
-\BeforeBeginEnvironment{Shaded}{\vspace{-0.5em}}
-\AfterEndEnvironment{Shaded}{\par\vspace{-0.5em}}
-
-% Fixing space before and after multicols region
-\BeforeBeginEnvironment{multicols}{\vspace{-1.5em}}
-\AfterEndEnvironment{multicols}{\par\vspace{-1.5em}}
-
-% Fixing space before and after itemize region
-\BeforeBeginEnvironment{itemize}{\vspace{-0.25em}}
-\AfterEndEnvironment{itemize}{\vspace{-0.25em}}
+% % Fixing space before and after block of code higlight
+% \BeforeBeginEnvironment{Shaded}{\vspace{-0.25em}}
+% \AfterEndEnvironment{Shaded}{\par\vspace{-0.25em}}
+% 
+% % Fixing space before and after multicols region
+% \BeforeBeginEnvironment{multicols}{\vspace{-1.5em}}
+% \AfterEndEnvironment{multicols}{\par\vspace{-1.5em}}
+% 
+% % Fixing space before and after itemize region
+% \BeforeBeginEnvironment{itemize}{\vspace{-0.25em}}
+% \AfterEndEnvironment{itemize}{\vspace{-0.25em}}
 
 % Quotes
 \makeatletter

@@ -74,7 +74,12 @@ format:
     include-in-header:
       text: |
         \usepackage{fancyhdr}
+        \fancyhf{}
+        \fancyhead[LE,RO]{\thepage}
+        \fancyhead[LO,RE]{\nouppercase{\rightmark}}
         \pagestyle{fancy}
+        \definecolor{inlinecodebg}{RGB}{245,245,220}
+        \renewcommand{\texttt}[1]{\colorbox{inlinecodebg}{{\ttfamily #1}}}
     papersize: A4
     geometry: [margin=2.5cm]
     code-line-numbers: true

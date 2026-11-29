@@ -24,19 +24,19 @@ dev.off() # Closes graphical device - needed after use of plotting functions png
 
 - Basic plotting functions in R are very limited...
   - The usage is simple, but anything more complicated requires extensive coding (plenty of examples were shown in the course)...
-  - It can be tricky to get desired figure - some magic use to be needed (search the Internet)...
+  - It can be tricky to get desired figure --- some magic use to be needed (search the Internet)...
 - There are plenty of graphical packages...
 - Advanced functions we used internally by used packages are [lattice](https://CRAN.R-project.org/package=lattice) ([web](https://lattice.r-forge.r-project.org/)), [gplot](https://CRAN.R-project.org/package=gplots) and [ggplot2](https://CRAN.R-project.org/package=ggplot2) ([web](https://ggplot2.tidyverse.org/))
   - They have enormous possibilities, it is large topic for another long course...
-- `par()` sets graphical parameters for following plots (splitting into panes, style of lines, points, text - see `pch`, `lwd`, `lty`, `cex`, `mai`, `mar`, `mfcol`, `mfrow`, ...) - see help pages...
-- Most important low-level functions are `points`, `lines`, `text`, `abline`, `legend`, `axis`, `axes`, `arrows`, `box` - see help pages...
+- `par()` sets graphical parameters for following plots (splitting into panes, style of lines, points, text - see `pch`, `lwd`, `lty`, `cex`, `mai`, `mar`, `mfcol`, `mfrow`, ...) --- see help pages...
+- Most important low-level functions are `points`, `lines`, `text`, `abline`, `legend`, `axis`, `axes`, `arrows`, `box` --- see help pages...
 
 ## GitHub
 
 ### Install package from GitHub
 
-- [GitHub](https://github.com/) is currently probably the most popular platform to host development of open-source projects - plenty of R packages are there
-- [Git](https://git-scm.com/book/en/v2) is version controlling system - it traces changes among all versions - absolutely crucial for any software development
+- [GitHub](https://github.com/) is currently probably the most popular platform to host development of open-source projects --- plenty of R packages are there
+- [Git](https://git-scm.com/book/en/v2) is version controlling system --- it traces changes among all versions --- absolutely crucial for any software development
 - Normal stable version of package is installed from repository as usual, but sometimes it can be useful to get latest developmental version (e.g. when it fixes some bug and new release is not available yet)
 
 ```{r}
@@ -56,13 +56,13 @@ dev_mode(on = FALSE)
 - R script is just plain `TXT` file with `.r` (e.g. `myscript.r`) extension containing list of R commands
 - Mark all user comments with `#` on the beginning
 - In command line (Linux/macOS/Windows/...) use
-  - `Rscript myscript.r` to work **interactively** - all output is written to the terminal (screen; as usual), user can be asked for some values, ...
-  - `R CMD BATCH myscript.r` to let it run **non-interactively** - all output is written into file `myscript.Rout`, terminal (screen) is clean and user can not influence the script anyhow - e.g. on [MetaCentrum](https://www.metacentrum.cz/) - be sure the script doesn't require user input and works correctly
+  - `Rscript myscript.r` to work **interactively** --- all output is written to the terminal (screen; as usual), user can be asked for some values, ...
+  - `R CMD BATCH myscript.r` to let it run **non-interactively** --- all output is written into file `myscript.Rout`, terminal (screen) is clean and user can not influence the script anyhow --- e.g. on [MetaCentrum](https://www.metacentrum.cz/) --- be sure the script doesn't require user input and works correctly
 - Script ends when there is any error or on the end of the file
 - When working on both Windows and macOS/Linux, take care about end of lines, and in case of usage of accented characters (e.g. for labels) also about encoding
   - Windows and UNIX (Linux, macOS, ...) have different internal symbol for [new line](https://en.wikipedia.org/wiki/Newline)
   - Use UNIX command line utilities `dos2unix myscript.r` or `unix2dos myscript.r` to get correct ends of lines for target system
-  - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 - use advanced text editor ([slide](01-chapter.html#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
+  - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 --- use advanced text editor ([slide](01-chapter.html#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
 
 ## MetaCentrum
 
@@ -70,11 +70,11 @@ dev_mode(on = FALSE)
 
 - [CESNET](https://www.cesnet.cz/en) ([česky](https://www.cesnet.cz/)) is organization of Czech universities, Academy of Science and other organizations taking care about Czech backbone Internet, one of world leading institutions of this type
 - CESNET provides various [services](https://www.cesnet.cz/en/services) ([česky](https://www.cesnet.cz/sluzby/))
-  - Massive computations - [MetaCentrum](https://www.cesnet.cz/en/services/computing-2/metacentrum-10) ([česky](https://www.cesnet.cz/sluzby/vypocty-2/narocne-vypocty-metacentrum-10))
+  - Massive computations --- [MetaCentrum](https://www.cesnet.cz/en/services/computing-2/metacentrum-10) ([česky](https://www.cesnet.cz/sluzby/vypocty-2/narocne-vypocty-metacentrum-10))
   - Large [data storage](https://www.cesnet.cz/en/services/data-storage-3) ([česky](https://www.cesnet.cz/sluzby/datova-uloziste-3/datova-uloziste-13))
   - [FileSender](https://www.cesnet.cz/en/services/data-storage-3/filesender-15) ([česky](https://www.cesnet.cz/sluzby/datova-uloziste-3/filesender-15)) to be able to send up to 1.9 TB file
-  - [Cloud](https://www.metacentrum.cz/en/Sluzby/Cloud/) ([česky](https://www.metacentrum.cz/cs/Sluzby/Cloud/)) - computing (HPC) cloud similar to e.g. Amazon Elastic Compute Cloud (EC2), Google Compute Engine or Microsoft Azure
-  - [ownCloud](https://www.cesnet.cz/en/services/data-storage-3/owncloud-16) ([česky](https://www.cesnet.cz/sluzby/datova-uloziste-3/owncloud-16)) to backup and/or sync data across devices (default capacity is 100 GB, user may ask for more) - similar to e.g. Dropbox, Google Drive or Microsoft OneDrive
+  - [Cloud](https://www.metacentrum.cz/en/Sluzby/Cloud/) ([česky](https://www.metacentrum.cz/cs/Sluzby/Cloud/)) --- computing (HPC) cloud similar to e.g. Amazon Elastic Compute Cloud (EC2), Google Compute Engine or Microsoft Azure
+  - [ownCloud](https://www.cesnet.cz/en/services/data-storage-3/owncloud-16) ([česky](https://www.cesnet.cz/sluzby/datova-uloziste-3/owncloud-16)) to backup and/or sync data across devices (default capacity is 100 GB, user may ask for more) --- similar to e.g. Dropbox, Google Drive or Microsoft OneDrive
 - Information about MetaCentrum <https://www.metacentrum.cz/en/> ([česky](https://www.metacentrum.cz/cs/)) and documentation <https://docs.metacentrum.cz/> (main information for users containing all needed documentation)
 - Check my special course <https://soubory.trapa.cz/linuxcourse/>
 
@@ -83,11 +83,11 @@ dev_mode(on = FALSE)
 - There are only some R packages, to get more create own package library and use it in scripts (see e.g. `.libPaths()` within `R`)
 - **Be careful about paths!**
 - In the `metacentrum.sh` script load R, e.g. `module add r/4.1.3-gcc-10.2.1-6xt26dl` and start there R script as usually `R CMD BATCH script.r`
-1.  Login to selected front node via SSH and load R module
-2.  Create somewhere new directory for R packages `mkdir rpkgs` (or use default `$$/R/`)
-3.  Start R `R` and install **all** R packages needed for the task - install them into the `rpkgs` directory `install.packages(pkgs=..., lib="rpkgs")`
-4.  In the R script `*.r` load the packages from the `rpkgs` directory `library(package=..., lib.loc="/storage/.../rpkgs")`
-5.  Ensure all needed outputs are saved from the R script
+1. Login to selected front node via SSH and load R module
+2. Create somewhere new directory for R packages `mkdir rpkgs` (or use default `$$/R/`)
+3. Start R `R` and install **all** R packages needed for the task - install them into the `rpkgs` directory `install.packages(pkgs=..., lib="rpkgs")`
+4. In the R script `*.r` load the packages from the `rpkgs` directory `library(package=..., lib.loc="/storage/.../rpkgs")`
+5. Ensure all needed outputs are saved from the R script
 
 ### OnDemand
 
@@ -95,9 +95,9 @@ dev_mode(on = FALSE)
 
 - It allows to run selected interactive applications in web browser
 - See <https://docs.metacentrum.cz/en/docs/graphical/ondemand> and <https://ondemand.grid.cesnet.cz/>
-- Applications start in `/storage/brno3-cerit/home/$USER/` - ensure to have everything needed there
+- Applications start in `/storage/brno3-cerit/home/$USER/` --- ensure to have everything needed there
 
-![figure](rstudio_ondemand.png)
+![OnDemand web interface.](rstudio_ondemand.png)
 
 ### Jupyter Notebook
 
@@ -107,7 +107,7 @@ dev_mode(on = FALSE)
   - Data are typically in `/storage/brno2/home/USER/`
 - Available also as part of OnDemand (previous slide), or bit experimental [CERIT hub](https://hub.cloud.e-infra.cz/), which allows to select custom storage and also custom docker image (see [documentation](https://docs.cerit.io/en/docs/web-apps/jupyterhub))
 
-![figure](jupyter.png)
+![Jupyter notebook.](jupyter.png)
 
 ## Functions
 
@@ -117,6 +117,7 @@ dev_mode(on = FALSE)
 - People more interested in R programming need to check special courses and/or [documentation](https://CRAN.R-project.org/manuals.html)
 
 ```{r}
+# Declare a new function
 my_function <- function(x, y) {
   # Any commands can be here...
   x + y
@@ -137,8 +138,8 @@ mf_res # See it works
 ### Simple loop - for cycles
 
 - Loops repeat one task given number of times
-- Variable `i` has changing value for every repetition - useful for working with indexes (within lists, matrices, ...)
-- It is possible to use variables or numeric output of functions in `from:to` expression - this is very variable
+- Variable `i` has changing value for every repetition --- useful for working with indexes (within lists, matrices, ...)
+- It is possible to use variables or numeric output of functions in `from:to` expression --- this is very variable
 - In `for` loop we know in advance the number of repetitions (cycles), in `while` loop (next slide) we don't
 
 ```{r}
@@ -150,14 +151,11 @@ for (i in 1:5) {
 }
 ```
 
-```{r}
-# In every step modify value of variable "xf"(add 1 to previous value)
-xf <- 0 # Set initial value
-```
-
 ### For and while loops
 
 ```{r}
+# In every step modify value of variable "xf"(add 1 to previous value)
+xf <- 0 # Set initial value
 for (i in 1:10) {
   # Any commands can be here...
   print("Loop turn") # Some message for user
@@ -191,8 +189,8 @@ while (q < 5) {
 
 ### If-else branching I
 
-- Basic method of branching the code - **if** the condition is met, **then** one branch is followed, **else** - in any other case - the other branch of the code is executed
-- `else` part can be missing - the code is executed **only if** the condition is met
+- Basic method of branching the code --- **if** the condition is met, **then** one branch is followed, **else** --- in any other case --- the other branch of the code is executed
+- `else` part can be missing --- the code is executed **only if** the condition is met
 
 ```{r}
 xx <- seq(from = -3, to = 6.5, by = 0.1)
@@ -231,8 +229,9 @@ plot(sapply(xx, cc)) # See the result
 
 ### Output of the if-else branching example
 
-![figure](if-else.png)
+![If-else branching example.](if-else.png)
 
+<!--
 ## TODO more topics
 
 ### RAxML
@@ -285,6 +284,7 @@ plot(pca2[, 1], pca2[, 2], col = rep(c("red", "green", "blue"), each = 100), + m
 polysat_test2 <- deleteSamples(polysat_test, c("B59", "C30"))
 polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 ```
+-->
 
 ## Solving problems
 
@@ -299,12 +299,12 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
   - Check spelling of all parameters, consult manual pages
   - Check if all required libraries are loaded
 - Graphics is not plotted correctly
-  - Graphical window is too small (common problem with RStudio on screen with low resolution) - try to enlarge plotting window/pane
+  - Graphical window is too small (common problem with RStudio on screen with low resolution) --- try to enlarge plotting window/pane
   - Reset graphical settings from some previous plot(s) by (repeated) calling of `dev.off()`
 - R does nothing (but CPU is not extensively used)
   - R is waiting for some user input
-  - If command line starts with `+`, previous line was not completed correctly (e.g. missing closing bracket `)`) - check syntax, add it and hit `Enter`
-  - Some functions show plots and ask user for decision what to do (e.g. DAPC, [slide](07-chapter.html#dapc)) - write the answer into command line or special window and hit `Enter`
+  - If command line starts with `+`, previous line was not completed correctly (e.g. missing closing bracket `)`) --- check syntax, add it and hit `Enter`
+  - Some functions show plots and ask user for decision what to do (e.g. DAPC, [slide](07-chapter.html#dapc)) --- write the answer into command line or special window and hit `Enter`
 - Some functions are not (without extra work) usable on all operating systems, some don't work correctly in GUI
   - Check manual and/or some on-line forum ([slide](12-chapter.html#where-to-look-for-the-help) and onward)
 - R and packages are more or less changing from version to version
@@ -316,37 +316,37 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 ### How to ask for help
 
 - **Never ever** ask simple silly lazy questions you can quickly find in manual or web
-- People on mailing lists and forums respond voluntarily in their spare free time - do not waste it - be polite, brief and informative
+- People on mailing lists and forums respond voluntarily in their spare free time --- do not waste it --- be polite, brief and informative
 - Be as specific and exact as possible
   - Write **exactly** what you did ("It doesn't work!" is useless...)
-  - Copy/paste your commands and their output, especially error messages - they are keys to solve the problem
+  - Copy/paste your commands and their output, especially error messages --- they are keys to solve the problem
   - Try to search web for the error messages (or their parts)
-  - Try to provide minimal working example - add at least part of your data (if applicable) so that the problem is reproducible
+  - Try to provide minimal working example --- add at least part of your data (if applicable) so that the problem is reproducible
   - Specify version(s) of R/packages, operating system and/or another important details - authors will commonly insist on newest versions: add outputs of `sessionInfo()` and `packageVersion("PackageName")`
   - Try to find forum most appropriate for your question (does package have dedicate forum?)
 - **R is free as freedom of speech - not as free beer!**
   - As soon as you don't pay for support, you can't blame anyone for lack of responses
-  - There are plenty of reasons some package/function doesn't work - usage/data author didn't expect, unsupported operating system, author's mistake, user's mistake, ...
-  - Authors wish their software to be useful - constructive feedback, reporting bugs and wishes is welcomed, but it must be provided in the way useful for the developer
+  - There are plenty of reasons some package/function doesn't work --- usage/data author didn't expect, unsupported operating system, author's mistake, user's mistake, ...
+  - Authors wish their software to be useful --- constructive feedback, reporting bugs and wishes is welcomed, but it must be provided in the way useful for the developer
 - R functions commonly lack control of input data - error messages are returned by internal functions
   - They are not straightforward
   - It requires some training and experience to be quickly able to find what is going on
   - Always carefully read error messages and think about them
-- Imagine you should answer - which information do you need?
+- Imagine you should answer --- which information do you need?
 
 ### ChatGPT and others
 
 - Usage of generative AI, large language models (LLM) like ChatGPT can help a lot
 - Very good to improve code and fixing non-working code
-- Can well explain existing code - good starting point
+- Can well explain existing code --- good starting point
 - Good for adaptation of existing code for user's needs
-- Limited usage to generate new code - can misunderstand request, code can be technically wrong, but not well working, can be incomplete or limited in corner-cases
+- Limited usage to generate new code --- can misunderstand request, code can be technically wrong, but not well working, can be incomplete or limited in corner-cases
 - Without at least basic understanding of subject it is hard to realize if ChatGPT solution is correct - user should be at least basically able to work without AI, otherwise there is high risk of failures
 - One should never rely on tool with unclear functionality and problematic usage of of users' data and copyrighted content
 
 ### Where to look for the help
 
-Before asking, **ensure your question is in answerable form** - [slide](12-chapter.html#how-to-ask-for-help).
+Before asking, **ensure your question is in answerable form** --- [slide](12-chapter.html#how-to-ask-for-help).
 
 - Sloppily asked question can't be answered at all...
 - Check documentation, manuals and search the Internet before asking
@@ -361,20 +361,20 @@ Before asking, **ensure your question is in answerable form** - [slide](12-chapt
 - R ecology mailing list <https://stat.ethz.ch/mailman/listinfo/r-sig-ecology>
 - R at StackOverflow StackExchange (for programmers) <https://stackoverflow.com/questions/tagged/r>
 - R at CrossValidated StackExchange (for statisticians, mathematicians, etc.) <https://stats.stackexchange.com/questions/tagged/r>
-- Biostars - general bioinformatics forum <https://www.biostars.org/>
-- Biology - general forum about biology at StackExchange <https://biology.stackexchange.com/>
+- Biostars --- general bioinformatics forum <https://www.biostars.org/>
+- Biology --- general forum about biology at StackExchange <https://biology.stackexchange.com/>
 - Bioinformatics at StackExchange <https://bioinformatics.stackexchange.com/>
-- Do not hesitate to ask on the forum or contact author of package with which you have problem, preferably through some public forum or mailing list, they usually respond quickly and helpfully... - they wish their packages to be working and useful
+- Do not hesitate to ask on the forum or contact author of package with which you have problem, preferably through some public forum or mailing list, they usually respond quickly and helpfully... --- they wish their packages to be working and useful
 - [Uncle Google](https://rseek.org/) is your friend here (*"how to XXX in R*")...
 
 ## Resources
 
 ### Citations
 
-- To correctly cite R launch `citation()` and see information there - it is slightly different for every version of R
-- Cite used packages - launch `citation("PackageName")` - if this information is missing, go to its manual page and/or homepage and find the information there
+- To correctly cite R launch `citation()` and see information there --- it is slightly different for every version of R
+- Cite used packages --- launch `citation("PackageName")` --- if this information is missing, go to its manual page and/or homepage and find the information there
 - Most of packages implementing methods are created by scientists - they like to be cited :-)
-- Packages/functions commonly provide various methods to calculate desired task - check function's help page (`?**FunctionName`) and find references there and cite them accordingly
+- Packages/functions commonly provide various methods to calculate desired task --- check function's help page (`?**FunctionName`) and find references there and cite them accordingly
 - Check original papers to fully understand respective method
 
 ### Further reading
@@ -424,7 +424,7 @@ Anthony R. Ives
 - The R journal <https://journal.r-project.org/>
 - R Programming <https://en.wikibooks.org/wiki/R_Programming>
 - Posit (RStudio) Cheat Sheets <https://posit.co/resources/cheatsheets/> and Online learning resources <https://education.rstudio.com/learn/>
-- R-bloggers - aggregation of R blogs <https://www.r-bloggers.com/>
+- R-bloggers --- aggregation of R blogs <https://www.r-bloggers.com/>
 - R on The Molecular Ecologist <https://www.molecularecologist.com/category/software/r/>
 - R tutorial <https://www.r-tutor.com/>
 - Cookbook for R <http://www.cookbook-r.com/>
@@ -439,16 +439,16 @@ Anthony R. Ives
 - R datacamp <https://www.datacamp.com/doc/r/category/r-documentation>
 - Visualizing and annotating phylogenetic trees with ggtree <https://4va.github.io/biodatasci/r-ggtree.html>
 - [Uncle Google](https://rseek.org/) is your friend (*"how to XXX in R*")...
-- R packages commonly contain vignettes (tutorials) - list them by `vignette()` and load selected by `vignette("VignetteName")`
+- R packages commonly contain vignettes (tutorials) --- list them by `vignette()` and load selected by `vignette("VignetteName")`
 - And finally: **Reading documentation is not wasting of time!** ;-)
 
 ## Summary
 
 ### Packages we used...
 
-**We used following packages - but not all functions - explore them for more possibilities**
+**We used following packages --- but not all functions --- explore them for more possibilities**
 
-- [ade4](https://CRAN.R-project.org/package=ade4): multivariate data analysis and graphical display (enhancements: [ade4TkGUI](https://CRAN.R-project.org/package=ade4TkGUI) - GUI, [adegraphics](https://CRAN.R-project.org/package=adegraphics) - extra graphical functions, commonly used internally)
+- [ade4](https://CRAN.R-project.org/package=ade4): multivariate data analysis and graphical display (enhancements: [ade4TkGUI](https://CRAN.R-project.org/package=ade4TkGUI) --- GUI, [adegraphics](https://CRAN.R-project.org/package=adegraphics) --- extra graphical functions, commonly used internally)
 - [adegenet](https://CRAN.R-project.org/package=adegenet): exploration of genetic and genomic data
 - [adephylo](https://CRAN.R-project.org/package=adephylo): multivariate tools to analyze comparative data
 - [adespatial](https://CRAN.R-project.org/package=adespatial): multiscale spatial analysis of multivariate data
@@ -508,12 +508,15 @@ Anthony R. Ives
 <!--
     \item \href{https://CRAN.R-project.org/package=adhoc}{adhoc}: ad hoc distance thresholds for DNA barcoding identification % FIXME Removed from CRAN
 -->
+
 - [addTaxa](https://github.com/eliotmiller/addTaxa): adding missing taxa to phylogenies
 - [admixr](https://CRAN.R-project.org/package=admixr): interface for running [ADMIXTOOLS](https://doi.org/10.1534/genetics.112.145037)
+
 <!--
         \item \href{https://CRAN.R-project.org/package=apex}{apex}: analysis of multiple gene data % FIXME Removed from CRAN
         \item \href{https://CRAN.R-project.org/package=apTreeshape}{apTreeshape}: analysis of phylogenetic tree topologies % FIXME Removed from CRAN
 -->
+
 - [BAMMtools](https://CRAN.R-project.org/package=BAMMtools): analyzing and visualizing complex macroevolutionary dynamics on phylogenetic trees
 - [betapart](https://CRAN.R-project.org/package=betapart): partitioning beta diversity into turnover and nestedness components
 - [Biodem](https://CRAN.R-project.org/package=Biodem): biodemography
@@ -527,36 +530,46 @@ Anthony R. Ives
 - [dendextend](https://CRAN.R-project.org/package=dendextend): extending dendrogram objects, comparing trees
 - [distory](https://CRAN.R-project.org/package=distory): geodesic distance between phylogenetic trees
 - [diversitree](https://CRAN.R-project.org/package=diversitree): comparative phylogenetic analysis of diversification
+
 <!--
         \item \href{https://CRAN.R-project.org/package=diveRsity}{diveRsity}: calculation of both genetic diversity partition statistics, genetic differentiation statistics, and locus informativeness for ancestry assignment % FIXME Removed from CRAN
 -->
+
 - [dplyr](https://CRAN.R-project.org/package=dplyr): various manipulations with data frames
 - [ecodist](https://CRAN.R-project.org/package=ecodist): dissimilarity-based functions for ecological analysis, spatial and community data
 - [evobiR](https://CRAN.R-project.org/package=evobiR): comparative and population genetic analysis
 - [factoextra](https://CRAN.R-project.org/package=factoextra): extract and visualize the results of multivariate data analyses
 - [fields](https://CRAN.R-project.org/package=fields): tools for spatial data
 - [genetics](https://CRAN.R-project.org/package=genetics): population genetics
+
 <!--
         \item \href{https://CRAN.R-project.org/package=genotypeR}{genotypeR}: design of genotyping markers from VCF files, output of markers for multiplexing on various platforms, various QA/QC and analysis % FIXME Removed from CRAN
 -->
+
 - [geomorph](https://CRAN.R-project.org/package=geomorph): geometric morphometric analysis of 2D/3D landmark data
-- [geosphere](https://CRAN.R-project.org/package=geosphere): spherical trigonometry for geographic applications - distances and related measures for angular (longitude/latitude) locations
+- [geosphere](https://CRAN.R-project.org/package=geosphere): spherical trigonometry for geographic applications --- distances and related measures for angular (longitude/latitude) locations
 - [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html): visualization and annotation of phylogenetic trees ([documentation](https://guangchuangyu.github.io/software/ggtree/documentation/))
 - [HardyWeinberg](https://CRAN.R-project.org/package=HardyWeinberg): statistical tests and graphics for HWE
 - [heatmaply](https://CRAN.R-project.org/package=heatmaply): interactive cluster heat maps
 - [HMPTrees](https://CRAN.R-project.org/package=HMPTrees): models, compares, and visualizes populations of taxonomic tree objects
 - [hwde](https://CRAN.R-project.org/package=hwde): models and tests for departure from HWE and independence between loci
+
 <!--
         \item \href{https://CRAN.R-project.org/package=HyPhy}{HyPhy}: macroevolutionary phylogentic analysis of species trees and gene trees % FIXME Removed from CRAN
 -->
+
 - [IRanges](https://bioconductor.org/packages/release/bioc/html/IRanges.html): infrastructure for manipulating intervals on sequences
+
 <!--
         \item \href{https://CRAN.R-project.org/package=iteRates}{iteRates}: iterates through a~phylogenetic tree to identify regions of rate variation % FIXME Removed from CRAN
 -->
+
 - [knitr](https://CRAN.R-project.org/package=knitr): general-purpose tool for dynamic report generation
+
 <!--
         \item \href{https://CRAN.R-project.org/package=LDheatmap}{LDheatmap}: graphical display, as a~heat map, of measures of pairwise linkage disequilibrium between SNPs % FIXME Removed from CRAN
 -->
+
 - [LEA](https://www.bioconductor.org/packages/release/bioc/html/LEA.html): landscape and ecological association studies
 - [leaflet](https://CRAN.R-project.org/package=leaflet): interactive web maps with the JavaScript Leaflet library
 - [Linarius](https://github.com/giby/Linarius): dominant marker analysis with mixed ploidy levels
@@ -566,9 +579,11 @@ Anthony R. Ives
 - [microseq](https://CRAN.R-project.org/package=microseq): microbial sequence data analysis (using [tibble](https://CRAN.R-project.org/package=tibble))
 - [MINOTAUR](https://github.com/NESCent/MINOTAUR): multivariate visualization and outlier analysis
 - [MonoPhy](https://CRAN.R-project.org/package=MonoPhy): visualization and exploration of monophyletic clades on a tree
+
 <!--
         \item \href{https://CRAN.R-project.org/package=motmot}{motmot}: fitting models of trait evolution on phylogenies for continuous traits % FIXME Removed from CRAN
 -->
+
 - [MPSEM](https://CRAN.R-project.org/package=MPSEM): modeling phylogenetic signals using eigenvector maps
 - [muscle](https://bioconductor.org/packages/release/bioc/html/muscle.html): multiple sequence alignment with MUSCLE
 - [mvMORPH](https://CRAN.R-project.org/package=mvMORPH): multivariate comparative tools for fitting evolutionary models to morphometric data
@@ -581,38 +596,50 @@ Anthony R. Ives
 - [paleotree](https://CRAN.R-project.org/package=paleotree): paleontological and phylogenetic analysis of evolution
 - [paleoTS](https://CRAN.R-project.org/package=paleoTS): analyze paleontological time-series
 - [ParallelStructure](https://r-forge.r-project.org/projects/parallstructure/): running analysis in the population genetics software STRUCTURE
+
 <!--
         \item \href{https://CRAN.R-project.org/package=pastis}{pastis}: phylogenetic assembly with soft taxonomic inferences % FIXME Removed from CRAN
         \item \href{https://CRAN.R-project.org/package=pirouette}{pirouette}: create a Bayesian posterior from a phylogeny % FIXME Removed from CRAN
 -->
+
 - [PBD](https://CRAN.R-project.org/package=PBD): protracted birth-death model of diversification
 - [pcadapt](https://CRAN.R-project.org/package=pcadapt): PCA and search for loci responsible for the grouping (no support for mixing ploidy levels), uses VCF
 - [PCPS](https://CRAN.R-project.org/package=PCPS): principal coordinates of phylogenetic structure
 - [permute](https://CRAN.R-project.org/package=permute): restricted permutation designs
 - [Phybase](https://github.com/lliu1871/phybase): read, write, manipulate, simulate, estimate, and summarize phylogenetic trees (gene trees and species trees)
 - [phyclust](https://CRAN.R-project.org/package=phyclust): phylogenetic clustering
+
 <!--
         \item \href{https://CRAN.R-project.org/package=phyloclim}{phyloclim}: integrating phylogenetics and climatic niche modeling % FIXME Removed from CRAN
 -->
+
 - [PHYLOGR](https://CRAN.R-project.org/package=PHYLOGR): manipulation and analysis of phylogenetically simulated data sets and phylogenetically based analysis using GLS
+
 <!--
         \item \href{https://CRAN.R-project.org/package=phyloland}{phyloland}: models a~space colonization process mapped onto a~phylogeny % FIXME Removed from CRAN
 -->
+
 - [phylolm](https://CRAN.R-project.org/package=phylolm): phylogenetic linear models and phylogenetic generalized linear models
 - [phyloTop](https://CRAN.R-project.org/package=phyloTop): calculating and viewing topological properties of phylogenetic trees
+
 <!--
         \item \href{https://CRAN.R-project.org/package=phylotools}{phylotools}: supermatrix for DNA barcodes using different genes % FIXME Removed from CRAN
 -->
+
 - [plotly](https://CRAN.R-project.org/package=plotly): creates interactive web graphics
 - [plyr](https://CRAN.R-project.org/package=plyr): splitting, applying and combining data
 - [pmc](https://CRAN.R-project.org/package=pmc): phylogenetic Monte Carlo
+
 <!--
         \item \href{https://CRAN.R-project.org/package=polyfreqs}{polyfreqs}: Gibbs sampling algorithm to perform Bayesian inference on biallelic SNP frequencies, genotypes and heterozygosity in a~population of autopolyploids % FIXME Removed from CRAN
 -->
+
 - [polysat](https://CRAN.R-project.org/package=polysat): polyploid microsatellite analysis
+
 <!--
         \item \href{https://CRAN.R-project.org/package=RandomFields}{RandomFields}: simulation of Gaussian fields (+ \href{https://CRAN.R-project.org/package=RandomFieldsUtils}{RandomFieldsUtils}) % FIXME Removed from CRAN
 -->
+
 - [radiator](https://github.com/thierrygosselin/radiator): RADseq data exploration, manipulation and visualization
 - [rCharts](https://github.com/ramnathv/rCharts): interactive JS charts
 - [RColorBrewer](https://CRAN.R-project.org/package=RColorBrewer): ColorBrewer palettes
@@ -621,18 +648,22 @@ Anthony R. Ives
 - [rMaps](https://github.com/ramnathv/rMaps): interactive maps
 - [RPHAST](https://github.com/CshlSiepelLab/RPHAST): interface to PHAST software for comparative genomics
 - [RMesquite](https://r-forge.r-project.org/projects/rmesquite/): interoperability with Mesquite
+
 <!--
         \item \href{https://CRAN.R-project.org/package=Rphylip}{Rphylip}: interface for PHYLIP % FIXME Removed from CRAN
 -->
+
 - [Rsamtools](https://bioconductor.org/packages/release/bioc/html/Rsamtools.html): BAM, FASTA, BCF and tabix file import and manipulations
 - [rwty](https://CRAN.R-project.org/package=rwty): tests, visualizations, and metrics for diagnosing convergence of MCMC chains in phylogenetics
 - [sangeranalyseR](https://bioconductor.org/packages/release/bioc/html/sangeranalyseR.html): analysis of Sanger sequence
 - [sensiPhy](https://CRAN.R-project.org/package=sensiPhy): sensitivity analysis for phylogenetic comparative methods, statistical and graphical methods that estimate and report different types of uncertainty
 - [seqLogo](https://www.bioconductor.org/packages/release/bioc/html/seqLogo.html): sequence logos for DNA sequence alignments
+
 <!--
         \item \href{https://CRAN.R-project.org/package=SigTree}{SigTree}: identify and visualize significantly responsive branches in a~phylogenetic tree % FIXME Removed from CRAN
         \item \href{https://CRAN.R-project.org/package=SimRAD}{SimRAD}: simulate restriction enzyme digestion, library construction and fragments size selection to predict the number of loci expected from most of the RAD and GPS approaches % FIXME Removed from CRAN
 -->
+
 - [SNPassoc](https://CRAN.R-project.org/package=SNPassoc): SNPs-based whole genome association studies
 - [SNPRelate](https://www.bioconductor.org/packages/release/bioc/html/SNPRelate.html): parallel computing toolset for relatedness and principal component analysis of SNP data
 - [snpStats](https://bioconductor.org/packages/release/bioc/html/snpStats.html): classes and statistical methods for large SNP association studies
@@ -642,17 +673,21 @@ Anthony R. Ives
 - [strataG](https://github.com/cran/strataG): analyzing stratified population genetic data by vast range of methods, very powerful
 - [stringi](https://CRAN.R-project.org/package=stringi) and [stringr](https://CRAN.R-project.org/package=stringr): character string processing, internally used by many packages
 - [SYNCSA](https://CRAN.R-project.org/package=SYNCSA): analysis of metacommunities based on functional traits and phylogeny of the community components
+
 <!--
         \item \href{https://CRAN.R-project.org/package=taxize}{taxize}: taxonomic information from around the web % FIXME Removed from CRAN
         \item \href{https://CRAN.R-project.org/package=TESS}{TESS}: simulation of reconstructed phylogenetic trees under tree-wide time-heterogeneous birth-death processes and estimation of diversification parameters under the same model % FIXME Removed from CRAN
 -->
+
 - [tidysq](https://CRAN.R-project.org/package=tidysq): tidy approach to analysis of biological sequences
 - [tmap](https://CRAN.R-project.org/package=tmap): various thematic maps
 - [treebase](https://CRAN.R-project.org/package=treebase): discovery, access and manipulation of TreeBASE phylogeny
 - [treeio](https://bioconductor.org/packages/release/bioc/html/treeio.html): read, parse and write various tree formats
+
 <!--
         \item \href{https://CRAN.R-project.org/package=TreePar}{TreePar}: estimating birth and death rates based on phylogeny % FIXME Removed from CRAN
 -->
+
 - [TreeSearch](https://CRAN.R-project.org/package=TreeSearch): search for phylogenetic trees that are optimal using a user-defined criterion
 - [TreeSim](https://CRAN.R-project.org/package=TreeSim): simulating phylogenetic trees
 - [treespace](https://CRAN.R-project.org/package=treespace): exploration of distributions of phylogenetic trees
@@ -667,10 +702,10 @@ And more... R is continuously evolving and new packages are arising...
 - ... is not easy...
 - Many methods are implemented in more packages
   - Quality and richness of implementations may vary a lot...
-  - Same methods in different packages may require data in different formats/R classes (conversion use to be simple - but always see respective documentation)
+  - Same methods in different packages may require data in different formats/R classes (conversion use to be simple --- but always see respective documentation)
 - Anyone can create and submit R package...
   - Plenty of packages to choose from...
-  - No restrictions (apart basic technical requirements in repositories) - quality may be variable...
+  - No restrictions (apart basic technical requirements in repositories) --- quality may be variable...
 - Follow news on R sites, mailing lists, journal articles introducing new packages, etc.
 - Be open for new tools, explore, try, share your experience
 
@@ -680,7 +715,7 @@ And more... R is continuously evolving and new packages are arising...
 
 - We went in more or less details through plenty of methods to work with molecular data to analyze phylogeny, population genetics, evolution and so on in R
 - There are many more methods to try...
-- It is nearly impossible to go in reasonable time through all relevant R tools - a lot of space for you
+- It is nearly impossible to go in reasonable time through all relevant R tools --- a lot of space for you
 
 ### The end
 

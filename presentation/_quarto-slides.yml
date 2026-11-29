@@ -6,12 +6,14 @@ project:
   render:
     - slides.qmd
   post-render:
-    - sh -c "mkdir -p slides && mv -f slides.html slides/slides.html 2>/dev/null; rm -rf slides/slides_files && mv slides_files slides/slides_files 2>/dev/null; mv -f slides.pdf slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; cp -n *.png *.jpg slides.css slides/ 2>/dev/null; true"
+    - |
+      sh -c "mkdir -p slides && mv -f slides.html slides/slides.html 2>/dev/null; rm -rf slides/slides_files && mv slides_files slides/slides_files 2>/dev/null; mv -f slides.pdf slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; cp -f *.png *.jpg slides.css slides/ 2>/dev/null; sed -i 's/slides\.pdf/r_mol_data_phylogen.pdf/g' slides/slides.html 2>/dev/null; true"
 format:
   revealjs:
     theme: solarized
     css: slides.css
     toc: true
+    slide-level: 3
     number-sections: true
     slide-number: true
     logo: rlogo.jpg
@@ -30,6 +32,11 @@ format:
   beamer:
     pdf-engine: xelatex
     keep-tex: true
+    colorlinks: true
+    linkcolor: Crimson
+    urlcolor: DodgerBlue
+    citecolor: Magenta
+    filecolor: Maroon
     aspectratio: 169
     toc: true
     number-sections: false

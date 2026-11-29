@@ -3,8 +3,8 @@
 ### Importance of alignment
 
 - **All sequences must be aligned prior to any analysis!**
-- Be sure to either import already aligned sequences of same length - or align them
-- Aligned sequences commonly require post-processing - trimming, ... as especially e.g. distance-based analysis are sensitive to missing data
+- Be sure to either import already aligned sequences of same length --- or align them
+- Aligned sequences commonly require post-processing --- trimming, ... as especially e.g. distance-based analysis are sensitive to missing data
 
 ### Multiple sequence alignment
 
@@ -43,8 +43,8 @@ image.DNAbin(gunnera_mafft) # Plot the alignment
 
 ### Clustal, MUSCLE and T-Coffee from ape
 
-- MUSCLE is available in packages `muscle` and `ape` - first one reads classes "`*StringSet`" and writes classes "`*MultipleAlignment`" (see `?muscle::muscle`); the latter reads and writes object of class "`DNAbin`"
-- `ape` also contains functions to use Clustal and T-Coffee - both read and write `DNAbin`
+- MUSCLE is available in packages `muscle` and `ape` --- first one reads classes "`*StringSet`" and writes classes "`*MultipleAlignment`" (see `?muscle::muscle`); the latter reads and writes object of class "`DNAbin`"
+- `ape` also contains functions to use Clustal and T-Coffee --- both read and write `DNAbin`
 
 ```{r}
 # Multiple sequence alignments using clustal, muscle and t-coffee are available in package ape
@@ -62,7 +62,7 @@ class(gunnera_muscle)
 
 ### Multiple sequence alignment with MUSCLE
 
-![figure](muscle.png)
+![MUSCLE alignment.](muscle.png)
 
 ```{r}
 image.DNAbin(gunnera_muscle) # Plot the alignment
@@ -130,7 +130,7 @@ as.list.DNAbin()
 
 ### Checking the alignment
 
-![figure](checkalignment.png)
+![Alignment check.](checkalignment.png)
 
 ## Cleanup
 
@@ -157,7 +157,7 @@ gunnera_mafft_ng
 
 ### Cleaning the alignment
 
-- "Strictness" of alignment cleaning depends on following steps - NJ (and another distance-based methods) doesn't like more than \$\$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
+- "Strictness" of alignment cleaning depends on following steps --- NJ (and another distance-based methods) doesn't like more than \$\$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
 
 ```{r}
 ?ape::del.colgapsonly # See help page for details
@@ -177,10 +177,10 @@ lapply(X = multialign_aln_ng, FUN = image.DNAbin)
 
 ### Practice alignment
 
-1.  Download (import from on-line database or your file from disk) sequences of ITS (or other variable gene if you prefer) of your favorite organism.
-2.  Check the imported data.
-3.  Align sequences with your preferred aligner.
-4.  Check the resulting alignment.
-5.  Trim the alignment - delete columns/rows with too much missing data. Think about various thresholds and their implications.
-6.  Compare outputs of several aligners and/or different parameters (gap penalty etc.).
-7.  Obtain nice alignment suitable for any subsequent analysis.
+1. Download (import from on-line database or your file from disk) sequences of ITS (or other variable gene if you prefer) of your favorite organism.
+2. Check the imported data.
+3. Align sequences with your preferred aligner.
+4. Check the resulting alignment.
+5. Trim the alignment - delete columns/rows with too much missing data. Think about various thresholds and their implications.
+6. Compare outputs of several aligners and/or different parameters (gap penalty etc.).
+7. Obtain nice alignment suitable for any subsequent analysis.

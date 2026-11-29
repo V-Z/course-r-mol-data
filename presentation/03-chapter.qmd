@@ -1,33 +1,35 @@
 # Data
 
+## Overview
+
 ### Brief overview of molecular data types
 
-**Sorted with respect to usage in R**
+Sorted with respect to usage in R
 
-- **Fragmentation data** - length polymorphism
-  - Codominant data - e.g. [microsatellites](https://en.wikipedia.org/wiki/Microsatellite) (SSRs - Simple Sequence Repeats)
+- **Fragmentation data** --- length polymorphism
+  - Codominant data --- e.g. [microsatellites](https://en.wikipedia.org/wiki/Microsatellite) (SSRs - Simple Sequence Repeats)
     - Variability in number of short (usually 1--3 bp) oligonucleotide repeats (ATAT vs. ATATAT, typically ca. 25--250 repeats) bordered by unique primer sequences
     - Very variable, fast evolving, species-specific primers needed
     - Mainly for population genetics (very popular), relationships among closely related species
     - Similarly ISSRs (Inter Simple Sequence Repeats)
 - **Presence/absence (1/0) data**
-  - The allele **is** or **is not** present - it is impossible to distinguish heterozygots from dominant homozygots
-  - [AFLP](https://en.wikipedia.org/wiki/Amplified_fragment_length_polymorphism) (Amplified Fragment Length Polymorphism) - very variable, technically complicated, nowadays bit expensive and outdated
+  - The allele **is** or **is not** present --- it is impossible to distinguish heterozygots from dominant homozygots
+  - [AFLP](https://en.wikipedia.org/wiki/Amplified_fragment_length_polymorphism) (Amplified Fragment Length Polymorphism) --- very variable, technically complicated, nowadays bit expensive and outdated
   - Datasets of various [repetitive DNA](https://en.wikipedia.org/wiki/Repeated_sequence_(DNA)), [transposable elements](https://en.wikipedia.org/wiki/Transposable_element), etc. are commonly coded as presence/absence
-  - Practically any data can be recoded as `0/1` - commonly used as a "fallback" in case of any issues (e.g. polyploid microsatellites and unclear allele dosage)
-  - Same mathematical tools are used regardless input data - universal, versatile
-- **Protein sequences** - not used in the course
+  - Practically any data can be recoded as `0/1` --- commonly used as a "fallback" in case of any issues (e.g. polyploid microsatellites and unclear allele dosage)
+  - Same mathematical tools are used regardless input data --- universal, versatile
+- **Protein sequences** --- not used in the course
   - Apart similar usage as with DNA/RNA (sequence analysis) it is possible to work with the structure and conformation of the proteins
   - R (especially [Bioconductor](https://bioconductor.org/)) has plenty of packages for specialized protein analysis and more
-- [**Nucleic acid sequences**](https://en.wikipedia.org/wiki/Nucleic_acid_sequence) (in nearly any form) - DNA or RNA
-  - From "classical" Sanger sequencing - long individual reads (of single/few genes)
+- [**Nucleic acid sequences**](https://en.wikipedia.org/wiki/Nucleic_acid_sequence) (in nearly any form) --- DNA or RNA
+  - From "classical" Sanger sequencing --- long individual reads (of single/few genes)
   - From "modern" [HTS (NGS)](https://en.wikipedia.org/wiki/DNA_sequencing#High-throughput_methods) - [454 pyrosequencing](https://en.wikipedia.org/wiki/Pyrosequencing), [Illumina](https://en.wikipedia.org/wiki/Illumina_dye_sequencing), ... methods
     - Probably most used are [RADseq](https://en.wikipedia.org/wiki/Restriction_site_associated_DNA_markers) scanning whole genome, [HybSeq](https://bsapubs.onlinelibrary.wiley.com/doi/abs/10.3732/apps.1400042) and other [target enrichment](https://en.wikipedia.org/wiki/Exome_sequencing) methods using specific probes to sequence only single/low-copy nuclear markers, [Genome Skimming](https://bsapubs.onlinelibrary.wiley.com/doi/abs/10.3732/ajb.1100335) getting the most abundant part of the genome (plastid and mitochondrial sequences and ITS1-5.8S rRNA-ITS2 region), [Genotyping by sequencing (GBS)](https://en.wikipedia.org/wiki/Genotyping_by_sequencing); and their variants
-    - There are special tools to process raw data from the machines - not part of the course
+    - There are special tools to process raw data from the machines --- not part of the course
     - Modern methods are quickly developing and able to produce \$$10$\^12\$ bp per run and multiplex many individuals
-  - Whole sequences (probes/loci or longer assembled regions) or [SNPs](https://en.wikipedia.org/wiki/Single-nucleotide_polymorphism) ([Single Nucleotide Polymorphism](https://en.wikipedia.org/wiki/SNP_genotyping) - only polymorphic sites are retained)
+  - Whole sequences (probes/loci or longer assembled regions) or [SNPs](https://en.wikipedia.org/wiki/Single-nucleotide_polymorphism) ([Single Nucleotide Polymorphism](https://en.wikipedia.org/wiki/SNP_genotyping) --- only polymorphic sites are retained)
 - Most of methods are mathematically well defined for haploids and/or diploids, higher ploidies or mixing of ploidies is not always possible
-- Most of methods shown in the course work with more data types - not every variant is shown
+- Most of methods shown in the course work with more data types --- not every variant is shown
   - Explore more options yourselves
 - For details about the molecular markers check specialized course like [Use of molecular markers in plant systematics and population biology](https://is.cuni.cz/studium/eng/predmety/index.php?do=predmet&kod=MB120P44) ([česky](https://is.cuni.cz/studium/predmety/index.php?do=predmet&kod=MB120P44))
 
@@ -35,13 +37,13 @@
 
 **What we have as the input and which data type we use in R**
 
-- Table of microsatellites, presence/absence data or similar $$ `loci` or `data.frame` $$ `genind` (population genetics)
-- Single or few gene(s) in FASTA or NEXUS file(s) $$ `DNAbin` $$ `genind` (mainly population genetics) or `phyDat`/`phylo4d` (mainly phylogenetics)
-- Large alignment in FASTA file \$\$ `genlight`
-- SNPs in small VCF $$ `vcfR` $$ `genind`
-- SNPs in large VCF $$ `vcfR` $$ `genlight`
-- Phylogenetic tree(s) in NEWICK or NEXUS file(s) \$\$ `phylo` (phylogenomics, evolutionary studies, drawing trees with another data, ...)
-- Any generic data (spatial coordinates, morphological, ecologial or physiological traits, ...) \$\$ `data.frame` (used together with any of the above)
+- Table of microsatellites, presence/absence data or similar $\rightarrow$ `loci` or `data.frame` $\rightarrow$ `genind` (population genetics)
+- Single or few gene(s) in FASTA or NEXUS file(s) $\rightarrow$ `DNAbin` $\rightarrow$ `genind` (mainly population genetics) or `phyDat`/`phylo4d` (mainly phylogenetics)
+- Large alignment in FASTA file $\rightarrow$ `genlight`
+- SNPs in small VCF $\rightarrow$ `vcfR` $\rightarrow$ `genind`
+- SNPs in large VCF $\rightarrow$ `vcfR` $\rightarrow$ `genlight`
+- Phylogenetic tree(s) in NEWICK or NEXUS file(s) $\rightarrow$ `phylo` (phylogenomics, evolutionary studies, drawing trees with another data, ...)
+- Any generic data (spatial coordinates, morphological, ecologial or physiological traits, ...) $\rightarrow$ `data.frame` (used together with any of the above)
 
 ### Libraries for loading data and population genetic analysis
 
@@ -54,9 +56,9 @@ library("pegas")
 library("poppr")
 ```
 
-### Examples of data and formats I - AFLP (presence/absence) gel and microsatellites from sequencing machine
+### Examples of data and formats I - PA (presence/absence) gel and microsatellites from sequencing machine
 
-![AFLP (presence/absence) gel and microsatellites from sequencing machine.](aflp_ssrs.png)
+![PA (presence/absence) gel and microsatellites from sequencing machine.](aflp_ssrs.png)
 
 ### Examples of data and formats II - Aligned DNA sequences displayed in Geneious
 
@@ -136,16 +138,16 @@ scaffold_4      22846291        .       C       T       325.58  PASS ...
 - **[CSV](https://en.wikipedia.org/wiki/Comma-separated_values)** (Comma Separated Values)/**[TSV](https://en.wikipedia.org/wiki/Tab-separated_values)** (TAB separated values)
   - "One sheet of Excel"
   - Common plain text format to store data (traits, coordinates, ...), etc.
-  - Columns (cells) are separated by commas, cells are commonly bordered by quotation marks (`csv`), or by tabs (`t`) (`tsv`) - it is important to check structure before import into R (and verify it after import)
+  - Columns (cells) are separated by commas, cells are commonly bordered by quotation marks (`csv`), or by tabs (`t`) (`tsv`) --- it is important to check structure before import into R (and verify it after import)
   - Extension usually `*.csv`, `*.tsv`, `*.tab` or so
   - Can have many formatting forms - carefully set parameter of import function
 - **[FASTA](https://en.wikipedia.org/wiki/FASTA_format)**
   - Simple and popular text format to store genetic sequences (DNA, RNA, proteins)
   - Each file contains one or more sequences
-  - **Line 1** of every records starts with `>` and contain name/description of the sequence (e.g. `> Seq 1`), **line 2+** contain(s) the sequence (`ATCG...`) - until end of file or next line starting with `>`
+  - **Line 1** of every records starts with `>` and contain name/description of the sequence (e.g. `> Seq 1`), **line 2+** contain(s) the sequence (`ATCG...`) --- until end of file or next line starting with `>`
   - Each sequence can be on single line, or on multiple lines
   - Can store also alignments (practically sequences of same length, with marked gaps and missing data)
-  - Larger sequences are sometimes compressed (mostly by gzip - `*.gz`)
+  - Larger sequences are sometimes compressed (mostly by gzip --- `*.gz`)
   - Extension usually `*.fasta` (generic, also `*.fas`, `*.fa`, `*.seq`, `*.fsa`), `*.fna` (nucleic acid), `*.ffn` (nucleotides, coding regions), `*.faa` (amino acids), `*.frn` (non-coding RNA), ...
 - **[FASTQ](https://en.wikipedia.org/wiki/FASTQ_format)**
   - Not used during the course
@@ -166,7 +168,7 @@ scaffold_4      22846291        .       C       T       325.58  PASS ...
   - Several variants, sometimes problems with interoperability
   - Extension usually `*.nexus`, `*.nex`, `*.nxs`
 - **[TXT](https://en.wikipedia.org/wiki/Text_file)**
-  - Plain text file can contain content of all listed file formats (except binary BAM) - extension (`*.txt`) is not really reliable...
+  - Plain text file can contain content of all listed file formats (except binary BAM) --- extension (`*.txt`) is not really reliable...
   - Technically, all listed plain text formats belong also to this category
 - **[VCF](https://en.wikipedia.org/wiki/Variant_Call_Format)** (Variant Call Format)
   - Do not confuse with [vCard](https://en.wikipedia.org/wiki/VCard) (`*.vcf`, `*.vcard`) storing virtual business cards and address books
@@ -210,12 +212,12 @@ data(shorebird) # Loading the data
 **We will use...**
 
 - Modified subset of diploid microsatellite data of *Taraxacum haussknechtii* (Asteraceae) from Macedonia by [Zeisek et al 2015](https://trapa.cz/en/taraxacum-section-dioszegia)
-  - Population genetics - genetic structure, characteristics and comparisons of sampled populations
-  - Spatial genetics - genetic relationships in spatial context - relationships among populations regarding their spatial position
-- Modified subset of triploid microsatellite data of several species of *Taraxacum* sect. *Taraxacum* (Asteraceae) - *T. alatum*, *T. ekmanii*, *T. hemicyclum* and *T. hepaticum* from central and northern Europe by [Kirschner et al 2016](https://trapa.cz/en/identif-oligoclonal-agamospermous-microsp)
+  - Population genetics --- genetic structure, characteristics and comparisons of sampled populations
+  - Spatial genetics --- genetic relationships in spatial context - relationships among populations regarding their spatial position
+- Modified subset of triploid microsatellite data of several species of *Taraxacum* sect. *Taraxacum* (Asteraceae) --- *T. alatum*, *T. ekmanii*, *T. hemicyclum* and *T. hepaticum* from central and northern Europe by [Kirschner et al 2016](https://trapa.cz/en/identif-oligoclonal-agamospermous-microsp)
   - Population genetics
   - Species delimitation (genotyping, identification and assignment of species)
-- Small subset of population AFLP data of *Cardamine amara* (Brassicaceae) from Europe by [Karol Marhold](https://web.natur.cuni.cz/botanika/brassiploidy/marholdcv/) and his team
+- Small subset of population PA data of *Cardamine amara* (Brassicaceae) from Europe by [Karol Marhold](https://web.natur.cuni.cz/botanika/brassiploidy/marholdcv/) and his team
   - Population genetics
 - Small subset of non-synonymous SNPs from [ASY3](https://www.arabidopsis.org/servlets/TairObject?type=locus&name=At2g46980) gene (required for meiosis) from diploids and tetraploids of *Arabidopsis arenosa* (Brassicaceae) from central and northern Europe by [Magdalena Bohutínská](https://scholar.google.com/citations?user=kSnTudAAAAAJ) and her colleagues
   - Population genomics
@@ -227,16 +229,16 @@ data(shorebird) # Loading the data
 - Maturase K (matK) plastid sequences of *Nothofagus* (Nothofagaceae) downloaded from [EMBL-EBI](https://www.ebi.ac.uk/) and/or [NCBI](https://www.ncbi.nlm.nih.gov/) (various authors; mainly from phylogenetic studies)
 - Training data from packages
   - Sequence of influenza from USA sampled in several years (package adegenet, part of its vignette)
-  - SSRs genotypes of cattle breeds, `?adegenet::microbov` - population genetics (genetic structure)
-  - *Rupicapra rupicapra* (Bovidae) SSRs genotypes from French Bauges mountains, `?adegenet::rupica` - spatial genetics (spatial distribution of genotypes and their relationships)
-  - Morphological traits and phylogeny of 17 *Acer* species, `?adephylo::maples` - phylogeny and correlated evolution of characters
-  - Morphological traits of Carnivora, `?ape::carnivora` - life history patterns: allometric, phylogenetic and ecological associations
-  - Measurements of *Iris setosa*, *I. versicolor* and *I. virginica*, `?iris` - measurements of morphological characters, their correlations and differences among species
-  - Phylogeny and morphological traits of shorebirds, `?caper::shorebird` - comparative evolution of characters
+  - SSRs genotypes of cattle breeds, `?adegenet::microbov` --- population genetics (genetic structure)
+  - *Rupicapra rupicapra* (Bovidae) SSRs genotypes from French Bauges mountains, `?adegenet::rupica` --- spatial genetics (spatial distribution of genotypes and their relationships)
+  - Morphological traits and phylogeny of 17 *Acer* species, `?adephylo::maples` --- phylogeny and correlated evolution of characters
+  - Morphological traits of Carnivora, `?ape::carnivora` --- life history patterns: allometric, phylogenetic and ecological associations
+  - Measurements of *Iris setosa*, *I. versicolor* and *I. virginica*, `?iris` --- measurements of morphological characters, their correlations and differences among species
+  - Phylogeny and morphological traits of shorebirds, `?caper::shorebird` --- comparative evolution of characters
 - Work with microsatellites is in most cases (except some methods taking advance from microsatellite mutational nature) same as with presence-absence data and methods can handle both data types in nearly same fashion
-  - Examples are shown mainly with microsatellites, but another (sequencing, presence/absence, ...) data are used in same way - try it
-- Distance-based methods are same regardless input data on the beginning (microsatellites, AFLP, DNA sequences, ...)
-- Extraction of SNP from DNA is useful in case of huge data sets - for smaller data sets it is not necessary
+  - Examples are shown mainly with microsatellites, but another (sequencing, presence/absence, ...) data are used in same way --- try it
+- Distance-based methods are same regardless input data on the beginning (microsatellites, PA, DNA sequences, ...)
+- Extraction of SNP from DNA is useful in case of huge data sets --- for smaller data sets it is not necessary
 - Many methods can process (nearly) any input data type
 
 **We will use data objects during whole course - all the time save your workspace!** Use possibilities of your GUI or `save`/`load` functions.
@@ -245,15 +247,15 @@ data(shorebird) # Loading the data
 
 - Generally, R can accept nearly any local or web location
 - If unsure where you are, open any file manager, go to the R working directory (verify with `getwd()` and `dir()`) and verify where everything is
-- Web locations start with `https://`, `http://` or `ftp://`, e.g. `FileParameter="https://server.cz/directory/file.txt"`
+- Web locations start with `https://`, `http://` or `ftp://`, e.g. `file_parameter = "https://server.cz/directory/file.txt"`
 - Local paths (within one computer) can be absolute or relative
-  - Absolute paths start from the top of files hierarchy: on UNIX (Linux, macOS, ...) it use to look like `/home/USER/...`, on Windows like `C:/...` (e.g. `FileParameter="/path/to/some/file.txt"`)
+  - Absolute paths start from the top of files hierarchy: on UNIX (Linux, macOS, ...) it use to look like `/home/USER/...`, on Windows like `C:/...` (e.g. `file_parameter = "/path/to/some/file.txt"`)
   - Relative paths start in current directory (so **no** with `/` or `C:`)
-    - In the easiest case the input file is in same directory as is R's working directory - verify by `getwd()` and `dir()` - you then need to specify only the filename (e.g. `FileParameter="SomeFile.txt"`)
-    - For subdirectory start with its name (**no** with `/` or `C:`), e.g. `FileParameter="subdirectory/another/directory/file.txt"`
-    - When going directory up, use one `..` for each level, e.g. `FileParameter="../upper/directory/file.txt"`
-    - On UNIX (macOS, Linux, ...) tilde \``means user's home directory (e.g.`/home/USER/`), so`FileParameter="/some/file.txt"`is same as`FileParameter="/home/USER/some/file.txt"\`
-  - If loading data from computer, carefully check the paths or \*\*use function `file.choose()** to interactively pick up the file anywhere in the computer` - it can replace nearly any filename parameter (e.g. `FileParameter=file.choose()`)
+    - In the easiest case the input file is in same directory as is R's working directory - verify by `getwd()` and `dir()` - you then need to specify only the filename (e.g. `file_parameter = "some_file.txt"`)
+    - For subdirectory start with its name (**no** with `/` or `C:`), e.g. `file_parameter = "subdirectory/another/dir/file.txt"`
+    - When going directory up, use one `..` for each level, e.g. `file_parameter = "../upper/directory/file.txt"`
+    - On UNIX (macOS, Linux, ...) tilde $\textasciitilde$ means user's home directory (e.g.`/home/USER/`), so `file_parameter = "~/some/file.txt"`is same as`file_parameter = "/home/USER/some/file.txt"`
+  - If loading data from computer, carefully check the paths or **use function `file.choose()** to interactively pick up the file anywhere in the computer - it can replace nearly any filename parameter (e.g. `file_parameter = file.choose()`)
 - Some R functions have problems with spaces and special (non-alphanumeric and accented) characters - Avoid them!
 - One of the most common source of errors - **when the command fails, double check paths** (and Internet connection, if applicable) - for another common problems see [slide](12-chapter.html#most-common-problems-and-their-solutions)
 
@@ -261,11 +263,11 @@ data(shorebird) # Loading the data
 
 ### Population genetics and phylogenetics in R
 
-**Microsatellites, AFLP, SNP & sequences**
+**Microsatellites, PA, SNP & sequences**
 
 - Now we will use mainly packages [adegenet](https://adegenet.r-forge.r-project.org/) and [poppr](https://grunwaldlab.github.io/poppr/)
 - Other important genetic packages: [ape](https://emmanuelparadis.r-universe.dev/ape), [ade4](https://sdray.github.io/software/) and [pegas](https://emmanuelparadis.github.io/pegas.html)
-- Dominant/co-dominant marker data of any ploidy level including SSRs, SNP, and AFLP are analyzed in same way
+- Dominant/co-dominant marker data of any ploidy level including SSRs, SNP, and PA are analyzed in same way
 - Most of methods are available for polyploids (although not all)
 - Some methods are unavailable for dominant (presence/absence) data
 - Mixing of ploidy levels is tricky (but possible) - it doesn't matter when data are encoded as PA, otherwise it is mathematically problematic
@@ -277,8 +279,8 @@ data(shorebird) # Loading the data
 ### Microsatellites
 
 - Microsatellites are short (1--3 bp) tandem repeats (in plants typically AT) very commonly occurring in Eucaryotic genomes
-- Defined by number of repeats (ca. 25--250\$\$), usually recorded as length of whole region
-- On the beginning and end of microsatellite region there is unique primer sequence (ca. 20 bp) - unique primers must be designed for each species
+- Defined by number of repeats (ca. 25--250$\times$), usually recorded as length of whole region
+- On the beginning and end of microsatellite region there is unique primer sequence (ca. 20 bp) --- unique primers must be designed for each species
 - Generally considered as evolutionary neutral, but sometimes associated with gene expression regulations or diseases
 - Commonly used in population genetics due to their very high mutation rate (high diversity) and possibility to distinguish heterozygots from dominant homozygots
 - Suitable for fine-scale population genetics, relationships among closely related species, not for phylogeny
@@ -287,7 +289,7 @@ data(shorebird) # Loading the data
 
 ### Load microsatellite data into loci object
 
-First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB `t`) and `allele.sep` (here `/`) - **according to data formatting**.
+First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB $\textbackslash t$) and `allele.sep` (here `/`) --- **according to data formatting**.
 
 ```{r}
 # Load training data
@@ -299,7 +301,7 @@ print(hauss_loci, details = TRUE)
 
 ### Prepare genind object for analysis and load coordinates
 
-- Coordinates can be in any projection or scale - according to aim
+- Coordinates can be in any projection or scale --- according to aim
 
 ```{r}
 # Conversion of loci to genind - used for many analysis
@@ -307,6 +309,13 @@ hauss_genind <- loci2genind(hauss_loci)
 # See population names
 pop(hauss_genind)
 hauss_genind$pop
+```
+
+```
+# Source data
+Ind      lon   lat
+H01  21.3333  41.1
+...      ...   ...
 ```
 
 ```{r}
@@ -352,7 +361,7 @@ write.loci(hauss_loci_cor, file = "hauss_loci_cor.txt", loci.sep = "\t", allele.
 
 - `adegenet`, `poppr` and related packages can for most of functions handle any ploidy level (including mixing of ploidy levels, but not for all analysis)
 - `polysat` package can handle mixed ploidy levels for microsatellites, but range of methods is limited
-- As for AFLP, we need two files: the data matrix and individual's populations (it can be combined in one file - next slide)
+- As for PA, we need two files: the data matrix and individual's populations (it can be combined in one file --- next slide)
 
 **Triploid microsatellite data:**
 
@@ -385,24 +394,13 @@ tarax3n_genind
 summary(tarax3n_genind)
 ```
 
-## AFLP/PA
+## Presence/absence data
 
-### Amplified Fragment Length Polymorphism
+### Import of presence/absence) data --- background
 
-1.  Whole genomic DNA is split by few restriction enzymes into huge number of fragments of various length
-2.  Adaptors are ligated to each fragment
-3.  Pre-amplification - only fragments with "selection" nucleotide, 1/16 of all fragments are amplified
-4.  Selective amplification - like previous step, 2 more "selection" nucleotides, 1/256 of all fragments are amplified
-- Resulting fragments are visualized and recorded as presence/absence (1/0) matrix of fragment of particular length
-- Highly variable, no prior knowledge of target genome required, suitable for fine-scale population genetics, relationships among closely related species (not for phylogeny)
-- Technically relatively demanding, nowadays people use to prefer RAD-Seq or similar
-- **Same methods are used also for another presence/absence data**
+Two files - PA data with individual names, and populations
 
-### Import of presence/absence (e.g. AFLP) data - background
-
-Two files - AFLP data with individual names, and populations
-
-**AFLP or any other presence/absence data:**
+**Any presence/absence data:**
 
 ```
     L1 L2 L3 L4 L5 L6 L7 L8 L9 ...
@@ -418,7 +416,7 @@ popZ
 ...
 ```
 
-AFLP data of *Cardamine amara* group
+PA (AFLP) data of *Cardamine amara* group
 
 **Individual's populations:**
 
@@ -430,10 +428,10 @@ Just list of populations for respective individuals...
 - Not all methods introduced later are available/meaningful for PA
 - Basically `matrix`/`DF` is imported, usually converted into `genind`
 
-### Import of AFLP data - the code
+### Import of PA data - the code
 
 ```{r}
-# Import of AFLP data
+# Import of PA (AFLP) data
 amara_aflp <- read.table(file = "https://soubory.trapa.cz/rcourse/amara_aflp.txt", header = TRUE, sep = "\t", quote = "")
 amara_aflp
 dim(amara_aflp)
@@ -467,8 +465,6 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 
 ### Another data manipulation
 
-- SNPs can be into genind imported in same way as AFLP (PA)
-
 ```{r}
 # Some useful functions for data manipulations
 ?genind2df # adegenet - export into data frame
@@ -481,15 +477,16 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 ?alleles2loci # pegas - transforms a matrix of alleles into "loci"
 ```
 
-- `alleles2loci()` is very useful when each allele is in separated columns (not like in our case where one column contains one loci with all alleles) - saves time needed to change input file formatting
+- SNPs can be into genind imported in same way as PA
+- `alleles2loci()` is very useful when each allele is in separated columns (not like in our case where one column contains one loci with all alleles) --- saves time needed to change input file formatting
 
 ### Notes about getting data into R
 
-- When importing fragmentation, character, etc. data, we somehow use function `read.table()` - it is important to understand it
-- I recommend to use TAB (TSV - tab separated values; encoded as `t` in R) to separate columns (no quotation marks, no commas)
+- When importing fragmentation, character, etc. data, we somehow use function `read.table()` --- it is important to understand it
+- I recommend to use TAB (TSV --- tab separated values; encoded as `t` in R) to separate columns (no quotation marks, no commas)
 - When importing microsatellites, all alleles **must** have same number of digits (use trailing zeros). Separate alleles by "`/`", "`|`" or something similar and correctly specify it in `read.loci()` or `df2genind()` (or read the data with `read.table()`, convert into matrix and use `alleles2loci()`)
-- **Do not use** dashes (minuses) ("`-`") to name objects in R (sometimes there are problems with underscores ("`_`")) - only numbers, Latin letters or dots
-- `read.loci()` sometimes doesn't work correctly on AFLP or polyploid microsatellites - try `read.table()` instead...
+- **Do not use** dashes (minuses) ("`-`") to name objects in R --- only numbers, Latin letters, underscores or dots
+- `read.loci()` sometimes doesn't work correctly on PA or polyploid microsatellites --- try `read.table()` instead...
 - Genind object is able to store mixed ploidy data, but not all analysis are able to handle it
 
 ## DNA sequences, SNP
@@ -498,7 +495,7 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 
 - DNA/RNA sequences from "traditional" Sanger sequencing
 - Probably most common genetic data
-- Genes of various lengths and mutation rate - from variable introns suitable for population genetics to conservative genes suitable for phylogenies
+- Genes of various lengths and mutation rate --- from variable introns suitable for population genetics to conservative genes suitable for phylogenies
 - Examples are shown for DNA, but same apply for RNA and mostly also for protein sequences (use class `AAbin` instead of `DNAbin`)
 - Same methods are used for single nucleotide polymorphism extracted from larger-scale sequencing, including from modern sequencing methods (Illumina etc.)
 - Data use to be stored in FASTA or NEXUS format - can contain any sequences of any origin
@@ -528,7 +525,7 @@ head(usflu_annot)
 
 ### Import of DNA sequence data II
 
-- RNA or protein sequences can be handed in same way - see `?read.dna` and `?read.FASTA`
+- RNA or protein sequences can be handed in same way --- see `?read.dna` and `?read.FASTA`
 
 ```{r}
 # Convert DNAbin to genind - only polymorphic loci are retained
@@ -538,7 +535,7 @@ usflu_genind # Check it
 ?read.nexus.data
 ```
 
-- For nucleic acid sequences there is R class `DNAbin`, for protein sequences `AAbin` - they are handled in same way
+- For nucleic acid sequences there is R class `DNAbin`, for protein sequences `AAbin` --- they are handled in same way
 - Do not confuse `read.nexus.data` (reads sequences) and `read.nexus` (reads trees)
 
 ### Import sequences from GenBank
@@ -603,7 +600,7 @@ nothofagus_dna
 
 ### Importing large SNP
 
-- Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["--](https://zzz.bwh.harvard.edu/plink/dataman.shtml)recodeA"
+- Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["-\-recodeA"](https://zzz.bwh.harvard.edu/plink/dataman.shtml)
 
 ```{r}
 # Importing large SNP
@@ -628,7 +625,7 @@ usflu_genlight
 
 ### Checking SNPs
 
-![figure](snpposi.png)
+![Distribution of SNPs.](snpposi.png)
 
 ```{r}
 # Checking SNPs
@@ -667,17 +664,17 @@ image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
 
 ### U.S. flu sequences
 
-![figure](sequences_usflu.png)
+![DNA alignment displayed by image.DNAbin.](sequences_usflu.png)
 
 ### Notes about using genlight (vs. genind)
 
 - Genlight is "just" version of more common genind object to store large data sets with (nearly) complete multiple genomes
-- "Large" is tricky - there is no easy criterion (roughly, genind is inefficient since dozens or hundreds thousands of SNPs) - try genind and when work fails because of not enough computer resources, go on with genlight
+- "Large" is tricky --- there is no easy criterion (roughly, genind is inefficient since dozens or hundreds thousands of SNPs) --- try genind and when work fails because of not enough computer resources, go on with genlight
   - Genlight is much more memory efficient, large genind can consume a lot of resources
-- Use is basically same as when working with genind - but not all functions are able to deal with it (on the other hand, others are optimized to work well on large data sets)
-- SNPbin is version of genind/genlight to store one large genome - serves basically as storage, no need to deal with it
+- Use is basically same as when working with genind --- but not all functions are able to deal with it (on the other hand, others are optimized to work well on large data sets)
+- SNPbin is version of genind/genlight to store one large genome --- serves basically as storage, no need to deal with it
 - Genlight as well as genind allow varying ploidy level
-- Functions working with genlight use to use parallelization to speed up operations - this commonly doesn't work properly on MS Windows
+- Functions working with genlight use to use parallelization to speed up operations --- this commonly doesn't work properly on MS Windows
 
 ## VCF
 
@@ -688,8 +685,8 @@ image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
   - Raw VCF can be large, requires quality filtering etc.
 - VCF is most common format for storing pre-processed data for various downstream analysis from HTS
 - Can effectively store large WGS data
-- Keeps only SNPs - differences of particular sample to reference
-- Contains plenty of "meta information" - depth of coverage (ow many times was each site sequenced), mapping quality, ... used for quality filtering of SNPs
+- Keeps only SNPs --- differences of particular sample to reference
+- Contains plenty of "meta information" --- depth of coverage (ow many times was each site sequenced), mapping quality, ... used for quality filtering of SNPs
 - Can handle any ploidy level, including mixing of ploidy levels, but not every application can work with that - this can easily lead into issues
 
 ### Reading VCF using vcfR
@@ -716,9 +713,6 @@ arabidopsis_vcf <- read.vcfR(file = "https://soubory.trapa.cz/rcourse/arabidopsi
 ?read.vcfR # See more import options
 # Another option from package pegas returns list of objects loci and data.frame
 ?pegas::read.vcf
-```
-
-```{r}
 # Explore VCF
 arabidopsis_vcf
 head(arabidopsis_vcf)
@@ -759,15 +753,15 @@ title("DP per specimens and loci")
 
 ### DP per specimen
 
-![figure](vcf_dp.png)
+![Boxplots of DP per sample.](vcf_dp.png)
 
 ### Bar plot of mean DP
 
-![figure](vcf_dp_mean.png)
+![Barplots of mean DP per sample.](vcf_dp_mean.png)
 
 ### Heat map of DP
 
-![figure](vcf_dp_heatmap.png)
+![Heatmap od DB per sample and SNP.](vcf_dp_heatmap.png)
 
 ### Extract the genotype quality (GQ)
 
@@ -848,9 +842,10 @@ arabidopsis_chrom_fin <- proc.chromR(x = arabidopsis_chrom_mask)
 
 ### ChromR - filtration of VCF II
 
-![figure](chrom.png)
+![ChromR object with the VCF.](chrom.png)
 
 ```{r}
+# See results
 arabidopsis_chrom_fin
 chromoqc(chrom = arabidopsis_chrom_fin) # The plot is bit empty as we have only single gene
 ```
@@ -922,14 +917,11 @@ write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus") # Writes tree(s) in NE
 
 ### Import your own data
 
-1.  Prior to import into R, **ensure your data are correct** - same decimal separator everywhere, consistent structure of CSV/TSV, no syntactic problems in FASTA/NEXUS/NEWICK/...
-2.  Import some of your data into R
-
-- Be inspired by previous slides - edit commands to fit your needs and process your data
-- R is extremely flexible, but not everything is figured out within one minute...
-- Import preferably your data - you'll later use them to perform selected analysis
-
-3.  **Check your data after import** to ensure they were correctly read
-
-- Upcoming chapters can serve like inspiration (not exhaustive) how to process your data in R, what is possible to do with them...
-- Previous examples are not covering all possibilities...
+1. Prior to import into R, **ensure your data are correct** - same decimal separator everywhere, consistent structure of CSV/TSV, no syntactic problems in FASTA/NEXUS/NEWICK/...
+2. Import some of your data into R
+  - Be inspired by previous slides - edit commands to fit your needs and process your data
+  - R is extremely flexible, but not everything is figured out within one minute...
+  - Import preferably your data - you'll later use them to perform selected analysis
+3. **Check your data after import** to ensure they were correctly read
+  - Upcoming chapters can serve like inspiration (not exhaustive) how to process your data in R, what is possible to do with them...
+  - Previous examples are not covering all possibilities...
