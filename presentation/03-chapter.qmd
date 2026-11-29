@@ -60,9 +60,9 @@
 
 ### Libraries for loading data and population genetic analysis
 
-Load needed libraries
-
 ```{r}
+# Load needed libraries
+
 library("ape")
 library("ade4")
 library("adegenet")
@@ -215,57 +215,33 @@ scaffold_4      22846291        .       C       T       325.58  PASS ...
 - We will also use data provided by the teacher and/or his colleagues
 
 ```{r}
-data() # List data available in currently loaded packages
+# R training data
+
+# List data available in currently loaded packages
+
+data()
 # List data available in all installed packages (can be very long)
-data(package=rownames(installed.packages()))
-# Load selected data set; for example phylogeny and species traits
-# of shorebirds from package caper (we will use it much later)
-data(shorebird, package="caper")
+
+data(package = rownames(installed.packages()))
+# Load selected data set
+
+# For example phylogeny and species traits of shorebirds from package caper (we will use it much later)
+
+data(shorebird, package = "caper")
 # Optional method (load respective library and then data)
-library(caper) # Library containing (among others) desired data
+
+library("caper") # Library containing (among others) desired data
 data(shorebird) # Loading the data
-?shorebird # See content of the dataset # or ?caper::shorebird
+# See content of the data set
+
+?shorebird # Or
+?caper::shorebird
+# R training data we will use during the course
+
 ?adegenet::microbov
 ?adegenet::rupica
 ?ape::carnivora
-```
-
-Convert genind into DF using genind2df()
-
-Save microsatellites to disk - check settings of write.table
-
-Export of DNA sequences into FASTA format
-
-Export DNA sequnces as NEXUS
-
-Export VCF
-
-Export trees (objects of class phylo) - will be introduced later
-
-```{r}
-hauss_df <- genind2df(x = hauss_genind, pop = NULL, sep = "/", usepop = TRUE, oneColPerAll = FALSE)
-```
-
-```{r}
-write.table(x = hauss_df, file = "haussdata.txt", quote = FALSE, sep = "\t", na = "NA", dec = ".", row.names = TRUE, col.names = TRUE)
-```
-
-```{r}
-write.dna(x = usflu_dna, file = "usflu.fasta", format = "fasta", append = FALSE, nbcol = 6)
-seqinr::write.fasta(sequences = as.character.DNAbin(gunnera_dna), names = names(gunnera_dna), file.out = "gunnera.fasta", open = "w")
-```
-
-```{r}
-write.nexus.data(x = gunnera_dna, file = "gunnera.nexus", format = "dna")
-```
-
-```{r}
-vcfR::write.vcf(x = arabidopsis_vcf, file = "arabidopsis.vcf.gz")
-```
-
-```{r}
-write.tree(phy = hauss_nj_bruvo, file = "haussknechtii.nwk") # Writes tree(s) in NEWICK format
-write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus") # Writes tree(s) in NEXUS format
+?caper::shorebird
 ```
 
 ### Our data...
@@ -323,47 +299,6 @@ write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus") # Writes tree(s) in NE
 
   **We will use data objects during whole course - all the time save your workspace!** Use possibilities of your GUI or `save`/`load` functions.
 
-R training data List data available in currently loaded packages
-
-List data available in all installed packages (can be very long)
-
-Load selected data set For example phylogeny and species traits of shorebirds from package caper (we will use it much later)
-
-Optional method (load respective library and then data)
-
-See content of the data set
-
-R training data we will use during the course
-
-```{r}
-data()
-```
-
-```{r}
-data(package = rownames(installed.packages()))
-```
-
-```{r}
-data(shorebird, package = "caper")
-```
-
-```{r}
-library("caper") # Library containing (among others) desired data
-data(shorebird) # Loading the data
-```
-
-```{r}
-?shorebird # Or
-?caper::shorebird
-```
-
-```{r}
-?adegenet::microbov
-?adegenet::rupica
-?ape::carnivora
-?caper::shorebird
-```
-
 ### Notes about paths to import the data
 
 - Generally, R can accept nearly any local or web location
@@ -404,16 +339,6 @@ data(shorebird) # Loading the data
 - Import, basic checking, manipulation, conversion, and export of basic common data types
 - Analyses are in further chapters...
 
-```{r}
-# Load needed libraries
-library(ape)
-library(ade4)
-library(adegenet)
-library(pegas)
-library(poppr)
-# Now let's start to work...
-```
-
 ## Microsatellites
 
 ### Microsatellites
@@ -429,44 +354,39 @@ library(poppr)
 
 ### Load microsatellite data into loci object
 
-```{r}
-# Source data
-    pop  msta93 msta101 msta102 msta103 msta105 msta131 ...
-H01  He 269/269 198/198 221/223 419/419 197/197 196/196 ...
-H02  He 275/283 198/198 221/223 419/419 193/193 168/190 ...
-... ...     ...     ...     ...     ...     ...     ... ...
-# Loading the data
-# Load training data (Taraxacum haussknechtii from Macedonia)
-hauss.loci <- read.loci(file="https://soubory.trapa.cz/rcourse/
-  haussknechtii_ssrs.txt", header=TRUE, loci.sep="\t", allele.sep="/",
-  col.pop=2, col.loci=3:14, row.names=1) # \t means TAB key
-hauss.loci # Data control
-print(hauss.loci, details=TRUE)
-```
-
 First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB `t`) and `allele.sep` (here `/`) - **according to data formatting**.
+
+```{r}
+# Load training data
+
+hauss_loci <- read.loci("https://soubory.trapa.cz/rcourse/haussknechtii_ssrs.txt", header = TRUE, loci.sep = "\t", allele.sep = "/", col.pop = 2, col.loci = 3:14, row.names = 1)
+# Data control
+
+hauss_loci
+print(hauss_loci, details = TRUE)
+```
 
 ### Prepare genind object for analysis and load coordinates
 
+- Coordinates can be in any projection or scale - according to aim
+
 ```{r}
 # Conversion of loci to genind - used for many analysis
-hauss.genind <- loci2genind(hauss.loci)
-pop(hauss.genind) # See population names
-hauss.genind$pop # "$" separates extra slots within object
+
+hauss_genind <- loci2genind(hauss_loci)
+# See population names
+
+pop(hauss_genind)
+hauss_genind$pop
 ```
 
 ```{r}
-# Source data
-Ind      lon   lat
-H01  21.3333  41.1
-...      ...   ...
 # Read coordinates
-hauss.coord <- read.csv("https://soubory.trapa.cz/rcourse/haussknechtii_
-  coordinates.csv", header=TRUE, sep="\t", quote="", dec=".", row.names=1)
-hauss.coord
+
+hauss_coord <- read.csv("https://soubory.trapa.cz/rcourse/haussknechtii_coordinates.csv", header = TRUE, sep = "\t", quote = "", dec = ".", row.names = 1)
+hauss_coord
 ```
 
-- Coordinates can be in any projection or scale - according to aim
 - Take care about parameters of `read.csv()`! See `?read.csv`
 - `pegas::geod` calculates geodesic distances (on Earth surface)
 
@@ -474,22 +394,37 @@ hauss.coord
 
 ```{r}
 # Add coordinates - note identification of slots within object
-hauss.genind$other$xy <- hauss.coord
-hauss.genind$other$xy # See result - the coordinates
-hauss.genind # See result - whole object
+
+hauss_genind$other$xy <- hauss_coord
+# See result
+
+hauss_genind$other$xy
+hauss_genind
+```
+
+```{r}
 # Conversion to genpop - for population-level analysis
-hauss.genpop <- genind2genpop(hauss.genind, process.other=TRUE)
-hauss.genpop # See result
-# Removes missing data - see ?missingno for types of dealing them
-# Use with caution! It modifies original data!
-hauss.genind.cor <- missingno(pop=hauss.genind, type="mean", cutoff=0.1,
-  quiet=FALSE)
+
+hauss_genpop <- genind2genpop(hauss_genind, process.other = TRUE)
+# See result
+
+hauss_genpop
+```
+
+```{r}
+# Removes missing data - see ?missingno for types of dealing with them
+
+hauss_genind_cor <- missingno(pop = hauss_genind, type = "mean", cutoff = 0.1, quiet = FALSE) # Use with caution! It modifies original data!
 ?missingno # See other options of handling missing data
 # Convert corrected genind to loci
-hauss.loci.cor <- genind2loci(hauss.genind.cor)
+
+hauss_loci_cor <- genind2loci(hauss_genind_cor)
+```
+
+```{r}
 # Writes loci file to the disk
-write.loci(hauss.loci.cor, file="hauss.loci.cor.txt", loci.sep="\t",
-  allele.sep="/")
+
+write.loci(hauss_loci_cor, file = "hauss_loci_cor.txt", loci.sep = "\t", allele.sep = "/")
 ```
 
 ### Import of polyploid microsatellites
@@ -513,23 +448,24 @@ Triploid species of *Taraxacum* sect. *Taraxacum*
 ### How to import polyploid microsatellites
 
 ```{r}
-# Import of table is as usual. Last column contains populations
-tarax3n.table <- read.table("https://soubory.trapa.cz/rcourse/
-  tarax3n.txt", header=TRUE, sep="\t", quote="", row.names=1)
+# Import of triploid (polyploid) microsattelites
+
+tarax3n_table <- read.table("https://soubory.trapa.cz/rcourse/tarax3n.txt", header = TRUE, sep = "\t", quote = "", row.names = 1)
 # Check the data
-tarax3n.table
-class(tarax3n.table)
-dim(tarax3n.table)
-# See parameter "X" - we don't import whole tarax3n.table as last column
-# contains populations - this column we use for "pop" parameter (note
-# different style of calling the column - just to show the possibility).
-# Check "ploidy" and "ncode" (how many digits code one allele - must be
-# same everywhere). See ?df2genind for more details.
-tarax3n.genind <- df2genind(X=tarax3n.table[,1:6], sep="/", ncode=3,
-  pop=tarax3n.table[["pop"]], ploidy=3, type="codom")
+
+tarax3n_table
+class(tarax3n_table)
+dim(tarax3n_table)
+```
+
+```{r}
+# Convert to genind
+
+tarax3n_genind <- df2genind(X = tarax3n_table[, 1:6], sep = "/", ncode = 3, pop = tarax3n_table[["pop"]], ploidy = 3, type = "codom")
 # See resulting genind object
-tarax3n.genind
-summary(tarax3n.genind)
+
+tarax3n_genind
+summary(tarax3n_genind)
 ```
 
 ## AFLP/PA
@@ -559,16 +495,16 @@ IndG 0  0  1  1  0  0  0  0  0 ...
  ...  ...                      ...
 ```
 
-AFLP data of *Cardamine amara* group
-
-**Individual's populations:**
-
 ```{r}
 POP
 pop1
 popZ
 ...
 ```
+
+AFLP data of *Cardamine amara* group
+
+**Individual's populations:**
 
 Just list of populations for respective individuals...
 
@@ -581,57 +517,59 @@ Just list of populations for respective individuals...
 ### Import of AFLP data - the code
 
 ```{r}
-amara.aflp <- read.table(file="https://soubory.trapa.cz/rcourse/
-  amara_aflp.txt", header=TRUE, sep="\t", quote="")
-amara.aflp
-dim(amara.aflp)
-class(amara.aflp) # Must be matrix or data frame
+# Import of AFLP data
+
+amara_aflp <- read.table(file = "https://soubory.trapa.cz/rcourse/amara_aflp.txt", header = TRUE, sep = "\t", quote = "")
+amara_aflp
+dim(amara_aflp)
+class(amara_aflp) # Must be matrix or data frame
 # Populations - just one column with population names for all inds
-amara.pop <- read.table(file="https://soubory.trapa.cz/rcourse/
-  amara_pop.txt", header=TRUE, sep="\t", quote="")
-amara.pop
-# You can use just one file, where populations are in last column and
-# in df2genind() use for example X=aflp[,1:XXX] and pop=aflp[,YYY]
+
+amara_pop <- read.table(file = "https://soubory.trapa.cz/rcourse/amara_pop.txt", header = TRUE, sep = "\t", quote = "")
+amara_pop
+dim(amara_pop)
 # Create genind object - ind.names and loc.names are taken from X
-aflp.genind <- df2genind(X=amara.aflp, sep="", ind.names=NULL,
-  loc.names=NULL, pop=amara.pop[,1], type="PA")
-indNames(aflp.genind) <- amara.aflp[,1] # Add individual names
-aflp.genind
-# You can add any other variables into genind$other$XXX
+
+aflp_genind <- df2genind(X = amara_aflp, sep = "", ind.names = NULL, loc.names = NULL, pop = amara_pop[, 1], type = "PA")
+indNames(aflp_genind) <- amara_aflp[, 1] # Add individual names
+aflp_genind
+summary(amara_aflp)
 ```
 
 ## Notes about data
 
 ### Import existing data set from popular software
 
+All these functions (including e.g. `read.loci()` and `read.csv()`) are only modifications of `read.table()`. You can use it directly to import any data. Look at `?read.table` and play with it. Take care about parameters. Does the table use quotes to mark cell (e.g. `quote=" ""`)? How are columns separated (e.g. `sep=" t"`)? Is there a header with names of populations/loci/whatever (`header=T/F`)? What is decimal separator (e.g. `dec="."`)? Are there row names (used typically as names of individuals; e.g. `row.names=1`)? **Always check data after import!**
+
 ```{r}
+# Read data sets from various software
+
 ?read.genalex # poppr - reads *.csv file
 ?read.fstat # adegenet - reads *.dat files, only haploid/diploid data
-?read.genetix # adegenet - reads *.gtx files, only ha/diploid data
-?read.genepop # adegenet - reads *.gen files, only ha/diploid data
-?read.structure # adegenet - reads *.str files, only ha/diploids
+?read.genetix # adegenet - reads *.gtx files, only haploid/diploid data
+?read.genepop # adegenet - reads *.gen files, only haploid/diploid data
+?read.structure # adegenet - reads *.str files, only haploid/diploid data
 ?import2genind # adegenet - more automated version of above functions
 ```
 
-All these functions (including e.g. `read.loci()` and `read.csv()`) are only modifications of `read.table()`. You can use it directly to import any data. Look at `?read.table` and play with it. Take care about parameters. Does the table use quotes to mark cell (e.g. `quote=" ""`)? How are columns separated (e.g. `sep=" t"`)? Is there a header with names of populations/loci/whatever (`header=T/F`)? What is decimal separator (e.g. `dec="."`)? Are there row names (used typically as names of individuals; e.g. `row.names=1`)? **Always check data after import!**
-
 ### Another data manipulation
 
+- SNPs can be into genind imported in same way as AFLP (PA)
+
 ```{r}
+# Some useful functions for data manipulations
+
 ?genind2df # adegenet - export into data frame
 ?genind2genalex # poppr - export for genalex
 ?popsub # poppr - extracts only selected population(s)
 ?clonecorrect # poppr - corrects for clones
 ?informloci # poppr - removes uninformative loci
-?seppop # adegenet - separates populations from genind or genlight
+?seppop # adegenet - separates populations from genind or genlight object
 ?seploc # adegenet - splits genind, genpop or genlight by markers
 ?alleles2loci # pegas - transforms a matrix of alleles into "loci"
-# seppop and seploc return lists of genind objects - for further
-# analysis using special functions to work on lists (see further)
-# read manuals (?...) of the functions before usage
 ```
 
-- SNPs can be into genind imported in same way as AFLP (PA)
 - `alleles2loci()` is very useful when each allele is in separated columns (not like in our case where one column contains one loci with all alleles) - saves time needed to change input file formatting
 
 ### Notes about getting data into R
@@ -658,37 +596,46 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 ### Import of DNA sequence data I
 
 ```{r}
-# Reading FASTA (read.dna() reads also another formats, see ?read.dna)
-# Sequences of flu viruses from various years from USA (Adegenet toy data)
-usflu.dna <- read.dna(file="https://adegenet.r-forge.r-project.org/
-  files/usflu.fasta", format="fasta")
-class(usflu.dna) # Check the object
-usflu.dna # Check the object
+# seppop and seploc return lists of objects - for further analysis
+
+# read manuals (?...) of the functions before usage
+
+# Reading FASTA (reads also another formats, see ?read.dna), sequences of flu viruses from various years from USA (Adegenet toy data)
+
+usflu_dna <- read.dna(file = "https://adegenet.r-forge.r-project.org/files/usflu.fasta", format = "fasta")
+# Check the object
+
+class(usflu_dna)
+usflu_dna
 # Another possibility (only for FASTA alignments, same result):
-usflu.dna2 <- fasta2DNAbin(file="https://adegenet.r-forge.r-project.org
-  /files/usflu.fasta") # Normally keeps only SNP - see ?fasta2DNAbin
-class(usflu.dna2) # Check the object
-usflu.dna2 # Check the object
-as.character(usflu.dna2)[1:5,1:10] # Check the object
-dim(usflu.dna2) # Does it have correct size?
-# Read annotations
-usflu.annot <- read.csv("https://adegenet.r-forge.r-project.org/files/
-  usflu.annot.csv", header=TRUE, row.names=1)
-head(usflu.annot) # See result
+
+usflu_dna2 <- fasta2DNAbin(file = "https://adegenet.r-forge.r-project.org/files/usflu.fasta") # Normally keeps only SNP - see ?fasta2DNAbin
+# Check the object
+
+class(usflu_dna2)
+usflu_dna2
+as.character(usflu_dna2)[1:5, 1:10]
+dim(usflu_dna2) # Does it have correct size?
+# Read anotations
+
+usflu_annot <- read.csv("https://adegenet.r-forge.r-project.org/files/usflu.annot.csv", header = TRUE, row.names = 1)
+head(usflu_annot)
 ```
 
 ### Import of DNA sequence data II
 
+- RNA or protein sequences can be handed in same way - see `?read.dna` and `?read.FASTA`
+
 ```{r}
-# Convert DNAbin to genind - only polymorphic loci (SNPs) are retained
-# When converting DNAbin to genind, the sequences must be aligned!
-usflu.genind <- DNAbin2genind(x=usflu.dna, pop=usflu.annot[["year"]])
-usflu.genind # Check it
+# Convert DNAbin to genind - only polymorphic loci are retained
+
+usflu_genind <- DNAbin2genind(x = usflu_dna, pop = usflu_annot[["year"]])
+usflu_genind # Check it
 # Read sequence data in NEXUS (similar to reading FASTA)
+
 ?read.nexus.data
 ```
 
-- RNA or protein sequences can be handed in same way - see `?read.dna` and `?read.FASTA`
 - For nucleic acid sequences there is R class `DNAbin`, for protein sequences `AAbin` - they are handled in same way
 - Do not confuse `read.nexus.data` (reads sequences) and `read.nexus` (reads trees)
 
@@ -697,14 +644,11 @@ usflu.genind # Check it
 - Data from [GenBank](https://www.ncbi.nlm.nih.gov/nuccore?term=popset+representative+uid+22854787%5Bword%5D), *Gunnera* spp., phylogenetic study of [Wanntorp et al. 2002](https://doi.org/10.1046/j.1365-2699.2003.00895.x)
 
 ```{r}
-# Importing sequences according to sequence ID
-gunnera.dna <- read.GenBank(c("AF447749.1", "AF447748.1", "AF447747.1",
-  "AF447746.1", "AF447745.1", "AF447744.1", "AF447743.1", "AF447742.1",
-  "AF447741.1", "AF447740.1", "AF447739.1", "AF447738.1", "AF447737.1",
-  "AF447736.1", "AF447735.1", "AF447734.1", "AF447733.1", "AF447732.1",
-  "AF447731.1", "AF447730.1", "AF447729.1", "AF447728.1"))
-gunnera.dna
-class(gunnera.dna)
+# Importing DNA sequences from GeneBank - according to sequence ID, data from https://www.ncbi.nlm.nih.gov/popset/22854787
+
+gunnera_dna <- read.GenBank(access.nb = c("AF447749.1", "AF447748.1", "AF447747.1", "AF447746.1", "AF447745.1", "AF447744.1", "AF447743.1", "AF447742.1", "AF447741.1", "AF447740.1", "AF447739.1", "AF447738.1", "AF447737.1", "AF447736.1", "AF447735.1", "AF447734.1", "AF447733.1", "AF447732.1", "AF447731.1", "AF447730.1", "AF447729.1", "AF447728.1"))
+gunnera_dna
+class(gunnera_dna)
 ```
 
 - To be converted into `genind` (useful for many population genetic analysis), sequences in `DNAbin` must be aligned (from [slide](04-chapter.html#multiple-sequence-alignment))
@@ -713,45 +657,59 @@ class(gunnera.dna)
 ### Query on-line sequence databases
 
 ```{r}
-library(seqinr)
-choosebank() # List genetic banks available for seqinr
-choosebank("embl", timeout=20) # Choose some bank
+# Query on-line sequence databases
+
+library("seqinr")
+choosebank() # Genetic banks available for seqinr
+choosebank("embl", timeout = 20) # Choose some bank
+# Query selected database - there are much possibilities
+
 ?query # See how to construct the query
-# Query selected database - there are a lot of possibilities
-nothofagus <- query(listname="nothofagus",
-  query="SP=Nothofagus AND K=rbcl", verbose=TRUE)
-nothofagus$req # See the sequences information
+nothofagus <- query(listname = "nothofagus", query = "SP=Nothofagus AND K=rbcL", verbose = TRUE)
+# See the sequences information
+
+nothofagus$req
 # Get the sequences as a list
-nothofagus.sequences <- getSequence(nothofagus$req)
-nothofagus.sequences # See sequences - just a plain list
-nothofagus.annot <- getAnnot(nothofagus[["req"]]) # Get annotations
-nothofagus.annot
-closebank() # Close the bank when work is over
+
+nothofagus_sequences <- getSequence(nothofagus$req)
+# See sequences - just a plain list - must be converted into DNAbin
+
+nothofagus_sequences
+# Get annotations
+
+nothofagus_annot <- getAnnot(nothofagus$req)
+nothofagus_annot
+# Close the bank when work is over
+
+closebank()
 # Convert sequences from a list to DNAbin (functions as.DNAbin*)
-nothofagus.dna <- as.DNAbin.list(nothofagus.sequences)
-nothofagus.dna # See it
+
+nothofagus_dna <- as.DNAbin.list(nothofagus_sequences)
+nothofagus_dna # See it
 ```
 
 ### Query NCBI databases
 
 ```{r}
-library(rentrez)
+# Query NCBI databases
+
+library("rentrez")
 entrez_dbs() # Genetic banks available for rentrez
 entrez_db_summary("nucleotide") # Brief description of the selected database
-# Set of search terms that can used with this database
-entrez_db_searchable("nucleotide")
+entrez_db_searchable("nucleotide") # Set of search terms that can used with this database
 # Search the database and get IDs of matched records
-nothofagus.search <- entrez_search(db="nucleotide",
-  term="Nothofagus[ORGN] AND rbcL[GENE]")
-nothofagus.search
+
+nothofagus_search <- entrez_search(db = "nucleotide", term = "Nothofagus[ORGN] AND rbcL[GENE]")
+nothofagus_search
 # Fetch desired records according to their IDs
-nothofagus.fasta <- entrez_fetch(db="nucleotide",
-  id=nothofagus.search[["ids"]], rettype="fasta")
-nothofagus.fasta
-# Conversion into DNAbin requires saving to disk as FASTA and then loading
-write(x=nothofagus.fasta, file="nothofagus.fasta")
-nothofagus.dna <- read.dna(file="nothofagus.fasta", format="fasta")
-nothofagus.dna
+
+nothofagus_fasta <- entrez_fetch(db = "nucleotide", id = nothofagus_search[["ids"]], rettype = "fasta")
+nothofagus_fasta
+# Conversion into DNAbin requires saving to disk as FASTA and then loading it
+
+write(x = nothofagus_fasta, file = "nothofagus.fasta")
+nothofagus_dna <- read.dna(file = "nothofagus.fasta", format = "fasta")
+nothofagus_dna
 ```
 
 ### Importing large SNP
@@ -759,63 +717,83 @@ nothofagus.dna
 - Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["--](https://zzz.bwh.harvard.edu/plink/dataman.shtml)recodeA"
 
 ```{r}
-?read.PLINK # How to read PLINK files
+# Importing large SNP
+
+?read.PLINK # See it for available options
+# Extract SNP from FASTA alignment
+
+usflu_genlight <- fasta2genlight(file = "https://adegenet.r-forge.r-project.org/files/usflu.fasta", quiet = FALSE, saveNbAlleles = TRUE)
+# See result
+
+usflu_genlight
+# If it crashes (on Windows), try to add parameter "parallel = FALSE"
+
+# Function has several options to speed up reading
+
+?fasta2genlight
+```
+
+```{r}
+# Read SNP in Adegent format - check Adegenet tutorial first
+
+?read.snp
 ```
 
 - Extracting SNP from alignments reads FASTA alignments and keep only SNPs. The method is relatively efficient even for large data sets with several genomes:
-
-```{r}
-usflu.genlight <- fasta2genlight
-  (file="https://adegenet.r-forge.r-project.org/files/usflu.fasta",
-  quiet=FALSE, saveNbAlleles=TRUE)
-usflu.genlight # See genlight
-?fasta2genlight # Function has several options to speed up reading
-# If it crashes (on Windows), try to add parameter "parallel=FALSE"
-```
 
 - For small data sets, keep data as DNAbin or genind as they are more information-rich - genlight is more efficient for large data (\> \$\$100,000 SNPs)
 - Adegenet has custom format to store SNP as plain text file and function `read.snp` to import it into `genlight` object - check [Adegenet tutorial](https://github.com/thibautjombart/adegenet/wiki/Tutorials) **genomics**, `?read.snp`
 
 ### Checking SNPs
 
-```{r}
-# Position of polymorphism within
-# alignment - snpposi.plot requi-
-# res input data in form of matrix
-snpposi.plot(x=as.matrix(
-  usflu.dna), codon=FALSE)
-# Position of polymorphism within
-# alignment-differentiating codons
-snpposi.plot(as.matrix(usflu.dna))
-# When converting DNAbin to genind
-# only polymorphic loci are kept -
-# threshold for polymorphism can
-# be arbitrary (polyThres=...)
-usflu.genind2 <- DNAbin2genind(x=
-  usflu.dna, polyThres=0.01)
-usflu.genind2 # See it
-```
-
 ![figure](snpposi.png)
+
+```{r}
+# Checking SNPs
+
+# Position of polymorphism within alignment - snpposi.plot() requires input data in form of matrix
+
+snpposi.plot(x = as.matrix(usflu_dna), codon = FALSE)
+# Position of polymorphism within alignment - differentiating codons
+
+snpposi.plot(as.matrix(usflu_dna))
+# When converting to genind object, only polymorphic loci are kept - threshold for polymorphism can be arbitrary (polyThres = ...)
+
+usflu_genind2 <- DNAbin2genind(x = usflu_dna, polyThres = 0.01)
+usflu_genind2 # See it
+```
 
 ### Checking sequences
 
 ```{r}
-# Test if distribution of SNPs is random (1000 permutations)
-snpposi.test(as.matrix(usflu.dna))
-pegas::nuc.div(x=usflu.dna) # Nucleotide diversity
-ape::base.freq(x=usflu.dna) # Base frequencies
-ape::GC.content(x=usflu.dna) # GC content
+# Test if distribution of SNP is random (1000 permutations)
+
+snpposi.test(x = as.matrix(usflu_dna))
+```
+
+```{r}
+# Check sequences
+
+# Nucleotide diversity
+
+pegas::nuc.div(x = usflu_dna)
+# Base frequencies
+
+ape::base.freq(x = usflu_dna)
+# GC content
+
+ape::GC.content(x = usflu_dna)
 # Number of times any dimer/trimer/etc oligomers occur in a sequence
-# Note: count() requires single sequence as DNAbin/character
-seqinr::count(seq=as.character.DNAbin(gunnera.dna[["AF447749.1"]]),
-  wordsize=3)
+
+seqinr::count(seq = as.character.DNAbin(gunnera_dna[["AF447749.1"]]), wordsize = 3)
 # View sequences - all must be of the same length
-# Function "image.DNAbine" requires as input matrix, so that sequences
-# must be of same length (aligned) - stored as DNAbin.matrix
-image.DNAbin(x=usflu.dna)
+
+# Function "image.DNAbin"requires as input matrix, so that sequences must be of same length (aligned) - stored as DNAbin.matrix
+
+image.DNAbin(x = usflu_dna)
 # Sequences must be of same length - as.matrix.DNAbin() can help
-image.DNAbin(x=as.matrix.DNAbin(usflu.dna))
+
+image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
 ```
 
 ### U.S. flu sequences
@@ -864,56 +842,75 @@ image.DNAbin(x=as.matrix.DNAbin(usflu.dna))
 - Package **vcfR** has functions to manipulate and explore VCF (class `vcfR`); other option is usage of [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html) (uses different classes)
 
 ```{r}
-library(vcfR) # Required library
-# Pick up downloaded file 'arabidopsis.vcf.gz' from the disk
-arabidopsis.vcf <- read.vcfR(file=file.choose())
-# File choose dialog can open in background - search for it :-)
+# VCF
+
+# Required library
+
+library("vcfR")
+# Read input file
+
+# Download input file from https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz
+
+arabidopsis_vcf <- read.vcfR(file = file.choose()) # Pick up downloaded file 'arabidopsis.vcf.gz' from the disc
 # Or directly load remote file
-arabidopsis.vcf <- read.vcfR
-  (file="https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz")
+
+arabidopsis_vcf <- read.vcfR(file = "https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz")
 ```
 
 ### Checking VCF
 
 ```{r}
 # It returns object of class vcfR-class
+
 ?read.vcfR # See more import options
-?pegas::read.vcf # This one returns list of objects loci and data.frame
-arabidopsis.vcf
-head(arabidopsis.vcf)
-arabidopsis.vcf@fix[1:10,1:5]
-strwrap(arabidopsis.vcf@meta[1:21])
-queryMETA(x=arabidopsis.vcf)
-queryMETA(x=arabidopsis.vcf, element="DP")
-queryMETA(x=arabidopsis.vcf, element="FORMAT.+DP")
-queryMETA(x=arabidopsis.vcf, element="FORMAT=<ID=DP")
-head(x=getFIX(x=arabidopsis.vcf))
-head(x=is.polymorphic(x=arabidopsis.vcf, na.omit=TRUE))
-head(x=is.biallelic(x=arabidopsis.vcf))
-arabidopsis.vcf@gt[1:10, 1:4]
+# Another option from package pegas returns list of objects loci and data.frame
+
+?pegas::read.vcf
+```
+
+```{r}
+# Explore VCF
+
+arabidopsis_vcf
+head(arabidopsis_vcf)
+arabidopsis_vcf@fix[1:10, 1:5]
+strwrap(arabidopsis_vcf@meta[1:21])
+queryMETA(x = arabidopsis_vcf)
+queryMETA(x = arabidopsis_vcf, element = "DP")
+queryMETA(x = arabidopsis_vcf, element = "FORMAT.+DP")
+queryMETA(x = arabidopsis_vcf, element = "FORMAT = <ID = DP")
+head(x = getFIX(x = arabidopsis_vcf))
+head(x = is.polymorphic(x = arabidopsis_vcf, na.omit = TRUE))
+head(x = is.biallelic(x = arabidopsis_vcf))
+arabidopsis_vcf@gt[1:10, 1:4]
 # See description of depth of coverage (DP) slot
-strwrap(x=grep(pattern="ID=DP,", x=arabidopsis.vcf@meta, value=TRUE))
+
+strwrap(x = grep(pattern = "ID = DP, ", x = arabidopsis_vcf@meta, value = TRUE))
 ```
 
 ### Checking depth of coverage (DP)
 
 ```{r}
-arabidopsis.vcf.dp <- extract.gt(x=arabidopsis.vcf, element="DP",
-  as.numeric=TRUE) # GT:GQ:DP:HQ
-dim(arabidopsis.vcf.dp) # See it
-head(arabidopsis.vcf.dp)
+# Extract the depth of coverage (DP)
+
+arabidopsis_vcf_dp <- extract.gt(x = arabidopsis_vcf, element = "DP", as.numeric = TRUE) # GT:GQ:DP:HQ
+# See it
+
+dim(arabidopsis_vcf_dp)
+head(arabidopsis_vcf_dp)
 # Boxplot of DP
-boxplot(x=arabidopsis.vcf.dp, col="#808080", ylab="Depth of coverage",
-  las=3)
+
+boxplot(x = arabidopsis_vcf_dp, col = "#808080", ylab = "Depth of coverage", las = 3)
 title("DP per specimen")
-abline(h=seq(from=0, to=90, by=10), col="#b3b3b3")
+abline(h = seq(from = 0, to = 90, by = 10), col = "#b3b3b3")
 # Bar plot of mean DP
-barplot(apply(X=arabidopsis.vcf.dp, MARGIN=2, FUN=mean, na.rm=TRUE), las=3)
+
+barplot(apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN = mean, na.rm = TRUE), las = 3)
 title("Mean DP per specimen")
-abline(h=seq(from=0, to=60, by=10), col="#b3b3b3")
+abline(h = seq(from = 0, to = 60, by = 10), col = "#b3b3b3")
 # Heatmap of DP (subset)
-heatmap.bp(x=arabidopsis.vcf.dp[1:100,1:100], col.ramp=rainbow(n=100,
-  start=0.1)) # Subset - only first 100 loci and individuals
+
+heatmap.bp(x = arabidopsis_vcf_dp[1:100, 1:100], col.ramp = rainbow(n = 100, start = 0.1)) # Subset - only first 100 loci and individuals
 title("DP per specimens and loci")
 ```
 
@@ -932,80 +929,49 @@ title("DP per specimens and loci")
 ### Extract the genotype quality (GQ)
 
 ```{r}
-# Extract the GQ
-arabidopsis.vcf.gq <- extract.gt(x=arabidopsis.vcf, element="GQ",
-  as.numeric=TRUE)
-dim(arabidopsis.vcf.gq)
-arabidopsis.vcf.gq[1:10,1:10]
+# Extract the genotype quality (GQ)
+
+arabidopsis_vcf_gq <- extract.gt(x = arabidopsis_vcf, element = "GQ", as.numeric = TRUE)
+dim(arabidopsis_vcf_gq)
+arabidopsis_vcf_gq[1:10, 1:10]
 # Heatmap of GQ (subset)
-heatmap.bp(x=arabidopsis.vcf.gq[1:100,1:100])
+
+heatmap.bp(x = arabidopsis_vcf_gq[1:100, 1:100])
 # Bar plot of mean GQ
-barplot(apply(X=arabidopsis.vcf.gq, MARGIN=2, FUN=mean, na.rm=TRUE),
-  las=3)
-abline(h=seq(from=0, to=90, by=5), col="grey")
+
+barplot(apply(X = arabidopsis_vcf_gq, MARGIN = 2, FUN = mean, na.rm = TRUE), las = 3)
+abline(h = seq(from = 0, to = 90, by = 5), col = "grey")
 # Boxplot of GQ
-boxplot(arabidopsis.vcf.gq, las=2, main="Genotype Quality (GQ)")
-abline(h=seq(from=0, to=100, by=5), col="grey")
-# Basically same as work with DP...
+
+boxplot(arabidopsis_vcf_gq, las = 2, main = "Genotype Quality (GQ)")
+abline(h = seq(from = 0, to = 100, by = 5), col = "grey")
 ```
 
 ### Missing data
 
 ```{r}
+# Basically same as work with DP...
+
+# Missing data
+
 # Extract information about missing data
-arabidopsis.vcf.miss <- apply(X=arabidopsis.vcf.dp, MARGIN=2,
-  FUN=function(x){sum(is.na(x))})
-arabidopsis.vcf.miss <- arabidopsis.vcf.miss/nrow(arabidopsis.vcf)
+
+arabidopsis_vcf_miss <- apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN = function(x) {
+  sum(is.na(x))
+})
+arabidopsis_vcf_miss <- arabidopsis_vcf_miss / nrow(arabidopsis_vcf)
 # Bar plot of missing data
-barplot(height=arabidopsis.vcf.miss, ylab="Percentage of missing data",
-  las=2)
-abline(h=seq(from=0, to=1, by=0.05), col="grey")
+
+barplot(height = arabidopsis_vcf_miss, ylab = "Percentage of missing data", las = 2)
+abline(h = seq(from = 0, to = 1, by = 0.05), col = "grey")
 # Histogram of frequencies of missing data
-arabidopsis.vcf.missg <- apply(X=arabidopsis.vcf.dp, MARGIN=1,
-  FUN=function(x){sum(is.na(x))})
-arabidopsis.vcf.missg <-
-  arabidopsis.vcf.miss/ncol(arabidopsis.vcf@gt[,-1])
-hist(x=arabidopsis.vcf.missg, xlab="Missingness (%)")
-# Set abline parameters according to your data
-abline(h=seq(from=0, to=350, by=25), col="grey")
-```
 
-Convert genind into DF using genind2df()
-
-Save microsatellites to disk - check settings of write.table
-
-Export of DNA sequences into FASTA format
-
-Export DNA sequnces as NEXUS
-
-Export VCF
-
-Export trees (objects of class phylo) - will be introduced later
-
-```{r}
-hauss_df <- genind2df(x = hauss_genind, pop = NULL, sep = "/", usepop = TRUE, oneColPerAll = FALSE)
-```
-
-```{r}
-write.table(x = hauss_df, file = "haussdata.txt", quote = FALSE, sep = "\t", na = "NA", dec = ".", row.names = TRUE, col.names = TRUE)
-```
-
-```{r}
-write.dna(x = usflu_dna, file = "usflu.fasta", format = "fasta", append = FALSE, nbcol = 6)
-seqinr::write.fasta(sequences = as.character.DNAbin(gunnera_dna), names = names(gunnera_dna), file.out = "gunnera.fasta", open = "w")
-```
-
-```{r}
-write.nexus.data(x = gunnera_dna, file = "gunnera.nexus", format = "dna")
-```
-
-```{r}
-vcfR::write.vcf(x = arabidopsis_vcf, file = "arabidopsis.vcf.gz")
-```
-
-```{r}
-write.tree(phy = hauss_nj_bruvo, file = "haussknechtii.nwk") # Writes tree(s) in NEWICK format
-write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus") # Writes tree(s) in NEXUS format
+arabidopsis_vcf_missg <- apply(X = arabidopsis_vcf_dp, MARGIN = 1, FUN = function(x) {
+  sum(is.na(x))
+})
+arabidopsis_vcf_missg <- arabidopsis_vcf_miss / ncol(arabidopsis_vcf@gt[, -1])
+hist(x = arabidopsis_vcf_missg, xlab = "Missingness (%)")
+abline(h = seq(from = 0, to = 350, by = 25), col = "grey") # Set abline parameters according to your data
 ```
 
 ### Remove non-biallelic loci and indels
@@ -1015,11 +981,14 @@ write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus") # Writes tree(s) in NE
 
 ```{r}
 # Remove indels
-arabidopsis.vcf <- extract.indels(x=arabidopsis.vcf)
+
+arabidopsis_vcf <- extract.indels(x = arabidopsis_vcf)
 # Remove non-biallelic loci
-arabidopsis.vcf <- arabidopsis.vcf[is.biallelic(x=arabidopsis.vcf),]
+
+arabidopsis_vcf <- arabidopsis_vcf[is.biallelic(x = arabidopsis_vcf), ]
 # See result
-arabidopsis.vcf
+
+arabidopsis_vcf
 ```
 
 - vcfR has relatively limited possibilities to filter VCF when comparing to specialized software like [GATK](https://gatk.broadinstitute.org/)
@@ -1028,80 +997,90 @@ arabidopsis.vcf
 ### ChromR - filtration of VCF I
 
 ```{r}
-# Loading reference sequence - download
-# https://soubory.trapa.cz/rcourse/alygenomes.fasta into working directory
-arabidopsis.dna <- read.dna(file="alygenomes.fasta", format="fasta")
-arabidopsis.dna
+# ChromR - filtration of VCF
+
+# Loading reference sequence
+
+# Download https://soubory.trapa.cz/rcourse/alygenomes.fasta into working directory
+
+arabidopsis_dna <- read.dna(file = "alygenomes.fasta", format = "fasta")
+arabidopsis_dna
 # Conversion into chromosome object (ChromR)
-arabidopsis.chrom <- create.chromR(vcf=arabidopsis.vcf,
-  name="Arabidopsis arenosa", seq=arabidopsis.dna)
-arabidopsis.chrom
-plot(arabidopsis.chrom)
+
+arabidopsis_chrom <- create.chromR(vcf = arabidopsis_vcf, name = "Arabidopsis arenosa", seq = arabidopsis_dna)
+arabidopsis_chrom
+plot(arabidopsis_chrom)
 # Masking sites with too low/high DP and/or MQ (sites are not removed yet)
-arabidopsis.chrom.mask <- masker(x=arabidopsis.chrom, min_QUAL=1,
-  min_DP=8, max_DP=5000, min_MQ=40, max_MQ=200)
-arabidopsis.chrom.mask
-plot(arabidopsis.chrom.mask)
-variant.table(arabidopsis.chrom.mask)
+
+arabidopsis_chrom_mask <- masker(x = arabidopsis_chrom, min_QUAL = 1, min_DP = 8, max_DP = 5000, min_MQ = 40, max_MQ = 200)
+arabidopsis_chrom_mask
+plot(arabidopsis_chrom_mask)
+variant.table(arabidopsis_chrom_mask)
 # Saving mask into new object (actually removing masked sites)
-arabidopsis.chrom.fin <- proc.chromR(x=arabidopsis.chrom.mask)
+
+arabidopsis_chrom_fin <- proc.chromR(x = arabidopsis_chrom_mask)
 ```
 
 ### ChromR - filtration of VCF II
 
-```{r}
-# See results from the previous slide
-arabidopsis.chrom.fin
-chromoqc(chrom=arabidopsis.chrom.fin)
-# The plot is bit empty as we have only single gene
-```
-
 ![figure](chrom.png)
+
+```{r}
+arabidopsis_chrom_fin
+chromoqc(chrom = arabidopsis_chrom_fin) # The plot is bit empty as we have only single gene
+```
 
 ### Convert VCF into various objects for later processing
 
 ```{r}
-# Genind - convert chromR or vcfR objects
-arabidopsis.genind <- vcfR2genind(x=arabidopsis.chrom.fin@vcf, ploidy=4)
-arabidopsis.genind # Check it
-nInd(arabidopsis.genind)
-indNames(arabidopsis.genind)
-nLoc(arabidopsis.genind)
-locNames(arabidopsis.genind)
+# Convert VCF into various objects for later processing
+
+# Genind
+
+arabidopsis_genind <- vcfR2genind(x = arabidopsis_chrom_fin@vcf, ploidy = 4)
+# Check it
+
+arabidopsis_genind
+nInd(arabidopsis_genind)
+indNames(arabidopsis_genind)
+nLoc(arabidopsis_genind)
+locNames(arabidopsis_genind)
 # Genlight (suitable for huge data, not required now)
+
 # Note that it introduces a lot of missing data due to variable ploidies
-arabidopsis.genlight <- vcfR2genlight(x=arabidopsis.chrom.fin@vcf,
-  n.cores=1) # On Linux/macOS and with large data use higher n.cores
-warnings() # See errors - due to missing data when handling 4N vs. 2N
-arabidopsis.genlight # Check it
-arabidopsis.loci <- vcfR2loci(x=arabidopsis.chrom.fin) # Loci
-arabidopsis.loci # Check it
-print(x=arabidopsis.loci, details=TRUE)
+
+arabidopsis_genlight <- vcfR2genlight(x = arabidopsis_chrom_fin@vcf, n.cores = 1) # On Linux/macOS and with large data use higher n.cores
+# Check it
+
+warnings() # See errors - due to missing data when handling tetraploids together with diploids
+arabidopsis_genlight
+# Loci
+
+arabidopsis_loci <- vcfR2loci(x = arabidopsis_chrom_fin)
+# Check it
+
+arabidopsis_loci
+print(x = arabidopsis_loci, details = TRUE)
 ```
 
 ### Convert vcfR into DNAbin
 
-```{r}
-# There are various options how
-# to process variants in VCF
-?vcfR2DNAbin
-arabidopsis.dnabin <- vcfR2DNAbin
-  (x=arabidopsis.chrom.fin,
-  consensus=FALSE, extract.haps=
-  TRUE, unphased_as_NA=FALSE,
-  asterisk_as_del=FALSE)
-arabidopsis.dnabin # Check it
-dim(arabidopsis.dnabin)
-as.character.DNAbin
-  (arabidopsis.dnabin[1:15,1:12])
-image.DNAbin(arabidopsis.dnabin)
-snpposi.plot.DNAbin
-  (arabidopsis.dnabin)
-snpposi.test.DNAbin
-  (arabidopsis.dnabin)
-```
-
 ![figure](vcf_dna.png)
+
+```{r}
+# DNAbin
+
+?vcfR2DNAbin # There are various options how to process variants in VCF
+arabidopsis_dnabin <- vcfR2DNAbin(x = arabidopsis_chrom_fin, consensus = FALSE, extract.haps = TRUE, unphased_as_NA = FALSE, asterisk_as_del = FALSE)
+# Check it
+
+arabidopsis_dnabin
+dim(arabidopsis_dnabin)
+as.character.DNAbin(arabidopsis_dnabin[1:15, 1:12])
+image.DNAbin(arabidopsis_dnabin)
+snpposi.plot.DNAbin(arabidopsis_dnabin)
+snpposi.test.DNAbin(arabidopsis_dnabin)
+```
 
 ## Export
 
@@ -1109,58 +1088,23 @@ snpposi.test.DNAbin
 
 ```{r}
 # Convert genind into DF using genind2df()
-hauss.df <- genind2df(x=hauss.genind, pop=NULL, sep="/",
-  usepop=TRUE, oneColPerAll=FALSE)
-# Save microsatellites to disk - check settings of write.table
-write.table(x=hauss.df, file="haussdata.txt", quote=FALSE,
-  sep="\t", na="NA", dec=".", row.names=TRUE, col.names=TRUE)
-# Export of DNA sequences into FASTA format
-write.dna(x=usflu.dna, file="usflu.fasta", format="fasta",
-  append=FALSE, nbcol=6)
-seqinr::write.fasta(sequences=as.character.DNAbin(gunnera.dna),
-  names=names(gunnera.dna), file.out="gunnera.fasta", open="w")
-# Export DNA sequences as NEXUS
-write.nexus.data(x=gunnera.dna, file="gunnera.nexus", format="dna")
-write.vcf(x=arabidopsis.vcf, file="arabidopsis.vcf.gz") # Export VCF
-# Export tree(s) (objects of class phylo) - will be introduced later
-write.tree(phy=hauss.nj.bruvo, file="haussknechtii.nwk") # In NEWICK
-write.nexus(hauss.nj.bruvo, file="haussknechtii.nexus") # In NEXUS
-```
 
-Convert genind into DF using genind2df()
-
-Save microsatellites to disk - check settings of write.table
-
-Export of DNA sequences into FASTA format
-
-Export DNA sequnces as NEXUS
-
-Export VCF
-
-Export trees (objects of class phylo) - will be introduced later
-
-```{r}
 hauss_df <- genind2df(x = hauss_genind, pop = NULL, sep = "/", usepop = TRUE, oneColPerAll = FALSE)
-```
+# Save microsatellites to disk - check settings of write.table
 
-```{r}
 write.table(x = hauss_df, file = "haussdata.txt", quote = FALSE, sep = "\t", na = "NA", dec = ".", row.names = TRUE, col.names = TRUE)
-```
+# Export of DNA sequences into FASTA format
 
-```{r}
 write.dna(x = usflu_dna, file = "usflu.fasta", format = "fasta", append = FALSE, nbcol = 6)
 seqinr::write.fasta(sequences = as.character.DNAbin(gunnera_dna), names = names(gunnera_dna), file.out = "gunnera.fasta", open = "w")
-```
+# Export DNA sequnces as NEXUS
 
-```{r}
 write.nexus.data(x = gunnera_dna, file = "gunnera.nexus", format = "dna")
-```
+# Export VCF
 
-```{r}
 vcfR::write.vcf(x = arabidopsis_vcf, file = "arabidopsis.vcf.gz")
-```
+# Export trees (objects of class phylo) - will be introduced later
 
-```{r}
 write.tree(phy = hauss_nj_bruvo, file = "haussknechtii.nwk") # Writes tree(s) in NEWICK format
 write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus") # Writes tree(s) in NEXUS format
 ```

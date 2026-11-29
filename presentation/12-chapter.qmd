@@ -8,18 +8,18 @@
 
 ```{r}
 # Output figure will be saved to the disk as OutputFile.png
-png(filename="OutputFile.png", width=720, height=720, bg="white")
+
+png(filename = "OutputFile.png", width = 720, height = 720, bg = "white")
 # Here can go any number of functions making plots...
+
 plot(...) # Whatever...
 # When using plotting commands, nothing is shown on the screen
+
 # The final plot(s) will be saved by:
-dev.off() # Closes graphical device - needed after use of plotting
-          # functions png(), svg(), pdf(), ... followed by any
-          # function like plot() to write the file(s) to the disk
-filename="OutFiles_%03d.png" # Returns list of files named
-                             # OutFiles_001.png, OutFiles_002.png, ...
-                             # Useful for functions returning more
-                             # graphs.
+
+dev.off() # Closes graphical device - needed after use of plotting functions png(), svg(), pdf(), ... followed by any function like plot() to write the file(s) to the disk
+# filename = "OutFiles_%03d.png"# Returns list of files named OutFiles_001.png, OutFiles_002.png, ... Useful for functions returning more graphs.
+
 ?png # These functions have various possibilities to set size, whatever.
 ?svg # Exact possibilities of all 3 functions vary from system to system
 ?pdf # according to graphical libraries available in the computer.
@@ -52,26 +52,14 @@ filename="OutFiles_%03d.png" # Returns list of files named
 
 ```{r}
 # Needed library
-require(devtools)
-dev_mode(on=TRUE)
-# Install selected package from GitHub (user/project)
-install_github("thibautjombart/adegenet")
-# when finished go back to normal version
-dev_mode(on=FALSE)
-```
 
-Needed library
-
-Install selected package from GitHub (user/project)
-
-when finished go back to normal version
-
-```{r}
 require(devtools)
 dev_mode(on = TRUE)
-```
+# Install selected package from GitHub (user/project)
 
-```{r}
+install_github("thibautjombart/adegenet")
+# when finished go back to normal version
+
 dev_mode(on = FALSE)
 ```
 
@@ -160,17 +148,20 @@ dev_mode(on = FALSE)
 - People more interested in R programming need to check special courses and/or [documentation](https://CRAN.R-project.org/manuals.html)
 
 ```{r}
-# General syntax:
-MyFunction <- function (x, y) {
+my_function <- function(x, y) {
   # Any commands can be here...
   x + y
-  }
+}
+```
+
+```{r}
 # Use as usually:
-MyFunction(5, 8)
-MyFunction(1, 4)
-MyFunction(x=4, y=7)
-MF <- MyFunction(9, 15)
-MF # See it works
+
+my_function(5, 8)
+my_function(1, 4)
+my_function(x = 4, y = 7)
+mf_res <- my_function(9, 15)
+mf_res # See it works
 ```
 
 ## Loops
@@ -183,36 +174,57 @@ MF # See it works
 - In `for` loop we know in advance the number of repetitions (cycles), in `while` loop (next slide) we don't
 
 ```{r}
-# Simplest loop - print value of "i" in each step
-# "i" is commonly used for various indexing
-for (i in 1:5) { print(i) }
-[1] 1 # This is the value of "i"...
-[1] 2
-[1] 3
-[1] 4
-[1] 5
+# For loop
+
+# Simplest loop - print value of "i"in each step
+
+# "i"is commonly used for various indexing
+
+for (i in 1:5) {
+  print(i)
+}
+```
+
+```{r}
+# In every step modify value of variable "xf"(add 1 to previous value)
+
+xf <- 0 # Set initial value
 ```
 
 ### For and while loops
 
 ```{r}
-# In every step modify value of variable "X" (add 1 to previous value)
-X <- 0 # Set initial value
 for (i in 1:10) {
   # Any commands can be here...
   print("Loop turn") # Some message for user
   print(i) # Print number of turn - note how it is increasing
-  X <- X+i # Rise value of "X" by current value of "i" (previous line)
-  print(paste("Variable value:", X)) } # Print current value of "X"
-for (i in 10:5) { print(i) } # Can be descending...
+  xf <- xf + i # Rise value of "xf"by current value of "i"(see previous line)
+  print(paste("Variable value:", xf)) # Print current value of "xf"
+}
+for (i in 10:5) {
+  print(i)
+} # Can be descending...
+```
+
+```{r}
 # Work on each item of a list object
-# Print length of each sequence in gunnera.dna
-for (L in 1:length(gunnera.dna)) {
-  print(length(gunnera.dna[[L]])) }
+
+# Print length of each sequence in gunnera_dna
+
+for (l in seq_along(gunnera_dna)) {
+  print(length(gunnera_dna[[l]]))
+}
+```
+
+```{r}
 # While loop - it is done while the condition is valid
-# While value of "Q" is < 5 (starting from 0), print it and add 1
-Q <- 0
-while (Q < 5) { print(Q <- Q+1) }
+
+# While value of "q"is < 5 (starting from 0), print it and add 1
+
+q <- 0
+while (q < 5) {
+  print(q <- q + 1)
+}
 ```
 
 ## If-else branching
@@ -221,20 +233,6 @@ while (Q < 5) { print(Q <- Q+1) }
 
 - Basic method of branching the code - **if** the condition is met, **then** one branch is followed, **else** - in any other case - the other branch of the code is executed
 - `else` part can be missing - the code is executed **only if** the condition is met
-
-```{r}
-XX <- seq(from=-3, to=6.5, by=0.1)
-XX
-YY <- c()
-for (II in 1:length(XX)) {
-  if(XX[II] <= 2) { # Executed for XX <= 2
-    YY[II] <- XX[II]^2
-    } else { # if(XX[II] > 2) # Executed for XX > 2
-      YY[II] <- 6-XX[II]
-      }
-  }
-YY # See next two slides for the end of the example
-```
 
 ```{r}
 xx <- seq(from = -3, to = 6.5, by = 0.1)
@@ -248,10 +246,19 @@ for (ii in seq_along(xx)) {
   }
 }
 yy
+```
+
+### If-else branching II
+
+```{r}
 plot(xx, yy) # See the result
 ```
 
 ```{r}
+# Or (different possibility to get very same result)
+
+# Note "xx"is reused from the previous variant
+
 cc <- function(aa) {
   if (aa <= 2) { # Executed for xx <= 2
     bb <- aa^2
@@ -262,28 +269,6 @@ cc <- function(aa) {
 }
 cc # Previously, "yy"contained values to plot made by the for loop, here "cc"contains function to by used by sapply() when plotting
 plot(sapply(xx, cc)) # See the result
-
-```
-
-### If-else branching II
-
-```{r}
-# Plot from example from previous slide
-plot(XX, YY) # See the result
-# Or (different possibility to get very same result)
-# Note "XX" is reused from the previous slide
-CC <- function(AA) {
-  if(AA <= 2) { # Executed for XX <= 2
-  BB <- AA^2
-  } else { # Executed for XX > 2
-    BB <- 6-AA
-    }
-  return(BB) # The output value
-  }
- CC # Previously, "YY" contained values to plot made by the for loop,
-    # here "CC" contains function to by used by sapply() when plotting
- plot(sapply(XX, CC)) # See the result
-# The plot (same for both ways how to do it) is on next slide
 ```
 
 ### Output of the if-else branching example
@@ -312,24 +297,30 @@ library("combinat")
 library("polysat")
 polysat_test <- read.GeneMapper("https://soubory.trapa.cz/rcourse/GeneMapperExample.txt")
 # Basic information
+
 summary(polysat_test)
 Loci(polysat_test) # Information about loci
 class(polysat_test)
 # Add information missing in input data file
-Description(polysat_test) <- "Dataset for the tutorial" # Description of data set
+
+Description(polysat_test) <- "Dataset for the tutorial"# Description of data set
 PopNames(polysat_test) <- c("PopA", "PopB", "PopC") # Population names
 PopInfo(polysat_test) <- rep(x = 1:3, each = 100) # Which individuals belong to which population
 PopInfo(polysat_test) # Which individuals belong to which population
 Usatnts(polysat_test) <- c(2, 3, 2) # Ploidies
 Usatnts(polysat_test) # Get information about ploidy levels for populations
 # Show samples
+
 Samples(polysat_test)
 # Subsetting of populations:
+
 polysat_test2 <- Samples(object = polysat_test, populations = "PopA")
 summary(polysat_test2)
 # View genotypes (for locus loc1) of samples A1-A20
+
 viewGenotypes(polysat_test, samples = paste("A", 1:20, sep = ""), loci = "loc1")
 # Show missing data
+
 find.missing.gen(polysat_test)
 summary(polysat_test)
 testmat <- meandistance.matrix(polysat_test)
@@ -476,7 +467,7 @@ Before asking, **ensure your question is in answerable form** - [slide](12-chapt
 
 Emmanuel Paradis Analysis of Phylogenetics and Evolution with R, second edition Springer, 2012
 
-```         
+```
 Michael J. Crawley
  The R Book, second edition
  Wiley, 2012

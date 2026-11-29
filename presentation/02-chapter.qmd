@@ -145,19 +145,19 @@ function(argument1 = "SomeName", argument2 = SomeVariable, argument3 = 8)
 ModifiedObject <- SomeFunction(argument1 = MyData, argument2 = TRUE)
 ```
 
-- New/modified object (with data, ...) is on the left: "`<-`" says to insert result of the function `SomeFunction` on the right into the object `ModifiedObject` on the left
-- Functions have various parameters/arguments (in brackets, separated by comas): `argument=ItsValue`
-- Arguments are named - if you keep default order (as in help page), no need to name them:
-
 ```{r}
 SomeFunction(MyData, TRUE, 123, "SomeName")
 ```
 
-- When only some of the arguments are in use, use the names (order doesn't matter)
-
 ```{r}
 SomeFunction(argument2 = TRUE, argument3 = 123, argument1 = MyData)
 ```
+
+- New/modified object (with data, ...) is on the left: "`<-`" says to insert result of the function `SomeFunction` on the right into the object `ModifiedObject` on the left
+- Functions have various parameters/arguments (in brackets, separated by comas): `argument=ItsValue`
+- Arguments are named - if you keep default order (as in help page), no need to name them:
+
+- When only some of the arguments are in use, use the names (order doesn't matter)
 
 - Some arguments are required, some optional
 
@@ -166,16 +166,11 @@ SomeFunction(argument2 = TRUE, argument3 = 123, argument1 = MyData)
 Get help for particular function (package must be loaded) by `help(function)` or `?function`
 
 ```{r}
-# "#" marks comments - notes within code which are not executed
-# Help for particular function (package must be loaded), two options
-help(rep)
-?rep
-```
+help(rep) # Help for particular function (package must be loaded)
+?rep # Help for particular function (package must be loaded)
+??"ANOVA" # Search for the term within all installed packages
+# Search for the phrase within all installed packages - return list of hits sorted according to type and package (i.e. package::function)
 
-Search for the term within all installed packages - return list of hits sorted according to type and package (i.e. `package::function`)
-
-```{r}
-??"ANOVA" 
 help.search("analysis of variance")
 ```
 
@@ -205,22 +200,15 @@ help.search("analysis of variance")
 - Regularly save your work to prevent looses in case of crash or any other accident
 - **There must not be any space or accented characters in the path/directory name!**
 
-NOTE Create YOUR OWN empty directory and modify the path accordingly!
-
-```{r}
-setwd("~/dokumenty/vyuka/r_mol_data/examples/")
-getwd() # Verifies where we are
-dir() # Lists files and folders on the disk
-ls() # Lists currently available R objects
-```
-
 ### Where we are?
 
 - In Linux/UNIX, R starts in current directory (use `cd` to change it before launching R)
 - **Set and check working directory** in R:
 
 ```{r}
-setwd("/some/path/") # Or "~/...". In Windows "C:/..."
+# NOTE Create YOUR OWN empty directory and modify the path accordingly!
+
+setwd("~/dokumenty/vyuka/r_mol_data/examples/")
 getwd() # Verifies where we are
 dir() # Lists files and folders on the disk
 ls() # Lists currently available R objects
@@ -398,10 +386,6 @@ getClassDef("data.frame") # Or select any other class name
 
 **R doesn't ask neither notifies when overwriting objects! Be careful!**
 
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
-
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
 ```{r}
 x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
 x # Print "x" content
@@ -418,6 +402,11 @@ is.matrix(y) # Is it matrix? Try is.<TAB><TAB> TAB key shows available functions
 y # Prints the matrix
 dim(y) # Dimensions of "y"
 y[, 2] # Prints second column
+```
+
+### Basic operations with data II
+
+```{r}
 y[3, ] # Prints third row
 y[4, 3] # Prints element from fourth row and third column
 c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
@@ -436,6 +425,11 @@ colnames(y) # Prints column names, use rownames() in same way
 y # See modified object
 y[, "C"] # Prints column C (R is case sensitive!)
 y[, c("C", "B")] # Extract columns "C"and "B"
+```
+
+### Basic operations with data III
+
+```{r}
 t(y) # Transposes the matrix
 diag(y) # Get diagonal of the matrix
 diag(y) <- rep(x = c(50, 100), times = 2) # Replace diagonal by repetition of values 50 and 100
@@ -445,255 +439,78 @@ class(y) # Is it data frame now?
 y[y == 17] <- "NA"# Removes values of 17
 y # See modified object
 y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-```
+# When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
 
-```{r}
-save(list = ls(), file = "test.RData") # Saves all objects during the work
-load("test.RData") # Loads saved R environment with all objects
-```
-
-```{r}
-fix(y) # Use to edit matrices, data frames, functions, ...
-rm(y) # Removing...
-```
-
-### Basic operations with data II
-
-```{r}
-y[3,] # Prints third row
-y[4, 3] # Prints element from fourth row and third column
-c(x, y[4, ]) # Concatenate "x" and 4th row of "y"
-x2 <- c(x, 3, 2, 1) # Concatenate "x" and values "3", "2" and "1"
-x <- y[2, ] # Replaces "x" by second row of "y" (no warning)
-rm(x) # Deletes x (no warning)
-y[ ,1:3] # Prints first through third column of the matrix
-y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
-y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
-summary(y) # Basic statistics - according to columns
-colnames(y) <- c("A", "B", "C", "D") # Set column names
-# Objects and functions are without quotation marks; files and text with
-colnames(y) # Prints column names, use rownames() in very same way
-y # See modified object
-y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C" and "B"
-```
-
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
-
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-save(list = ls(), file = "test.RData") # Saves all objects during the work
-load("test.RData") # Loads saved R environment with all objects
-```
-
-```{r}
-fix(y) # Use to edit matrices, data frames, functions, ...
-rm(y) # Removing...
-```
-
-### Basic operations with data III
-
-```{r}
-t(y) # Transposes the matrix
-diag(y) # Get diagonal of the matrix
-# Replace diagonal by repetition of values 50 and 100
-diag(y) <- rep(x = c(50, 100), times = 2)
-y # See modified object
-y <- as.data.frame(y) # Turns into DF (see other functions as.*)
-class(y) # Is it data frame now?
-y[y == 17] <- "NA" # Removes values of 17 (NA = not available = missing)
-y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-# When loading saved project, you have to load again libraries and
-# scripts (see further), data objects are restored
 # This can be conveniently done in RStudio/RKWard
+
 save(list = ls(), file = "test.RData") # Saves all objects during the work
 load("test.RData") # Loads saved R environment with all objects
+# When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
+
 fix(y) # Use to edit matrices, data frames, functions, ...
 rm(y) # Removing...
-?iris # Information about R test dataset with morphometry of Iris species
 ```
 
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
+```{r}
+# Information about R test dataset with morphometry of Iris species
 
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
+?iris
+```
 
 ### Some basic statistics
 
 ```{r}
-summary(iris) # Basic summary statistics
-# Boxplot comparing sepal lengths of the three species
-boxplot(formula = iris$Sepal.Length ~ iris$Species)
-setosa <- iris[which(iris$Species == "setosa"), ] # Extract only setosa
-# Testing correlation between sepal length and width of setosa
-cor.test(x = setosa$Sepal.Length, y = setosa$Sepal.Width)
-# Plot correlation between sepal length and width of setosa
-plot(x = setosa$Sepal.Length, y = setosa$Sepal.Width, main = "Sepals",
-  xlab = "Length", ylab = "Width", pch = 16, cex = 1.5, col = "red")
-# Add linear model line
-abline(reg=lm(setosa$Sepal.Width~setosa$Sepal.Length), col='brown', lwd=3)
-# Add sepal width mean and standard deviation
-abline(h = mean(setosa$Sepal.Width), col = "green", lwd = 2, lty = 2)
-abline(h = mean(setosa$Sepal.Width) + sd(setosa$Sepal.Width),
-  col = "green", lwd = 2, lty = 3)
-abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width),
-  col = "green", lwd = 2, lty = 3)
-```
+# Basic summary statistics
 
-Information about R test dataset with morphometry of Iris species
-
-Basic summary statistics
-
-Boxplot comparing sepal lengths of the three species
-
-Extract only setosa
-
-Testing correlation between sepal length and width of setosa
-
-Plot correlation between sepal length and width of setosa
-
-Add linear model line
-
-Add sepal width mean and standard deviation
-
-ANOVA
-
-Basic analysis of variance
-
-Wrapping aov() by summary() gives output which is easier to read (this is common practice for plenty of outputs)
-
-```{r}
-?iris
-```
-
-```{r}
 summary(iris)
 ```
 
 ```{r}
+# Boxplot comparing sepal lengths of the three species
+
 boxplot(formula = iris$Sepal.Length ~ iris$Species)
 ```
 
 ```{r}
+# Extract only setosa
+
 setosa <- iris[which(iris$Species == "setosa"), ]
 ```
 
 ```{r}
+# Testing correlation between sepal length and width of setosa
+
 cor.test(x = setosa$Sepal.Length, y = setosa$Sepal.Width)
-```
+# Plot correlation between sepal length and width of setosa
 
-```{r}
 plot(x = setosa$Sepal.Length, y = setosa$Sepal.Width, main = "Sepals", xlab = "Length", ylab = "Width", pch = 16, cex = 1.5, col = "red")
-```
+# Add linear model line
 
-```{r}
 abline(reg = lm(formula = setosa$Sepal.Width ~ setosa$Sepal.Length), col = "brown", lwd = 3)
-```
+# Add sepal width mean and standard deviation
 
-```{r}
 abline(h = mean(setosa$Sepal.Width), col = "green", lwd = 2, lty = 2)
 abline(h = mean(setosa$Sepal.Width) + sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
 abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
-
-```
-
-```{r}
-aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
-```
-
-```{r}
-summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 ```
 
 ### Figures from previous basic statistics
 
 ![figure](iris.png)
 
-Information about R test dataset with morphometry of Iris species
-
-Basic summary statistics
-
-Boxplot comparing sepal lengths of the three species
-
-Extract only setosa
-
-Testing correlation between sepal length and width of setosa
-
-Plot correlation between sepal length and width of setosa
-
-Add linear model line
-
-Add sepal width mean and standard deviation
-
-ANOVA
-
-Basic analysis of variance
-
-Wrapping aov() by summary() gives output which is easier to read (this is common practice for plenty of outputs)
-
-```{r}
-?iris
-```
-
-```{r}
-summary(iris)
-```
-
-```{r}
-boxplot(formula = iris$Sepal.Length ~ iris$Species)
-```
-
-```{r}
-setosa <- iris[which(iris$Species == "setosa"), ]
-```
-
-```{r}
-cor.test(x = setosa$Sepal.Length, y = setosa$Sepal.Width)
-```
-
-```{r}
-plot(x = setosa$Sepal.Length, y = setosa$Sepal.Width, main = "Sepals", xlab = "Length", ylab = "Width", pch = 16, cex = 1.5, col = "red")
-```
-
-```{r}
-abline(reg = lm(formula = setosa$Sepal.Width ~ setosa$Sepal.Length), col = "brown", lwd = 3)
-```
-
-```{r}
-abline(h = mean(setosa$Sepal.Width), col = "green", lwd = 2, lty = 2)
-abline(h = mean(setosa$Sepal.Width) + sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
-abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
-
-```
-
-```{r}
-aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
-```
-
-```{r}
-summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
-```
-
 ### Analysis of Variance (ANOVA)
 
 - [ANOVA](https://en.wikipedia.org/wiki/Analysis_of_variance) tells us if there is significant difference among means of samples (here sepal lengths among species)
 
 ```{r}
-aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]) # Output:
-Call:
-   aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
-Terms:
-                iris[["Species"]] Residuals
-Sum of Squares           63.21213  38.95620
-Deg. of Freedom                 2       147
-Residual standard error: 0.5147894
-Estimated effects may be unbalanced
-summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])) # Output:
-                   Df Sum Sq Mean Sq F value Pr(>F)
-iris[["Species"]]   2  63.21  31.606   119.3 <2e-16 ***
-Residuals         147  38.96   0.265
----
-Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+# ANOVA
+
+# Basic analysis of variance
+
+aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
+# Wrapping aov() by summary() gives output which is easier to read (this is common practice for plenty of outputs)
+
+summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 ```
 
 ## Tasks
@@ -716,20 +533,6 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 8.  Create repetition of five times vector of "1, 3".
 
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
-
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-save(list = ls(), file = "test.RData") # Saves all objects during the work
-load("test.RData") # Loads saved R environment with all objects
-```
-
-```{r}
-fix(y) # Use to edit matrices, data frames, functions, ...
-rm(y) # Removing...
-```
-
 ### Practice basic operations II
 
 1.  Read help of `seq` function and create sequence from 5 to 20 with steps of 0.5 and save it as new vector.
@@ -738,20 +541,6 @@ rm(y) # Removing...
 4.  Concatenate previous two vectors into new vector.
 5.  What is difference between `iris["Sepal.Width"]`, `iris[2]`, `iris[["Sepal.Width"]]` and `iris$Sepal.Width`? Compare. What are the different ways good for?
 6.  Try similar tasks as on [slide](02-chapter.html#basic-operations-with-data-iii) with another species and characters. Try to improve the plots.
-
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored This can be conveniently done in RStudio/RKWard
-
-When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
-```{r}
-save(list = ls(), file = "test.RData") # Saves all objects during the work
-load("test.RData") # Loads saved R environment with all objects
-```
-
-```{r}
-fix(y) # Use to edit matrices, data frames, functions, ...
-rm(y) # Removing...
-```
 
 ## Packages for our work
 
@@ -773,82 +562,6 @@ rm(y) # Removing...
 
 - Repositories work in similar way as various app stores in Android, iOS, ...
 
-Set repositories for the current R session We will need extra repositories
-
-Install packages
-
-Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one
-
-Updates installed packages (by default from CRAN)
-
-Install package Geneland (since version 4 not available in CRAN anymore) Other packages used when using Geneland Needed is PBSmapping or mapproj for conversion of coordinates GUI uses for parallelization snow and Rmpi RgoogleMaps can be used to plot output on top of Google map, sf and related tools on GIS layer
-
-On Windows install Rtools from https://cran.r-project.org/bin/windows/Rtools/
-
-Install Geneland from GitHub Devtools package is required to install from GitHub
-
-Install Geneland itself
-
-Install package phyloch not available in any repository If not done already, install required packages first
-
-It is possible to specify direct path (local or web URL) to package source
-
-Install kdetrees package (removed from CRAN) Ensure package 'devtools' is installed
-
-Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
-
-When needed, the package can be loaded as "library("kdetrees")"
-
-We will load packages by library("package") one by one when needed...
-
-```{r}
-getOption("repos") # Shows actual repositories
-options(repos = c("https://cloud.r-project.org", "https://r-forge.r-project.org/", "https://rforge.net/"))
-options() # Generic function to modify various settings
-?options # Gives details
-```
-
-```{r}
-install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools", "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-?install.packages # See for more options
-```
-
-```{r}
-update.packages(ask = FALSE)
-```
-
-```{r}
-install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-```
-
-```{r}
-if (!"devtools" %in% installed.packages()) {
-  install.packages("devtools")
-}
-```
-
-```{r}
-devtools::install_github("gilles-guillot/Geneland")
-```
-
-```{r}
-install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
-```
-
-```{r}
-install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
-```
-
-```{r}
-if (!"devtools" %in% installed.packages()) {
-  install.packages("devtools")
-}
-```
-
-```{r}
-devtools::install_github("V-Z/kdetrees")
-```
-
 ### Repositories
 
 - Repositories (internet directories full of R packages - [slide](02-chapter.html#sources-of-r-packages)) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command ([slide](02-chapter.html#set-repositories) and onward)
@@ -859,169 +572,24 @@ devtools::install_github("V-Z/kdetrees")
 
 - **RKWard:** go to menu **Settings \| Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from [slide](02-chapter.html#set-repositories). **OK**. Go to menu **Settings \| Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
 
-Set repositories for the current R session We will need extra repositories
+### Set repositories
 
-Install packages
-
-Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one
-
-Updates installed packages (by default from CRAN)
-
-Install package Geneland (since version 4 not available in CRAN anymore) Other packages used when using Geneland Needed is PBSmapping or mapproj for conversion of coordinates GUI uses for parallelization snow and Rmpi RgoogleMaps can be used to plot output on top of Google map, sf and related tools on GIS layer
-
-On Windows install Rtools from https://cran.r-project.org/bin/windows/Rtools/
-
-Install Geneland from GitHub Devtools package is required to install from GitHub
-
-Install Geneland itself
-
-Install package phyloch not available in any repository If not done already, install required packages first
-
-It is possible to specify direct path (local or web URL) to package source
-
-Install kdetrees package (removed from CRAN) Ensure package 'devtools' is installed
-
-Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
-
-When needed, the package can be loaded as "library("kdetrees")"
-
-We will load packages by library("package") one by one when needed...
+- **Keep newest version of R and and newest versions of packages!**
 
 ```{r}
+# Set repositories for the current R session
+
+# We will need extra repositories
+
 getOption("repos") # Shows actual repositories
 options(repos = c("https://cloud.r-project.org", "https://r-forge.r-project.org/", "https://rforge.net/"))
 options() # Generic function to modify various settings
 ?options # Gives details
 ```
 
-```{r}
-install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools", "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-?install.packages # See for more options
-```
-
-```{r}
-update.packages(ask = FALSE)
-```
-
-```{r}
-install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-```
-
-```{r}
-if (!"devtools" %in% installed.packages()) {
-  install.packages("devtools")
-}
-```
-
-```{r}
-devtools::install_github("gilles-guillot/Geneland")
-```
-
-```{r}
-install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
-```
-
-```{r}
-install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
-```
-
-```{r}
-if (!"devtools" %in% installed.packages()) {
-  install.packages("devtools")
-}
-```
-
-```{r}
-devtools::install_github("V-Z/kdetrees")
-```
-
-### Set repositories
-
-```{r}
-getOption("repos") # Shows actual repositories
-# Set new repositories for the current R session
-options(repos=c("https://cloud.r-project.org/",
-  "https://r-forge.r-project.org/", "https://rforge.net/"))
-options() # Generic function to modify various settings
-?options # Gives details
-```
-
-- **Keep newest version of R and and newest versions of packages!**
 - Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one - check output and examine why installation failed - commonly due to missing external dependency (read installation output and look for notes about missing libraries, etc.)
 - Avoid mixing of several R versions
 - After upgrade of R (e.g. from 4.5 to 4.6), user **must** reinstall all packages
-
-Set repositories for the current R session We will need extra repositories
-
-Install packages
-
-Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one
-
-Updates installed packages (by default from CRAN)
-
-Install package Geneland (since version 4 not available in CRAN anymore) Other packages used when using Geneland Needed is PBSmapping or mapproj for conversion of coordinates GUI uses for parallelization snow and Rmpi RgoogleMaps can be used to plot output on top of Google map, sf and related tools on GIS layer
-
-On Windows install Rtools from https://cran.r-project.org/bin/windows/Rtools/
-
-Install Geneland from GitHub Devtools package is required to install from GitHub
-
-Install Geneland itself
-
-Install package phyloch not available in any repository If not done already, install required packages first
-
-It is possible to specify direct path (local or web URL) to package source
-
-Install kdetrees package (removed from CRAN) Ensure package 'devtools' is installed
-
-Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
-
-When needed, the package can be loaded as "library("kdetrees")"
-
-We will load packages by library("package") one by one when needed...
-
-```{r}
-getOption("repos") # Shows actual repositories
-options(repos = c("https://cloud.r-project.org", "https://r-forge.r-project.org/", "https://rforge.net/"))
-options() # Generic function to modify various settings
-?options # Gives details
-```
-
-```{r}
-install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools", "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-?install.packages # See for more options
-```
-
-```{r}
-install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-```
-
-```{r}
-if (!"devtools" %in% installed.packages()) {
-  install.packages("devtools")
-}
-```
-
-```{r}
-devtools::install_github("gilles-guillot/Geneland")
-```
-
-```{r}
-install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
-```
-
-```{r}
-install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
-```
-
-```{r}
-if (!"devtools" %in% installed.packages()) {
-  install.packages("devtools")
-}
-```
-
-```{r}
-devtools::install_github("V-Z/kdetrees")
-```
 
 ### Install packages
 
@@ -1031,70 +599,29 @@ devtools::install_github("V-Z/kdetrees")
 
 ```{r}
 # Simplest usage
+
 install.packages("PackageName") # Case sensitive!
-?install.packages # See for more options
 install.packages(pkgs = c("pkg1", "pkg2", "pkg3", ...),
   dependencies = "Imports")
 # Installed packages are "inactive" - the must by loaded to use them:
+
 library("PackageName") # Loads installed package (we will do it on the fly)
 # Updates installed packages (by default from CRAN)
-update.packages(ask = FALSE)
-```
 
-Needed library
-
-Install selected package from GitHub (user/project)
-
-when finished go back to normal version
-
-```{r}
-require(devtools)
-dev_mode(on = TRUE)
-```
-
-```{r}
-install_github("thibautjombart/adegenet")
-```
-
-```{r}
-dev_mode(on = FALSE)
 ```
 
 ### Install packages needed for the course
 
 ```{r}
-# Install packages. Installation of multiple packages may sometimes
-# fail - install then packages in smaller groups or one by one
-install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
-  "ape", "BiocManager", "caper", "corrplot", "devtools", "adespatial",
-  "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips",
-  "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme",
-  "PBSmapping", "pegas", "permute", "phangorn", "philentropy",
-  "phylobase", "rentrez", "phytools", "picante", "plotrix", "poppr",
-  "raster", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra",
-  "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs",
-  "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"),
-  repos = "https://cloud.r-project.org/", dependencies = "Imports")
-update.packages(ask = FALSE) # Regularly update installed packages
-```
+# Install packages
 
-Needed library
+# Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one
 
-Install selected package from GitHub (user/project)
+install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools", "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
+?install.packages # See for more options
+# Updates installed packages (by default from CRAN)
 
-when finished go back to normal version
-
-```{r}
-require(devtools)
-dev_mode(on = TRUE)
-```
-
-```{r}
-install_github("thibautjombart/adegenet")
-```
-
-```{r}
-dev_mode(on = FALSE)
+update.packages(ask = FALSE)
 ```
 
 ### Install Geneland package
@@ -1103,18 +630,31 @@ dev_mode(on = FALSE)
 - **On Windows** install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) first to be able to compile source package on Windows
 
 ```{r}
+# Install package Geneland (since version 4 not available in CRAN anymore)
+
 # Other packages used when using Geneland
+
 # Needed is PBSmapping or mapproj for conversion of coordinates
+
 # GUI uses for parallelization snow and Rmpi
-# RgoogleMaps can be used to plot output on top of Google map,
-# sf and related tools on GIS layer
-install.packages(pkgs = c("PBSmapping", "mapproj", "RgoogleMaps", "Rmpi",
-  "sf", "sp", "shapefiles", "snow", "tripack"),
-  repos = "https://cloud.r-project.org/", dependencies = "Imports")
+
+# RgoogleMaps can be used to plot output on top of Google map, sf and related tools on GIS layer
+
+install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
+```
+
+```{r}
+# On Windows install Rtools from https://cran.r-project.org/bin/windows/Rtools/
+
 # Install Geneland from GitHub
+
 # Devtools package is required to install from GitHub
-if (!"devtools" %in% installed.packages()) { install.packages("devtools") }
+
+if (!"devtools" %in% installed.packages()) {
+  install.packages("devtools")
+}
 # Install Geneland itself
+
 devtools::install_github("gilles-guillot/Geneland")
 ```
 
@@ -1125,99 +665,34 @@ devtools::install_github("gilles-guillot/Geneland")
 - [Phyloch](http://www.christophheibl.de/Rpackages.html) is similar to [ips](https://CRAN.R-project.org/package=ips) from same author - both are great for usage of external applications within R, ips seems to develop more and phyloch will probably be deprecated...
 
 ```{r}
+# Install package phyloch not available in any repository
+
 # If not done already, install required packages first
-install.packages(pkgs=c("ape", "colorspace", "XML"),
-  dependencies="Imports")
-# It is possible to specify direct path
-# Local or web URL - be careful about correct path) to package source
-install.packages(pkgs="http://www.christophheibl.de/phyloch_1.5-3.tar.gz",
-  repos=NULL, type="source")
-```
 
-- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](09-chapter.html#kdetrees---identification-of-outlying-trees-i)
-
-```{r}
-# Ensure package 'devtools' is installed
-if( ! 'devtools' %in% installed.packages()) {install.packages('devtools')}
-# Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
-devtools::install_github('V-Z/kdetrees')
-```
-
-Set repositories for the current R session We will need extra repositories
-
-Install packages
-
-Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one
-
-Updates installed packages (by default from CRAN)
-
-Install package Geneland (since version 4 not available in CRAN anymore) Other packages used when using Geneland Needed is PBSmapping or mapproj for conversion of coordinates GUI uses for parallelization snow and Rmpi RgoogleMaps can be used to plot output on top of Google map, sf and related tools on GIS layer
-
-On Windows install Rtools from https://cran.r-project.org/bin/windows/Rtools/
-
-Install Geneland from GitHub Devtools package is required to install from GitHub
-
-Install Geneland itself
-
-Install package phyloch not available in any repository If not done already, install required packages first
-
-It is possible to specify direct path (local or web URL) to package source
-
-Install kdetrees package (removed from CRAN) Ensure package 'devtools' is installed
-
-Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
-
-When needed, the package can be loaded as "library("kdetrees")"
-
-We will load packages by library("package") one by one when needed...
-
-```{r}
-getOption("repos") # Shows actual repositories
-options(repos = c("https://cloud.r-project.org", "https://r-forge.r-project.org/", "https://rforge.net/"))
-options() # Generic function to modify various settings
-?options # Gives details
-```
-
-```{r}
-install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools", "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-?install.packages # See for more options
-```
-
-```{r}
-update.packages(ask = FALSE)
-```
-
-```{r}
-install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
-```
-
-```{r}
-if (!"devtools" %in% installed.packages()) {
-  install.packages("devtools")
-}
-```
-
-```{r}
-devtools::install_github("gilles-guillot/Geneland")
-```
-
-```{r}
 install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
-```
+# It is possible to specify direct path (local or web URL) to package source
 
-```{r}
 install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
 ```
 
 ```{r}
+# Install kdetrees package (removed from CRAN)
+
+# Ensure package 'devtools' is installed
+
 if (!"devtools" %in% installed.packages()) {
   install.packages("devtools")
 }
+# Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
+
+devtools::install_github("V-Z/kdetrees")
+# When needed, the package can be loaded as "library("kdetrees")"
+
+# We will load packages by library("package") one by one when needed...
+
 ```
 
-```{r}
-devtools::install_github("V-Z/kdetrees")
-```
+- Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](09-chapter.html#kdetrees---identification-of-outlying-trees-i)
 
 ### Bioconductor
 
@@ -1227,43 +702,20 @@ devtools::install_github("V-Z/kdetrees")
 
 ```{r}
 # Install CRAN package BiocManager used to manage Bioconductor packages
+
 if (!requireNamespace("BiocManager")) install.packages("BiocManager")
 ?BiocManager::install # See options
 # Install Bioconductor packages
+
 BiocManager::install("muscle") # Simplest usage
 BiocManager::install(pkgs = c("Biostrings", "muscle"))
 # Update installed packages
+
 BiocManager::install()
 # Search for Bioconductor packages
+
 BiocManager::available() # List everything
 ?BiocManager::available # See options
-```
-
-Install CRAN package BiocManager used to manage Bioconductor packages
-
-Install Bioconductor packages
-
-Update installed packages
-
-Search for Bioconductor packages
-
-Standard installation
-
-Installation from custom repository (ParallelStructure is not used in our course)
-
-```{r}
-BiocManager::install("muscle") # Simplest usage
-BiocManager::install(pkgs = c("Biostrings", "muscle"))
-```
-
-```{r}
-BiocManager::available() # List everything
-?BiocManager::available # See options
-```
-
-```{r}
-install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
-?install.packages # See help for details
 ```
 
 ### Bioconductor and others - differences from another repositories
@@ -1272,19 +724,16 @@ install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
 
 ```{r}
 # Standard installation
+
 install.packages(c("adegenet", "poppr", "phytools"))
 update.packages() # Update packages
-# Installation from custom repository (ParallelStructure is not used here)
-install.packages(pkgs = "ParallelStructure",
-  repos = "https://r-forge.r-project.org/")
+```
+
+```{r}
+# Installation from custom repository (ParallelStructure is not used in our course)
+
+install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
 ?install.packages # See help for details
-# Install CRAN package BiocManager used to manage Bioconductor packages
-if (!requireNamespace("BiocManager")) install.packages("BiocManager")
-# Install Bioconductor packages
-BiocManager::install("muscle") # Simplest usage
-BiocManager::install(pkgs=c("Biostrings", "muscle"))
-?BiocManager::install # See more options
-BiocManager::install() # Update installed packages
 ```
 
 ### Non-R software

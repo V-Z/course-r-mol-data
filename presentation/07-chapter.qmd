@@ -1,5 +1,10 @@
 # DAPC
 
+### Discriminant Analysis of Principal components
+
+1.  Bayesian clustering on data pre-processed by PCA
+2.  Discriminant analysis using this above clustering and original data
+
 ### DAPC
 
 - Discriminant Analysis of Principal components ([Jombart et al. 2010](https://bmcgenet.biomedcentral.com/articles/10.1186/1471-2156-11-94))
@@ -11,107 +16,15 @@
 - If following commands would seem too complicated, try web interface
 
 ```{r}
-library(adegenet)
-adegenetServer("DAPC") # Recommended to open in Google Chrome/Chromium
-adegenetTutorial("dapc") # Tutorial, more information about DAPC
-```
+# Needed library
 
-K = 2 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 1 - only one is available - it won't produce PCA graph).
+library("adegenet")
+# Tutorial, more information about DAPC
 
-Information
+adegenetTutorial("dapc")
+# Graphical web interface for DAPC
 
-Density functions
-
-Assignment of individuals to clusters
-
-Structure-like plot
-
-Loadingplot - alleles the most adding to separation of individuals
-
-alfa-score - according to number of PC axis
-
-K = 3 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 2).
-
-Information
-
-A la PCA graph
-
-Same in BW
-
-Density functions - only for first axis here!
-
-Assignment of individuals to clusters
-
-Structure-like plot
-
-Loadingplot - alleles the most adding to separation of individuals
-
-alfa-score - according to number of PC axis
-
-```{r}
-hauss_dapc <- dapc(x = hauss_genind, pop = hauss_kfind$grp, center = TRUE, scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-```
-
-```{r}
-hauss_dapc
-```
-
-```{r}
-scatter(x = hauss_dapc, xax = 1, yax = 1, main = "DAPC", bg = "white", solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2"), posi.leg = "topright")
-```
-
-```{r}
-assignplot(x = hauss_dapc)
-```
-
-```{r}
-compoplot(x = hauss_dapc, xlab = "Individuals", leg = FALSE)
-```
-
-```{r}
-loadingplot(x = hauss_dapc$var.contr)
-```
-
-```{r}
-optim.a.score(x = hauss_dapc)
-
-```
-
-```{r}
-hauss_dapc3 <- dapc(x = hauss_genind, pop = hauss_kfind3$grp, center = TRUE, scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-```
-
-```{r}
-hauss_dapc
-```
-
-```{r}
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", cex = 3, clab = 0, col = rainbow(3), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", pch = c(15:17), cell = 0, cstar = 0, solid = 1, cex = 2.5, clab = 0, col = gray.colors(3, start = 0, end = 0.8, gamma = 2, alpha = 0), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-scatter(x = hauss_dapc3, xax = 1, yax = 1, main = "DAPC", bg = "white", solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-assignplot(hauss_dapc3)
-```
-
-```{r}
-compoplot(hauss_dapc3, xlab = "Individuals", leg = FALSE)
-```
-
-```{r}
-loadingplot(hauss_dapc3$var.contr)
-```
-
-```{r}
-optim.a.score(hauss_dapc3)
-
+adegenetServer("DAPC")
 ```
 
 ### Principal difference between PCA and DA
@@ -127,23 +40,21 @@ optim.a.score(hauss_dapc3)
 ### K-find - Bayesian K-means clustering
 
 ```{r}
-# Retain all informative PC (here about 35)
-# According to second graph select best K (here 2 or 3)
-# Now we select K=2 and later rerun the analysis for K=3 (lines 14-18)
-hauss.kfind <- find.clusters(x=hauss.genind, stat="BIC",
-  choose.n.clust=TRUE, max.n.clust=10, n.iter=100000, n.start=100,
-  scale=FALSE, truenames=TRUE)
-table(pop(hauss.genind), hauss.kfind$grp) # See results as text
-hauss.kfind
-# Graph showing table of original and inferred populations and
-# assignment of individuals
-table.value(df=table(pop(hauss.genind), hauss.kfind$grp), col.lab=
-  paste("Inferred\ncluster", 1:length(hauss.kfind$size)), grid=TRUE)
-# For K=3 - note parameters n.pca and n.clust - we just rerun the
-# analysis and when results are stable, no problem here
-hauss.kfind3 <- find.clusters(x=hauss.genind, n.pca=35, n.clust=3,
-  stat="BIC", choose.n.clust=FALSE, n.iter=100000, n.start=100,
-  scale=FALSE, truenames=TRUE)
+# Bayesian K-means clustering
+
+# Retain all informative PC (here about 35). According to second graph select best K (here 2 or 3).
+
+hauss_kfind <- find.clusters(x = hauss_genind, stat = "BIC", choose.n.clust = TRUE, max.n.clust = 10, n.iter = 100000, n.start = 100, scale = FALSE, truenames = TRUE)
+# See results as text
+
+table(pop(hauss_genind), hauss_kfind$grp)
+hauss_kfind
+# Graph showing table of original and inferred populations and assignment of individuals
+
+table.value(df = table(pop(hauss_genind), hauss_kfind$grp), col.labels = paste("Inferred\ncluster", seq_along(hauss_kfind$size)), grid = TRUE)
+# For K = 3 - note parameters n.pca and n.clust - we just rerun the analysis and when results are stable, no problem here
+
+hauss_kfind3 <- find.clusters(x = hauss_genind, n.pca = 35, n.clust = 3, stat = "BIC", choose.n.clust = FALSE, n.iter = 100000, n.start = 100, scale = FALSE, truenames = TRUE)
 ```
 
 ### K-find outputs
@@ -158,58 +69,11 @@ hauss.kfind3 <- find.clusters(x=hauss.genind, n.pca=35, n.clust=3,
 
 ```{r}
 # See results as text
-table(pop(hauss.genind),
-  hauss.kfind3$grp)
-hauss.kfind3
-# Graph showing table of original
-# and inferred populations and
-# assignment of individuals
-table.value(
-  df=table(pop(hauss.genind),
-  hauss.kfind3$grp), col.lab=
-  paste("Inferred\ncluster",
-  1:length(hauss.kfind3$size)),
-  grid=TRUE)
-# If needed, use custom text for
-# parameter col.lab=c("...", "...")
-# as many labels as inferred groups
-```
 
-Bayesian K-means clustering Retain all informative PC (here about 35). According to second graph select best K (here 2 or 3).
-
-See results as text
-
-Graph showing table of original and inferred populations and assignment of individuals
-
-For K = 3 - note parameters n.pca and n.clust - we just rerun the analysis and when results are stable, no problem here
-
-See results as text
-
-Graph showing table of original and inferred populations and assignment of individuals
-
-```{r}
-hauss_kfind <- find.clusters(x = hauss_genind, stat = "BIC", choose.n.clust = TRUE, max.n.clust = 10, n.iter = 100000, n.start = 100, scale = FALSE, truenames = TRUE)
-```
-
-```{r}
-table(pop(hauss_genind), hauss_kfind$grp)
-hauss_kfind
-```
-
-```{r}
-table.value(df = table(pop(hauss_genind), hauss_kfind$grp), col.labels = paste("Inferred\ncluster", seq_along(hauss_kfind$size)), grid = TRUE)
-```
-
-```{r}
-hauss_kfind3 <- find.clusters(x = hauss_genind, n.pca = 35, n.clust = 3, stat = "BIC", choose.n.clust = FALSE, n.iter = 100000, n.start = 100, scale = FALSE, truenames = TRUE)
-```
-
-```{r}
 table(pop(hauss_genind), hauss_kfind3$grp)
 hauss_kfind3
-```
+# Graph showing table of original and inferred populations and assignment of individuals
 
-```{r}
 table.value(df = table(pop(hauss_genind), hauss_kfind3$grp), col.labels = paste("Inferred\ncluster", seq_along(hauss_kfind3$size)), grid = TRUE)
 ```
 
@@ -218,121 +82,28 @@ table.value(df = table(pop(hauss_genind), hauss_kfind3$grp), col.labels = paste(
 ### DAPC code I
 
 ```{r}
-## K=2
+# K = 2
+
 # Create DAPC
-# Number of informative PC (Here 15, adegenet recommends < N/3). Select
-# number of informative DA (here only one is available - no PCA graph)
-hauss.dapc <- dapc(x=hauss.genind, pop=hauss.kfind$grp, center=TRUE,
-  scale=FALSE, var.contrib=TRUE, pca.info=TRUE, truenames=TRUE)
-# Information
-hauss.dapc
-# Density function - only for first axis here!
-scatter(x=hauss.dapc, xax=1, yax=1, main="DAPC", bg="white", solid=0.5,
-  leg=TRUE, txt.leg=c("Group 1", "Group 2"), posi.leg="topright")
-# Assignment of individuals to clusters
-assignplot(x=hauss.dapc)
-# Structure-like plot
-compoplot(x=hauss.dapc, xlab="Individuals", leg=FALSE)
-# Loadingplot - alleles the most adding to separation of individuals
-loadingplot(x=hauss.dapc$var.contr)
-```
 
-K = 2 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 1 - only one is available - it won't produce PCA graph).
+# Number of informative PC (Here 15, adegenet recommends < N/3). Select number of informative DA (here 1 - only one is available - it won't produce PCA graph).
 
-Information
-
-Density functions
-
-Assignment of individuals to clusters
-
-Structure-like plot
-
-Loadingplot - alleles the most adding to separation of individuals
-
-alfa-score - according to number of PC axis
-
-K = 3 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 2).
-
-Information
-
-A la PCA graph
-
-Same in BW
-
-Density functions - only for first axis here!
-
-Assignment of individuals to clusters
-
-Structure-like plot
-
-Loadingplot - alleles the most adding to separation of individuals
-
-alfa-score - according to number of PC axis
-
-```{r}
 hauss_dapc <- dapc(x = hauss_genind, pop = hauss_kfind$grp, center = TRUE, scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-```
+# Information
 
-```{r}
 hauss_dapc
-```
+# Density functions
 
-```{r}
 scatter(x = hauss_dapc, xax = 1, yax = 1, main = "DAPC", bg = "white", solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2"), posi.leg = "topright")
-```
+# Assignment of individuals to clusters
 
-```{r}
 assignplot(x = hauss_dapc)
-```
+# Structure-like plot
 
-```{r}
 compoplot(x = hauss_dapc, xlab = "Individuals", leg = FALSE)
-```
+# Loadingplot - alleles the most adding to separation of individuals
 
-```{r}
 loadingplot(x = hauss_dapc$var.contr)
-```
-
-```{r}
-optim.a.score(x = hauss_dapc)
-
-```
-
-```{r}
-hauss_dapc3 <- dapc(x = hauss_genind, pop = hauss_kfind3$grp, center = TRUE, scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-```
-
-```{r}
-hauss_dapc
-```
-
-```{r}
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", cex = 3, clab = 0, col = rainbow(3), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", pch = c(15:17), cell = 0, cstar = 0, solid = 1, cex = 2.5, clab = 0, col = gray.colors(3, start = 0, end = 0.8, gamma = 2, alpha = 0), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-scatter(x = hauss_dapc3, xax = 1, yax = 1, main = "DAPC", bg = "white", solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-assignplot(hauss_dapc3)
-```
-
-```{r}
-compoplot(hauss_dapc3, xlab = "Individuals", leg = FALSE)
-```
-
-```{r}
-loadingplot(hauss_dapc3$var.contr)
-```
-
-```{r}
-optim.a.score(hauss_dapc3)
-
 ```
 
 ### DAPC for K=2
@@ -341,24 +112,30 @@ optim.a.score(hauss_dapc3)
 
 ### DAPC code II
 
+- Especially graphical parameters have huge possibilities...
+
 ```{r}
 # alfa-score - according to number of PC axis
-optim.a.score(x=hauss.dapc)
-## K=3
-# Create DAPC
-# Number of informative PC (Here 15, adegenet recommends < N/3)
-# Select number of informative DA (here 2 - usually keep all of them)
-hauss.dapc3 <- dapc(x=hauss.genind, pop=hauss.kfind3$grp, center=TRUE,
-  scale=FALSE, var.contrib=TRUE, pca.info=TRUE, truenames=TRUE)
-hauss.dapc # Information
-# A la PCA graph
-scatter(x=hauss.dapc3, main="DAPC, Taraxacum haussknechtii",
-  bg="white", cex=3, clab=0, col=rainbow(3), posi.da="bottomleft",
-  scree.pca=TRUE, posi.pca="bottomright", leg=TRUE,
-  txt.leg=c("Group 1", "Group 2", "Group 3"), posi.leg="topleft")
+
+optim.a.score(x = hauss_dapc)
 ```
 
-- Especially graphical parameters have huge possibilities...
+```{r}
+# K = 3
+
+# Create DAPC
+
+# Number of informative PC (Here 15, adegenet recommends < N/3). Select number of informative DA (here 2).
+
+hauss_dapc3 <- dapc(x = hauss_genind, pop = hauss_kfind3$grp, center = TRUE, scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
+# Information
+
+hauss_dapc
+# A la PCA graph
+
+scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", cex = 3, clab = 0, col = rainbow(3), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
+```
+
 - See `?scatter` and play with it...
 
 ### DAPC for K=3
@@ -369,22 +146,23 @@ scatter(x=hauss.dapc3, main="DAPC, Taraxacum haussknechtii",
 
 ```{r}
 # Same in BW
-scatter(x=hauss.dapc3, main="DAPC, Taraxacum haussknechtii",
-  bg="white", pch=c(15:17), cell=0, cstar=0, solid=1, cex=2.5, clab=0,
-  col=gray.colors(3, start=0, end=0.8, gamma=2, alpha=0), posi.da=
-  "bottomleft", scree.pca=TRUE, posi.pca="bottomright", leg=TRUE,
-  txt.leg=c("Group 1", "Group 2", "Group 3"), posi.leg="topleft")
-# Density function - only for first axis here!
-scatter(x=hauss.dapc3, xax=1, yax=1, main="DAPC", bg="white", solid=0.5,
-  leg=T, txt.leg=c("Group 1", "Group 2", "Group 3"), posi.leg="topleft")
+
+scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", pch = c(15:17), cell = 0, cstar = 0, solid = 1, cex = 2.5, clab = 0, col = gray.colors(3, start = 0, end = 0.8, gamma = 2, alpha = 0), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
+# Density functions - only for first axis here!
+
+scatter(x = hauss_dapc3, xax = 1, yax = 1, main = "DAPC", bg = "white", solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
 # Assignment of individuals to clusters
-assignplot(hauss.dapc3)
+
+assignplot(hauss_dapc3)
 # Structure-like plot
-compoplot(hauss.dapc3, xlab="Individuals", leg=FALSE)
+
+compoplot(hauss_dapc3, xlab = "Individuals", leg = FALSE)
 # Loadingplot - alleles the most adding to separation of individuals
-loadingplot(hauss.dapc3$var.contr)
+
+loadingplot(hauss_dapc3$var.contr)
 # alfa-score - according to number of PC axis
-optim.a.score(hauss.dapc3)
+
+optim.a.score(hauss_dapc3)
 ```
 
 ### DAPC for K=3, extra information
@@ -408,101 +186,3 @@ optim.a.score(hauss.dapc3)
 6.  When is DAPC good tool and when should you avoid it?
 
 7.  Which data can you cluster using K-means clustering?
-
-K = 2 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 1 - only one is available - it won't produce PCA graph).
-
-Information
-
-Density functions
-
-Assignment of individuals to clusters
-
-Structure-like plot
-
-Loadingplot - alleles the most adding to separation of individuals
-
-alfa-score - according to number of PC axis
-
-K = 3 Create DAPC Number of informative PC (Here 15, adegenet recommends \< N/3). Select number of informative DA (here 2).
-
-Information
-
-A la PCA graph
-
-Same in BW
-
-Density functions - only for first axis here!
-
-Assignment of individuals to clusters
-
-Structure-like plot
-
-Loadingplot - alleles the most adding to separation of individuals
-
-alfa-score - according to number of PC axis
-
-```{r}
-hauss_dapc <- dapc(x = hauss_genind, pop = hauss_kfind$grp, center = TRUE, scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-```
-
-```{r}
-hauss_dapc
-```
-
-```{r}
-scatter(x = hauss_dapc, xax = 1, yax = 1, main = "DAPC", bg = "white", solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2"), posi.leg = "topright")
-```
-
-```{r}
-assignplot(x = hauss_dapc)
-```
-
-```{r}
-compoplot(x = hauss_dapc, xlab = "Individuals", leg = FALSE)
-```
-
-```{r}
-loadingplot(x = hauss_dapc$var.contr)
-```
-
-```{r}
-optim.a.score(x = hauss_dapc)
-
-```
-
-```{r}
-hauss_dapc3 <- dapc(x = hauss_genind, pop = hauss_kfind3$grp, center = TRUE, scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-```
-
-```{r}
-hauss_dapc
-```
-
-```{r}
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", cex = 3, clab = 0, col = rainbow(3), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", pch = c(15:17), cell = 0, cstar = 0, solid = 1, cex = 2.5, clab = 0, col = gray.colors(3, start = 0, end = 0.8, gamma = 2, alpha = 0), posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-scatter(x = hauss_dapc3, xax = 1, yax = 1, main = "DAPC", bg = "white", solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-```{r}
-assignplot(hauss_dapc3)
-```
-
-```{r}
-compoplot(hauss_dapc3, xlab = "Individuals", leg = FALSE)
-```
-
-```{r}
-loadingplot(hauss_dapc3$var.contr)
-```
-
-```{r}
-optim.a.score(hauss_dapc3)
-
-```
