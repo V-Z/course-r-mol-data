@@ -1,4 +1,17 @@
-# Basic analysis
+# Population genetics
+
+## Population genetics and phylogenetics in R
+
+**Microsatellites, PA, SNP & sequences**
+
+- Now we will use mainly packages [adegenet](https://adegenet.r-forge.r-project.org/) and [poppr](https://grunwaldlab.github.io/poppr/)
+- Other important genetic packages: [ape](https://emmanuelparadis.r-universe.dev/ape), [ade4](https://sdray.github.io/software/) and [pegas](https://emmanuelparadis.github.io/pegas.html)
+- Dominant/co-dominant marker data of any ploidy level including SSRs, SNP, and PA are analyzed in same way
+- Most of methods are available for polyploids (although not all)
+- Some methods are unavailable for dominant (presence/absence) data
+- Mixing of ploidy levels is tricky (but possible) - it doesn't matter when data are encoded as PA, otherwise it is mathematically problematic
+- Import, basic checking, manipulation, conversion, and export of basic common data types
+- Analyses are in further chapters...
 
 ### Introductory overview of statistics and methods
 

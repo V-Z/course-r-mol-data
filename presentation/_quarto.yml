@@ -14,18 +14,17 @@ book:
   author: "Vojtěch Zeisek"
   chapters:
     - index.qmd
-    - 01-chapter.qmd
-    - 02-chapter.qmd
-    - 03-chapter.qmd
-    - 04-chapter.qmd
-    - 05-chapter.qmd
-    - 06-chapter.qmd
-    - 07-chapter.qmd
-    - 08-chapter.qmd
-    - 09-chapter.qmd
-    - 10-chapter.qmd
-    - 11-chapter.qmd
-    - 12-chapter.qmd
+    - 01-introduction.qmd
+    - 02-r_basics.qmd
+    - 03-data-general.qmd
+    - 04-data-dna.qmd
+    - 05-popgen.qmd
+    - 06-dapc.qmd
+    - 07-spatial.qmd
+    - 08-trees.qmd
+    - 09-evolution.qmd
+    - 10-practice.qmd
+    - 11-the-end.qmd
 format:
   html:
     theme:

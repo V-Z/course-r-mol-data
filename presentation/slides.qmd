@@ -6,27 +6,24 @@ author: "Vojtěch Zeisek"
 
 {{< include index.qmd >}}
 
-{{< include 01-chapter.qmd >}}
+{{< include 01-introduction.qmd >}}
 
-{{< include 02-chapter.qmd >}}
+{{< include 02-r_basics.qmd >}}
 
-{{< include 03-chapter.qmd >}}
+{{< include 03-data-general.qmd >}}
 
-{{< include 04-chapter.qmd >}}
+{{< include 04-data-dna.qmd >}}
 
-{{< include 05-chapter.qmd >}}
+{{< include 05-popgen.qmd >}}
 
-{{< include 06-chapter.qmd >}}
+{{< include 06-dapc.qmd >}}
 
-{{< include 07-chapter.qmd >}}
+{{< include 07-spatial.qmd >}}
 
-{{< include 08-chapter.qmd >}}
+{{< include 08-trees.qmd >}}
 
-{{< include 09-chapter.qmd >}}
+{{< include 09-evolution.qmd >}}
 
-{{< include 10-chapter.qmd >}}
+{{< include 10-practice.qmd >}}
 
-{{< include 11-chapter.qmd >}}
-
-{{< include 12-chapter.qmd >}}
-
+{{< include 11-the-end.qmd >}}

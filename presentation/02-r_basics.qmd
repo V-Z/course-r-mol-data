@@ -10,7 +10,7 @@
 - Several projects provide convenient graphical user interfaces (GUI, [slide](#graphical-user-interfaces-gui))
 - More details: <https://www.r-project.org/>
 
-### Graphical user interfaces (GUI)
+### Graphical user interfaces (GUI) {.allowframebreaks}
 
 - Most users use some GUI --- it is more convenient than plain command line
 - Provide more comfortable interface for work with scripts (source code highlight, ...), overview of loaded packages and variables, easier work with figures, ...
@@ -132,6 +132,8 @@
 - Use arrows up and down to navigate in history
 - `Ctrl+R` works as reverse search --- searches text in history
 
+### Plain R in Linux command line
+
 ![R in Linux command line.](rkonsole.png)
 
 ### How it works
@@ -142,11 +144,14 @@
 
 ```{r}
 # General look of R commands
-some_function(argument1 = "some_name", argument2 = some_variable, argument3 = 8)
+some_function(argument1 = "some_name", argument2 = some_variable,
+  argument3 = 8)
 new_object <- some_function(argument1 = my_data, argument2 = TRUE)
-# Arguments are named - if you keep default order (as in help page), no need to name them
+# Arguments are named - if you keep default order (as in help page), no
+#  need to name them
 some_function(my_data, TRUE, 123, "some_name")
-# When only some of the arguments are in use, use the names (order doesn't matter)
+# When only some of the arguments are in use, use the names (order
+#  doesn't matter)
 some_function(argument2 = TRUE, argument3 = 123, argument1 = MyData)
 ```
 
@@ -158,23 +163,29 @@ Get help for particular function (package must be loaded) by `help(function)` or
 help(rep) # Help for particular function (package must be loaded)
 ?rep # Help for particular function (package must be loaded)
 ??"ANOVA" # Search for the term within all installed packages
-# Search for the phrase within all installed packages - return list of hits sorted according to type and package (i.e. package::function)
+# Search for the phrase within all installed packages - return list
+# of hits sorted according to type and package (i.e. package::function)
 help.search("analysis of variance")
 ```
 
 `?` shows help for questioned function (in console type `q` to close it):
 
+::: {.columns}
+::: {.column}
 - Name of the package (top left)
 - Function name (headline)
 - Description
 - Usage
 - Comments on arguments
 - Details
+:::
+::: {.column}
 - Output value(s)
 - About author(s)
 - Reference(s) to cite
 - Related functions
 - Example code
+:::
 
 ### Importance of working directory
 
@@ -204,11 +215,14 @@ ls() # Lists currently available R objects
 - In Windows plain R (**File | working directory**), in RStudio (**Session | Set working directory**) or in RKWard (**Workspace | Set Working Directory**) set it in menu or by the above command
 - R saves history of commands into file `.Rhistory` file within working directory (by default hidden in Linux/macOS)
 - When closing R by `q()` you can save all R data in `.RData` (and command history in `.Rhistory`) file(s) and it/they can be loaded next time (files can be renamed)
-- **Task:** Create new empty directory for this course and set R working directory there!
+
+### First R task
+
+- **Create new empty directory for this course and set R working directory there.**
 
 ## Basic operations in R
 
-### Types of objects
+### Types of objects {.allowframebreaks}
 
 - As any programming language, R has plenty of types of objects (variables) with different features, usage and aims
 - **Vectors** --- numbers, characters, boolean
@@ -224,7 +238,7 @@ ls() # Lists currently available R objects
 - Functions require particular object types --- take care about it
 - To get information about content of each data type see e.g. `getClassDef("data.frame")` (or any other class name of loaded package) --- there are information about slots within that classes you can access
 
-### Popular object classes (we are going to use)
+### Popular object classes (we are going to use) {.allowframebreaks}
 
 - `AAbin` --- stores amino acid sequences (aligned or not)
 - `alignment` --- aligned sequences (package seqinr)
@@ -331,7 +345,7 @@ ls() # Lists currently available R objects
 
 ### Basic operations with data I
 
-**R doesn't ask neither notifies when overwriting objects! Be careful!**
+**R doesn't ask neither notifies when overwriting or removing objects! Be careful!**
 
 ```{r}
 x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
@@ -345,20 +359,24 @@ x[2] # Shows second element of the object
 x <- x[-5] # Removes fifth element
 x # See modified object
 y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-is.matrix(y) # Is it matrix? Try is.<TAB><TAB> TAB key shows available functions and objects starting by typed text
-y # Prints the matrix
-dim(y) # Dimensions of "y"
-y[, 2] # Prints second column
+# Is it matrix? Try is.<TAB><TAB> TAB key shows available
+#  functions and objects starting by typed text
+is.matrix(y)
 ```
 
 ### Basic operations with data II
 
 ```{r}
+y # Prints the matrix
+dim(y) # Dimensions of "y"
+y[, 2] # Prints second column
 y[3, ] # Prints third row
 y[4, 3] # Prints element from fourth row and third column
 c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
 x2 <- c(x, 3, 2, 1) # Concatenate "x"and values "3", "2"and "1"
-x <- y[2, ] # Replaces "x"by second row of "y"(no warning) - R doesn't ask neither notifies when overwriting objects! Be careful!
+# Replaces "x"by second row of "y"(no warning) - R doesn't ask
+# neither notifies when overwriting objects! Be careful!
+x <- y[2, ] 
 x # See modified object
 rm(x) # Deletes x (no warning)
 y[, 1:3] # Prints first through third column of the matrix
@@ -366,38 +384,48 @@ y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
 y # See modified object
 y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
 y # See modified object
-summary(y) # Basic statistics - according to columns
-colnames(y) <- c("A", "B", "C", "D") # Set column names - Objects and functions are without quotation marks; files, text with
-colnames(y) # Prints column names, use rownames() in same way
-y # See modified object
-y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C"and "B"
 ```
 
 ### Basic operations with data III
 
 ```{r}
+summary(y) # Basic statistics - according to columns
+# Set column names
+# Objects and functions are without quotation marks; files or text with it
+colnames(y) <- c("A", "B", "C", "D")
+colnames(y) # Prints column names, use rownames() in same way
+y # See modified object
+y[, "C"] # Prints column C (R is case sensitive!)
+y[, c("C", "B")] # Extract columns "C"and "B"
 t(y) # Transposes the matrix
 diag(y) # Get diagonal of the matrix
-diag(y) <- rep(x = c(50, 100), times = 2) # Replace diagonal by repetition of values 50 and 100
+# Replace diagonal by repetition of values 50 and 100
+diag(y) <- rep(x = c(50, 100), times = 2)
 y # See modified object
 y <- as.data.frame(y) # Turns into DF (see other functions as.*)
 class(y) # Is it data frame now?
+```
+
+### Basic operations with data IV
+
+```{r}
 y[y == 17] <- "NA"# Removes values of 17
 y # See modified object
 y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
-# When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
+# When loading saved project, you have to load again libraries and scripts
+# (see further), data objects are restored
 # This can be conveniently done in RStudio/RKWard
 save(list = ls(), file = "test.RData") # Saves all objects during the work
 load("test.RData") # Loads saved R environment with all objects
-# When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
+# When loading saved project, you have to load again libraries and scripts
+# (see further), data objects are restored
 fix(y) # Use to edit matrices, data frames, functions, ...
 rm(y) # Removing...
 ```
 
-### Some basic statistics
+### Some basic statistics with morphology of *Iris* species I
 
-Example wiht *Iris* spp. test dataset
+Example with *Iris* spp. R test dataset
 
 ```{r}
 # Information about R test dataset with morphometry of Iris species
@@ -410,21 +438,30 @@ boxplot(formula = iris$Sepal.Length ~ iris$Species)
 setosa <- iris[which(iris$Species == "setosa"), ]
 # Testing correlation between sepal length and width of setosa
 cor.test(x = setosa$Sepal.Length, y = setosa$Sepal.Width)
+```
+
+### Some basic statistics with morphology of *Iris* species II
+
+```{r}
 # Plot correlation between sepal length and width of setosa
-plot(x = setosa$Sepal.Length, y = setosa$Sepal.Width, main = "Sepals", xlab = "Length", ylab = "Width", pch = 16, cex = 1.5, col = "red")
+plot(x = setosa$Sepal.Length, y = setosa$Sepal.Width, main = "Sepals",
+  xlab = "Length", ylab = "Width", pch = 16, cex = 1.5, col = "red")
 # Add linear model line
-abline(reg = lm(formula = setosa$Sepal.Width ~ setosa$Sepal.Length), col = "brown", lwd = 3)
+abline(reg = lm(formula = setosa$Sepal.Width ~ setosa$Sepal.Length),
+  col = "brown", lwd = 3)
 # Add sepal width mean and standard deviation
 abline(h = mean(setosa$Sepal.Width), col = "green", lwd = 2, lty = 2)
-abline(h = mean(setosa$Sepal.Width) + sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
-abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
+abline(h = mean(setosa$Sepal.Width) + sd(setosa$Sepal.Width), col = "green",
+  lwd = 2, lty = 3)
+abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green",
+  lwd = 2, lty = 3)
 ```
 
 ### Figures from previous basic statistics
 
 ![*Iris* sepal length and width](iris.png)
 
-### Analysis of Variance (ANOVA)
+### Analysis of Variance (ANOVA) of *Iris* I
 
 - [ANOVA](https://en.wikipedia.org/wiki/Analysis_of_variance) tells us if there is significant difference among means of samples (here sepal lengths among species)
 
@@ -432,6 +469,7 @@ abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green", lwd
 # ANOVA - basic analysis of variance
 aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]) # Output:
 ```
+
 ```
 Call:
     aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
@@ -442,11 +480,17 @@ Deg. of Freedom                 2       147
 Residual standard error: 0.5147894
 Estimated effects may be unbalanced
 ```
+
+### Analysis of Variance (ANOVA) of *Iris* II
+
 ```{r}
 # Wrapping aov() by summary() gives output which is easier to read
 #  (this is common practice for plenty of outputs)
-summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])) # Output:
+summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 ```
+
+Output:
+
 ```
                     Df Sum Sq Mean Sq F value Pr(>F)    
 iris[["Species"]]   2  63.21  31.606   119.3 <2e-16 ***
@@ -506,7 +550,8 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 # Set repositories for the current R session
 # We will need extra repositories
 getOption("repos") # Shows actual repositories
-options(repos = c("https://cloud.r-project.org", "https://r-forge.r-project.org/", "https://rforge.net/"))
+options(repos = c("https://cloud.r-project.org",
+  "https://r-forge.r-project.org/", "https://rforge.net/"))
 options() # Generic function to modify various settings
 ?options # Gives details
 ```
@@ -522,42 +567,55 @@ options() # Generic function to modify various settings
 - After upgrade of R (e.g. from 4.5 to 4.6), all packages must be reinstalled
 
 ```{r}
-# Simplest usage
+# Simplest package installation
 install.packages("PackageName") # Case sensitive!
-install.packages(pkgs = c("pkg1", "pkg2", "pkg3", ...), dependencies = "Imports")
+install.packages(pkgs = c("pkg1", "pkg2", ...), dependencies = "Imports")
 # Installed packages are "inactive" - the must by loaded to use them:
 library("PackageName") # Loads installed package (we will do it on the fly)
 # Updates installed packages (by default from CRAN)
-
+update.packages(ask = FALSE)
 ```
 
 ### Install packages needed for the course
 
 ```{r}
 # Install packages
-# Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one
-install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools", "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
+# Installation of multiple packages may sometimes fail - install then
+# packages in smaller groups or one by one
+install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
+  "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools",
+  "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", 
+  "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping",
+  "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools",
+  "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps",
+  "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow",
+  "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR",
+  "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
 ?install.packages # See for more options
-# Updates installed packages (by default from CRAN)
-update.packages(ask = FALSE)
 ```
 
-### Install Geneland package
+### Install Geneland package I
 
 - Since version 4, not in CRAN anymore, check its [manual](https://github.com/gilles-guillot/Geneland/blob/master/vignettes/Geneland.pdf) and [homepage](https://github.com/gilles-guillot/Geneland)
 - **On Windows** install [Rtools](https://cran.r-project.org/bin/windows/Rtools/) first to be able to compile source package on Windows
 
 ```{r}
 # Install package Geneland (since version 4 not available in CRAN anymore)
-# Other packages used when using Geneland
+# Geneland reguires some packages to be installed - install them first
 # Needed is PBSmapping or mapproj for conversion of coordinates
 # GUI uses for parallelization snow and Rmpi
-# RgoogleMaps can be used to plot output on top of Google map, sf and related tools on GIS layer
-install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
+# RgoogleMaps can be used to plot output on top of Google map, sf and related
+#  tools on GIS layer
+install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps",
+  "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"),
+  repos = "https://cloud.r-project.org", dependencies = "Imports")
 ```
 
+### Install Geneland package II
+
 ```{r}
-# On Windows install Rtools from https://cran.r-project.org/bin/windows/Rtools/
+# On Windows install Rtools from
+# https://cran.r-project.org/bin/windows/Rtools/
 # Install Geneland from GitHub
 # Devtools package is required to install from GitHub
 if (!"devtools" %in% installed.packages()) {
@@ -567,7 +625,7 @@ if (!"devtools" %in% installed.packages()) {
 devtools::install_github("gilles-guillot/Geneland")
 ```
 
-### Install packages phyloch and kdetrees
+### Install package phyloch from custom web and kdetrees
 
 - Example of installation of package not available in any repository and simple installation from GitHub
 - [Phyloch](http://www.christophheibl.de/Rpackages.html) is similar to [ips](https://CRAN.R-project.org/package=ips) from same author --- both are great for usage of external applications within R, ips seems to develop more and phyloch will probably be deprecated...
@@ -575,10 +633,14 @@ devtools::install_github("gilles-guillot/Geneland")
 ```{r}
 # Install package phyloch not available in any repository
 # If not done already, install required packages first
-install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
+install.packages(pkgs = c("ape", "colorspace", "XML"),
+  dependencies = "Imports")
 # It is possible to specify direct path (local or web URL) to package source
-install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
+install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz",
+  repos = NULL, type = "source")
 ```
+
+### Install package kdetrees from GitHub
 
 - Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](#kdetrees-identification-of-outlying-trees-i)
 
@@ -607,7 +669,7 @@ if (!requireNamespace("BiocManager")) install.packages("BiocManager")
 # Install Bioconductor packages
 BiocManager::install("muscle") # Simplest usage
 BiocManager::install(pkgs = c("Biostrings", "muscle"))
-# Update installed packages
+# Update installed packages - Bioconductor as well as CRAN
 BiocManager::install()
 # Search for Bioconductor packages
 BiocManager::available() # List everything
@@ -620,13 +682,17 @@ Bioconductor has its own installation method, little comparison
 
 ```{r}
 # Standard installation
-install.packages(c("adegenet", "poppr", "phytools"))
+install.packages(pkgs = c("adegenet", "poppr", "phytools"))
 update.packages() # Update packages
-# Installation from custom repository (ParallelStructure is not used in our course)
-install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
-?install.packages # See help for details
 # Install Bioconductor packages
 BiocManager::install(pkgs = c("Biostrings", "muscle"))
+# Update installed packages - Bioconductor as well as CRAN
+BiocManager::install()
+# Installation from custom repository
+# (ParallelStructure is not used in our course)
+install.packages(pkgs = "ParallelStructure",
+  repos = "https://r-forge.r-project.org/")
+?install.packages # See help for details
 ```
 
 ### Non-R software

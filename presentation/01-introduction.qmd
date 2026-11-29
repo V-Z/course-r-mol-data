@@ -14,7 +14,7 @@
 
 - Working version is available at <https://github.com/V-Z/course-r-mol-data> --- feel free to contribute, request new parts or report bugs
 
-### Requirements to exam ("zápočet")
+### Requirements to exam ("zápočet") {.allowframebreaks}
 
 1. Active participation.
 2. Asking and answering on-topic questions during the course.
@@ -34,6 +34,8 @@
 
 **Can your text editor...?**
 
+::: {.columns}
+::: {.column}
 - Show syntax highlight
 - Show line numbers
 - Show space between brackets
@@ -41,6 +43,8 @@
 - Fold source code
 - Show line breaks
 - Mark lines
+:::
+::: {.column}
 - Open multiple files
 - Advanced search and replace
 - Use regular expressions
@@ -48,19 +52,27 @@
 - Use command line
 - Check spelling
 - Debug source code
+:::
 
+::: {.columns}
+::: {.column}
 - [Kate](https://kate-editor.org/)
 - [KWrite](https://apps.kde.org/kwrite/)
 - [Vim](https://www.vim.org/)
 - [GNU Emacs](https://en.wikipedia.org/wiki/Emacs)
+:::
+::: {.column}
 - [Geany](https://www.geany.org/)
 - [Bluefish](https://bluefish.openoffice.nl/)
 - [Gedit](https://gedit-text-editor.org/)
 - [Notepad++](https://notepad-plus-plus.org/)
+:::
+::: {.column}
 - [Sublime](https://www.sublimetext.com/)
 - [VS Code](https://code.visualstudio.com/)
 - [Nano](https://www.nano-editor.org/)
 - And [more](https://en.wikipedia.org/wiki/List_of_text_editors)...
+:::
 
 - The best option is to use text editor of selected R GUI ([slide](#graphical-user-interfaces-gui))...
 
@@ -76,7 +88,7 @@
 - Some commands from `course_commands.r` **do require to be edited** according to particular user's computer - it is described in the comments around the command --- **read also comments** around the command
 - Learning R is effective only if you learn R syntax (language grammar), otherwise you only memorize commands without understanding them or blindly repeat someone's code --- in such case, you wouldn't be able to solve any issue with your workflow
 
-### What we will and what we will not do...
+### What we will and what we will not do... {.allowframebreaks}
 
 **We will go through...**
 
@@ -92,7 +104,7 @@
 - Basic creation of scripts
 - And more...
 
-  **We will not go deep into...**
+**We will not go deep into...**
 
 - Detailed theory behind used methods
 - Programming in R
