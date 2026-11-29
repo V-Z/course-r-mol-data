@@ -24,7 +24,7 @@
   - From "modern" [HTS (NGS)](https://en.wikipedia.org/wiki/DNA_sequencing#High-throughput_methods) - [454 pyrosequencing](https://en.wikipedia.org/wiki/Pyrosequencing), [Illumina](https://en.wikipedia.org/wiki/Illumina_dye_sequencing), ... methods
     - Probably most used are [RADseq](https://en.wikipedia.org/wiki/Restriction_site_associated_DNA_markers) scanning whole genome, [HybSeq](https://bsapubs.onlinelibrary.wiley.com/doi/abs/10.3732/apps.1400042) and other [target enrichment](https://en.wikipedia.org/wiki/Exome_sequencing) methods using specific probes to sequence only single/low-copy nuclear markers, [Genome Skimming](https://bsapubs.onlinelibrary.wiley.com/doi/abs/10.3732/ajb.1100335) getting the most abundant part of the genome (plastid and mitochondrial sequences and ITS1-5.8S rRNA-ITS2 region), [Genotyping by sequencing (GBS)](https://en.wikipedia.org/wiki/Genotyping_by_sequencing); and their variants
     - There are special tools to process raw data from the machines --- not part of the course
-    - Modern methods are quickly developing and able to produce \$$10$\^12\$ bp per run and multiplex many individuals
+    - Modern methods are quickly developing and able to produce $\sim$10$^{12}$ bp per run and multiplex many individuals
   - Whole sequences (probes/loci or longer assembled regions) or [SNPs](https://en.wikipedia.org/wiki/Single-nucleotide_polymorphism) ([Single Nucleotide Polymorphism](https://en.wikipedia.org/wiki/SNP_genotyping) --- only polymorphic sites are retained)
 - Most of methods are mathematically well defined for haploids and/or diploids, higher ploidies or mixing of ploidies is not always possible
 - Most of methods shown in the course work with more data types --- not every variant is shown
