@@ -9,18 +9,12 @@
 ### Multiple sequence alignment
 
 - Good alignment is basic condition for any analysis of DNA sequences
-
 - DNA/RNA and protein sequences must be aligned prior any subsequent analysis (tree building, ...)
-
 - R doesn't have any possibility for visual editing of alignments (use rather software like [Unipro UGENE](https://ugene.net/), [Geneious](https://www.geneious.com/) or [CLC Genomics Workbench](https://digitalinsights.qiagen.com/products-overview/analysis-and-visualization/qiagen-clc-genomics-workbench/))
-
 - R can automatically (in batch) run multiple sequence alignments of multiple genes (there are several possibilities)
-
   - Simple scripts for this task can be written in any scripting language like BASH, Perl or Python - only matters what user likes, knows and wish to do with the results...
   - See e.g. <https://github.com/V-Z/hybseq-scripts/blob/master/bin/hybseq_4_alignment_3_run.r> from my [HybSeq scripts](https://github.com/V-Z/hybseq-scripts)
-
 - R packages use common alignment software: [MAFFT](https://mafft.cbrc.jp/alignment/software/), [MUSCLE](https://www.drive5.com/muscle/), [Clustal](http://clustal.org/), ...
-
   - User must install this software manually - R is just using external applications (in the examples shown)
 
 ## MAFFT
@@ -28,21 +22,17 @@
 ### Multiple sequence alignment with MAFFT
 
 - MAFFT is available from (same author) in packages [ips](https://CRAN.R-project.org/package=ips) and [phyloch](http://www.christophheibl.de/Rpackages.html) - both read and write `DNAbin`
-
   - Phyloch is missing in CRAN, while ips is there and has generally more features, so we can use it
 
 ```{r}
 # Libraries
-
 library("ape")
 library("ips")
 ```
 
 ```{r}
 # Requires path to MAFFT binary - set it according to your installation
-
 # Read ?mafft and mafft's documentation
-
 gunnera_mafft <- ips::mafft(x = gunnera_dna, method = "localpair", maxiterate = 100, options = "--adjustdirection", exec = "/usr/bin/mafft") # Change "exec"to fit your path to mafft (on Windows point to mafft.bat)!
 gunnera_mafft # See results, compare with 'gunnera'
 class(gunnera_mafft)
@@ -58,9 +48,7 @@ image.DNAbin(gunnera_mafft) # Plot the alignment
 
 ```{r}
 # Multiple sequence alignments using clustal, muscle and t-coffee are available in package ape
-
 # Read "?clustal"and documentation of Clustal and Muscle to set correct parameters
-
 gunnera_clustal <- ape::clustal(x = gunnera_dna, pw.gapopen = 10, pw.gapext = 0.1, gapopen = 10, gapext = 0.2, exec = "/usr/bin/clustalw2", quiet = FALSE, original.ordering = TRUE) # Change "exec"to fit your path to clustal!
 gunnera_clustal # See results
 class(gunnera_clustal)
@@ -69,7 +57,6 @@ gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle", quiet = FALSE, o
 gunnera_muscle # See results
 class(gunnera_muscle)
 # See options in muscle package
-
 ?muscle::muscle
 ```
 
@@ -83,7 +70,6 @@ image.DNAbin(gunnera_muscle) # Plot the alignment
 
 ```{r}
 # Remove gaps from alignment - destroy it (not aligned anymore)
-
 gunnera_nogaps <- del.gaps(gunnera_muscle)
 ?del.gaps # See for details
 ```
@@ -96,20 +82,15 @@ gunnera_nogaps <- del.gaps(gunnera_muscle)
 
 ```{r}
 # Align multiple genes
-
 # Create a list of DNAbin objects to process
-
 multialign <- list(gunnera_dna, usflu_dna, usflu_dna2)
 # See it
-
 multialign
 class(multialign)
 lapply(X = multialign, FUN = class)
 # Do the alignment
-
 multialign_aln <- lapply(X = multialign, FUN = ips::mafft, method = "localpair", maxiterate = 100, exec = "/usr/bin/mafft") # Change "exec"to fit your path to mafft (on Windows point to mafft.bat)!
 # See result
-
 multialign_aln
 multialign_aln[[1]]
 lapply(X = multialign_aln, FUN = class)
@@ -121,13 +102,10 @@ lapply(X = multialign_aln, FUN = class)
 
 ```{r}
 # Do the same in parallel (mclapply do the tasks in parallel, not one-by-one like lapply)
-
 library("parallel")
 multialign_aln2 <- mclapply(X = multialign, FUN = ape::muscle, exec = "muscle", quiet = FALSE, original.ordering = TRUE) # Change "path"to fit your path to muscle!
 # mclapply() relies on forking and hence is not available on Windows unless "mc.cores = 1"
-
 # See result
-
 multialign_aln2
 lapply(X = multialign_aln2, FUN = class)
 ?mclapply # See more options
@@ -140,15 +118,12 @@ lapply(X = multialign_aln2, FUN = class)
 
 ```{r}
 # Plotting alignment
-
 image.DNAbin(x = gunnera_mafft)
 # Check the alignment
-
 checkAlignment(x = usflu_dna, check.gaps = TRUE, plot = TRUE, what = 1:4)
 checkAlignment(x = as.matrix.DNAbin(x = gunnera_clustal), check.gaps = TRUE, plot = TRUE, what = 1:4) # If it is saved as DNAbin list, not matrix
 ?checkAlignment # See details
 # DNAbin can be technically list or matrix - some functions require list, some matrix, some can handle both - check manual and if needed, use
-
 as.matrix.DNAbin() # or
 as.list.DNAbin()
 ```
@@ -163,25 +138,19 @@ as.list.DNAbin()
 
 ```{r}
 # Matrix makes sense only for alignments, list for any import (sequences do no have to have same lengths)
-
 # Delete all columns/rows containing only gaps or missing data (N, ?, -)
-
 gunnera_mafft <- deleteEmptyCells(DNAbin = gunnera_mafft)
 ?ips::deleteEmptyCells # See help page for details
 ?phyloch::delete.empty.cells # See help page for details
 # Delete all columns containing at least 25% of gaps
-
 gunnera_mafft_ng <- deleteGaps(x = gunnera_mafft, gap.max = nrow(gunnera_mafft) / 4)
 gunnera_mafft_ng
 # Do not confuse with function delete.gaps() from phyloch package
-
 # Delete every line (sample) containing at least 50% of missing data
-
 gunnera_mafft_ng <- del.rowgapsonly(x = gunnera_mafft_ng, threshold = 0.5, freq.only = FALSE)
 gunnera_mafft_ng
 ?ape::del.rowgapsonly # See help page for details
 # Delete every alignment position having at least 20% of missing data
-
 gunnera_mafft_ng <- del.colgapsonly(x = gunnera_mafft_ng, threshold = 0.2, freq.only = FALSE)
 gunnera_mafft_ng
 ```
@@ -193,10 +162,8 @@ gunnera_mafft_ng
 ```{r}
 ?ape::del.colgapsonly # See help page for details
 # Display the result
-
 image.DNAbin(x = gunnera_mafft_ng)
 # See of settings of "nmax"value - threshold for gap deletion
-
 ?deleteGaps # "nmax = 0"deletes all columns with any gap
 multialign_aln_ng <- lapply(X = multialign_aln, FUN = deleteGaps, gap.max = 5)
 multialign_aln_ng

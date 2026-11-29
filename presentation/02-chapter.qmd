@@ -29,19 +29,19 @@
 
 ### RKWard
 
-![figure](rkward.jpg)
+![RKWard](rkward.jpg)
 
 ### When using RKWard, consider change of settings of text editor for more comfortable work
 
-![figure](rkward_settings.png)
+![Recommended RKWard settings.](rkward_settings.png)
 
 ### RStudio
 
-![figure](rstudio.jpg)
+![RStudio](rstudio.jpg)
 
 ### When using RStudio, turn on soft line wrap, select Czech mirror to download packages and consider change of appearance for more comfortable work
 
-![figure](rstudio_settings.png)
+![Recommended RStudio settings.](rstudio_settings.png)
 
 ## Installation
 
@@ -75,12 +75,9 @@
 
 ### Linux - openSUSE and SUSE Linux Enterprise
 
-```{=html}
 <!--
 - See instructions at <https://CRAN.R-project.org/bin/linux/suse/>
 -->
-```
-
 - Add repository/ies for appropriate version of your distribution
   - <https://download.opensuse.org/repositories/devel:/languages:/R:/patched/> (daily updated) or/and
   - <https://download.opensuse.org/repositories/devel:/languages:/R:/released/> (updated with new R release)
@@ -116,7 +113,7 @@
 
 ### CRAN keeps growing...
 
-![figure](cran.png)
+![Number of packages in CRAN.](cran.png)
 
 <https://journal.r-project.org/news/RJ-2026-2-cran/>
 
@@ -134,7 +131,7 @@
 - Use arrows up and down to navigate in history
 - `Ctrl+R` works as reverse search - searches text in history
 
-![figure](rkonsole.png)
+![R in Linux command line.](rkonsole.png)
 
 ### How it works
 
@@ -156,9 +153,7 @@ SomeFunction(argument2 = TRUE, argument3 = 123, argument1 = MyData)
 - New/modified object (with data, ...) is on the left: "`<-`" says to insert result of the function `SomeFunction` on the right into the object `ModifiedObject` on the left
 - Functions have various parameters/arguments (in brackets, separated by comas): `argument=ItsValue`
 - Arguments are named - if you keep default order (as in help page), no need to name them:
-
 - When only some of the arguments are in use, use the names (order doesn't matter)
-
 - Some arguments are required, some optional
 
 ### Get help in R
@@ -170,7 +165,6 @@ help(rep) # Help for particular function (package must be loaded)
 ?rep # Help for particular function (package must be loaded)
 ??"ANOVA" # Search for the term within all installed packages
 # Search for the phrase within all installed packages - return list of hits sorted according to type and package (i.e. package::function)
-
 help.search("analysis of variance")
 ```
 
@@ -224,25 +218,16 @@ ls() # Lists currently available R objects
 ### Types of objects
 
 - As any programming language, R has plenty of types of objects (variables) with different features, usage and aims
-
 - **Vectors** - numbers, characters, boolean
-
 - **Matrices** - columns are of same type (numeric, character, etc.) and same length
-
 - **Arrays** - like matrices, but with possibly more dimensions
-
 - **Data frames** - more general - columns can be of different type ("sheet of Excel")
-
 - **Lists** - ordered collections of objects (vectors, matrices, ...) - not necessarily of same type
-
 - **Factors** - a vector of levels, e.g. populations, colors, etc.
-
 - More "advanced" objects to store plots, genetic data, ...
-
   - Commonly called "**S3**" and "**S4**" objects in R terminology
   - Technically commonly just lists putting together various information
   - We will meet many of them...
-
 - Functions require particular object types - take care about it
 
 ### Get information about object classes
@@ -254,57 +239,31 @@ getClassDef("data.frame") # Or select any other class name
 ### Popular object classes (we are going to use)
 
 - `AAbin` - stores amino acid sequences (aligned or not)
-
 - `alignment` - aligned sequences (package seqinr)
-
 - `dapc` - results of DAPC
-
 - `dist` - distance matrices
-
 - `DNAbin` - stores DNA sequences (aligned or not)
-
 - `genind` - stores various genetic information for individuals
-
 - `genlight` - variant of genind to store large multiple genomes
-
 - `genpop` - like genind, but on population level
-
 - `haplonet` - networks without reticulation
-
 - `haplotype` - unique sequences from DNAbin
-
 - `hclust` - output of hierarchical clustering, can be converted to phylo
-
 - `loci` - extension of data frame (DF), stores information about loci
-
 - `matching` - binary phylogenetic trees
-
 - `matrix` - general matrix (numeric or not)
-
 - `pco`; `dudi` - results of PCA, PCoA, ...
-
 - `phyDat` - "preparation" of data for some phylogenetic analysis (usually sequences and characters)
-
 - `phylo` - phylogenetic information, typically trees
-
 - `phylo4` - derived from phylo (more data), S4 instead of S3
-
 - `SNPbin` - stores large SNP data for single genome
-
 - `spca` - results of sPCA
-
 - `treeshape` - derived from hclust
-
 - `vcfR` - imported (and possibly edited) VCF
-
 - and more... common task is converting among formats...
-
 - ... not all formats are (easily) convertible among each other...
-
 - To get information about content of each data type see e.g. `getClassDef("data.frame")` (Or any other class name of loaded package) - there are information about slots within that classes you can access
-
 - Common task is conversion among various formats - functions commonly require different input format
-
   - Wrong class as input is common error...
 
 ### Conversions among data types I
@@ -440,20 +399,16 @@ y[y == 17] <- "NA"# Removes values of 17
 y # See modified object
 y$B # Gets variable B of data frame y ($ works similarly in S3 objects)
 # When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
 # This can be conveniently done in RStudio/RKWard
-
 save(list = ls(), file = "test.RData") # Saves all objects during the work
 load("test.RData") # Loads saved R environment with all objects
 # When loading saved project, you have to load again libraries and scripts (see further), data objects are restored
-
 fix(y) # Use to edit matrices, data frames, functions, ...
 rm(y) # Removing...
 ```
 
 ```{r}
 # Information about R test dataset with morphometry of Iris species
-
 ?iris
 ```
 
@@ -461,34 +416,27 @@ rm(y) # Removing...
 
 ```{r}
 # Basic summary statistics
-
 summary(iris)
 ```
 
 ```{r}
 # Boxplot comparing sepal lengths of the three species
-
 boxplot(formula = iris$Sepal.Length ~ iris$Species)
 ```
 
 ```{r}
 # Extract only setosa
-
 setosa <- iris[which(iris$Species == "setosa"), ]
 ```
 
 ```{r}
 # Testing correlation between sepal length and width of setosa
-
 cor.test(x = setosa$Sepal.Length, y = setosa$Sepal.Width)
 # Plot correlation between sepal length and width of setosa
-
 plot(x = setosa$Sepal.Length, y = setosa$Sepal.Width, main = "Sepals", xlab = "Length", ylab = "Width", pch = 16, cex = 1.5, col = "red")
 # Add linear model line
-
 abline(reg = lm(formula = setosa$Sepal.Width ~ setosa$Sepal.Length), col = "brown", lwd = 3)
 # Add sepal width mean and standard deviation
-
 abline(h = mean(setosa$Sepal.Width), col = "green", lwd = 2, lty = 2)
 abline(h = mean(setosa$Sepal.Width) + sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
 abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green", lwd = 2, lty = 3)
@@ -504,12 +452,9 @@ abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green", lwd
 
 ```{r}
 # ANOVA
-
 # Basic analysis of variance
-
 aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]])
 # Wrapping aov() by summary() gives output which is easier to read (this is common practice for plenty of outputs)
-
 summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 ```
 
@@ -518,19 +463,12 @@ summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 ### Practice basic operations I
 
 1.  Load R training dataset `iris` (`data(iris)`) and read about it (`?iris`).
-
 2.  Explore it - print it, display only beginning of data (`head()`). How many rows and columns does it have (`dim()`)? Which variables? Which species (`levels()`)?
-
 3.  Extract from `iris` dataset only sepal lengths and save it as new vector.
-
 4.  Extract from `iris` dataset petal length and species and save it as new data frame.
-
 5.  Extract from `iris` dataset lines 10--20.
-
 6.  Read help of `rep` function and
-
 7.  Create repetition of five times value of "A".
-
 8.  Create repetition of five times vector of "1, 3".
 
 ### Practice basic operations II
@@ -547,29 +485,20 @@ summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 ### Packages, repositories and their management
 
 - Standalone plain R doesn't have enough tools for most of scientific disciplines - only basic methods and tools for programmers, including for package management
-
 - Users/developers contribute by making extra packages extending computational possibilities - one of biggest R advantages - it then has unlimited possibilities
-
 - R has infrastructure for maintaining (for developers) and installing (for users) packages - the [CRAN](https://CRAN.R-project.org/) repository (comprehensive R archive network)
-
 - For various reasons, some people build their own infrastructures to maintain and install R packages - compatible with R, bud separated (not in CRAN)
-
 - User has basically 3 options
-
   1.  Set all repositories in R and use basic commands to install packages ([slide](02-chapter.html#set-repositories))
   2.  Specify non-CRAN repository every time installing from it (e.g. [slide](02-chapter.html#bioconductor-and-others---differences-from-another-repositories))
   3.  Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) - [slide](02-chapter.html#bioconductor))
-
 - Repositories work in similar way as various app stores in Android, iOS, ...
 
 ### Repositories
 
 - Repositories (internet directories full of R packages - [slide](02-chapter.html#sources-of-r-packages)) can be set via `options(repos=c(...))` (global) or (every relevant time) as `repos` parameter for each `install.packages(..., repos=c(...))` command ([slide](02-chapter.html#set-repositories) and onward)
-
 - Repositories don't have to be set as global options, e.g. Bioconductor ([slide](02-chapter.html#bioconductor)) has its own way to manage packages
-
 - **RStudio:** set repositories by command from [slide](02-chapter.html#set-repositories) and in bottom right pane select **Packages** and click on **Install Packages...**
-
 - **RKWard:** go to menu **Settings \| Configure 'RKWard'** and select **R-Packages**. Add URLs of repositories from [slide](02-chapter.html#set-repositories). **OK**. Go to menu **Settings \| Manage R packages and plugins...**, click to **Install...**, select and install desired packages...
 
 ### Set repositories
@@ -578,9 +507,7 @@ summary(aov(formula = iris[["Sepal.Length"]] ~ iris[["Species"]]))
 
 ```{r}
 # Set repositories for the current R session
-
 # We will need extra repositories
-
 getOption("repos") # Shows actual repositories
 options(repos = c("https://cloud.r-project.org", "https://r-forge.r-project.org/", "https://rforge.net/"))
 options() # Generic function to modify various settings
@@ -614,13 +541,10 @@ library("PackageName") # Loads installed package (we will do it on the fly)
 
 ```{r}
 # Install packages
-
 # Installation of multiple packages may sometimes fail - install then packages in smaller groups or one by one
-
 install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo", "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools", "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR", "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
 ?install.packages # See for more options
 # Updates installed packages (by default from CRAN)
-
 update.packages(ask = FALSE)
 ```
 
@@ -631,30 +555,21 @@ update.packages(ask = FALSE)
 
 ```{r}
 # Install package Geneland (since version 4 not available in CRAN anymore)
-
 # Other packages used when using Geneland
-
 # Needed is PBSmapping or mapproj for conversion of coordinates
-
 # GUI uses for parallelization snow and Rmpi
-
 # RgoogleMaps can be used to plot output on top of Google map, sf and related tools on GIS layer
-
 install.packages(pkgs = c("PBSmapping", "mapproj", "rgdal", "RgoogleMaps", "Rmpi", "sf", "sp", "maptools", "shapefiles", "snow", "tripack"), repos = "https://cloud.r-project.org", dependencies = "Imports")
 ```
 
 ```{r}
 # On Windows install Rtools from https://cran.r-project.org/bin/windows/Rtools/
-
 # Install Geneland from GitHub
-
 # Devtools package is required to install from GitHub
-
 if (!"devtools" %in% installed.packages()) {
   install.packages("devtools")
 }
 # Install Geneland itself
-
 devtools::install_github("gilles-guillot/Geneland")
 ```
 
@@ -666,30 +581,22 @@ devtools::install_github("gilles-guillot/Geneland")
 
 ```{r}
 # Install package phyloch not available in any repository
-
 # If not done already, install required packages first
-
 install.packages(pkgs = c("ape", "colorspace", "XML"), dependencies = "Imports")
 # It is possible to specify direct path (local or web URL) to package source
-
 install.packages(pkgs = "http://www.christophheibl.de/phyloch_1.5-3.tar.gz", repos = NULL, type = "source")
 ```
 
 ```{r}
 # Install kdetrees package (removed from CRAN)
-
 # Ensure package 'devtools' is installed
-
 if (!"devtools" %in% installed.packages()) {
   install.packages("devtools")
 }
 # Install 'kdetrees' from https://github.com/V-Z/kdetrees Git repository
-
 devtools::install_github("V-Z/kdetrees")
 # When needed, the package can be loaded as "library("kdetrees")"
-
 # We will load packages by library("package") one by one when needed...
-
 ```
 
 - Kdetrees was removed from CRAN, then forked on [GitHub](https://github.com/V-Z/kdetrees), usage at [slide](09-chapter.html#kdetrees---identification-of-outlying-trees-i)
@@ -702,18 +609,14 @@ devtools::install_github("V-Z/kdetrees")
 
 ```{r}
 # Install CRAN package BiocManager used to manage Bioconductor packages
-
 if (!requireNamespace("BiocManager")) install.packages("BiocManager")
 ?BiocManager::install # See options
 # Install Bioconductor packages
-
 BiocManager::install("muscle") # Simplest usage
 BiocManager::install(pkgs = c("Biostrings", "muscle"))
 # Update installed packages
-
 BiocManager::install()
 # Search for Bioconductor packages
-
 BiocManager::available() # List everything
 ?BiocManager::available # See options
 ```
@@ -724,14 +627,12 @@ BiocManager::available() # List everything
 
 ```{r}
 # Standard installation
-
 install.packages(c("adegenet", "poppr", "phytools"))
 update.packages() # Update packages
 ```
 
 ```{r}
 # Installation from custom repository (ParallelStructure is not used in our course)
-
 install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
 ?install.packages # See help for details
 ```
@@ -739,59 +640,34 @@ install.packages("ParallelStructure", repos = "https://r-forge.r-project.org/")
 ### Non-R software
 
 - We use several software packages outside R
-
   - R functions can use this software
   - External software can be used (depending on R package) to create/modify R object, or just as different method for (batch) usage of the software (similarly to BASH, Python, etc.)
   - User must install this software manually
-
 - Clustal (W/X; Omega is not used in the course) <http://clustal.org/>
-
   - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
-
-```{=html}
 <!--
-        \item Gdal \url{https://gdal.org/}
-        \begin{itemize}
-            \item Recommended for conversion of coordinates for Geneland (from slide~\ref{GenelandUse}), loading of SHP files, etc.
-            \item Optional for Windows users, Linux users should use \texttt{gdal} and respective development (\texttt{-dev(el)}) packages
-        \end{itemize}
+- Gdal <https://gdal.org/>
+  - Recommended for conversion of coordinates for Geneland, loading of SHP files, etc.
+  - Optional for Windows users, Linux users should use `gdal` and respective development `-dev(el)` packages
 -->
-```
-
 - GIMP <https://www.gimp.org/> (optional)
-
   - Image manipulation, free open-source alternative to products of Adobe or Corel
   - Optional, one of possibilities to view and edit output graphics from R
-
 - Inkscape <https://inkscape.org/> (optional)
-
   - Vector drawing, free open-source alternative to products of Adobe or Corel
   - Optional, one of possibilities to view and edit output graphics from R
-
 - MAFFT <https://mafft.cbrc.jp/alignment/software/>
-
   - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
-
 - MPI <http://fisher.stats.uwo.ca/faculty/yu/Rmpi/> (optional)
-
   - Library for parallelization used by [Rmpi](https://CRAN.R-project.org/package=Rmpi) package (optional, recommended especially on Windows; macOS and Linux have more options for parallelization)
   - If it is not available, respective function can sometimes use different parallelization backend or user can turn off parallelization for respective function
-
 - MUSCLE <https://www.drive5.com/muscle/>
-
   - Aligner of sequences (from [slide](04-chapter.html#multiple-sequence-alignment))
   - Use version 3.8 from <https://drive5.com/muscle/downloads_v3.htm>, not 5.X
-
-```{=html}
 <!--
-        \item proj \url{https://proj.org/}
-        \begin{itemize}
-            \item Required for conversion of coordinates for Geneland (from slide~\ref{GenelandUse})
-            \item Optional for Windows users, Linux users should use \texttt{proj} and respective development (\texttt{-dev(el)}) packages
-        \end{itemize}
+- proj <https://proj.org/>
+  - Required for conversion of coordinates for Geneland
+  - Optional for Windows users, Linux users should use `proj` and respective development `-dev(el)` packages
 -->
-```
-
 - Rtools <https://cran.r-project.org/bin/windows/Rtools/>
-
   - **On Windows only** - to be able to compile source packages on Windows

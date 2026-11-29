@@ -3,28 +3,18 @@
 ### Overview of methods and questions of reconstruction of evolution of traits
 
 - Testing if there is correlation between evolution of two or more characters (if they evolve together)
-
 - Testing if there is correlation between one character and phylogenetic history (if trait changes follow evolution)
-
 - Reconstruction of ancestral states of character
-
 - For some methods, taxonomic level can be taken into account (if there is significant evolutionary signal on the trait evolution on e.g. level of genus or family)
-
 - Generally available for continuous as well as discrete characters (not all methods)
-
 - Some methods can handle more observations per accession
-
 - There are various methods how to display everything
-
 - Methods and models are highly debated in the literature
-
   - Different experts commonly disagree what is the best method...
   - General methods are not usable everywhere (e.g. evolution of genome size must take into account polyploidization - [chromEvol](https://chromevol.evolseq.net/))
   - Usage is better to be consulted with some relevant expert
   - This is very difficult chapter by meaning of how to find the best method to analyze particular data...
-
 - Always read manual and original papers explaining the methods
-
   - Some methods match values and tips according to labels, some according to order (**!**)
   - Functions often require input in specific form
 
@@ -37,75 +27,31 @@
 
 ```{r}
 # Load training data
-
 data(shorebird, package = "caper")
 # See it
-
 ?caper::shorebird
 # See the data part
-
 head(shorebird.data)
 # See the phylogeny
-
 shorebird.tree
 plot.phylo(shorebird.tree)
 # The tree must be fully bifurcating for most of methods
-
 # multi2di randomly splits polytomies into bifurcating topology
-
 shorebird_tree <- multi2di(phy = shorebird.tree)
 # See result
-
 plot.phylo(shorebird_tree)
-```
-
-```{=html}
-<!--
-## TODO Orthonormal Decomposition - phylogenetic eigenvector regression
-
-#
-# Decomposition of topographical distances (right plot)
-
-library("phylobase")
-table.phylo4d(x = phylo4d(x = shorebird_tree, tip.data = treePart(x = shorebird_tree, result = "orthobasis")), treetype = "cladogram")
-#
-# Generate some random variable
-
-library("geiger")
-shorebird_eco <- sim.char(phy = shorebird_tree, par = 0.1, nsim = 1, model = "BM")[, , 1]
-?sim.char # See it for another possibilities to simulate data
-# Names for the values
-
-names(shorebird_eco) <- shorebird_tree[["tip.label"]]
-shorebird_eco # See it
-#
-# significant result - significant phylogenetic inertia (phylogenetic effect) - the tendency for traits to resist evolutionary change despite environmental perturbations
-
-anova(lm(shorebird_eco ~ as.matrix(orthobasis.phylo(x = shorebird_tree, method = "patristic")[, 1:2])))
-anova(lm(shorebird.data[["M.Mass"]] ~ as.matrix(orthobasis.phylo(x = shorebird_tree, method = "patristic")[, 1:2])))
-orthogram(x = shorebird_eco, tre = shorebird_tree, nrepet = 1000, alter = "two-sided")
-?orthogram # See another calculation possibilities
-orthogram(x = shorebird.data[["M.Mass"]], tre = shorebird_tree, nrepet = 1000, alter = "two-sided")
-
-## Phylogenetic Generalized Least Squares
-
-Functions corBlomberg, corBrownian, corMartins and corPagel from ape package create correlation matrix of evolution of continuous character according to the given tree - same parameters (except 'value')
-Fitting an Ornstein-Uhlenbeck Motion model in PGLS
--->
 ```
 
 ### PIC and its plotting
 
 ```{r}
 # PIC - phylogenetically independent contrasts
-
 shorebird_pic_fmass <- pic(x = shorebird.data[["F.Mass"]], phy = shorebird_tree, scaled = TRUE, var.contrasts = FALSE, rescaled.tree = FALSE)
 shorebird_pic_eggmass <- pic(x = shorebird.data[["Egg.Mass"]], phy = shorebird_tree, scaled = TRUE, var.contrasts = FALSE, rescaled.tree = FALSE)
 ```
 
 ```{r}
 # Plot a tree with PIC values
-
 plot.phylo(x = shorebird_tree, edge.width = 2, cex = 0.8)
 nodelabels(round(shorebird_pic_fmass, digits = 3), adj = c(0, -0.5), frame = "none", col = "red")
 nodelabels(round(shorebird_pic_eggmass, digits = 3), adj = c(0, 1), frame = "none", col = "red")
@@ -114,14 +60,12 @@ add.scale.bar()
 
 ```{r}
 # Plot PIC
-
 plot(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, pch = 16, cex = 1.5)
 abline(a = 0, b = 1, lty = 2) # x = y line
 ```
 
 ```{r}
 # Correlation of PIC of body mass and longevity
-
 cor(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, method = "pearson")
 ```
 
@@ -131,7 +75,6 @@ cor(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, method = "pearson")
 
 ```{r}
 # Correlation test
-
 cor.test(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, alternative = "greater", method = "pearson")
 ```
 
@@ -139,16 +82,13 @@ cor.test(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, alternative = "grea
 
 ```{r}
 # Linear model of both PICs
-
 lm(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass)
 # Because PICs have expected mean zero - such linear regressions should be done through the origin (i.e. the intercept is set to zero)
-
 lm(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass - 1)
 ```
 
 ```{r}
 # Permutation procedure to test PIC
-
 lmorigin(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass, nperm = 1000)
 ```
 
@@ -160,11 +100,8 @@ lmorigin(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass, nperm = 1000)
 
 ```{r}
 # Intraspecific variation
-
 # PIC - orthonormal contrasts
-
 # List of numerical vectors is required as an input, otherwise usage is same as with pic()
-
 ?pic.ortho
 ```
 
@@ -177,21 +114,16 @@ lmorigin(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass, nperm = 1000)
 
 ```{r}
 # Autocorrelation coefficient to quantify whether the distribution of a trait among a set of species is affected or not by their phylogenetic relationships
-
 # In the absence of phylogenetic autocorrelation, the mean expected value of I and its variance are known - it is thus possible to test the null hypothesis of the absence of dependence among observations
-
 # Let's choose weights as wij = 1/dij, where the d’s is the distances measured on the tree - cophenetic() calculates cophenetic distances
-
 shorebird_weights <- 1 / cophenetic(shorebird_tree) # can be just cophenetic(shorebird_tree) or some other transformation
 # See it
-
 ```
 
 ```{r}
 class(shorebird_weights)
 head(shorebird_weights)
 # Set diagonal to 0
-
 diag(shorebird_weights) <- 0
 ```
 
@@ -199,14 +131,12 @@ diag(shorebird_weights) <- 0
 
 ```{r}
 # Calculate Moran's I
-
 Moran.I(x = shorebird.data[["M.Mass"]], weight = shorebird_weights, alternative = "greater") # Significant, but super small, positive phylogenetic correlation among body mass
 Moran.I(x = shorebird.data[["F.Mass"]], weight = shorebird_weights, alternative = "greater") # Significant, but super small, positive phylogenetic correlation among body mass
 ```
 
 ```{r}
 # Test of Moran's with randomisation procedure
-
 library("ade4")
 ?gearymoran
 gearymoran(bilis = shorebird_weights, X = shorebird.data[, 2:5], nrepet = 1000) # For all characters significant, but very small
@@ -214,7 +144,6 @@ gearymoran(bilis = shorebird_weights, X = shorebird.data[, 2:5], nrepet = 1000) 
 
 ```{r}
 # Test of Abouheif designed to detect phylogenetic autocorrelation in a quantitative trait - in fact Moran's I test using a particular phylogenetic proximity between tips
-
 library("adephylo")
 abouheif.moran(x = shorebird.data[, 2:5], W = shorebird_weights, method = "oriAbouheif", nrepet = 1000, alter = "greater")
 ```
@@ -223,42 +152,56 @@ abouheif.moran(x = shorebird.data[, 2:5], W = shorebird_weights, method = "oriAb
 
 ```{r}
 # correlogram can be used to visualize the results of phylogenetic autocorrelative analysis
-
 # Loads training data set
-
 data(carnivora)
 # Look at the data
-
 head(carnivora)
 # Calculate the correlogram
-
 ?correlogram.formula
 carnivora_correlogram <- correlogram.formula(formula = SW ~ Order / SuperFamily / Family / Genus, data = carnivora)
 # See results
-
 carnivora_correlogram
 # Calculate the correlogram - test for both body masses
-
 carnivora_correlogram2 <- correlogram.formula(formula = SW + FW ~ Order / SuperFamily / Family / Genus, data = carnivora)
 # See results
-
 carnivora_correlogram2
 # Plot it
-
 plot(x = carnivora_correlogram, legend = TRUE, test.level = 0.05, col = c("white", "black"))
 # Plot it - test for both body masses
-
 # Two graphs
-
 plot(x = carnivora_correlogram2, lattice = TRUE, legend = TRUE, test.level = 0.05)
 # Only one graph
-
 plot(x = carnivora_correlogram2, lattice = FALSE, legend = TRUE, test.level = 0.05)
 ```
 
 ### Correlograms of SW and SW+FW (in one or two graphs) depending on taxonomic level with marked significance
 
 ![figure](correlog.png)
+
+<!--
+```{r}
+## TODO Orthonormal Decomposition - phylogenetic eigenvector regression
+# Decomposition of topographical distances (right plot)
+library("phylobase")
+table.phylo4d(x = phylo4d(x = shorebird_tree, tip.data = treePart(x = shorebird_tree, result = "orthobasis")), treetype = "cladogram")
+# Generate some random variable
+library("geiger")
+shorebird_eco <- sim.char(phy = shorebird_tree, par = 0.1, nsim = 1, model = "BM")[, , 1]
+?sim.char # See it for another possibilities to simulate data
+# Names for the values
+names(shorebird_eco) <- shorebird_tree[["tip.label"]]
+shorebird_eco # See it
+# significant result - significant phylogenetic inertia (phylogenetic effect) - the tendency for traits to resist evolutionary change despite environmental perturbations
+anova(lm(shorebird_eco ~ as.matrix(orthobasis.phylo(x = shorebird_tree, method = "patristic")[, 1:2])))
+anova(lm(shorebird.data[["M.Mass"]] ~ as.matrix(orthobasis.phylo(x = shorebird_tree, method = "patristic")[, 1:2])))
+orthogram(x = shorebird_eco, tre = shorebird_tree, nrepet = 1000, alter = "two-sided")
+?orthogram # See another calculation possibilities
+orthogram(x = shorebird.data[["M.Mass"]], tre = shorebird_tree, nrepet = 1000, alter = "two-sided")
+## Phylogenetic Generalized Least Squares
+Functions corBlomberg, corBrownian, corMartins and corPagel from ape package create correlation matrix of evolution of continuous character according to the given tree - same parameters (except 'value')
+Fitting an Ornstein-Uhlenbeck Motion model in PGLS
+```
+-->
 
 ## pPCA
 
@@ -280,139 +223,22 @@ plot(x = carnivora_correlogram2, lattice = FALSE, legend = TRUE, test.level = 0.
 library("adephylo") # Library needed to create phylo4d object required by ppca
 library("phylobase")
 # Calculate pPCA
-
 shorebird_ppca <- ppca(x = phylo4d(x = shorebird_tree, shorebird.data[, 2:5]), method = "patristic", center = TRUE, scale = TRUE, scannf = TRUE, nfposi = 1, nfnega = 0)
 # Print results
-
 print(shorebird_ppca)
 # See summary information
-
 summary(shorebird_ppca)
 # See PCA scores for variables on phylogenetic tree
-
 scatter(shorebird_ppca)
 # See decomposition of pPCA eigenvalues
-
 screeplot(shorebird_ppca)
 # Plot pPCA results - global vs. local structure, decomposition of pPCA eigenvalues, PCA plot of variables and PCA scores for variables on phylogenetic tree
-
 plot(shorebird_ppca)
-
-# ## TODO Orthonormal Decomposition - phylogenetic eigenvector regression
-
-#
-# # Decomposition of topographical distances (right plot)
-
-# library("phylobase")
-
-# table.phylo4d(x = phylo4d(x = shorebird_tree, tip.data = treePart(x = shorebird_tree, result = "orthobasis")), treetype = "cladogram")
-
-#
-# # Generate some random variable
-
-# library("geiger")
-
-# shorebird_eco <- sim.char(phy = shorebird_tree, par = 0.1, nsim = 1, model = "BM")[, , 1]
-
-# ?sim.char # See it for another possibilities to simulate data
-
-# # Names for the values
-
-# names(shorebird_eco) <- shorebird_tree[["tip.label"]]
-
-# shorebird_eco # See it
-
-#
-# # significant result - significant phylogenetic inertia (phylogenetic effect) - the tendency for traits to resist evolutionary change despite environmental perturbations
-
-# anova(lm(shorebird_eco ~ as.matrix(orthobasis.phylo(x = shorebird_tree, method = "patristic")[, 1:2])))
-
-# anova(lm(shorebird.data[["M.Mass"]] ~ as.matrix(orthobasis.phylo(x = shorebird_tree, method = "patristic")[, 1:2])))
-
-# orthogram(x = shorebird_eco, tre = shorebird_tree, nrepet = 1000, alter = "two-sided")
-
-# ?orthogram # See another calculation possibilities
-
-# orthogram(x = shorebird.data[["M.Mass"]], tre = shorebird_tree, nrepet = 1000, alter = "two-sided")
-
 ```
 
 ### Plot pPCA results - global vs. local structure, decomposition of pPCA eigenvalues, PCA plot of variables and PCA scores for variables on phylogenetic tree
 
 ![figure](ppca.png)
-
-## Decomposition
-
-### Decomposition of topographical distances
-
-```{=html}
-<!--
-    @@TOKEN0@@
-    \begin{center}
-        \includegraphics[height=5.5cm]{shorebird_tree_decomp.png}
-    \end{center}
-
--->
-```
-
-### Prepare toy data set (the variable)
-
-```{=html}
-<!--
-    @@TOKEN0@@
-    \begin{itemize}
-        \item \texttt{sim.char()} creates an array (we keep only numeric vector of 1$^{st}$ simulation --- \texttt{[,,1]}) of simulated characters, with \texttt{model="BM"} under \href{https://en.wikipedia.org/wiki/Brownian_motion}{Brownian motion}
-        \item Many methods compare \textbf{names} of character values with \texttt{tip.label} slot of the tree to pair character values with correct taxa
-        \begin{itemize}
-            \item Otherwise values must be ordered in same way as in \texttt{tip.label} slot
-            \item \alert{Always check manual for respective function and all data!}
-        \end{itemize}
-    \end{itemize}
-
--->
-```
-
-### Orthonormal decomposition - phylogenetic eigenvector regression
-
-```{=html}
-<!--
-    @@TOKEN0@@
-    \begin{itemize}
-        \item Significant result --- significant phylogenetic inertia (phylogenetic effect) --- the tendency for traits to resist evolutionary change despite environmental perturbations
-        \item \texttt{orthobasis.phylo()} return matrix, which is linear transformation of cophenetic distances --- columns 1~and 2~can be used to calculate phylogenetic variance --- it can be used to calculate linear regression
-    \end{itemize}
-
--->
-```
-
-### Orthonormal decomposition of variance of a quantitative variable on an orthonormal basis
-
-```{=html}
-<!--
-    @@TOKEN0@@
-    \begin{itemize}
-        \item Analyses one quantitative trait
-        \item Do not confuse with \texttt{ade4::orthogram} --- similar, but require data in little bit different form, marked as deprecated and replaced by the \texttt{adephylo} version
-        \item It returns results of 5~non-parametric tests associated to the variance decomposition
-        \item Procedure decomposes data matrix to separate phylogeny and phenotype to see if there is significant signal
-    \end{itemize}
-
--->
-```
-
-### Orthogram
-
-```{=html}
-<!--
-    \begin{center}
-        \includegraphics[height=6cm]{orthogram.png}
-    \end{center}
-    \begin{itemize}
-        \item Observed value is out of permutations --- significant \href{https://en.wikipedia.org/wiki/Phylogenetic_inertia}{inertia of the trait to phylogeny}
-    \end{itemize}
-
--->
-```
 
 ## PGLS
 
@@ -424,9 +250,7 @@ plot(shorebird_ppca)
 
 ```{r}
 # Functions corBlomberg, corBrownian, corMartins and corPagel from ape package create correlation matrix of evolution of continuous character according to the given tree - same parameters (except 'value')
-
 # Fitting an Ornstein-Uhlenbeck Motion model in PGLS
-
 library("nlme")
 summary(gls(model = F.Mass ~ Egg.Mass, data = shorebird.data, correlation = corBrownian(value = 1, phy = shorebird_tree)))
 ```
@@ -435,12 +259,10 @@ summary(gls(model = F.Mass ~ Egg.Mass, data = shorebird.data, correlation = corB
 
 ```{r}
 # Implementation in caper package
-
 library("caper") # Load needed library
 shorebird_pgls <- pgls(formula = shorebird.data[["F.Mass"]] ~ shorebird.data[["Egg.Mass"]], data = comparative.data(phy = shorebird_tree, data = as.data.frame(cbind(shorebird.data[["F.Mass"]], shorebird.data[["Egg.Mass"]], shorebird.data[["Species"]])), names.col = V3, vcv = TRUE))
 summary(shorebird_pgls) # See the result
 # See the plot of observer and fitted values
-
 plot(shorebird_pgls)
 abline(a = 0, b = 1, col = "red")
 anova(shorebird_pgls) # ANOVA view of the model
@@ -465,94 +287,10 @@ AIC(shorebird_pgls) # Akaike's information criterion (smaller = better)
 
 ```{r}
 # Calculate the model
-
 compar.gee(formula = shorebird.data[["F.Mass"]] ~ shorebird.data[["Egg.Mass"]], phy = shorebird_tree)
 # or with correlation matrix
-
 compar.gee(formula = shorebird.data[["F.Mass"]] ~ shorebird.data[["Egg.Mass"]], corStruct = corMartins(value = 1, phy = shorebird_tree, fixed = TRUE))
 # for corStruct there are similar functions corBlomberg, corMartins, corPagel, corBrownian - see manuals for differences
-
-# # TODO multiple phylogenetic regressions and residuals
-
-# # x can be matrix of data
-
-# phyl.resid(tree = shorebird_tree, x = primates.body, Y = primates.longevity, method = "BM")
-
-# phyl.resid(tree = shorebird_tree, x = primates.body, Y = primates.longevity, method = "lambda")
-
-# # TODO Ornstein-Uhlenbeck Model
-
-# # Simulation of evolution on phylogenetic tree
-
-# compar.ou(x = shorebird_eco, phy = shorebird_tree, alpha = 100)
-
-# ## TODO Variance Partitioning
-
-# # vare: the estimated residual variance–covariance matrix;
-
-# # vara: the estimated additive effect variance–covariance matrix;
-
-# # u: the estimates of the phylogeny wide means;
-
-# # A: the additive value estimates;
-
-# # E: the residual value estimates;
-
-# # lik: the log-likelihood.
-
-# # x can be vector, matric or df
-
-# apiaceae.lynch <- compar.lynch(x = shorebird_eco, G = vcv.phylo(phy = shorebird_tree, model = "Brownian", corr = TRUE))
-
-# mantel.test(m1 = apiaceae.lynch$vara, m2 = apiaceae.lynch$vare, nperm = 1000, graph = TRUE, alternative = "two.sided")
-
-```
-
-```{=html}
-<!--
-# TODO multiple phylogenetic regressions and residuals
-
-# x can be matrix of data
-
-phyl.resid(tree = shorebird_tree, x = primates.body, Y = primates.longevity, method = "BM")
-phyl.resid(tree = shorebird_tree, x = primates.body, Y = primates.longevity, method = "lambda")
-
-# TODO Ornstein-Uhlenbeck Model
-
-# Simulation of evolution on phylogenetic tree
-
-compar.ou(x = shorebird_eco, phy = shorebird_tree, alpha = 100)
-
-## TODO Variance Partitioning
-
-# vare: the estimated residual variance–covariance matrix;
-
-# vara: the estimated additive effect variance–covariance matrix;
-
-# u: the estimates of the phylogeny wide means;
-
-# A: the additive value estimates;
-
-# E: the residual value estimates;
-
-# lik: the log-likelihood.
-
-# x can be vector, matric or df
-
-apiaceae.lynch <- compar.lynch(x = shorebird_eco, G = vcv.phylo(phy = shorebird_tree, model = "Brownian", corr = TRUE))
-mantel.test(m1 = apiaceae.lynch$vara, m2 = apiaceae.lynch$vare, nperm = 1000, graph = TRUE, alternative = "two.sided")
--->
-```
-
-## Partitioning
-
-### Variance partitioning
-
-```{=html}
-<!--
-    @@TOKEN0@@
-
--->
 ```
 
 ## Phylosignal
@@ -568,9 +306,7 @@ mantel.test(m1 = apiaceae.lynch$vara, m2 = apiaceae.lynch$vare, nperm = 1000, gr
 ```{r}
 library("picante")
 # If Blomberg's values of 1 correspond to a Brownian motion process, which implies some degree of phylogenetic signal or conservatism. K values closer to zero correspond to a random or convergent pattern of evolution, while K values greater than 1 indicate strong phylogenetic signal and conservatism of traits.
-
 # It requires named vector of trait values
-
 shorebird_mmass <- shorebird.data[["M.Mass"]]
 names(shorebird_mmass) <- rownames(shorebird.data)
 shorebird_mmass
@@ -580,31 +316,24 @@ shorebird_mmass
 
 ```{r}
 # Bloomberg's K statistics
-
 Kcalc(x = shorebird_mmass, phy = shorebird_tree, checkdata = TRUE)
 # Test with permutations
-
 phylosignal(x = shorebird_mmass, phy = shorebird_tree, reps = 1000, checkdata = TRUE)
 # Analyze multiple traits in once with multiPhylosignal, it requires data frame of numerical values
-
 multiPhylosignal(x = shorebird.data[, 2:5], phy = shorebird_tree, reps = 1000)
 ```
 
 ### When there are vectors with standard errors of measurements
 
 - Functions for testing of phylogenetic signal do not work with more measurements per taxon
-
   - Currently, the only possibility is `phylosig()` which is able to work with SE (user must prepare this vector from the data manually; from e.g. `plotrix::std.error`)
-
 - `phylosig()` can be used as an alternative to `phylosignal()` - the functions are similar in basic usage
 
 ```{r}
 # When there are vectors with standard errors of measurements
-
 library("phytools")
 ?phylosig # See for details
 # Test for phylogenetic signal (here without SE)
-
 phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "K", test = TRUE, nsim = 1000)
 plot(phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "K", test = TRUE, nsim = 1000))
 phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "lambda", test = TRUE)
@@ -617,9 +346,7 @@ phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "lambda", test = T
 
 ```{r}
 # phylosig() can be used as an alternative to phylosignal() - the functions are similar in basic usage
-
 # Examples of usage of GLS for testing of phylogenetic signal
-
 summary(gls(model = shorebird_mmass ~ 1, correlation = corBrownian(value = 1, phy = shorebird_tree)))
 summary(pgls(formula = shorebird_mmass ~ 1, data = comparative.data(phy = shorebird_tree, data = as.data.frame(cbind(shorebird.data[["M.Mass"]], shorebird.data[["Species"]])), names.col = V2, vcv = TRUE)))
 ```
@@ -630,23 +357,18 @@ summary(pgls(formula = shorebird_mmass ~ 1, data = comparative.data(phy = shoreb
 
 ```{r}
 # Loading data - morphological characteristics of Acer species
-
 # Ackerly & Donoghue (1998) https://doi.org/10.1086/286208
-
 data(maples, package = "adephylo")
 ?adephylo::maples
 ```
 
 ```{r}
 # Process the phylogenetic tree
-
 # maples data provide tree as plain text in NEWICK, must be imported into the phylo object
-
 maples_tree <- read.tree(text = maples[["tre"]])
 maples_tree
 plot.phylo(maples_tree)
 # For plenty of analysis it must be fully resolved (bifurcating), rooting and ultrametricity often helps
-
 is.binary.phylo(maples_tree)
 is.rooted.phylo(maples_tree)
 is.ultrametric.phylo(maples_tree)
@@ -660,7 +382,6 @@ library("phytools")
 
 ```{r}
 # See the character matrix
-
 head(maples[["tab"]])
 maples_data <- maples[["tab"]][, 1:30]
 head(maples_data)
@@ -669,7 +390,6 @@ summary(maples_data)
 
 ```{r}
 # Maples mature height (m)
-
 maples_height <- maples[["tab"]][["MatHt"]]
 names(maples_height) <- rownames(maples[["tab"]])
 maples_height
@@ -677,7 +397,6 @@ maples_height
 
 ```{r}
 # Maples seed size (mg)
-
 maples_sdsz <- maples[["tab"]][["SdSz"]]
 names(maples_sdsz) <- rownames(maples[["tab"]])
 maples_sdsz
@@ -685,7 +404,6 @@ maples_sdsz
 
 ```{r}
 # Maples leaf + petiole length (mm)
-
 maples_lfpt <- maples[["tab"]][["LfPt"]]
 names(maples_lfpt) <- rownames(maples[["tab"]])
 maples_lfpt
@@ -698,20 +416,16 @@ maples_lfpt
 
 ```{r}
 # By default performs estimation for continuous characters assuming a Brownian motion model fit by maximum likelihood
-
 library("ape")
 ?ace # See for possible settings
 maples_height_ace <- ace(x = maples_height, phy = maples_tree, type = "continuous", method = "REML", corStruct = corBrownian(value = 1, phy = maples_tree))
 # See result - reconstructions are in $ace slot - to be plotted on nodes - 1st column are node numbers
-
 maples_height_ace
 # Plot it
-
 plot.phylo(x = maples_tree, lwd = 2, cex = 0.75)
 tiplabels(maples_height, adj = c(1, 0), frame = "none", col = "blue", cex = 0.75)
 nodelabels(round(maples_height_ace[["ace"]], digits = 2), frame = "none", col = "red", cex = 0.75)
 # ACE returns long numbers - truncate them by e.g.
-
 round(x = ..., digits = 3) # "x"is vector with ACE values
 ```
 
@@ -719,25 +433,19 @@ round(x = ..., digits = 3) # "x"is vector with ACE values
 
 - ACE returns long numbers - truncate them by e.g. `round(x=..., digits=3)` (`x` is vector with ACE values)
 
-  ![figure](ace.png)
+![figure](ace.png)
 
 ```{r}
 # Other implementations are available in packages geiger, phangorn, ape, phytools, ...
-
 # Parsimony based method
-
 ?ape::MPR
 # For continuous characters using Maximum Likelihood
-
 ?geiger::fitContinuous
 # For continuous characters using Markov Chain Monte Carlo
-
 ?geiger::fitContinuousMCMC
 # For discrete characters, various models available
-
 ?geiger::fitDiscrete
 # Marginal reconstruction of the ancestral character states
-
 ?phangorn::ancestral.pml
 ```
 
@@ -747,7 +455,6 @@ round(x = ..., digits = 3) # "x"is vector with ACE values
 
 ```{r}
 # ML estimation of a continuous trait
-
 ?fastAnc
 maples_height_fa <- fastAnc(tree = maples_tree, x = maples_height, vars = FALSE, CI = TRUE)
 maples_height_fa
@@ -758,7 +465,6 @@ nodelabels(round(maples_height_fa[["ace"]], digits = 2), frame = "none", col = "
 
 ```{r}
 # ACE for Brownian evolution with directional trend
-
 ?anc.trend
 maples_height_ac <- anc.trend(tree = maples_tree, x = maples_height, maxit = 1000000)
 maples_height_ac
@@ -766,7 +472,6 @@ maples_height_ac
 
 ```{r}
 # ACE for Brownian evolution using likelihood
-
 ?anc.ML
 maples_height_ml <- anc.ML(tree = maples_tree, x = maples_height, maxit = 1000000, model = "BM")
 maples_height_ml
@@ -776,19 +481,15 @@ maples_height_ml
 
 ```{r}
 # Bayesian ancestral character estimation
-
 ?anc.Bayes
 maples_height_bayes <- anc.Bayes(tree = maples_tree, x = maples_height, ngen = 1000000) # Use more MCMC generations
 maples_height_bayes
 # Get end (discard ca. first 20%) of ancestral states from Bayesian posterior distribution (it should converge to certain values)
-
 tail(maples_height_bayes[["mcmc"]])
 dim(maples_height_bayes[["mcmc"]])
 # Get means of ancestral states from Bayesian posterior distribution
-
 maples_height_bayes_anc <- colMeans(maples_height_bayes[["mcmc"]][2001:nrow(maples_height_bayes[["mcmc"]]), as.character(1:maples_tree$Nnode + length(maples_tree$tip.label))])
 # Plot the ancestral states from posterior distribution (it should converge to certain values)
-
 plot(maples_height_bayes)
 ```
 
@@ -797,10 +498,8 @@ plot(maples_height_bayes)
 ```{r}
 maples_height_bayes_anc
 # Statistics of reconstructed values
-
 summary(maples_height_bayes[["mcmc"]][2001:nrow(maples_height_bayes[["mcmc"]]), as.character(1:maples_tree$Nnode + length(maples_tree$tip.label))])
 # Plot the tree and reconstructed ancestral states
-
 plot.phylo(x = maples_tree, edge.width = 2, cex = 2)
 tiplabels(maples_height, adj = c(1, 0), col = "blue", bg = "yellow", cex = 1.5)
 nodelabels(round(x = maples_height_bayes_anc, digits = 2), cex = 1.5)
@@ -818,15 +517,12 @@ nodelabels(round(x = maples_height_bayes_anc, digits = 2), cex = 1.5)
 
 ```{r}
 # Continuous map
-
 ?contMap
 contMap(tree = maples_tree, x = maples_height)
 # Change colors with setMap()
-
 maples_contmap <- setMap(x = contMap(tree = maples_tree, x = maples_height), colors = c("white", "black"))
 plot(maples_contmap)
 # See ?par for more settings
-
 ```
 
 ![figure](contmapbw.png)
@@ -854,17 +550,15 @@ fancyTree(tree = maples_tree, type = "phenogram95", x = maples_height, ftype = "
 
 ![figure](phenogram.png)
 
-```{=html}
 <!--
+```{r}
 ## TODO Disparity-through-time
-
 disparity(phy = shorebird_tree, data = primates.body)
 dtt(phy = shorebird_tree, data = primates.body, nsim = 1000)
 # lineage-through-time plot
-
 ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRUE, gamma = TRUE)
--->
 ```
+-->
 
 ### Display 2 continuous characters in space and 3D tree connecting them
 
@@ -872,10 +566,8 @@ ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRU
 
 ```{r}
 # 2 characters on 2 axis
-
 phylomorphospace(tree = shorebird_tree, X = shorebird.data[, 2:3], label = "horizontal", lwd = 2)
 # 3D - 3 characters it a rotating cube
-
 phylomorphospace3d(tree = shorebird_tree, X = shorebird.data[, 2:4], label = TRUE)
 ```
 
@@ -885,10 +577,8 @@ phylomorphospace3d(tree = shorebird_tree, X = shorebird.data[, 2:4], label = TRU
 
 ```{r}
 # 3 characters on 2 axis and ancestral state reconstruction for all of them
-
 fancyTree(tree = shorebird_tree, type = "scattergram", X = shorebird.data[, 2:4], res = 500, ftype = "i")
 # See manuals for more settings
-
 ?fancyTree
 ?phenogram
 ?phylomorphospace
@@ -903,47 +593,34 @@ fancyTree(tree = shorebird_tree, type = "scattergram", X = shorebird.data[, 2:4]
 
 ```{r}
 # Plotting traits on trees
-
 # See options for plotting functions
-
 ?plotTree.wBars # There are more variants available
 ?dotTree
 ?plotSimmap
 # Plot the trees
-
 # Tip labels with bars with length proportional to character values
-
 plotTree.wBars(tree = shorebird_tree, x = shorebird_mmass, tip.labels = TRUE)
 # Tip labels with dots with size proportional to character values
-
 dotTree(tree = shorebird_tree, x = shorebird_mmass, tip.labels = TRUE, type = "cladogram")
-
-# ## TODO Disparity-through-time
-
-# disparity(phy = shorebird_tree, data = primates.body)
-
-# dtt(phy = shorebird_tree, data = primates.body, nsim = 1000)
-
-# # lineage-through-time plot
-
-# ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRUE, gamma = TRUE)
-
 ```
 
 ### Plotting traits on trees - plots
 
 ![figure](treeval.png)
 
+<!--
 ## Disparity
 
 ### Disparity through time
 
-```{=html}
-<!--
-    @@TOKEN0@@
-
--->
+```{r}
+# ## TODO Disparity-through-time
+# disparity(phy = shorebird_tree, data = primates.body)
+# dtt(phy = shorebird_tree, data = primates.body, nsim = 1000)
+# # lineage-through-time plot
+# ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRUE, gamma = TRUE)
 ```
+-->
 
 ## Tasks
 

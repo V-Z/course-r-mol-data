@@ -13,13 +13,10 @@
 
 ```{r}
 # Plot of missing data (white) and number of 2nd alleles
-
 glPlot(x = usflu_genlight, legend = TRUE, posi = "topleft")
 # Sum of the number of second allele in each SNP
-
 usflu_freq <- glSum(usflu_genlight)
 # Plot distribution of (second) allele frequencies
-
 hist(x = usflu_freq, proba = TRUE, col = "gold", xlab = "Allele frequencies", main = "Distribution of (second) allele frequencies")
 lines(x = density(usflu_freq)$x, y = density(usflu_freq)$y * 1.5, col = "red", lwd = 3)
 ```
@@ -28,21 +25,17 @@ lines(x = density(usflu_freq)$x, y = density(usflu_freq)$y * 1.5, col = "red", l
 
 ```{r}
 # Mean number of second allele in each SNP
-
 usflu_mean <- glMean(usflu_genlight)
 usflu_mean <- c(usflu_mean, 1 - usflu_mean)
 # Plot distribution of allele frequencies - play with parameters to get nice image
-
 hist(x = usflu_mean, proba = TRUE, col = "darkseagreen3", xlab = "Allele frequencies", main = "Distribution of allele frequencies", nclass = 20)
 lines(x = density(usflu_mean, bw = 0.05)$x, y = density(usflu_mean, bw = 0.05)$y * 2, lwd = 3)
 ```
 
 ```{r}
 # Number of missing values in each locus
-
 usflu_na_density <- density(glNA(usflu_genlight), bw = 10) # Play with bw parameter to get optimal image
 # Set range of xlim parameter from 0 to the length of original alignment
-
 plot(x = usflu_na_density, type = "n", xlab = "Position in the alignment", main = "Location of the missing values (NA)", xlim = c(0, 1701))
 polygon(c(usflu_na_density$x, rev(usflu_na_density$x)), c(usflu_na_density$y, rep(0, length(usflu_na_density$x))), col = transp("blue", alpha = 0.3))
 points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|", cex = 2, col = "blue")
@@ -58,26 +51,20 @@ points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|", cex = 2, c
 
 ```{r}
 # PCA - select number of retained PC axes, about 10 here
-
 usflu_pca <- glPca(x = usflu_genlight, center = TRUE, scale = FALSE, loadings = TRUE)
 # Plot PCA
-
 scatter.glPca(x = usflu_pca, posi = "topright")
 title("PCA of the US influenza data")
 # Loading plot - contribution of variables to the pattern observed
-
 loadingplot.glPca(x = usflu_pca)
 # Coloured plot
-
 colorplot(usflu_pca$scores, usflu_pca$scores, transp = TRUE, cex = 4)
 title("PCA of the US influenza data")
 abline(h = 0, v = 0, col = "grey")
 add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright", inset = 0.05, ratio = 0.3)
 # Calculate phylogenetic tree
-
 usflu_tree_genlight <- nj(dist.gene(as.matrix(usflu_genlight)))
 # Plot colored phylogenetic tree
-
 plot.phylo(x = usflu_tree_genlight, typ = "fan", show.tip = FALSE)
 tiplabels(pch = 20, col = num2col(usflu_annot[["year"]], col.pal = usflu_pal), cex = 4)
 title("NJ tree of the US influenza data")
@@ -89,6 +76,5 @@ title("NJ tree of the US influenza data")
 
 ```{r}
 # Add legend
-
 legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
 ```
