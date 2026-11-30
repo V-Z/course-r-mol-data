@@ -1,7 +1,6 @@
 # Population genetics
 
 <!--
-
 ### Libraries for loading data and population genetic analysis
 
 ```{r}
@@ -37,7 +36,6 @@ write.tree(phy = hauss_nj_bruvo, file = "haussknechtii.nwk")
 # Writes tree(s) in NEXUS format
 write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus")
 ```
-
 -->
 
 ## Population genetics and phylogenetics in R
@@ -156,26 +154,29 @@ library("philentropy") # Various genetic distances
 hauss_summ <- summary(hauss_genind)
 hauss_summ
 # Plot expected vs. observed heterozygosity - it looks like big difference
-plot(x = hauss_summ$Hexp, y = hauss_summ$Hobs, main =
-  "Observed vs expected heterozygosity", xlab = "Expected heterozygosity",
-  ylab = "Observed heterozygosity")
+plot(x = hauss_summ$Hexp, y = hauss_summ$Hobs,
+  main = "Observed vs expected heterozygosity",
+  xlab = "Expected heterozygosity", ylab = "Observed heterozygosity")
 abline(0, 1, col = "red")
-# Test normality of the vector - can we use bartlett.test() or t.test(), or
 ```
-
 
 ### Descriptive statistics II {.allowframebreaks}
 
 ```{r}
-# do we have to use weaker kruskal.test() or wilcox.test()?
+# Test normality of the vector - can we use bartlett.test() or t.test(),
+# or do we have to use weaker kruskal.test() or wilcox.test()?
 shapiro.test(hauss_summ$Hexp)
 # Bartlett's K-squared test of difference between observed and expected
 # heterozygosity - not significant
 bartlett.test(list(hauss_summ$Hexp, hauss_summ$Hobs)) # Output:
+```
+
+```
               Bartlett test of homogeneity of variances
 data:  list(hauss.summ$Hexp, hauss.summ$Hobs)
 Bartletts K-squared = 0.069894, df = 1, p-value = 0.7915
 ```
+
 ### Descriptive statistics III {.allowframebreaks}
 
 - `t.test` and `bartlett.test` require data to have normal distribution --- if the condition is not met, it is necessary to use some weaker non-parametric test (`kruskal.test`, `wilcox.test`, ...)
@@ -183,10 +184,13 @@ Bartletts K-squared = 0.069894, df = 1, p-value = 0.7915
 - `shapiro.test()` tests the normality of given vector
 
 ```{r}
-# T-test of difference between observed and expected heterozygosity -
-# strongly significant
-t.test(x = hauss_summ$Hexp, y = hauss_summ$Hobs, paired = TRUE, var.equal =
-  TRUE)
+# T-test of difference between observed and expected
+#  heterozygosity - strongly significant
+t.test(x = hauss_summ$Hexp, y = hauss_summ$Hobs,
+  paired = TRUE, var.equal = TRUE)
+```
+
+```
 # Output
               Paired t-test
 data:  hauss.summ$Hexp and hauss.summ$Hobs
@@ -209,11 +213,11 @@ plot(x = hauss_summ$n.by.pop, y = hauss_summ$pop.nall, xlab =
   "Populations sample size", ylab = "Number of alleles", main =
   "Alleles numbers and sample sizes", col = "red", pch = 20)
 # Add text description to the point
-text(x = hauss_summ$n.by.pop, y = hauss_summ$pop.nall, lab = names(
-  hauss_summ$n.by.pop), cex = 1.5)
+text(x = hauss_summ$n.by.pop, y = hauss_summ$pop.nall,
+  lab = names(hauss_summ$n.by.pop), cex = 1.5)
 # Barplots of various data
-barplot(height = hauss_summ$loc.n.all, ylab = "Number of alleles", main =
-  "Number of alleles per locus", las = 3)
+barplot(height = hauss_summ$loc.n.all, ylab = "Number of alleles",
+  main = "Number of alleles per locus", las = 3)
 barplot(height = hauss_summ$Hexp - hauss_summ$Hobs, main =
   "Heterozygosity: expected-observed", ylab = "Hexp - Hobs", las = 3)
 barplot(height = hauss_summ[["n.by.pop"]], main =
@@ -221,13 +225,13 @@ barplot(height = hauss_summ[["n.by.pop"]], main =
 dev.off()
 ```
 
-
 ### Descriptive statistics V
 
 ```{r}
 # Closes graphical device - otherwise following graphs would still be
 # divided into 4 parts
 ```
+
 ### Graphs from previous slides
 
 ![Heterozygosity etc.](img/heterozygosity.png)
@@ -268,9 +272,9 @@ Generally, there are plenty of different population indices (and distances and a
 ```{r}
 # poppr returns various population statistics for populations
 ?poppr # See details
-poppr(dat = hauss_genind, total = TRUE, sample = 1000, method = 4, missing =
-  "geno", cutoff = 0.15, quiet = FALSE, clonecorrect = FALSE, plot = TRUE,
-  index = "rbarD", minsamp = 1, legend = TRUE)
+poppr(dat = hauss_genind, total = TRUE, sample = 1000, method = 4,
+  missing = "geno", cutoff = 0.15, quiet = FALSE, clonecorrect = FALSE,
+  plot = TRUE, index = "rbarD", minsamp = 1, legend = TRUE)
 # Algorithms and equations utilized in poppr
 vignette("algo", package = "poppr")
 ```
@@ -280,6 +284,7 @@ vignette("algo", package = "poppr")
 ### Histograms of simulations of rbarD for each population
 
 **The populations are significantly far from being clonal**
+
 ### Poppr rbarD
 
 ![Poppr rbarD.](img/poppr.png)
@@ -292,6 +297,9 @@ vignette("algo", package = "poppr")
 # Departure from HWE
 # According to loci
 hauss_hwe_test <- hw.test(x = hauss_loci, B = 1000)
+```
+
+```
 # Results per-locus
 hauss.hwe.test
                chi^2   df   Pr(chi^2 >)  Pr.exact
@@ -299,7 +307,7 @@ hauss.hwe.test
 msta101    0.6927242    1  4.052393e-01     0.657
 msta102   83.0741964   10  1.250111e-13     0.000
 msta103   77.1819098   45  1.998865e-03     0.000
-    ...          ...  ...           ...       ... # Another loci...
+    ...          ...  ...           ...       ... # More loci...
 # Summary across all loci
 summary(hauss_hwe_test)
 ```
@@ -371,8 +379,8 @@ indNames(arabidopsis_genlight)
 # Population code consists of first three letters of individual's name -
 # extract the population name part
 substr(x = indNames(arabidopsis_genlight), start = 1, stop = 3)
-pop(arabidopsis_genlight) <- substr(x = indNames(arabidopsis_genlight),
-  start = 1, stop = 3)
+pop(arabidopsis_genlight) <-
+  substr(x = indNames(arabidopsis_genlight), start = 1, stop = 3)
 pop(arabidopsis_genlight) # Check it
 popNames(arabidopsis_genlight)
 ```
@@ -380,8 +388,8 @@ popNames(arabidopsis_genlight)
 ### F-statistics for mixed ploidy data II
 
 ```{r}
-arabidopsis_fst <- StAMPP::stamppFst(geno = arabidopsis_genlight, nboots =
-  100, percent = 95, nclusters = 8)
+arabidopsis_fst <- StAMPP::stamppFst(geno = arabidopsis_genlight,
+  nboots = 100, percent = 95, nclusters = 8)
 # On Windows maybe "nclusters = 1"
 # For large data use higher nclusters to parallelize calculations
 ?StAMPP::stamppFst # See details
@@ -390,8 +398,8 @@ arabidopsis_fst[["Fsts"]]
 # Matrix of P values
 arabidopsis_fst[["Pvalues"]]
 # Save results - open in spreadsheet (e.g. LibreOffice Calc)
-write.table(x = arabidopsis_fst[["Fsts"]], file = "arabidopsis_fst.tsv",
-  quote = FALSE, sep = "\t")
+write.table(x = arabidopsis_fst[["Fsts"]],
+  file = "arabidopsis_fst.tsv", quote = FALSE, sep = "\t")
 ```
 
 <!--
@@ -401,16 +409,15 @@ theta.msat(hauss_loci)
 ```
 -->
 
-
 ### F-statistics for mixed ploidy data III
 
 ```{r}
 # Correlation plot of pairwise Fst
-corrplot(corr = arabidopsis_fst[["Fsts"]], method = "circle", type =
-  "lower", col = funky(15), title =
-  "Correlation matrix of Fst among populations", is.corr = FALSE, diag =
-  FALSE, outline = TRUE, order = "alphabet", tl.pos = "lt", tl.col =
-  "black")
+corrplot(corr = arabidopsis_fst[["Fsts"]], method = "circle",
+  type = "lower", col = funky(15), title =
+  "Correlation matrix of Fst among populations", is.corr = FALSE,
+  diag = FALSE, outline = TRUE, order = "alphabet", tl.pos = "lt",
+  tl.col = "black")
 ?corrplot # See for more options
 # Display in similar way also another Fst tables
 ```
@@ -423,7 +430,6 @@ corrplot(corr = arabidopsis_fst[["Fsts"]], method = "circle", type =
   - 10 is usually considered as minimum, but more is recommended
 
 ### Multi locus genotypes
-
 
 ```{r}
 # Total number of MLGs (simple value)
@@ -438,12 +444,12 @@ mlg.id(hauss_genind)
 ```
 
 Functions from poppr package - the best for microsatellites, although available also for another data types
+
 ### Multi locus genotypes --- plot
 
 ![figure](img/mlg.png)
 
 ### Inbreeding
-
 
 ```{r}
 # Load training data
@@ -472,10 +478,9 @@ hist(x = microbov_bar, col = "firebrick", main =
   - Lines connect haplotypes according to their similarity
 - Suitable for less variable datasets, e.g. some mitochondrial or plastide genes (or SSRs for less variable species) --- otherwise the figure is messy
 
-  ![MSN](img/msn-bruvo_no_labels.png)
+![MSN](img/msn-bruvo_no_labels.png)
 
 ### Minimum Spanning Network
-
 
 ```{r}
 # See details and options...
@@ -483,14 +488,15 @@ hist(x = microbov_bar, col = "firebrick", main =
 # Get the MSN
 # Note SSRs repeats 'rep(2, 12)' - change according to your data
 # Here 12 SSRS loci of length 2 bp
-bruvo.msn(gid = hauss_genind, replen = rep(x = 2, times = 12), loss = TRUE,
-  palette = rainbow, vertex.label = "inds", gscale = TRUE, wscale = TRUE,
-  showplot = TRUE)
+bruvo.msn(gid = hauss_genind, replen = rep(x = 2, times = 12),
+  loss = TRUE, palette = rainbow, vertex.label = "inds",
+  gscale = TRUE, wscale = TRUE, showplot = TRUE)
 # For another data types
 ?poppr.msn
 # Interactive creation of MSN
 ?imsn
 ```
+
 ### MSN
 
 ![MSN](img/msn.png)
@@ -522,11 +528,10 @@ hauss_dist
 ```{r}
 # Nei's distance (not Euclidean) for populations (other methods are
 # available, see ?dist.genpop)
-hauss_dist_pop <- dist.genpop(x = hauss_genpop, method = 1, diag = TRUE,
-  upper = TRUE)
+hauss_dist_pop <- dist.genpop(x = hauss_genpop, method = 1,
+  diag = TRUE, upper = TRUE)
 hauss_dist_pop
 ```
-
 
 ### Basic distances II
 
@@ -534,14 +539,15 @@ hauss_dist_pop
 # Test if it is Euclidean
 is.euclid(hauss_dist_pop, plot = TRUE, print = TRUE, tol = 1e-10)
 # Turns to be Euclidean
-hauss_dist_pop <- cailliez(distmat = hauss_dist_pop, print = FALSE, tol =
-  1e-07, cor.zero = TRUE)
+hauss_dist_pop <- cailliez(distmat = hauss_dist_pop, print = FALSE,
+  tol = 1e-07, cor.zero = TRUE)
 # Test if it is Euclidean
 is.euclid(hauss_dist_pop, plot = TRUE, print = TRUE, tol = 1e-10)
 # Show it
 hauss_dist_pop
 my_dist <- cailliez(my_dist, print = TRUE, tol = 1e-10, cor.zero = TRUE)
 ```
+
 ### Distances reflecting microsatellite repeats {.allowframebreaks}
 
 - See poppr's manual and manual pages of the functions for details and different possibilities of settings
@@ -551,13 +557,13 @@ my_dist <- cailliez(my_dist, print = TRUE, tol = 1e-10, cor.zero = TRUE)
 # parameter - requires repetition length for every SSRs locus
 # E.g. if having 5 SSRs with repeat lengths 2, 2, 3, 3 and 2 bp use:
 # bruvo.dist(pop = ... replen = c(2, 2, 3, 3, 2)...)
-hauss_dist_bruvo <- bruvo.dist(pop = hauss_genind, replen = rep(x = 2,
-  times = 12), loss = TRUE)
+hauss_dist_bruvo <- bruvo.dist(pop = hauss_genind,
+  replen = rep(x = 2, times = 12), loss = TRUE)
 # Test if it is Euclidean
 is.euclid(hauss_dist_bruvo, plot = TRUE, print = TRUE, tol = 1e-10)
 # Turn to be Euclidean
-hauss_dist_bruvo <- cailliez(distmat = hauss_dist_bruvo, print = FALSE,
-  tol = 1e-07, cor.zero = TRUE)
+hauss_dist_bruvo <- cailliez(distmat = hauss_dist_bruvo,
+  print = FALSE, tol = 1e-07, cor.zero = TRUE)
 # Test if it is Euclidean
 is.euclid(hauss_dist_bruvo, plot = TRUE, print = TRUE, tol = 1e-10)
 # Show it
@@ -572,7 +578,7 @@ hauss_dist_bruvo
 
 - How to deal with zero distances in original matrix? There is no really good solution...
 
-  ![(Non-)Euclidean Bruvo distance...](img/bruvodist.png)
+![(Non-)Euclidean Bruvo distance...](img/bruvodist.png)
 
 ### More distances... I
 
@@ -592,7 +598,6 @@ hauss_dist_nei
 hauss_dist_diss <- diss.dist(x = hauss_genind, percent = FALSE, mat = TRUE)
 ```
 
-
 ### More distances... II
 
 ```{r}
@@ -605,9 +610,8 @@ hauss_dist_diss
 
 ```{r}
 # Import custom distance matrix - distances.txt must exist of the disk
-my_dist <- read.csv("distances.txt", header = TRUE, sep = "\t", dec = ".",
-  row.names = 1)
-# Or so...
+my_dist <- read.csv("distances.txt", header = TRUE, sep = "\t",
+  dec = ".", row.names = 1) # Or so...
 my_dist <- as.dist(my_dist)
 class(my_dist)
 is.euclid(my_dist, plot = TRUE, print = TRUE, tol = 1e-10)
@@ -616,6 +620,7 @@ my_dist
 is.euclid(my_dist, plot = TRUE, print = TRUE, tol = 1e-10)
 my_dist
 ```
+
 ### Different distances have different use case and outputs... {.allowframebreaks}
 
 **Different distances available in package poppr**
@@ -651,7 +656,6 @@ dists <- lapply(distances, function(x) {
 names(dists) <- distances
 ```
 
-
 ### Comparison of different matrices II
 
 ```{r}
@@ -667,9 +671,11 @@ x <- lapply(names(dists), function(x) {
 })
 dev.off() # Close graphical device to reset settings
 ```
+
 ### Neighbor-Joining of same dataset under different matrices
 
 **The results are very different...**
+
 ### Smae NJ based on different distance matrix
 
 ![Smae NJ based on different distance matrix.](img/distances.png)
@@ -722,8 +728,8 @@ dim(as.matrix(gunnera_dist))
 # data
 usflu_dists_l <- seploc(usflu_genlight, n.block = 10, parallel = FALSE)
 class(usflu_dists_l)
-usflu_dists <- lapply(X = usflu_dists_l, FUN = function(DDD) dist(as.matrix(
-  DDD)))
+usflu_dists <- lapply(X = usflu_dists_l,
+  FUN = function(DDD) dist(as.matrix(DDD)))
 class(usflu_dists)
 names(usflu_dists)
 class(usflu_dists[[1]])
@@ -815,12 +821,12 @@ heatmap(x = as.matrix(usflu_dist), Rowv = NA, Colv = NA, symm = TRUE)
 # Another possibility is to use function corrplot() from package corrplot
 ?corrplot::corrplot
 ```
+
 ### DNA distance displayed as heatmap
 
 ![DNA distance displayed as heatmap.](img/dna-dists.png)
 
 ### Heat maps
-
 
 ```{r}
 # Based on various distances
@@ -832,12 +838,12 @@ heatmap(as.matrix(hauss_dist_bruvo), symm = TRUE)
 heatmap(as.matrix(hauss_dist_diss), symm = TRUE)
 ?heatmap # Other options
 ```
+
 ### Heatmap with dendrogram
 
 ![Heatmap with dendrogram.](img/heatmap.png)
 
 ### Hierarchical clustering - UPGMA and others
-
 
 ```{r}
 # According to distance used
@@ -850,6 +856,7 @@ plot(hclust(d = hauss_dist_bruvo, method = "complete"))
 - This is very basic function to make clustering dendrogram
 - There are better possibilities (NJ etc --- see [slide](#neighbor-joining-tree) and onward)
 - More popular in ecology than in genetics
+
 ### UPGMA dendrogram
 
 ![UPGMA dendrogram.](img/hierclust.png)
@@ -867,8 +874,8 @@ title("UPGMA tree")
 # reconstructed distance from hclust object
 plot(x = as.vector(usflu_dist), y = as.vector(as.dist(cophenetic(
   usflu_upgma))), xlab = "Original pairwise distances", ylab =
-  "Pairwise distances on the tree", main = "Is UPGMA appropriate?", pch =
-  20, col = transp(col = "black", alpha = 0.1), cex = 2)
+  "Pairwise distances on the tree", main = "Is UPGMA appropriate?",
+  pch = 20, col = transp(col = "black", alpha = 0.1), cex = 2)
 abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(
   usflu_dist)), col = "red")
 # See NJ chapter for testing of this correlation
@@ -877,6 +884,7 @@ abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(
 ### UPGMA is not the best choice here...
 
 **All points in the right graph should be clustered along the red line...**
+
 ### UPGMA and its test
 
 ![UPGMA and its test.](img/upgma.png)
@@ -897,17 +905,16 @@ abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(
 # Calculates the tree (try with various distances)
 hauss_nj <- nj(hauss_dist)
 # Test tree quality - plot original vs. reconstructed distance
-plot(as.vector(hauss_dist), as.vector(as.dist(cophenetic(hauss_nj))), xlab =
-  "Original distance", ylab = "Reconstructed distance")
-abline(lm(as.vector(hauss_dist) ~ as.vector(as.dist(cophenetic(hauss_nj)))),
-  col = "red")
+plot(as.vector(hauss_dist), as.vector(as.dist(cophenetic(hauss_nj))),
+  xlab = "Original distance", ylab = "Reconstructed distance")
+abline(lm(as.vector(hauss_dist) ~
+  as.vector(as.dist(cophenetic(hauss_nj)))), col = "red")
 cor.test(x = as.vector(hauss_dist), y = as.vector(as.dist(cophenetic(
   hauss_nj))), alternative = "two.sided")
 # Testing the correlation
-summary(lm(as.vector(hauss_dist) ~ as.vector(as.dist(cophenetic(
-  hauss_nj)))))
+summary(lm(as.vector(hauss_dist) ~
+  as.vector(as.dist(cophenetic(hauss_nj)))))
 ```
-
 
 ### Calculate and test NJ tree II
 
@@ -917,9 +924,10 @@ summary(lm(as.vector(hauss_dist) ~ as.vector(as.dist(cophenetic(
 plot.phylo(x = hauss_nj, type = "phylogram")
 plot.phylo(x = hauss_nj, type = "cladogram", edge.width = 2)
 plot.phylo(x = hauss_nj, type = "fan", edge.width = 2, edge.lty = 2)
-plot.phylo(x = hauss_nj, type = "radial", edge.color = "red", edge.width =
-  2, edge.lty = 3, cex = 2)
+plot.phylo(x = hauss_nj, type = "radial", edge.color = "red",
+  edge.width = 2, edge.lty = 3, cex = 2)
 ```
+
 ### Choose your tree...
 
 ![NJ trees.](img/nj1.png)
@@ -934,14 +942,13 @@ plot.phylo(x = hauss_nj, type = "radial", edge.color = "red", edge.width =
 hauss_loci_nopop <- hauss_loci
 hauss_loci_nopop[["population"]] <- NULL
 # Calculate the bootstrap - repeat EXACTLY ALL STEPS from data to tree
-hauss_boot <- boot.phylo(phy = hauss_nj, x = hauss_loci_nopop, FUN =
-  function(xxX) nj(dist.gene(loci2genind(xxX)@tab, method = "pairwise")),
-  B = 1000)
+hauss_boot <- boot.phylo(phy = hauss_nj, x = hauss_loci_nopop,
+  FUN = function(xxX) nj(dist.gene(loci2genind(xxX)@tab,
+  method = "pairwise")), B = 1000)
 # boot.phylo returns NUMBER of replicates - NO PERCENTAGE
 # Plot the tree
 plot.phylo(x = hauss_nj, type = "unrooted", main = "Neighbour-Joining tree")
 ```
-
 
 ### Bootstrap II
 
@@ -955,6 +962,7 @@ hauss_aboot <- aboot(x = hauss_genind, tree = nj, distance = nei.dist,
 # Bootstrap values are in slot node.label
 ?aboot # See details...
 ```
+
 ### Plotting bootstrap and nicer trees
 
 ```{r}
@@ -967,8 +975,8 @@ nodelabels(text = round(hauss_boot / 10))
 # information in genind object
 nj_rainbow <- colorRampPalette(rainbow(length(popNames(hauss_genind))))
 # Colored tips
-tiplabels(text = indNames(hauss_genind), bg = fac2col(x = pop(hauss_genind),
-  col.pal = nj_rainbow))
+tiplabels(text = indNames(hauss_genind),
+  bg = fac2col(x = pop(hauss_genind), col.pal = nj_rainbow))
 # Add axis with distances
 axisPhylo()
 # From node labels let's remove unneeded frame
@@ -981,12 +989,12 @@ nodelabels(text = round(hauss_boot / 10), frame = "none", bg = "white")
 
 ```{r}
 # As tip label we use only symbols - see ?points for graphical details
-tiplabels(frame = "none", pch = rep(x = 0:4, times = c(13, 17, 2, 6, 9)),
-  lwd = 2, cex = 2)
+tiplabels(frame = "none", pch = rep(x = 0:4,
+  times = c(13, 17, 2, 6, 9)), lwd = 2, cex = 2)
 # Plot a legend explainindg symbols
-legend(x = "topleft", legend = c("He", "Oh", "Pr", "Ne", "Sk"), border =
-  "black", pch = 0:4, pt.lwd = 2, pt.cex = 2, bty = "o", bg = "lightgrey",
-  box.lwd = 2, cex = 1.2, title = "Populations")
+legend(x = "topleft", legend = c("He", "Oh", "Pr", "Ne", "Sk"),
+  border = "black", pch = 0:4, pt.lwd = 2, pt.cex = 2, bty = "o",
+  bg = "lightgrey", box.lwd = 2, cex = 1.2, title = "Populations")
 ?plot.phylo
 ?nodelabels
 ?legend
@@ -1003,18 +1011,17 @@ legend(x = "topleft", legend = c("He", "Oh", "Pr", "Ne", "Sk"), border =
 
 ```{r}
 # Plot a nice tree with colored tips
-plot.phylo(x = hauss_nj, type = "unrooted", show.tip = FALSE, edge.width =
-  3, main = "Neighbour-Joining tree")
+plot.phylo(x = hauss_nj, type = "unrooted", show.tip = FALSE,
+  edge.width = 3, main = "Neighbour-Joining tree")
 # Plot BW tree with tip symbols and legend
-plot.phylo(x = hauss_nj, type = "cladogram", show.tip = FALSE, edge.width =
-  3, main = "Neighbour-Joining tree")
+plot.phylo(x = hauss_nj, type = "cladogram", show.tip = FALSE,
+  edge.width = 3, main = "Neighbour-Joining tree")
 # Bruvo's distance - NJ
 hauss_nj_bruvo <- bruvo.boot(pop = hauss_genind, replen = rep(2, 12),
   sample = 1000, tree = "nj", showtree = TRUE, cutoff = 1, quiet = FALSE)
 plot.phylo(x = hauss_nj_bruvo, type = "unrooted", show.tip = FALSE,
   edge.width = 3, main = "Neighbor-Joining tree")
 ```
-
 
 ### Trees based on Bruvo's distance II
 
@@ -1024,23 +1031,23 @@ plot.phylo(x = hauss_nj_bruvo, type = "unrooted", show.tip = FALSE,
 nodelabels(hauss_nj_bruvo[["node.labels"]])
 # Note you can call node labels from phylo object as phylo$node.labels or
 # phylo[["node.labels"]]
-tiplabels(hauss_nj_bruvo[["tip.label"]], bg = fac2col(x = hauss_genind$pop,
-  col.pal = nj_rainbow))
+tiplabels(hauss_nj_bruvo[["tip.label"]],
+  bg = fac2col(x = hauss_genind$pop, col.pal = nj_rainbow))
 # Bruvo's distance - UPGMA
 hauss_upgma <- bruvo.boot(pop = hauss_genind, replen = rep(2, 12), sample =
   1000, tree = "upgma", showtree = TRUE, cutoff = 1, quiet = FALSE)
-plot.phylo(hauss_upgma, type = "unrooted", show.tip = FALSE, edge.width = 3,
-  main = "UPGMA tree")
+plot.phylo(hauss_upgma, type = "unrooted", show.tip = FALSE,
+  edge.width = 3, main = "UPGMA tree")
 nodelabels(hauss_upgma[["node.labels"]])
-tiplabels(hauss_upgma[["tip.label"]], bg = fac2col(x = hauss_genind@pop,
-  col.pal = nj_rainbow))
+tiplabels(hauss_upgma[["tip.label"]],
+  bg = fac2col(x = hauss_genind@pop, col.pal = nj_rainbow))
 ```
+
 ### Choose your tree...
 
 ![NJ and UPGMA tree based on Bruvo distance.](img/nj-upgma-bruvo.png)
 
 ### NJ tree of populations
-
 
 ```{r}
 # Populations
@@ -1048,14 +1055,15 @@ tiplabels(hauss_upgma[["tip.label"]], bg = fac2col(x = hauss_genind@pop,
 ?poppr::aboot
 ?poppr::nei.dist
 # Calculations
-hauss_nj_pop <- aboot(x = hauss_genpop, tree = "nj", distance = "nei.dist",
-  sample = 1000, showtree = FALSE)
+hauss_nj_pop <- aboot(x = hauss_genpop, tree = "nj",
+  distance = "nei.dist", sample = 1000, showtree = FALSE)
 # Information about result
 print.phylo(hauss_nj_pop)
 # Plot a tree
-plot.phylo(x = hauss_nj_pop, type = "radial", show.node.label = TRUE, cex =
-  1.2, edge.width = 3, main = "Neighbor-Joining tree of populations")
+plot.phylo(x = hauss_nj_pop, type = "radial", show.node.label = TRUE,
+  cex = 1.2, edge.width = 3, main = "Neighbor-Joining tree of populations")
 ```
+
 ### Population NJ tree
 
 ![Population NJ tree.](img/nj_pop.png)
@@ -1074,8 +1082,8 @@ title("Unrooted NJ tree")
 usflu_pal <- colorRampPalette(topo.colors(length(levels(as.factor(
   usflu_annot[["year"]])))))
 # Tip labels
-tiplabels(text = usflu_annot$year, bg = num2col(usflu_annot$year, col.pal =
-  usflu_pal), cex = 0.75)
+tiplabels(text = usflu_annot$year,
+  bg = num2col(usflu_annot$year, col.pal = usflu_pal), cex = 0.75)
 # Legend - describing years - pretty() automatically shows best values from
 # given range, num2col() selects colors from color scale
 legend(x = "bottomright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
@@ -1109,18 +1117,17 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
 ```{r}
 # Bootstrap rooted tree
 # Calculate it
-usflu_boot <- boot.phylo(phy = usflu_tree_rooted, x = usflu_dna, FUN =
-  function(EEE) root.phylo(nj(dist.dna(EEE, model = "TN93")), outgroup = 1),
-  B = 1000)
+usflu_boot <- boot.phylo(phy = usflu_tree_rooted, x = usflu_dna,
+  FUN = function(EEE) root.phylo(nj(dist.dna(EEE, model = "TN93")),
+  outgroup = 1), B = 1000)
 # Plot the tree
 plot.phylo(x = usflu_tree_rooted, show.tip = FALSE, edge.width = 2)
 title("NJ tree + bootstrap values")
 tiplabels(frame = "none", pch = 20, col = transp(num2col(x =
-  usflu_annot$year, col.pal = usflu_pal), alpha = 0.7), cex = 3.5, fg =
-  "transparent")
+  usflu_annot$year, col.pal = usflu_pal), alpha = 0.7), cex = 3.5,
+  fg = "transparent")
 axisPhylo()
 ```
-
 
 ### Bootstrap rooted tree II
 
@@ -1133,6 +1140,7 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
 # it into percent
 nodelabels(text = round(usflu_boot / 10), cex = 0.75)
 ```
+
 ### Collapse branches with low bootstrap support I
 
 ```{r}
@@ -1141,15 +1149,14 @@ usflu_tree_usflu_na_density <- usflu_tree_rooted
 # Determine branches with low support - note BS values are in raw numbers -
 # use desired percentage with respect to number of bootstraps
 usflu_tocollapse <- match(x = which(usflu_boot < 700) + length(
-  usflu_tree_rooted$tip.label), table = usflu_tree_usflu_na_density$edge[,
-  2])
+  usflu_tree_rooted$tip.label),
+  table = usflu_tree_usflu_na_density$edge[, 2])
 # Set length of bad branches to zero
 usflu_tree_usflu_na_density$edge.length[usflu_tocollapse] <- 0
 # Create new tree
-usflu_tree_collapsed <- di2multi(phy = usflu_tree_usflu_na_density, tol =
-  0.00001)
+usflu_tree_collapsed <- di2multi(phy = usflu_tree_usflu_na_density,
+  tol = 0.00001)
 ```
-
 
 ### Collapse branches with low bootstrap support II
 
@@ -1163,6 +1170,7 @@ axisPhylo()
 legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
   col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
 ```
+
 ### The trees
 
 ![NJ trees from DNA sequences.](img/nj_dna.png)
@@ -1206,9 +1214,9 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
 
 ```{r}
 # Calculate it - based on various distance matrix
-hauss_pcoa <- dudi.pco(d = dist.gene(x = scaleGen(x = hauss_genind, center =
-  TRUE, scale = FALSE, truenames = TRUE), method = "pairwise"), scannf =
-  FALSE, nf = 3)
+hauss_pcoa <- dudi.pco(d = dist.gene(x = scaleGen(x = hauss_genind,
+  center = TRUE, scale = FALSE, truenames = TRUE), method = "pairwise"),
+  scannf = FALSE, nf = 3)
 # Basic display
 s.label(dfxy = hauss_pcoa$li, clabel = 0.75)
 # To plot different axes use for example "...dfxy = hauss_pcoa$li[c(2,
@@ -1217,39 +1225,39 @@ s.label(dfxy = hauss_pcoa$li, clabel = 0.75)
 s.kde2d(dfxy = hauss_pcoa$li, cpoint = 0, add.plot = TRUE)
 ```
 
-
 ### PCoA II
 
 ```{r}
 # Add histogram of Eigenvalues
-add.scatter.eig(w = hauss_pcoa$eig, nf = 3, xax = 1, yax = 2, posi =
-  "topleft", sub = "Eigenvalues")
+add.scatter.eig(w = hauss_pcoa$eig, nf = 3, xax = 1, yax = 2,
+  posi = "topleft", sub = "Eigenvalues")
 # Percentage of variance explained by each PC axis
 100 * hauss_pcoa$eig / sum(hauss_pcoa$eig)
 # Colored display according to populations
 hauss_pcoa_col <- rainbow(length(popNames(hauss_genind)))
 # Creates vector of colors according to populations
 s.class(dfxy = hauss_pcoa$li, fac = pop(hauss_genind), col = hauss_pcoa_col)
-add.scatter.eig(w = hauss_pcoa$eig, nf = 3, xax = 1, yax = 2, posi =
+add.scatter.eig(w = hauss_pcoa$eig, nf = 3, xax = 1, yax = 2,
   "bottomleft", sub = "Eigenvalues")
 title("Principal Coordinates Analysis") # Adds title to the graph
 ```
-### PCoA III
 
+### PCoA III
 
 ```{r}
 # Based on Bruvo's distance
-hauss_pcoa_bruvo <- dudi.pco(d = bruvo.dist(pop = hauss_genind, replen =
-  rep(2, 12)), scannf = FALSE, nf = 3)
-s.class(dfxy = hauss_pcoa_bruvo$li, fac = pop(hauss_genind), col =
-  hauss_pcoa_col)
+hauss_pcoa_bruvo <- dudi.pco(d = bruvo.dist(pop = hauss_genind,
+  replen = rep(2, 12)), scannf = FALSE, nf = 3)
+s.class(dfxy = hauss_pcoa_bruvo$li, fac = pop(hauss_genind),
+  col = hauss_pcoa_col)
 add.scatter.eig(hauss_pcoa_bruvo$eig, posi = "bottomright", 3, 1, 2)
 # Another possibility for colored plot (see ?colorplot for details)
-colorplot(xy = hauss_pcoa$li[c(1, 2)], X = hauss_pcoa$li, transp = TRUE,
-  cex = 3, xlab = "PC 1", ylab = "PC 2")
+colorplot(xy = hauss_pcoa$li[c(1, 2)], X = hauss_pcoa$li,
+  transp = TRUE, cex = 3, xlab = "PC 1", ylab = "PC 2")
 title(main = "PCoA, axes 1 and 2")
 abline(v = 0, h = 0, col = "grey", lty = 2)
 ```
+
 ### Basic PCoA
 
 ![Basic PCoA.](img/pcoa.png)
@@ -1274,6 +1282,9 @@ abline(v = 0, h = 0, col = "grey", lty = 2)
 hauss_pop <- pop(hauss_genind)
 hauss_amova <- pegas::amova(hauss_dist ~ hauss_pop, data = NULL, nperm =
   1000, is.squared = FALSE)
+```
+
+```
 # See results
 hauss_amova
 ...

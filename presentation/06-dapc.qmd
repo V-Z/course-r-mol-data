@@ -39,14 +39,13 @@ adegenetServer("DAPC")
 # Retain all informative PC (here about 35). According to second graph
 # select best K (here 2 or 3).
 hauss_kfind <- find.clusters(x = hauss_genind, stat = "BIC",
-  choose.n.clust = TRUE, max.n.clust = 10, n.iter = 100000, n.start = 100,
-  scale = FALSE, truenames = TRUE)
+  choose.n.clust = TRUE, max.n.clust = 10, n.iter = 100000,
+  n.start = 100, scale = FALSE, truenames = TRUE)
 # See results as text
 table(pop(hauss_genind), hauss_kfind$grp)
 hauss_kfind
 # Graph showing table of original and inferred populations and assignment of
 ```
-
 
 ### K-find --- Bayesian K-means clustering II
 
@@ -60,12 +59,12 @@ hauss_kfind3 <- find.clusters(x = hauss_genind, n.pca = 35, n.clust = 3,
   stat = "BIC", choose.n.clust = FALSE, n.iter = 100000, n.start = 100,
   scale = FALSE, truenames = TRUE)
 ```
+
 ### K-find outputs
 
 - Cumulative variance of axis
 - BIC helps to select the best K
 - Original and inferred groups
-
 
 ```{r}
 # See results as text
@@ -76,6 +75,7 @@ hauss_kfind3
 table.value(df = table(pop(hauss_genind), hauss_kfind3$grp), col.labels =
   paste("Inferred\ncluster", seq_along(hauss_kfind3$size)), grid = TRUE)
 ```
+
 ### K-means clustering
 
 ![K-means clustering.](img/kmeans.png)
@@ -94,10 +94,9 @@ hauss_dapc <- dapc(x = hauss_genind, pop = hauss_kfind$grp, center = TRUE,
 hauss_dapc
 # Density functions
 scatter(x = hauss_dapc, xax = 1, yax = 1, main = "DAPC", bg = "white",
-  solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2"), posi.leg =
-  "topright")
+  solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2"),
+  posi.leg = "topright")
 ```
-
 
 ### DAPC code II
 
@@ -109,6 +108,7 @@ compoplot(x = hauss_dapc, xlab = "Individuals", leg = FALSE)
 # Loadingplot - alleles the most adding to separation of individuals
 loadingplot(x = hauss_dapc$var.contr)
 ```
+
 ### DAPC for K=2
 
 ![DAPC for K=2.](img/dapc2.png)
@@ -151,11 +151,10 @@ scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg =
   posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg =
   TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
 # Density functions - only for first axis here!
-scatter(x = hauss_dapc3, xax = 1, yax = 1, main = "DAPC", bg = "white",
-  solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"),
-  posi.leg = "topleft")
+scatter(x = hauss_dapc3, xax = 1, yax = 1, main = "DAPC",
+  bg = "white", solid = 0.5, leg = TRUE,
+  txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
 ```
-
 
 ### DAPC code V
 
@@ -169,6 +168,7 @@ loadingplot(hauss_dapc3$var.contr)
 # alfa-score - according to number of PC axis
 optim.a.score(hauss_dapc3)
 ```
+
 ### DAPC for K=3, extra information
 
 ![DAPC scatter plots.](img/dapc3-extra.png)

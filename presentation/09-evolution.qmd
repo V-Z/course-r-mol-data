@@ -44,40 +44,40 @@ plot.phylo(shorebird_tree)
 
 ```{r}
 # PIC - phylogenetically independent contrasts
-shorebird_pic_fmass <- pic(x = shorebird.data[["F.Mass"]], phy =
-  shorebird_tree, scaled = TRUE, var.contrasts = FALSE, rescaled.tree =
-  FALSE)
-shorebird_pic_eggmass <- pic(x = shorebird.data[["Egg.Mass"]], phy =
-  shorebird_tree, scaled = TRUE, var.contrasts = FALSE, rescaled.tree =
-  FALSE)
+shorebird_pic_fmass <- pic(x = shorebird.data[["F.Mass"]],
+  phy = shorebird_tree, scaled = TRUE, var.contrasts = FALSE,
+  rescaled.tree = FALSE)
+shorebird_pic_eggmass <- pic(x = shorebird.data[["Egg.Mass"]],
+  phy = shorebird_tree, scaled = TRUE, var.contrasts = FALSE,
+  rescaled.tree = FALSE)
 # Plot a tree with PIC values
 plot.phylo(x = shorebird_tree, edge.width = 2, cex = 0.8)
-nodelabels(round(shorebird_pic_fmass, digits = 3), adj = c(0, -0.5), frame =
-  "none", col = "red")
-nodelabels(round(shorebird_pic_eggmass, digits = 3), adj = c(0, 1), frame =
-  "none", col = "red")
+nodelabels(round(shorebird_pic_fmass, digits = 3),
+  adj = c(0, -0.5), frame = "none", col = "red")
+nodelabels(round(shorebird_pic_eggmass, digits = 3),
+  adj = c(0, 1), frame = "none", col = "red")
 add.scale.bar()
 ```
-
 
 ### PIC and its plotting II
 
 ```{r}
 # Plot PIC
-plot(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, pch = 16, cex =
-  1.5)
+plot(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, pch = 16,
+  cex = 1.5)
 abline(a = 0, b = 1, lty = 2) # x = y line
 # Correlation of PIC of body mass and longevity
 cor(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, method = "pearson")
 ```
-### Plot of PIC (on the tree) and test the correlation
 
+### Plot of PIC (on the tree) and test the correlation
 
 ```{r}
 # Correlation test
 cor.test(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, alternative =
   "greater", method = "pearson")
 ```
+
 ### PIC plots
 
 ![PIC plots.](img/pic.png)
@@ -87,18 +87,33 @@ cor.test(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, alternative =
 ```{r}
 # Linear model of both PICs
 lm(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass)
+```
+
+```
 Coefficients:
       (Intercept)  shorebird_pic_eggmass
             2.636                  9.110
+```
+
+```{r}
 # Because PICs have expected mean zero - such linear regressions should be
 # done through the origin (i.e. the intercept is set to zero)
 lm(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass - 1)
+```
+
+```
 Coefficients:
       (Intercept)  shorebird_pic_eggmass
             2.636                  9.110
+```
+
+```{r}
 # Permutation procedure to test PIC
-lmorigin(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass, nperm =
-  1000)
+lmorigin(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass,
+  nperm = 1000)
+```
+
+```
 Coefficients and parametric test results 
                       Coefficient Std_error t-value  Pr(>|t|)
 shorebird.pic.eggmass     9.14518   0.60274  15.173 < 2.2e-16 ***
@@ -141,31 +156,31 @@ diag(shorebird_weights) <- 0
 # Calculate Moran's I
 Moran.I(x = shorebird.data[["M.Mass"]], weight = shorebird_weights,
   alternative = "greater")
-# Significant, but super small, positive phylogenetic correlation among body
-# mass
+# Significant, but super small, positive phylogenetic correlation
+# among body mass
 Moran.I(x = shorebird.data[["F.Mass"]], weight = shorebird_weights,
   alternative = "greater")
-# Significant, but super small, positive phylogenetic correlation among body
-# mass
+# Significant, but super small, positive phylogenetic correlation
+# among body mass
 # Test of Moran's with randomisation procedure
 library("ade4")
 ?gearymoran
-gearymoran(bilis = shorebird_weights, X = shorebird.data[, 2:5], nrepet =
-  1000)
+gearymoran(bilis = shorebird_weights, X = shorebird.data[, 2:5],
+  nrepet = 1000)
 ```
-
 
 ### Testing of Moran's *I* II
 
 ```{r}
 # For all characters significant, but very small
-# Test of Abouheif designed to detect phylogenetic autocorrelation in a
-# quantitative trait - in fact Moran's I test using a particular
+# Test of Abouheif designed to detect phylogenetic autocorrelation
+# in a quantitative trait - in fact Moran's I test using a particular
 # phylogenetic proximity between tips
 library("adephylo")
-abouheif.moran(x = shorebird.data[, 2:5], W = shorebird_weights, method =
-  "oriAbouheif", nrepet = 1000, alter = "greater")
+abouheif.moran(x = shorebird.data[, 2:5], W = shorebird_weights,
+  method = "oriAbouheif", nrepet = 1000, alter = "greater")
 ```
+
 ### Correlogram to visualize results of phylogenetic autocorrelation analysis I
 
 ```{r}
@@ -177,32 +192,32 @@ data(carnivora)
 head(carnivora)
 # Calculate the correlogram
 ?correlogram.formula
-carnivora_correlogram <- correlogram.formula(formula = SW ~ Order /
-  SuperFamily / Family / Genus, data = carnivora)
+carnivora_correlogram <- correlogram.formula(formula =
+  SW ~ Order / SuperFamily / Family / Genus, data = carnivora)
 # See results
 carnivora_correlogram
 ```
-
 
 ### Correlogram to visualize results of phylogenetic autocorrelation analysis II
 
 ```{r}
 # Calculate the correlogram - test for both body masses
-carnivora_correlogram2 <- correlogram.formula(formula = SW + FW ~ Order /
-  SuperFamily / Family / Genus, data = carnivora)
+carnivora_correlogram2 <- correlogram.formula(formula =
+  SW + FW ~ Order / SuperFamily / Family / Genus, data = carnivora)
 # See results
 carnivora_correlogram2
 # Plot it
-plot(x = carnivora_correlogram, legend = TRUE, test.level = 0.05, col = c(
-  "white", "black"))
+plot(x = carnivora_correlogram, legend = TRUE, test.level = 0.05,
+  col = c("white", "black"))
 # Plot it - test for both body masses
 # Two graphs
-plot(x = carnivora_correlogram2, lattice = TRUE, legend = TRUE, test.level =
-  0.05)
+plot(x = carnivora_correlogram2, lattice = TRUE, legend = TRUE,
+  test.level = 0.05)
 # Only one graph
 plot(x = carnivora_correlogram2, lattice = FALSE, legend = TRUE,
   test.level = 0.05)
 ```
+
 ### Correlograms of SW and SW+FW (in one or two graphs) depending on taxonomic level with marked significance
 
 ![Correlograms.](img/correlog.png)
@@ -251,15 +266,14 @@ library("adephylo")
 # Library needed to create phylo4d object required by ppca
 library("phylobase")
 # Calculate pPCA
-shorebird_ppca <- ppca(x = phylo4d(x = shorebird_tree, shorebird.data[, 2:
-  5]), method = "patristic", center = TRUE, scale = TRUE, scannf = TRUE,
-  nfposi = 1, nfnega = 0)
+shorebird_ppca <- ppca(x = phylo4d(x = shorebird_tree,
+  shorebird.data[, 2:5]), method = "patristic", center = TRUE,
+  scale = TRUE, scannf = TRUE, nfposi = 1, nfnega = 0)
 # Print results
 print(shorebird_ppca)
 # See summary information
 summary(shorebird_ppca)
 ```
-
 
 ### Phylogenetic principal component analysis --- the code II
 
@@ -273,6 +287,7 @@ screeplot(shorebird_ppca)
 # phylogenetic tree
 plot(shorebird_ppca)
 ```
+
 ### Plot pPCA results --- global vs. local structure, decomposition of pPCA eigenvalues, PCA plot of variables and PCA scores for variables on phylogenetic tree
 
 ![Phylogenetic PCA.](img/ppca.png)
@@ -289,8 +304,8 @@ plot(shorebird_ppca)
 # according to the given tree - same parameters (except 'value')
 # Fitting an Ornstein-Uhlenbeck Motion model in PGLS
 library("nlme")
-summary(gls(model = F.Mass ~ Egg.Mass, data = shorebird.data, correlation =
-  corBrownian(value = 1, phy = shorebird_tree)))
+summary(gls(model = F.Mass ~ Egg.Mass, data = shorebird.data,
+  correlation = corBrownian(value = 1, phy = shorebird_tree)))
 ```
 
 ### Implementation in caper package
@@ -301,8 +316,8 @@ library("caper") # Load needed library
 shorebird_pgls <- pgls(formula = shorebird.data[["F.Mass"]] ~
   shorebird.data[["Egg.Mass"]], data = comparative.data(phy =
   shorebird_tree, data = as.data.frame(cbind(shorebird.data[["F.Mass"]],
-  shorebird.data[["Egg.Mass"]], shorebird.data[["Species"]])), names.col =
-  V3, vcv = TRUE))
+  shorebird.data[["Egg.Mass"]], shorebird.data[["Species"]])),
+  names.col = V3, vcv = TRUE))
 summary(shorebird_pgls) # See the result
 # See the plot of observer and fitted values
 plot(shorebird_pgls)
@@ -313,11 +328,11 @@ AIC(shorebird_pgls) # Akaike's information criterion (smaller = better)
 
 ### Results of PGLS
 
-
 - `pgls()` uses maximum likelihood to test for phylogenetic signal
 - The signal is clearly presented
 - Usually, tuning the model (possible data transformations and/or changing model parameters) is necessary to find the best model --- AIC helps (lower is better)
 - See [caper manual](https://CRAN.R-project.org/package=caper) for details
+
 ### PGLS
 
 ![PGLS.](img/shorebirds.png)
@@ -329,12 +344,12 @@ AIC(shorebird_pgls) # Akaike's information criterion (smaller = better)
 
 ```{r}
 # Calculate the model
-compar.gee(formula = shorebird.data[["F.Mass"]] ~ shorebird.data[[
-  "Egg.Mass"]], phy = shorebird_tree)
+compar.gee(formula = shorebird.data[["F.Mass"]] ~
+  shorebird.data[["Egg.Mass"]], phy = shorebird_tree)
 # or with correlation matrix
-compar.gee(formula = shorebird.data[["F.Mass"]] ~ shorebird.data[[
-  "Egg.Mass"]], corStruct = corMartins(value = 1, phy = shorebird_tree,
-  fixed = TRUE))
+compar.gee(formula = shorebird.data[["F.Mass"]] ~
+  shorebird.data[["Egg.Mass"]], corStruct =
+  corMartins(value = 1, phy = shorebird_tree, fixed = TRUE))
 # for corStruct there are similar functions corBlomberg, corMartins,
 # corPagel, corBrownian - see manuals for differences
 ```
@@ -370,8 +385,11 @@ phylosignal(x = shorebird_mmass, phy = shorebird_tree, reps = 1000,
   checkdata = TRUE)
 # Analyze multiple traits in once with multiPhylosignal, it requires data
 # frame of numerical values
-multiPhylosignal(x = shorebird.data[, 2:5], phy = shorebird_tree, reps =
-  1000)
+multiPhylosignal(x = shorebird.data[, 2:5], phy = shorebird_tree,
+  reps = 1000)
+```
+
+```
                 K PIC.variance.obs PIC.variance.rnd.mean PIC.variance.P...
 M.Mass   1.089419     5.139489e+02          3.278559e+03    0.000999001...
 F.Mass   1.092474     6.316701e+02          3.993696e+03    0.000999001...
@@ -390,8 +408,8 @@ Cl.size  0.673523     8.397776e-03          3.323744e-02    0.000999001...
 library("phytools")
 ?phylosig # See for details
 # Test for phylogenetic signal (here without SE)
-phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "K", test =
-  TRUE, nsim = 1000)
+phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "K",
+  test = TRUE, nsim = 1000)
 plot(phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "K",
   test = TRUE, nsim = 1000))
 phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "lambda",
@@ -407,8 +425,8 @@ phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "lambda",
 # phylosig() can be used as an alternative to phylosignal() - the functions
 # are similar in basic usage
 # Examples of usage of GLS for testing of phylogenetic signal
-summary(gls(model = shorebird_mmass ~ 1, correlation = corBrownian(value =
-  1, phy = shorebird_tree)))
+summary(gls(model = shorebird_mmass ~ 1, correlation =
+  corBrownian(value = 1, phy = shorebird_tree)))
 summary(pgls(formula = shorebird_mmass ~ 1, data = comparative.data(phy =
   shorebird_tree, data = as.data.frame(cbind(shorebird.data[["M.Mass"]],
   shorebird.data[["Species"]])), names.col = V2, vcv = TRUE)))
@@ -422,13 +440,13 @@ summary(pgls(formula = shorebird_mmass ~ 1, data = comparative.data(phy =
 data(maples, package = "adephylo")
 ?adephylo::maples
 # Process the phylogenetic tree
-# maples data provide tree as plain text in NEWICK, must be imported into
-# the phylo object
+# maples data provide tree as plain text in NEWICK,
+# must be imported into the phylo object
 maples_tree <- read.tree(text = maples[["tre"]])
 maples_tree
 plot.phylo(maples_tree)
-# For plenty of analysis it must be fully resolved (bifurcating), rooting
-# and ultrametricity often helps
+# For plenty of analysis it must be fully resolved (bifurcating),
+# rooting and ultrametricity often helps
 is.binary.phylo(maples_tree)
 is.rooted.phylo(maples_tree)
 is.ultrametric.phylo(maples_tree)
@@ -466,24 +484,23 @@ maples_lfpt
 # Brownian motion model fit by maximum likelihood
 library("ape")
 ?ace # See for possible settings
-maples_height_ace <- ace(x = maples_height, phy = maples_tree, type =
-  "continuous", method = "REML", corStruct = corBrownian(value = 1, phy =
-  maples_tree))
+maples_height_ace <- ace(x = maples_height, phy = maples_tree,
+  type = "continuous", method = "REML", corStruct =
+  corBrownian(value = 1, phy = maples_tree))
 # See result - reconstructions are in $ace slot - to be plotted on nodes -
 # 1st column are node numbers
 maples_height_ace
 # Plot it
 plot.phylo(x = maples_tree, lwd = 2, cex = 0.75)
-tiplabels(maples_height, adj = c(1, 0), frame = "none", col = "blue", cex =
-  0.75)
-nodelabels(round(maples_height_ace[["ace"]], digits = 2), frame = "none",
-  col = "red", cex = 0.75)
+tiplabels(maples_height, adj = c(1, 0), frame = "none", col = "blue",
+  cex = 0.75)
+nodelabels(round(maples_height_ace[["ace"]], digits = 2),
+  frame = "none", col = "red", cex = 0.75)
 ```
 
 ### Ancestral state reconstructions of primates body weights
 
 - ACE returns long numbers --- truncate them by e.g. `round(x=..., digits=3)` (`x` is vector with ACE values)
-
 
 ```{r}
 # Other implementations are available in packages geiger, phangorn, ape,
@@ -499,24 +516,24 @@ nodelabels(round(maples_height_ace[["ace"]], digits = 2), frame = "none",
 # Marginal reconstruction of the ancestral character states
 ?phangorn::ancestral.pml
 ```
+
 ### Basic ancestral state reconstruction
 
 ![Basic ancestral state reconstruction.](img/ace.png)
 
 ### Implementation in phytools I
 
-
 ```{r}
 # ML estimation of a continuous trait
 ?fastAnc
-maples_height_fa <- fastAnc(tree = maples_tree, x = maples_height, vars =
-  FALSE, CI = TRUE)
+maples_height_fa <- fastAnc(tree = maples_tree,
+  x = maples_height, vars = FALSE, CI = TRUE)
 maples_height_fa
 plot.phylo(x = maples_tree, edge.width = 2, cex = 0.75)
-tiplabels(maples_height, adj = c(1, 0), frame = "none", col = "blue", cex =
-  0.75)
-nodelabels(round(maples_height_fa[["ace"]], digits = 2), frame = "none",
-  col = "red", cex = 0.75)
+tiplabels(maples_height, adj = c(1, 0), frame = "none",
+  col = "blue", cex = 0.75)
+nodelabels(round(maples_height_fa[["ace"]], digits = 2),
+  frame = "none", col = "red", cex = 0.75)
 ```
 
 ### Implementation in phytools II
@@ -524,15 +541,16 @@ nodelabels(round(maples_height_fa[["ace"]], digits = 2), frame = "none",
 ```{r}
 # ACE for Brownian evolution with directional trend
 ?anc.trend
-maples_height_ac <- anc.trend(tree = maples_tree, x = maples_height, maxit =
-  1000000)
+maples_height_ac <- anc.trend(tree = maples_tree, x = maples_height,
+  maxit = 1000000)
 maples_height_ac
 # ACE for Brownian evolution using likelihood
 ?anc.ML
-maples_height_ml <- anc.ML(tree = maples_tree, x = maples_height, maxit =
-  1000000, model = "BM")
+maples_height_ml <- anc.ML(tree = maples_tree, x = maples_height,
+  maxit = 1000000, model = "BM")
 maples_height_ml
 ```
+
 ### Ancestral state reconstruction by phytools
 
 ![Ancestral state reconstruction by phytools.](img/ancml.png)
@@ -569,31 +587,32 @@ summary(maples_height_bayes[["mcmc"]][2001:nrow(maples_height_bayes[[
   maples_tree$tip.label))])
 # Plot the tree and reconstructed ancestral states
 plot.phylo(x = maples_tree, edge.width = 2, cex = 2)
-tiplabels(maples_height, adj = c(1, 0), col = "blue", bg = "yellow", cex =
-  1.5)
+tiplabels(maples_height, adj = c(1, 0), col = "blue", bg = "yellow",
+  cex = 1.5)
 nodelabels(round(x = maples_height_bayes_anc, digits = 2), cex = 1.5)
 ```
 
 ### Bayesian ancestral character estimation III
 
 **Likelihood of Bayesian posterior probability and the tree with reconstructions**
+
 ### Bayesian ancestral state reconstruction
 
 ![Bayesian ancestral state reconstruction.](img/ancbayes.png)
 
 ### Continuous map
 
-
 ```{r}
 # Continuous map
 ?contMap
 contMap(tree = maples_tree, x = maples_height)
 # Change colors with setMap()
-maples_contmap <- setMap(x = contMap(tree = maples_tree, x = maples_height),
-  colors = c("white", "black"))
+maples_contmap <- setMap(x = contMap(tree = maples_tree,
+  x = maples_height), colors = c("white", "black"))
 plot(maples_contmap)
 # See ?par for more settings
 ```
+
 ### Continuous character map
 
 ![Continuous character map.](img/contmap.png)
@@ -604,16 +623,16 @@ plot(maples_contmap)
 
 ### Display more characters on a tree in a table
 
-
 ```{r}
 library("adephylo")
 table.phylo4d(x = phylo4d(x = maples_tree, tip.data = maples_data),
-  treetype = "cladogram", symbol = "circles", scale = FALSE, ratio.tree =
-  0.5)
+  treetype = "cladogram", symbol = "circles", scale = FALSE,
+  ratio.tree = 0.5)
 table.phylo4d(x = phylo4d(x = maples_tree, tip.data = maples_data),
-  treetype = "cladogram", symbol = "circles", scale = TRUE, ratio.tree =
-  0.5)
+  treetype = "cladogram", symbol = "circles", scale = TRUE,
+  ratio.tree = 0.5)
 ```
+
 ### Display of character values
 
 ![Display of character values.](img/phylotable.png)
@@ -623,12 +642,11 @@ table.phylo4d(x = phylo4d(x = maples_tree, tip.data = maples_data),
 **Vertical axis shows character values**
 
 ```{r}
-phenogram(tree = maples_tree, x = maples_height, ftype = "i", colors =
-  "red", main = "Maples adult heights")
+phenogram(tree = maples_tree, x = maples_height, ftype = "i",
+  colors = "red", main = "Maples adult heights")
 fancyTree(tree = maples_tree, type = "phenogram95", x = maples_height,
   ftype = "i", main = "95-percentile of Maples adult heights")
 ```
-
 
 <!--
 ```{r}
@@ -639,32 +657,32 @@ dtt(phy = shorebird_tree, data = primates.body, nsim = 1000)
 ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRUE, gamma = TRUE)
 ```
 -->
+
 ### Phenograms
 
 ![Phenograms.](img/phenogram.png)
 
 ### Display 2 continuous characters in space and 3D tree connecting them
 
-
 ```{r}
 # 2 characters on 2 axis
-phylomorphospace(tree = shorebird_tree, X = shorebird.data[, 2:3], label =
-  "horizontal", lwd = 2)
+phylomorphospace(tree = shorebird_tree, X = shorebird.data[, 2:3],
+   label = "horizontal", lwd = 2)
 # 3D - 3 characters it a rotating cube
-phylomorphospace3d(tree = shorebird_tree, X = shorebird.data[, 2:4], label =
-  TRUE)
+phylomorphospace3d(tree = shorebird_tree, X = shorebird.data[, 2:4],
+  label = TRUE)
 ```
+
 ### Two character and the phylogeny
 
 ![Two character and the phylogeny.](img/phylomorphospace.png)
 
 ### Combine phenograms and ancestral state reconstructions
 
-
 ```{r}
 # 3 characters on 2 axis and ancestral state reconstruction for all of them
-fancyTree(tree = shorebird_tree, type = "scattergram", X = shorebird.data[,
-  2:4], res = 500, ftype = "i")
+fancyTree(tree = shorebird_tree, type = "scattergram",
+  X = shorebird.data[, 2:4], res = 500, ftype = "i")
 # See manuals for more settings
 ?fancyTree
 ?phenogram
@@ -675,6 +693,7 @@ fancyTree(tree = shorebird_tree, type = "scattergram", X = shorebird.data[,
 ?par
 ?plot
 ```
+
 ### Phenograms and ancestral state reconstructions
 
 ![Phenograms and ancestral state reconstructions.](img/phenogram-ace.png)
@@ -689,11 +708,11 @@ fancyTree(tree = shorebird_tree, type = "scattergram", X = shorebird.data[,
 ?plotSimmap
 # Plot the trees
 # Tip labels with bars with length proportional to character values
-plotTree.wBars(tree = shorebird_tree, x = shorebird_mmass, tip.labels =
-  TRUE)
+plotTree.wBars(tree = shorebird_tree, x = shorebird_mmass,
+  tip.labels = TRUE)
 # Tip labels with dots with size proportional to character values
-dotTree(tree = shorebird_tree, x = shorebird_mmass, tip.labels = TRUE,
-  type = "cladogram")
+dotTree(tree = shorebird_tree, x = shorebird_mmass,
+  tip.labels = TRUE, type = "cladogram")
 ```
 
 ### Plotting traits on trees --- plots

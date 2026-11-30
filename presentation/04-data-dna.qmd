@@ -17,11 +17,11 @@
 ```{r}
 # seppop and seploc return lists of objects - for further analysis
 # read manuals (?...) of the functions before usage
-# Reading FASTA (reads also another formats, see ?read.dna), sequences of
-# flu viruses from various years from USA (Adegenet toy data)
+# Reading FASTA (reads also another formats, see ?read.dna), sequences
+# of flu viruses from various years from USA (Adegenet toy data)
 usflu_dna <- read.dna(file =
-  "https://adegenet.r-forge.r-project.org/files/usflu.fasta", format =
-  "fasta")
+  "https://adegenet.r-forge.r-project.org/files/usflu.fasta",
+  format = "fasta")
 # Check the object
 class(usflu_dna)
 usflu_dna
@@ -41,8 +41,8 @@ as.character(usflu_dna2)[1:5, 1:10]
 dim(usflu_dna2) # Does it have correct size?
 # Read anotations
 usflu_annot <- read.csv(
-  "https://adegenet.r-forge.r-project.org/files/usflu.annot.csv", header =
-  TRUE, row.names = 1)
+  "https://adegenet.r-forge.r-project.org/files/usflu.annot.csv",
+  header = TRUE, row.names = 1)
 head(usflu_annot)
 ```
 
@@ -89,8 +89,8 @@ choosebank() # Genetic banks available for seqinr
 choosebank("embl", timeout = 20) # Choose some bank
 # Query selected database - there are much possibilities
 ?query # See how to construct the query
-nothofagus <- query(listname = "nothofagus", query =
-  "SP=Nothofagus AND K=rbcL", verbose = TRUE)
+nothofagus <- query(listname = "nothofagus",
+  query = "SP=Nothofagus AND K=rbcL", verbose = TRUE)
 # See the sequences information
 nothofagus$req
 # Get the sequences as a list
@@ -122,8 +122,8 @@ entrez_db_summary("nucleotide") # Brief description of the selected database
 entrez_db_searchable("nucleotide")
 # Set of search terms that can used with this database
 # Search the database and get IDs of matched records
-nothofagus_search <- entrez_search(db = "nucleotide", term =
-  "Nothofagus[ORGN] AND rbcL[GENE]")
+nothofagus_search <- entrez_search(db = "nucleotide",
+  term = "Nothofagus[ORGN] AND rbcL[GENE]")
 nothofagus_search
 ```
 
@@ -141,7 +141,7 @@ nothofagus_dna <- read.dna(file = "nothofagus.fasta", format = "fasta")
 nothofagus_dna
 ```
 
-# Alignment
+## Alignment
 
 ### Importance of alignment
 
@@ -199,8 +199,8 @@ gunnera_clustal <- ape::clustal(x = gunnera_dna, pw.gapopen = 10,
 gunnera_clustal # See results
 class(gunnera_clustal)
 image.DNAbin(gunnera_clustal) # Plot the alignment
-gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle", quiet =
-  FALSE, original.ordering = TRUE)
+gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle",
+  quiet = FALSE, original.ordering = TRUE)
 ```
 
 ### Clustal, MUSCLE and T-Coffee from ape II
@@ -214,7 +214,6 @@ class(gunnera_muscle)
 ```
 
 ### Multiple sequence alignment with MUSCLE
-
 
 ```{r}
 image.DNAbin(gunnera_muscle) # Plot the alignment
@@ -243,9 +242,9 @@ multialign
 class(multialign)
 lapply(X = multialign, FUN = class)
 # Do the alignment
+# Change "exec"to fit your path to mafft (on Windows point to mafft.bat)!
 multialign_aln <- lapply(X = multialign, FUN = ips::mafft, method =
   "localpair", maxiterate = 100, exec = "/usr/bin/mafft")
-# Change "exec"to fit your path to mafft (on Windows point to mafft.bat)!
 # See result
 multialign_aln
 multialign_aln[[1]]
@@ -260,8 +259,8 @@ lapply(X = multialign_aln, FUN = class)
 # Do the same in parallel (mclapply do the tasks in parallel, not one-by-one
 # like lapply)
 library("parallel")
-multialign_aln2 <- mclapply(X = multialign, FUN = ape::muscle, exec =
-  "muscle", quiet = FALSE, original.ordering = TRUE)
+multialign_aln2 <- mclapply(X = multialign, FUN = ape::muscle,
+  exec = "muscle", quiet = FALSE, original.ordering = TRUE)
 # Change "path"to fit your path to muscle!
 # mclapply() relies on forking and hence is not available on Windows unless
 # "mc.cores = 1"
@@ -279,8 +278,8 @@ lapply(X = multialign_aln2, FUN = class)
 image.DNAbin(x = gunnera_mafft)
 # Check the alignment
 checkAlignment(x = usflu_dna, check.gaps = TRUE, plot = TRUE, what = 1:4)
-checkAlignment(x = as.matrix.DNAbin(x = gunnera_clustal), check.gaps = TRUE,
-  plot = TRUE, what = 1:4)
+checkAlignment(x = as.matrix.DNAbin(x = gunnera_clustal),
+  check.gaps = TRUE, plot = TRUE, what = 1:4)
 # If it is saved as DNAbin list, not matrix
 ?checkAlignment # See details
 # DNAbin can be technically list or matrix - some functions require list,
@@ -303,8 +302,8 @@ gunnera_mafft <- deleteEmptyCells(DNAbin = gunnera_mafft)
 ?ips::deleteEmptyCells # See help page for details
 ?phyloch::delete.empty.cells # See help page for details
 # Delete all columns containing at least 25% of gaps
-gunnera_mafft_ng <- deleteGaps(x = gunnera_mafft, gap.max = nrow(
-  gunnera_mafft) / 4)
+gunnera_mafft_ng <- deleteGaps(x = gunnera_mafft,
+  gap.max = nrow(gunnera_mafft) / 4)
 gunnera_mafft_ng
 ```
 
@@ -313,19 +312,19 @@ gunnera_mafft_ng
 ```{r}
 # Do not confuse with function delete.gaps() from phyloch package
 # Delete every line (sample) containing at least 50% of missing data
-gunnera_mafft_ng <- del.rowgapsonly(x = gunnera_mafft_ng, threshold = 0.5,
-  freq.only = FALSE)
+gunnera_mafft_ng <- del.rowgapsonly(x = gunnera_mafft_ng,
+  threshold = 0.5, freq.only = FALSE)
 gunnera_mafft_ng
 ?ape::del.rowgapsonly # See help page for details
 # Delete every alignment position having at least 20% of missing data
-gunnera_mafft_ng <- del.colgapsonly(x = gunnera_mafft_ng, threshold = 0.2,
-  freq.only = FALSE)
+gunnera_mafft_ng <- del.colgapsonly(x = gunnera_mafft_ng,
+  threshold = 0.2, freq.only = FALSE)
 gunnera_mafft_ng
 ```
 
 ### Cleaning the alignment
 
-- "Strictness" of alignment cleaning depends on following steps --- NJ (and another distance-based methods) doesn't like more than \$\$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
+- "Strictness" of alignment cleaning depends on following steps --- NJ (and another distance-based methods) doesn't like more than $\sim$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
 
 ```{r}
 ?ape::del.colgapsonly # See help page for details
@@ -333,8 +332,8 @@ gunnera_mafft_ng
 image.DNAbin(x = gunnera_mafft_ng)
 # See of settings of "nmax"value - threshold for gap deletion
 ?deleteGaps # "nmax = 0"deletes all columns with any gap
-multialign_aln_ng <- lapply(X = multialign_aln, FUN = deleteGaps, gap.max =
-  5)
+multialign_aln_ng <- lapply(X = multialign_aln, FUN = deleteGaps,
+  gap.max = 5)
 multialign_aln_ng
 lapply(X = multialign_aln_ng, FUN = image.DNAbin)
 ```
@@ -381,11 +380,10 @@ usflu_genlight
 
 ### Checking SNPs
 
-
 ```{r}
 # Checking SNPs
-# Position of polymorphism within alignment - snpposi.plot() requires input
-# data in form of matrix
+# Position of polymorphism within alignment
+# snpposi.plot() requires input data in form of matrix
 snpposi.plot(x = as.matrix(usflu_dna), codon = FALSE)
 # Position of polymorphism within alignment - differentiating codons
 snpposi.plot(as.matrix(usflu_dna))
@@ -423,8 +421,8 @@ ape::GC.content(x = usflu_dna)
 seqinr::count(seq = as.character.DNAbin(gunnera_dna[["AF447749.1"]]),
   wordsize = 3)
 # View sequences - all must be of the same length
-# Function "image.DNAbin"requires as input matrix, so that sequences must be
-# of same length (aligned) - stored as DNAbin.matrix
+# Function "image.DNAbin"requires as input matrix, so that sequences
+#  must be of same length (aligned) - stored as DNAbin.matrix
 image.DNAbin(x = usflu_dna)
 # Sequences must be of same length - as.matrix.DNAbin() can help
 image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
@@ -465,12 +463,7 @@ image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
 # VCF
 # Required library
 library("vcfR")
-# Read input file
-# Download input file from
-# https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz
-arabidopsis_vcf <- read.vcfR(file = file.choose())
-# Pick up downloaded file 'arabidopsis.vcf.gz' from the disc
-# Or directly load remote file
+# Download input file
 arabidopsis_vcf <- read.vcfR(file =
   "https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz")
 ```
@@ -507,8 +500,8 @@ arabidopsis_vcf@gt[1:10, 1:4]
 
 ```{r}
 # See description of depth of coverage (DP) slot
-strwrap(x = grep(pattern = "ID = DP, ", x = arabidopsis_vcf@meta, value =
-  TRUE))
+strwrap(x = grep(pattern = "ID = DP, ", x = arabidopsis_vcf@meta,
+  value = TRUE))
 ```
 
 ### Checking depth of coverage (DP) I
@@ -522,8 +515,8 @@ arabidopsis_vcf_dp <- extract.gt(x = arabidopsis_vcf, element = "DP",
 dim(arabidopsis_vcf_dp)
 head(arabidopsis_vcf_dp)
 # Boxplot of DP
-boxplot(x = arabidopsis_vcf_dp, col = "#808080", ylab = "Depth of coverage",
-  las = 3)
+boxplot(x = arabidopsis_vcf_dp, col = "#808080",
+  ylab = "Depth of coverage", las = 3)
 title("DP per specimen")
 abline(h = seq(from = 0, to = 90, by = 10), col = "#b3b3b3")
 ```
@@ -532,13 +525,13 @@ abline(h = seq(from = 0, to = 90, by = 10), col = "#b3b3b3")
 
 ```{r}
 # Bar plot of mean DP
-barplot(apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN = mean, na.rm = TRUE),
-  las = 3)
+barplot(apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN = mean,
+  na.rm = TRUE), las = 3)
 title("Mean DP per specimen")
 abline(h = seq(from = 0, to = 60, by = 10), col = "#b3b3b3")
 # Heatmap of DP (subset)
-heatmap.bp(x = arabidopsis_vcf_dp[1:100, 1:100], col.ramp = rainbow(n = 100,
-  start = 0.1))
+heatmap.bp(x = arabidopsis_vcf_dp[1:100, 1:100],
+  col.ramp = rainbow(n = 100, start = 0.1))
 # Subset - only first 100 loci and individuals
 title("DP per specimens and loci")
 ```
@@ -566,8 +559,8 @@ arabidopsis_vcf_gq[1:10, 1:10]
 # Heatmap of GQ (subset)
 heatmap.bp(x = arabidopsis_vcf_gq[1:100, 1:100])
 # Bar plot of mean GQ
-barplot(apply(X = arabidopsis_vcf_gq, MARGIN = 2, FUN = mean, na.rm = TRUE),
-  las = 3)
+barplot(apply(X = arabidopsis_vcf_gq, MARGIN = 2, FUN = mean,
+  na.rm = TRUE), las = 3)
 abline(h = seq(from = 0, to = 90, by = 5), col = "grey")
 # Boxplot of GQ
 boxplot(arabidopsis_vcf_gq, las = 2, main = "Genotype Quality (GQ)")
@@ -580,14 +573,14 @@ abline(h = seq(from = 0, to = 100, by = 5), col = "grey")
 # Basically same as work with DP...
 # Missing data
 # Extract information about missing data
-arabidopsis_vcf_miss <- apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN =
-  function(x) {
-  sum(is.na(x))
+arabidopsis_vcf_miss <- apply(X = arabidopsis_vcf_dp, MARGIN = 2,
+  FUN = function(x) {
+    sum(is.na(x))
 })
 arabidopsis_vcf_miss <- arabidopsis_vcf_miss / nrow(arabidopsis_vcf)
 # Bar plot of missing data
-barplot(height = arabidopsis_vcf_miss, ylab = "Percentage of missing data",
-  las = 2)
+barplot(height = arabidopsis_vcf_miss,
+  ylab = "Percentage of missing data", las = 2)
 abline(h = seq(from = 0, to = 1, by = 0.05), col = "grey")
 ```
 
@@ -595,12 +588,12 @@ abline(h = seq(from = 0, to = 1, by = 0.05), col = "grey")
 
 ```{r}
 # Histogram of frequencies of missing data
-arabidopsis_vcf_missg <- apply(X = arabidopsis_vcf_dp, MARGIN = 1, FUN =
-  function(x) {
-  sum(is.na(x))
+arabidopsis_vcf_missg <- apply(X = arabidopsis_vcf_dp,
+  MARGIN = 1, FUN = function(x) {
+    sum(is.na(x))
 })
-arabidopsis_vcf_missg <- arabidopsis_vcf_miss / ncol(arabidopsis_vcf@gt[, -
-  1])
+arabidopsis_vcf_missg <-
+  arabidopsis_vcf_miss / ncol(arabidopsis_vcf@gt[, - 1])
 hist(x = arabidopsis_vcf_missg, xlab = "Missingness (%)")
 abline(h = seq(from = 0, to = 350, by = 25), col = "grey")
 # Set abline parameters according to your data
@@ -685,8 +678,8 @@ locNames(arabidopsis_genind)
 
 ```{r}
 # Note that it introduces a lot of missing data due to variable ploidies
-arabidopsis_genlight <- vcfR2genlight(x = arabidopsis_chrom_fin@vcf,
-  n.cores = 1)
+arabidopsis_genlight <-
+  vcfR2genlight(x = arabidopsis_chrom_fin@vcf, n.cores = 1)
 # On Linux/macOS and with large data use higher n.cores
 # Check it
 warnings()
@@ -702,13 +695,12 @@ print(x = arabidopsis_loci, details = TRUE)
 
 ### Convert vcfR into DNAbin
 
-
 ```{r}
 # DNAbin
 ?vcfR2DNAbin # There are various options how to process variants in VCF
-arabidopsis_dnabin <- vcfR2DNAbin(x = arabidopsis_chrom_fin, consensus =
-  FALSE, extract.haps = TRUE, unphased_as_NA = FALSE, asterisk_as_del =
-  FALSE)
+arabidopsis_dnabin <- vcfR2DNAbin(x = arabidopsis_chrom_fin,
+  consensus = FALSE, extract.haps = TRUE, unphased_as_NA = FALSE,
+  asterisk_as_del = FALSE)
 # Check it
 arabidopsis_dnabin
 dim(arabidopsis_dnabin)
@@ -718,7 +710,7 @@ snpposi.plot.DNAbin(arabidopsis_dnabin)
 snpposi.test.DNAbin(arabidopsis_dnabin)
 ```
 
-# SNP
+## SNP
 
 ### Convert vcfR into DNAbin --- plot
 
@@ -744,8 +736,8 @@ usflu_freq <- glSum(usflu_genlight)
 hist(x = usflu_freq, proba = TRUE, col = "gold", xlab =
   "Allele frequencies", main =
   "Distribution of (second) allele frequencies")
-lines(x = density(usflu_freq)$x, y = density(usflu_freq)$y * 1.5, col =
-  "red", lwd = 3)
+lines(x = density(usflu_freq)$x, y = density(usflu_freq)$y * 1.5,
+  col = "red", lwd = 3)
 ```
 
 ### Number of missing values in each locus I
@@ -759,11 +751,8 @@ usflu_mean <- c(usflu_mean, 1 - usflu_mean)
 hist(x = usflu_mean, proba = TRUE, col = "darkseagreen3", xlab =
   "Allele frequencies", main = "Distribution of allele frequencies",
   nclass = 20)
-lines(x = density(usflu_mean, bw = 0.05)$x, y = density(usflu_mean, bw =
-  0.05)$y * 2, lwd = 3)
-```
-
-```{r}
+lines(x = density(usflu_mean, bw = 0.05)$x, y = density(usflu_mean,
+  bw = 0.05)$y * 2, lwd = 3)
 ```
 
 ### Number of missing values in each locus II
@@ -776,10 +765,10 @@ usflu_na_density <- density(glNA(usflu_genlight), bw = 10)
 plot(x = usflu_na_density, type = "n", xlab = "Position in the alignment",
   main = "Location of the missing values (NA)", xlim = c(0, 1701))
 polygon(c(usflu_na_density$x, rev(usflu_na_density$x)), c(
-  usflu_na_density$y, rep(0, length(usflu_na_density$x))), col = transp(
-  "blue", alpha = 0.3))
-points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|", cex =
-  2, col = "blue")
+  usflu_na_density$y, rep(0, length(usflu_na_density$x))),
+  col = transp("blue", alpha = 0.3))
+points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|",
+  cex = 2, col = "blue")
 ```
 
 ### Basic information about SNP: distribution of 2$^{nd}$ allele frequencies, missing data and number of 2$^{nd}$ allele, distribution of allele frequencies, and number of missing values in each locus
@@ -801,8 +790,8 @@ loadingplot.glPca(x = usflu_pca)
 colorplot(usflu_pca$scores, usflu_pca$scores, transp = TRUE, cex = 4)
 title("PCA of the US influenza data")
 abline(h = 0, v = 0, col = "grey")
-add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright", inset =
-  0.05, ratio = 0.3)
+add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright",
+  inset = 0.05, ratio = 0.3)
 ```
 
 ### PCA, NJ and genlight objects II
@@ -812,8 +801,8 @@ add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright", inset =
 usflu_tree_genlight <- nj(dist.gene(as.matrix(usflu_genlight)))
 # Plot colored phylogenetic tree
 plot.phylo(x = usflu_tree_genlight, typ = "fan", show.tip = FALSE)
-tiplabels(pch = 20, col = num2col(usflu_annot[["year"]], col.pal =
-  usflu_pal), cex = 4)
+tiplabels(pch = 20, col = num2col(usflu_annot[["year"]],
+  col.pal = usflu_pal), cex = 4)
 title("NJ tree of the US influenza data")
 # Add legend
 legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
@@ -821,7 +810,5 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
 ```
 
 ### PCA, NJ and genlight objects
-
-### PCA and NJ from SNP data
 
 ![PCA and NJ from SNP data](img/flu_pcoa_nj.png)

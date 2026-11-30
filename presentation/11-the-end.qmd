@@ -95,6 +95,7 @@ dev_mode(on = FALSE)
 - It allows to run selected interactive applications in web browser
 - See <https://docs.metacentrum.cz/en/docs/graphical/ondemand> and <https://ondemand.grid.cesnet.cz/>
 - Applications start in `/storage/brno3-cerit/home/$USER/` --- ensure to have everything needed there
+
 ### OnDemand web interface
 
 ![OnDemand web interface.](img/rstudio_ondemand.png)
@@ -106,6 +107,7 @@ dev_mode(on = FALSE)
 - Use [Jupyter Hub](https://docs.metacentrum.cz/en/docs/software/sw-list/jupyter) for MetaCentrum users
   - Data are typically in `/storage/brno2/home/USER/`
 - Available also as part of OnDemand (previous slide), or bit experimental [CERIT hub](https://hub.cloud.e-infra.cz/), which allows to select custom storage and also custom docker image (see [documentation](https://docs.cerit.io/en/docs/web-apps/jupyterhub))
+
 ### Jupyter notebook
 
 ![Jupyter notebook.](img/jupyter.png)
@@ -166,10 +168,6 @@ for (i in 10:5) {
 } # Can be descending...
 ```
 
-```{r}
-```
-
-
 ### For and while loops II
 
 ```{r}
@@ -188,6 +186,7 @@ while (q < 5) {
   print(q <- q + 1)
 }
 ```
+
 ### If-else branching I
 
 - Basic method of branching the code --- **if** the condition is met, **then** one branch is followed, **else** --- in any other case --- the other branch of the code is executed

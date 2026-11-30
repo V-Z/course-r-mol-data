@@ -39,7 +39,6 @@ hauss_nj_rooted <- root.phylo(phy = hauss_nj, resolve.root = TRUE,
   outgroup = 16)
 ```
 
-
 ### Rooting and unrooting trees II
 
 ```{r}
@@ -53,6 +52,7 @@ hauss_nj_rooted <- root.phylo(phy = hauss_nj, resolve.root = TRUE,
 print.phylo(hauss_nj_rooted)
 plot.phylo(hauss_nj_rooted)
 ```
+
 ### Rooting and unrooting trees II & swap clade
 
 ```{r}
@@ -68,7 +68,6 @@ plot.phylo(hauss_nj_rooted)
 ?unroot.phylo
 ```
 
-
 ### Rooting and unrooting trees III & swap clade
 
 ```{r}
@@ -82,6 +81,7 @@ hauss_nj_rotated <- ape::rotate(phy = hauss_nj, node = 74)
 plot.phylo(hauss_nj_rotated)
 nodelabels()
 ```
+
 ### Ladderize tree, drop fossil (extinct) tips
 
 - Trees are printed in exactly same order of tips as is written in source file --- common tasks are various rearrangements for better display
@@ -117,7 +117,6 @@ plot.phylo(hauss_nj_extracted)
 plot.phylo(hauss_nj)
 ```
 
-
 ### Extract clade, part of tree II
 
 ```{r}
@@ -129,6 +128,7 @@ plot.phylo(hauss_nj_extracted)
 ?extract.clade
 ?keep.tip # Does the opposite - keeps only selected tip(s)
 ```
+
 ### Bind two trees into one
 
 ```{r}
@@ -166,7 +166,6 @@ length(oxalis_trees)
 names(oxalis_trees)
 ```
 
-
 ### Work with multiple trees II
 
 ```{r}
@@ -175,11 +174,12 @@ write.tree(phy = oxalis_trees, file = "trees.nwk")
 # Export trees in NEXUS format
 write.nexus(oxalis_trees, file = "trees.nexus")
 # Root all trees
-oxalis_trees_rooted <- root(phy = oxalis_trees, outgroup =
-  "O._fibrosa_S159", resolve.root = TRUE)
+oxalis_trees_rooted <- root(phy = oxalis_trees,
+  outgroup = "O._fibrosa_S159", resolve.root = TRUE)
 lapply(X = oxalis_trees_rooted, FUN = print.phylo)
 plot(x = oxalis_trees) # See all trees
 ```
+
 ### Drop a tip
 
 ```{r}
@@ -210,16 +210,16 @@ lapply(X = oxalis_trees_drop, FUN = print.phylo)
 - Class `multiPhylo` is just a `list` of `phylo` objects to store multiple trees --- you can perform most of analysis on it as on `phylo`, commonly using `lapply` (afterward use `class(x) <- "multiPhylo"`)
 
 ```{r}
-# Check if the tree is ultrametric - is variance of distances of all tips to
-# node 0? It is required for some analysis
+# Check if the tree is ultrametric - is variance of distances of all
+# tips to node 0? It is required for some analysis
 is.ultrametric(oxalis_trees)
-# Fitting a chronogram to a phylogenetic tree whose branch lengths are in
-# number of substitution per sites - force tree to be ultrametric
+# Fitting a chronogram to a phylogenetic tree whose branch lengths are
+# in number of substitution per sites - force tree to be ultrametric
 ?chronos
 # Compute branch lengths for trees without branch lengths
 ?compute.brlen
-# Computes the branch lengths of a tree giving its branching times (aka node
-# ages or heights)
+# Computes the branch lengths of a tree giving its branching times
+# (aka node ages or heights)
 ?compute.brtime
 ```
 
@@ -254,7 +254,6 @@ for (i in seq(from = 5, to = 90, by = 5)) {
 
 ### Maximum parsimony --- code and result
 
-
 ```{r}
 library("phangorn")
 # Conversion to phyDat for phangorn
@@ -266,12 +265,13 @@ gunnera_tre_ini <- nj(dist.dna(x = gunnera_mafft_ng, model = "raw"))
 # Returns maximum parsimony score
 parsimony(tree = gunnera_tre_ini, data = gunnera_phydat)
 # Optimisation - returns maximum parsimony tree
-gunnera_tre_pars <- optim.parsimony(tree = gunnera_tre_ini, data =
-  gunnera_phydat)
+gunnera_tre_pars <- optim.parsimony(tree = gunnera_tre_ini,
+  data = gunnera_phydat)
 # Draw a tree
 plot.phylo(x = gunnera_tre_pars, type = "cladogram", edge.width = 2)
 title("Maximum-parsimony tree of Gunnera spp.")
 ```
+
 ### Maxim parsimony tree
 
 ![Maxim parsimony tree.](img/parsimony.png)
@@ -322,13 +322,13 @@ head.matrix(as.matrix(oxalis_trees_d))
 ```{r}
 # Create heatmaps using heatmap.2 function from gplots package
 heatmap.2(x = as.matrix(x = oxalis_trees_d), Rowv = FALSE, Colv = "Rowv",
-  dendrogram = "none", symm = TRUE, scale = "none", na.rm = TRUE, revC =
-  FALSE, col = rainbow(15), cellnote = round(x = as.matrix(x =
+  dendrogram = "none", symm = TRUE, scale = "none", na.rm = TRUE,
+  revC = FALSE, col = rainbow(15), cellnote = round(x = as.matrix(x =
   oxalis_trees_d), digits = 2), notecex = 1, notecol = "white", trace =
-  "row", linecol = "black", labRow = names(oxalis_trees), labCol = names(
-  oxalis_trees), key = TRUE, keysize = 2, density.info = "density", symkey =
-  FALSE, main = "Correlation matrix of topographical distances", xlab =
-  "Trees", ylab = "Trees")
+  "row", linecol = "black", labRow = names(oxalis_trees), labCol =
+  names(oxalis_trees), key = TRUE, keysize = 2, density.info = "density",
+  symkey = FALSE, main = "Correlation matrix of topographical distances",
+  xlab = "Trees", ylab = "Trees")
 ```
 
 ### Topographical distances among trees IV
@@ -347,8 +347,8 @@ corrplot(corr = oxalis_trees_d_rf, method = "circle", type = "upper", col =
   rainbow(15), title = "Correlation matrix of topographical distances",
   is.corr = FALSE, diag = FALSE, outline = TRUE, order = "alphabet",
   tl.pos = "lt", tl.col = "black")
-corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower", add =
-  TRUE, col = rainbow(15), title =
+corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower",
+  add = TRUE, col = rainbow(15), title =
   "Correlation matrix of topographical distances", is.corr = FALSE, diag =
   FALSE, outline = FALSE, order = "alphabet", tl.pos = "ld", cl.pos = "n")
 ```
@@ -367,8 +367,8 @@ corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower", add =
 library("ade4")
 is.euclid(distmat = oxalis_trees_d, plot = TRUE)
 # Calculate the PCoA
-oxalis_trees_pcoa <- dudi.pco(d = oxalis_trees_d, scannf = TRUE, full =
-  TRUE)
+oxalis_trees_pcoa <- dudi.pco(d = oxalis_trees_d, scannf = TRUE,
+  full = TRUE)
 # Plot PCoA
 s.label(dfxy = oxalis_trees_pcoa$li)
 # Add kernel densities
@@ -383,7 +383,6 @@ scatter(x = oxalis_trees_pcoa, posieig = "topleft")
 
 ### PCoA from distance matrices of topographical differences among trees --- the plot
 
-
 ```{r}
 # See current state
 oxalis_trees
@@ -397,6 +396,7 @@ oxalis_trees
   - Problem in lab?
   - Paralog? ILS? HGT? ... ?
   - Try to BLAST the gene
+
 ### PCoA from topographical distances
 
 ![PCoA from topographical distances.](img/pcoa-trees.png)
@@ -413,8 +413,8 @@ oxalis_trees
 library("kdetrees")
 ?kdetrees # See options
 # Run main function - play with parameter k
-oxalis_kde <- kdetrees(trees = oxalis_trees, k = 0.4, distance =
-  "dissimilarity", topo.only = FALSE, greedy = TRUE)
+oxalis_kde <- kdetrees(trees = oxalis_trees, k = 0.4,
+  distance = "dissimilarity", topo.only = FALSE, greedy = TRUE)
 # See results
 oxalis_kde
 plot(oxalis_kde)
@@ -433,11 +433,11 @@ hist(oxalis_kde)
 # See removed trees
 plot(oxalis_kde[["outliers"]])
 # Save removed trees
-write.tree(phy = oxalis_kde[["outliers"]], file =
-  "oxalis_trees_outliers.nwk")
+write.tree(phy = oxalis_kde[["outliers"]],
+  file = "oxalis_trees_outliers.nwk")
 # Save kdetrees report
-write.table(x = as.data.frame(x = oxalis_kde), file =
-  "oxalis_trees_scores.tsv", quote = FALSE, sep = "\t")
+write.table(x = as.data.frame(x = oxalis_kde),
+  file = "oxalis_trees_scores.tsv", quote = FALSE, sep = "\t")
 # Extract passing trees
 oxalis_trees_good <- oxalis_trees[names(oxalis_trees) %in%
   names(oxalis_kde[["outliers"]]) == FALSE]
@@ -447,7 +447,6 @@ write.tree(phy = oxalis_trees_good, file = "trees_good.nwk")
 ```
 
 ### Consensus tree
-
 
 - Very basic method simply collapsing all nodes with lower than required (typically 50--75%) identity
 - There is no underlying model, only comparison of topologies
@@ -461,18 +460,18 @@ print.phylo(oxalis_tree_con)
 plot.phylo(oxalis_tree_con, edge.width = 2, label.offset = 0.3)
 axisPhylo(side = 1)
 ```
+
 ### Simple consensus tree
 
 ![Simple consensus tree.](img/oxalis-cons.png)
 
 ### Species tree --- all trees must be ultrametric
 
-
 ```{r}
 # Species tree
 # All trees must be ultrametric - chronos scale them
-oxalis_trees_ultra <- lapply(X = oxalis_trees_rooted, FUN = chronos, model =
-  "correlated")
+oxalis_trees_ultra <- lapply(X = oxalis_trees_rooted, FUN = chronos,
+  model = "correlated")
 class(oxalis_trees_ultra) <- "multiPhylo"
 # Mean distances
 ?speciesTree # See underlying method
@@ -484,19 +483,19 @@ edgelabels(text = round(oxalis_tree_sp_mean[["edge.length"]], digits = 2),
   frame = "none", col = "red", bg = "none")
 axisPhylo(side = 1)
 ```
+
 ### Species tree
 
 ![Species tree.](img/oxalis-sp.png)
 
 ### Parsimony super tree
 
-
 ```{r}
 # Parsimony super tree
 library("phytools")
 ?mrp.supertree # See details
-oxalis_tree_sp <- mrp.supertree(tree = oxalis_trees_rooted, method =
-  "optim.parsimony", rooted = TRUE)
+oxalis_tree_sp <- mrp.supertree(tree = oxalis_trees_rooted,
+  method = "optim.parsimony", rooted = TRUE)
 print.phylo(oxalis_tree_sp)
 plot.phylo(oxalis_tree_sp, edge.width = 2, label.offset = 0.01)
 axisPhylo(side = 1)
@@ -513,12 +512,12 @@ axisPhylo(side = 1)
 
 phybase, STAR, STEAC --- Package [phybase](https://github.com/lliu1871/phybase) ([citation](https://academic.oup.com/bioinformatics/article/26/7/962/212978)) implements several methods of building of species tree ouf of list of gene trees (and some functions to manipulate trees, data, etc.) --- we try [STAR](https://www.liebertpub.com/doi/abs/10.1089/cmb.2012.0101) and [STEAC](https://academic.oup.com/sysbio/article/58/5/468/1635625)
 -->
+
 ### Parsimony super tree
 
 ![Parsimony super tree](img/oxalis-pars.png)
 
 ### Networks
-
 
 ```{r}
 # Networks
@@ -534,6 +533,7 @@ plot(x = oxalis_tree_net, planar = FALSE, type = "3D", use.edge.length =
   TRUE, show.nodes = TRUE, edge.color = "black", tip.color = "blue")
 # 3D
 ```
+
 ### Phylogenetic network
 
 ![Phylogenetic network.](img/oxalis-net.png)
@@ -553,44 +553,43 @@ is.ultrametric(hauss_nj_trees) # ultrametric and
 is.binary(hauss_nj_trees) # binary bifurcating.
 ```
 
-
 ### Density tree II
 
 ```{r}
 # Plotting has various options, play with it
-phangorn::densiTree(x = hauss_nj_trees, direction = "downwards", scaleX =
-  TRUE, col = rainbow(3), width = 5, cex = 1.5)
-densiTree(x = hauss_nj_trees, direction = "upwards", scaleX = TRUE, width =
-  5)
+phangorn::densiTree(x = hauss_nj_trees, direction = "downwards",
+  scaleX = TRUE, col = rainbow(3), width = 5, cex = 1.5)
+densiTree(x = hauss_nj_trees, direction = "upwards", scaleX = TRUE,
+  width = 5)
 densiTree(x = hauss_nj_trees, scaleX = TRUE, width = 5, cex = 1.5)
 ?phangorn::densiTree
 ?phytools::densityTree
 ```
+
 ### Density tree III
 
 ![Density trees.](img/oxalis_density_phangorn.png)
 
 ### Density tree IV
 
-
 ```{r}
 # Another version for comparing several trees
 phytools::densityTree(trees = oxalis_trees_ultra, fix.depth = TRUE,
   use.gradient = TRUE, alpha = 0.5, lwd = 4)
 # Probably to much noise... :-?
-phytools::densityTree(trees = oxalis_trees_ultra[1:3], fix.depth = TRUE,
-  use.gradient = TRUE, alpha = 0.5, lwd = 4)
+phytools::densityTree(trees = oxalis_trees_ultra[1:3],
+  fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4)
 # Nice selection
-phytools::densityTree(trees = oxalis_trees_ultra[c(2, 4, 6, 7)], fix.depth =
-  TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4)
+phytools::densityTree(trees = oxalis_trees_ultra[c(2, 4, 6, 7)],
+  fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4)
 # Nice selection
 ```
+
 ### Density tree
 
 ![Density tree.](img/oxalis_density_phytools.png)
 
 ### Kronoviz --- see all trees on same scale
-
 
 ```{r}
 # Plot all trees on same scale
@@ -602,6 +601,7 @@ dev.off()
 
 - The plot can be very long and it can be hard to see details
 - But one can get impression if all trees are more or less in same scale (have comparable length) or not
+
 ### Kronoviz --- see all trees on same scale --- plot
 
 ![figure](img/kronoviz.png)
@@ -610,17 +610,16 @@ dev.off()
 
 ```{r}
 # Compare topology of the species trees - basically outputs TRUE/FALSE
-all.equal.phylo(oxalis_tree_sp, oxalis_tree_sp_mean, use.edge.length =
-  FALSE)
+all.equal.phylo(oxalis_tree_sp, oxalis_tree_sp_mean,
+  use.edge.length = FALSE)
 ?all.equal.phylo # Use to see comparison possibilities
 # Plot two trees with connecting lines
 # We need 2 column matrix with tip labels
-tips_labels <- matrix(data = c(sort(oxalis_tree_sp[["tip.label"]]), sort(
-  oxalis_tree_sp_mean[["tip.label"]])), nrow = length(oxalis_tree_sp[[
-  "tip.label"]]), ncol = 2)
+tips_labels <- matrix(data = c(sort(oxalis_tree_sp[["tip.label"]]),
+  sort(oxalis_tree_sp_mean[["tip.label"]])),
+  nrow = length(oxalis_tree_sp[["tip.label"]]), ncol = 2)
 tips_labels
 ```
-
 
 ### Compare two trees II
 
@@ -629,35 +628,36 @@ tips_labels
 # to be able to adjust fit manually
 cophyloplot(x = ladderize(oxalis_tree_sp), y = ladderize(
   oxalis_tree_sp_mean), assoc = tips_labels, use.edge.length = FALSE,
-  space = 60, length.line = 1, gap = 2, type = "phylogram", rotate = TRUE,
-  col = "red", lwd = 1.5, lty = 2)
+  space = 60, length.line = 1, gap = 2, type = "phylogram",
+  rotate = TRUE, col = "red", lwd = 1.5, lty = 2)
 title("Comparing the trees\nParsimony super tree\tSpecies tree")
 legend("topleft", legend = "Red lines\nconnect tips", text.col = "red",
   cex = 0.75, bty = "n", x.intersp = -2, y.intersp = -2)
 ```
-### Cophyloplot comparing two trees
 
+### Cophyloplot comparing two trees
 
 - `ladderize()` pre-sorts tips in the tree --- it can help to `cophyloplot()` to reduce crossings
 - `cophyloplot()` has not any optimization to plot the lines
 - Automatic plot is usually not perfect --- there use to be unneeded crossing lines --- `rotate = TRUE` is recommended to can fix this manually by clicking to the nodes
 - `cophyloplot()` has similar parameters like `plot.phylo()` --- play with it and/or adjust in graphical editor
 - Other options are in package [dendextend](https://CRAN.R-project.org/package=dendextend)
+
 ### Cophylo plot
 
 ![Cophylo plot.](img/cophyloplot.png)
 
 ### Alternative implementation --- phytools::cophylo
 
-
 ```{r}
 # Alternative implementation
 oxalis_cophylo <- cophylo(tr1 = oxalis_tree_sp, tr2 = oxalis_tree_sp_mean,
-  assoc = (cbind(sort(oxalis_tree_sp$tip.label), sort(
-  oxalis_tree_sp$tip.label))), rotate = TRUE)
+  assoc = (cbind(sort(oxalis_tree_sp$tip.label),
+  sort(oxalis_tree_sp$tip.label))), rotate = TRUE)
 plot.cophylo(x = oxalis_cophylo, lwd = 2, link.type = "curved")
 title("Comparisson of species tree (left) and parsimony supertree (right)")
 ```
+
 ### Phytools cophylo plot
 
 ![Phytools cophylo plot.](img/cophylo.png)
@@ -677,12 +677,12 @@ plot.phylo(x = hauss_nj, type = "cladogram", use.edge.length = FALSE,
   direction = "leftwards")
 dev.off() # Close graphical device to cancel par() settings
 ```
+
 ### Options to plot the tree
 
 ![Options to plot the tree.](img/lr.png)
 
 ### Highlighted labels
-
 
 ```{r}
 # Nice tiplabels and higlighted tiplabel
@@ -691,14 +691,15 @@ trape <- read.tree(text = "((Homo, Pan), Gorilla);")
 # Plot the tree
 plot.phylo(x = trape, show.tip.label = FALSE)
 # Add colored tip labels
-tiplabels(trape[["tip.label"]], bg = c("white", "black", "white"), col = c(
-  "black", "white", "black"), cex = 2)
+tiplabels(trape[["tip.label"]], bg = c("white", "black", "white"),
+  col = c("black", "white", "black"), cex = 2)
 # Add colored node labels
 nodelabels(text = c("6.4 Ma", "5.4 Ma"), frame = "circle", bg = "yellow")
 # Add scale bar
 add.scale.bar()
 # Note vectors for tip/node labels
 ```
+
 ### Higlight tip labels
 
 ![Higlight tip labels.](img/highlight.png)
