@@ -18,15 +18,15 @@
 \usepackage{multicol}
 
 % Scale images to fit the slide: limit width AND height (keep aspect ratio),
-% otherwise tall images overflow the bottom of the frame (title + headline
-% eat into the available height, hence 0.72 not 0.85).
-\usepackage{adjustbox}
+% otherwise tall images overflow the bottom of the frame. 0.75\textheight leaves
+% room for the frame title + caption (0.85 overflowed by ~12pt on tall images).
+% NOTE: do NOT redefine \pandocbounded with adjustbox here — it breaks the box
+% dimensions and images end up shifted off the slide (top-right corner).
 \makeatletter
 \providecommand{\maxwidth}{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
-\providecommand{\maxheight}{\ifdim\Gin@nat@height>0.85\textheight 0.85\textheight\else\Gin@nat@height\fi}
+\providecommand{\maxheight}{\ifdim\Gin@nat@height>0.75\textheight 0.75\textheight\else\Gin@nat@height\fi}
 \setkeys{Gin}{width=\maxwidth, height=\maxheight, keepaspectratio}
 \makeatother
-\renewcommand{\pandocbounded}[1]{\adjustbox{max size={\linewidth}{0.72\textheight}}{#1}}
 
 % PDF outline (bookmarks) down to the slide level (added by beamer-bookmarks.lua)
 \AtBeginDocument{\hypersetup{bookmarksdepth=6}}
