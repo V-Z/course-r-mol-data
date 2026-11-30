@@ -92,6 +92,7 @@ format:
   pdf:
     pdf-engine: xelatex
     toc: true
+    toc-depth: 3
     number-sections: true
     top-level-division: section
     mainfont: "Linux Libertine O"
@@ -111,6 +112,7 @@ format:
         \fancyhead[LE,RO]{\thepage}
         \fancyhead[LO,RE]{\nouppercase{\rightmark}}
         \pagestyle{fancy}
+        \AtBeginDocument{\hypersetup{bookmarksdepth=4}}
         \definecolor{inlinecodebg}{RGB}{245,245,220}
         \renewcommand{\texttt}[1]{\colorbox{inlinecodebg}{{\ttfamily #1}}}
     papersize: A4

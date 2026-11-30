@@ -18,12 +18,18 @@
 \usepackage{multicol}
 
 % Scale images to fit the slide: limit width AND height (keep aspect ratio),
-% otherwise wide images at natural size overflow the bottom of the frame
+% otherwise tall images overflow the bottom of the frame (title + headline
+% eat into the available height, hence 0.72 not 0.85).
+\usepackage{adjustbox}
 \makeatletter
 \providecommand{\maxwidth}{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
 \providecommand{\maxheight}{\ifdim\Gin@nat@height>0.85\textheight 0.85\textheight\else\Gin@nat@height\fi}
 \setkeys{Gin}{width=\maxwidth, height=\maxheight, keepaspectratio}
 \makeatother
+\renewcommand{\pandocbounded}[1]{\adjustbox{max size={\linewidth}{0.72\textheight}}{#1}}
+
+% PDF outline (bookmarks) down to the slide level (added by beamer-bookmarks.lua)
+\AtBeginDocument{\hypersetup{bookmarksdepth=6}}
 
 % Add background for \texttt{}
 \renewcommand{\texttt}[1]{\colorbox{Beige}{{\ttfamily #1}}}

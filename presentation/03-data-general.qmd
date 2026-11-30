@@ -247,7 +247,7 @@ data(shorebird) # Loading the data
     - In the easiest case the input file is in same directory as is R's working directory --- verify by `getwd()` and `dir()` --- you then need to specify only the filename (e.g. `file_parameter = "some_file.txt"`)
     - For subdirectory start with its name (**no** with `/` or `C:`), e.g. `file_parameter = "subdirectory/another/dir/file.txt"`
     - When going directory up, use one `..` for each level, e.g. `file_parameter = "../upper/directory/file.txt"`
-    - On UNIX (macOS, Linux, ...) tilde $\textasciitilde$ means user's home directory (e.g.`/home/USER/`), so `file_parameter = "~/some/file.txt"`is same as`file_parameter = "/home/USER/some/file.txt"`
+    - On UNIX (macOS, Linux, ...) tilde $\sim$ means user's home directory (e.g.`/home/USER/`), so `file_parameter = "~/some/file.txt"`is same as`file_parameter = "/home/USER/some/file.txt"`
   - If loading data from computer, carefully check the paths or **use function** `file.choose()` to interactively pick up the file anywhere in the computer --- it can replace nearly any filename parameter (e.g. `file_parameter = file.choose()`)
 - Some R functions have problems with spaces and special (non-alphanumeric and accented) characters - Avoid them!
 - One of the most common source of errors --- **when the command fails, double check paths** (and Internet connection, if applicable) --- for another common problems see [slide](#most-common-problems-and-their-solutions)

@@ -34,6 +34,8 @@ format:
   beamer:
     pdf-engine: xelatex
     keep-tex: true
+    filters:
+      - beamer-bookmarks.lua
     colorlinks: true
     linkcolor: Crimson
     urlcolor: DodgerBlue
