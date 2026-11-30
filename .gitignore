@@ -35,8 +35,8 @@ presentation/*.pyg
 presentation/*.nlo
 # Quarto
 **.quarto*
+presentation/_build
 presentation/docs
-presentation/slides
 ## Other
 *~
 *.bak
