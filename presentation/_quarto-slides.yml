@@ -7,13 +7,27 @@ project:
     - slides.qmd
   post-render:
     - |
-      sh -c "mkdir -p _build/slides && mv -f slides.html _build/slides/ 2>/dev/null; mv -f slides_files _build/slides/ 2>/dev/null; mv -f slides.pdf _build/slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; cp -f slides.css _build/slides/ 2>/dev/null; mkdir -p _build/slides/img && cp -f img/*.png img/*.jpg _build/slides/img/ 2>/dev/null; sed -i -e 's/slides\.pdf/r_mol_data_phylogen.pdf/g' -e 's|r_mol_data_phylogen\.pdf\(.\{0,60\}>PDF</a>\)|r_mol_data_phylogen_a4.pdf\1|' -e 's|class=\(.\)bi bi-file-slides\1></i>RevealJS</a></li>|& <li><a href=\1index.html\1><i class=\1bi bi-book\1></i>HTML book</a></li>|' _build/slides/slides.html 2>/dev/null; true"
+      sh -c "mkdir -p _build/slides && mv -f slides.html _build/slides/ 2>/dev/null; rm -rf _build/slides/slides_files && mv -f slides_files _build/slides/ 2>/dev/null; mv -f slides.pdf _build/slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; mkdir -p _build/slides/img && cp -f img/*.png img/*.jpg _build/slides/img/ 2>/dev/null; sed -i -e 's/slides\.pdf/r_mol_data_phylogen.pdf/g' -e 's|r_mol_data_phylogen\.pdf\(.\{0,60\}>PDF</a>\)|r_mol_data_phylogen_a4.pdf\1|' -e 's|class=\(.\)bi bi-file-slides\1></i>RevealJS</a></li>|& <li><a href=\1index.html\1><i class=\1bi bi-book\1></i>HTML book</a></li>|' _build/slides/slides.html 2>/dev/null; true"
       # slides.html ponecháváme i v kořenu – book.chapters odkazy na něj to vyžadují
     - sh -c "mkdir -p docs; cp -rf _build/book/. docs/ 2>/dev/null; cp -rf _build/slides/. docs/ 2>/dev/null; true"
 format:
   revealjs:
     theme: solarized
-    css: slides.css
+    include-in-header:
+      text: |
+        <style>
+        .reveal { color: #333; }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 { color: #2c3e50; text-transform: none; }
+        .reveal a { color: #158cba; }
+        .reveal a:hover { color: #0f6a8f; }
+        .reveal code { font-family: "Linux Libertine Mono", monospace; }
+        .reveal pre code { background: #f6f6f6; }
+        .reveal ::selection { background: #b3d4fc; }
+        /* Dlouhé slajdy musí být scrollovatelné (vnořené vertikální slajdy nemají třídu .slide) */
+        .reveal .slides section:not(.center) { height: 100%; overflow-y: auto; }
+        /* Obrázky (kromě r-stretch) omezit na plochu slajdu 1050x700 px */
+        .reveal .slides section img:not(.r-stretch):not(.stretch) { max-width: 100%; max-height: 560px; object-fit: contain; }
+        </style>
     toc: true
     slide-level: 3
     number-sections: true

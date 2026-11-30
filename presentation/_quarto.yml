@@ -28,7 +28,11 @@ book:
     - 11-the-end.qmd
 format:
   html:
-    css: styles.css
+    include-in-header:
+      text: |
+        <style>
+        img.figure-img { max-width: 100% !important; height: auto !important; }
+        </style>
     include-after-body:
       text: |
         <script>
