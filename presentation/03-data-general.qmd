@@ -45,11 +45,11 @@
 
 ### Examples of data and formats I --- PA (presence/absence) gel and microsatellites from sequencing machine
 
-![PA (presence/absence) gel and microsatellites from sequencing machine.](aflp_ssrs.png){height=70%}
+![PA (presence/absence) gel and microsatellites from sequencing machine.](img/aflp_ssrs.png){height=70%}
 
 ### Examples of data and formats II --- Aligned DNA sequences displayed in Geneious
 
-![Aligned DNA sequences displayed in Geneious.](alignment_geneious.png){height=70%}
+![Aligned DNA sequences displayed in Geneious.](img/alignment_geneious.png){height=70%}
 
 ### Examples of data and formats III --- FASTA sequences, text view
 
@@ -80,13 +80,13 @@ TCGATTCACTGAACTGAATGTCCGACAAACTTTAGTTTGTCGTTTCTACCTCAC...
 
 **It contains Illumina short reads mapped to reference**
 
-![BAM displayed in IGV.](bam_igv.png){height=70%}
+![BAM displayed in IGV.](img/bam_igv.png){height=70%}
 
 ### Examples of data and formats VI - VCF with 5 samples displayed in IGV
 
 **Variants of alleles and depth of coverage for each sample, mapped to reference**
 
-![VCF with 5 samples displayed in IGV.](vcf_igv.png){height=70%}
+![VCF with 5 samples displayed in IGV.](img/vcf_igv.png){height=70%}
 
 ### Examples of data and formats VII - Parts of VCF in text view
 

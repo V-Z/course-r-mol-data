@@ -29,19 +29,19 @@
 
 ### RKWard
 
-![RKWard](rkward.jpg){height=70%}
+![RKWard](img/rkward.jpg){height=70%}
 
 ### When using RKWard, consider change of settings of text editor for more comfortable work
 
-![Recommended RKWard settings.](rkward_settings.png){height=60%}
+![Recommended RKWard settings.](img/rkward_settings.png){height=60%}
 
 ### RStudio
 
-![RStudio](rstudio.jpg){height=70%}
+![RStudio](img/rstudio.jpg){height=70%}
 
 ### When using RStudio, turn on soft line wrap, select Czech mirror to download packages and consider change of appearance for more comfortable work
 
-![Recommended RStudio settings.](rstudio_settings.png){height=60%}
+![Recommended RStudio settings.](img/rstudio_settings.png){height=60%}
 
 ## Installation
 
@@ -114,7 +114,7 @@
 
 ### CRAN keeps growing...
 
-![Number of packages in CRAN.](cran.png){height=60%}
+![Number of packages in CRAN.](img/cran.png){height=60%}
 
 <https://journal.r-project.org/news/RJ-2026-2-cran/>
 
@@ -134,7 +134,7 @@
 
 ### Plain R in Linux command line
 
-![R in Linux command line.](rkonsole.png){height=70%}
+![R in Linux command line.](img/rkonsole.png){height=70%}
 
 ### How it works
 
@@ -460,7 +460,7 @@ abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green",
 
 ### Figures from previous basic statistics
 
-![*Iris* sepal length and width](iris.png){height=70%}
+![*Iris* sepal length and width](img/iris.png){height=70%}
 
 ### Analysis of Variance (ANOVA) of *Iris* I
 

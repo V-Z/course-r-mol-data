@@ -26,11 +26,11 @@ adegenetServer("DAPC")
 
 ### Principal difference between PCA and DA
 
-![DAPC vs. PCA.](dapc-da-pca.png)
+![DAPC vs. PCA.](img/dapc-da-pca.png)
 
 ### DAPC example of almost 500 samples of *Nuphar lutea*
 
-![DAPC of *Nuphar lutea*.](dapc.png)
+![DAPC of *Nuphar lutea*.](img/dapc.png)
 
 ## Bayesian clustering
 
@@ -55,7 +55,7 @@ hauss_kfind3 <- find.clusters(x = hauss_genind, n.pca = 35, n.clust = 3, stat = 
 - BIC helps to select the best K
 - Original and inferred groups
 
-![K-means clustering.](kmeans.png)
+![K-means clustering.](img/kmeans.png)
 
 ```{r}
 # See results as text
@@ -88,7 +88,7 @@ loadingplot(x = hauss_dapc$var.contr)
 
 ### DAPC for K=2
 
-![DAPC for K=2.](dapc2.png)
+![DAPC for K=2.](img/dapc2.png)
 
 ### DAPC code II
 
@@ -111,7 +111,7 @@ scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg = "white", c
 
 ### DAPC for K=3
 
-![DAPC for K=3.](dapc3.png)
+![DAPC for K=3.](img/dapc3.png)
 
 ### DAPC code III
 
@@ -132,7 +132,7 @@ optim.a.score(hauss_dapc3)
 
 ### DAPC for K=3, extra information
 
-![DAPC scatter plots.](dapc3-extra.png)
+![DAPC scatter plots.](img/dapc3-extra.png)
 
 ## Tasks
 

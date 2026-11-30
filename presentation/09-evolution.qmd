@@ -62,7 +62,7 @@ cor(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, method = "pearson")
 
 ### Plot of PIC (on the tree) and test the correlation
 
-![PIC plots.](pic.png)
+![PIC plots.](img/pic.png)
 
 ```{r}
 # Correlation test
@@ -162,7 +162,7 @@ plot(x = carnivora_correlogram2, lattice = FALSE, legend = TRUE, test.level = 0.
 
 ### Correlograms of SW and SW+FW (in one or two graphs) depending on taxonomic level with marked significance
 
-![Correlograms.](correlog.png)
+![Correlograms.](img/correlog.png)
 
 <!--
 ```{r}
@@ -224,7 +224,7 @@ plot(shorebird_ppca)
 
 ### Plot pPCA results --- global vs. local structure, decomposition of pPCA eigenvalues, PCA plot of variables and PCA scores for variables on phylogenetic tree
 
-![Phylogenetic PCA.](ppca.png)
+![Phylogenetic PCA.](img/ppca.png)
 
 ## PGLS
 
@@ -257,7 +257,7 @@ AIC(shorebird_pgls) # Akaike's information criterion (smaller = better)
 
 ### Results of PGLS
 
-![PGLS.](shorebirds.png)
+![PGLS.](img/shorebirds.png)
 
 - `pgls()` uses maximum likelihood to test for phylogenetic signal
 - The signal is clearly presented
@@ -406,7 +406,7 @@ nodelabels(round(maples_height_ace[["ace"]], digits = 2), frame = "none", col = 
 
 - ACE returns long numbers --- truncate them by e.g. `round(x=..., digits=3)` (`x` is vector with ACE values)
 
-![Basic ancestral state reconstruction.](ace.png)
+![Basic ancestral state reconstruction.](img/ace.png)
 
 ```{r}
 # Other implementations are available in packages geiger, phangorn, ape, phytools, ...
@@ -424,7 +424,7 @@ nodelabels(round(maples_height_ace[["ace"]], digits = 2), frame = "none", col = 
 
 ### Implementation in phytools
 
-![Ancestral state reconstruction by phytools.](ancml.png)
+![Ancestral state reconstruction by phytools.](img/ancml.png)
 
 ```{r}
 # ML estimation of a continuous trait
@@ -476,11 +476,11 @@ nodelabels(round(x = maples_height_bayes_anc, digits = 2), cex = 1.5)
 
 **Likelihood of Bayesian posterior probability and the tree with reconstructions**
 
-![Bayesian ancestral state reconstruction.](ancbayes.png)
+![Bayesian ancestral state reconstruction.](img/ancbayes.png)
 
 ### Continuous map
 
-![Continuous character map.](contmap.png)
+![Continuous character map.](img/contmap.png)
 
 ```{r}
 # Continuous map
@@ -492,13 +492,13 @@ plot(maples_contmap)
 # See ?par for more settings
 ```
 
-![BW continuous character map.](contmapbw.png)
+![BW continuous character map.](img/contmapbw.png)
 
 ## Phenogram
 
 ### Display more characters on a tree in a table
 
-![Display of character values.](phylotable.png)
+![Display of character values.](img/phylotable.png)
 
 ```{r}
 library("adephylo")
@@ -515,7 +515,7 @@ phenogram(tree = maples_tree, x = maples_height, ftype = "i", colors = "red", ma
 fancyTree(tree = maples_tree, type = "phenogram95", x = maples_height, ftype = "i", main = "95-percentile of Maples adult heights")
 ```
 
-![Phenograms.](phenogram.png)
+![Phenograms.](img/phenogram.png)
 
 <!--
 ```{r}
@@ -529,7 +529,7 @@ ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRU
 
 ### Display 2 continuous characters in space and 3D tree connecting them
 
-![Two character and the phylogeny.](phylomorphospace.png)
+![Two character and the phylogeny.](img/phylomorphospace.png)
 
 ```{r}
 # 2 characters on 2 axis
@@ -540,7 +540,7 @@ phylomorphospace3d(tree = shorebird_tree, X = shorebird.data[, 2:4], label = TRU
 
 ### Combine phenograms and ancestral state reconstructions
 
-![Phenograms and ancestral state reconstructions.](phenogram-ace.png)
+![Phenograms and ancestral state reconstructions.](img/phenogram-ace.png)
 
 ```{r}
 # 3 characters on 2 axis and ancestral state reconstruction for all of them
@@ -573,7 +573,7 @@ dotTree(tree = shorebird_tree, x = shorebird_mmass, tip.labels = TRUE, type = "c
 
 ### Plotting traits on trees --- plots
 
-![Characters plotted on the phylogenetic tree.](treeval.png)
+![Characters plotted on the phylogenetic tree.](img/treeval.png)
 
 <!--
 ## Disparity

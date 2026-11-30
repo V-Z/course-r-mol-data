@@ -221,7 +221,7 @@ for (i in seq(from = 5, to = 90, by = 5)) {
 
 ### Maximum parsimony --- code and result
 
-![Maxim parsimony tree.](parsimony.png)
+![Maxim parsimony tree.](img/parsimony.png)
 
 ```{r}
 library("phangorn")
@@ -308,7 +308,7 @@ corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower", add = TRUE
 
 ### Topographical distances among trees V - the matrices
 
-![Matrix of topographical distances among trees.](oxalis-dist.png)
+![Matrix of topographical distances among trees.](img/oxalis-dist.png)
 
 ### PCoA from distance matrices of topographical differences among trees --- the code
 
@@ -335,7 +335,7 @@ scatter(x = oxalis_trees_pcoa, posieig = "topleft")
 
 ### PCoA from distance matrices of topographical differences among trees --- the plot
 
-![PCoA from topographical distances.](pcoa-trees.png)
+![PCoA from topographical distances.](img/pcoa-trees.png)
 
 ```{r}
 # See current state
@@ -372,7 +372,7 @@ hist(oxalis_kde)
 
 ### kdetrees --- identification of outlying trees II
 
-![Kdetrees figures.](kdetrees.png)
+![Kdetrees figures.](img/kdetrees.png)
 
 ### kdetrees --- identification of outlying trees III
 
@@ -394,7 +394,7 @@ write.tree(phy = oxalis_trees_good, file = "trees_good.nwk")
 
 ### Consensus tree
 
-![Simple consensus tree.](oxalis-cons.png)
+![Simple consensus tree.](img/oxalis-cons.png)
 
 - Very basic method simply collapsing all nodes with lower than required (typically 50--75%) identity
 - There is no underlying model, only comparison of topologies
@@ -410,7 +410,7 @@ axisPhylo(side = 1)
 
 ### Species tree --- all trees must be ultrametric
 
-![Species tree.](oxalis-sp.png)
+![Species tree.](img/oxalis-sp.png)
 
 ```{r}
 # Species tree
@@ -429,7 +429,7 @@ axisPhylo(side = 1)
 
 ### Parsimony super tree
 
-![Parsimony super tree](oxalis-pars.png)
+![Parsimony super tree](img/oxalis-pars.png)
 
 ```{r}
 # Parsimony super tree
@@ -454,7 +454,7 @@ phybase, STAR, STEAC --- Package [phybase](https://github.com/lliu1871/phybase) 
 
 ### Networks
 
-![Phylogenetic network.](oxalis-net.png)
+![Phylogenetic network.](img/oxalis-net.png)
 
 ```{r}
 # Networks
@@ -490,11 +490,11 @@ densiTree(x = hauss_nj_trees, scaleX = TRUE, width = 5, cex = 1.5)
 
 ### Density tree II
 
-![Density trees.](oxalis_density_phangorn.png)
+![Density trees.](img/oxalis_density_phangorn.png)
 
 ### Density tree III
 
-![Density tree.](oxalis_density_phytools.png)
+![Density tree.](img/oxalis_density_phytools.png)
 
 ```{r}
 # Another version for comparing several trees
@@ -505,7 +505,7 @@ phytools::densityTree(trees = oxalis_trees_ultra[c(2, 4, 6, 7)], fix.depth = TRU
 
 ### Kronoviz --- see all trees on same scale
 
-![figure](kronoviz.png)
+![figure](img/kronoviz.png)
 
 ```{r}
 # Plot all trees on same scale
@@ -536,7 +536,7 @@ legend("topleft", legend = "Red lines\nconnect tips", text.col = "red", cex = 0.
 
 ### Cophyloplot comparing two trees
 
-![Cophylo plot.](cophyloplot.png)
+![Cophylo plot.](img/cophyloplot.png)
 
 - `ladderize()` pre-sorts tips in the tree --- it can help to `cophyloplot()` to reduce crossings
 - `cophyloplot()` has not any optimization to plot the lines
@@ -546,7 +546,7 @@ legend("topleft", legend = "Red lines\nconnect tips", text.col = "red", cex = 0.
 
 ### Alternative implementation --- phytools::cophylo
 
-![Phytools cophylo plot.](cophylo.png)
+![Phytools cophylo plot.](img/cophylo.png)
 
 ```{r}
 # Alternative implementation
@@ -571,11 +571,11 @@ plot.phylo(x = hauss_nj, type = "cladogram", use.edge.length = FALSE, direction 
 dev.off() # Close graphical device to cancel par() settings
 ```
 
-![Options to plot the tree.](lr.png)
+![Options to plot the tree.](img/lr.png)
 
 ### Highlighted labels
 
-![Higlight tip labels.](highlight.png)
+![Higlight tip labels.](img/highlight.png)
 
 ```{r}
 # Nice tiplabels and higlighted tiplabel

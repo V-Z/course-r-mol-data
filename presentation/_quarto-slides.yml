@@ -7,7 +7,9 @@ project:
     - slides.qmd
   post-render:
     - |
-      sh -c "mkdir -p slides && mv -f slides.html slides/slides.html 2>/dev/null; rm -rf slides/slides_files && mv slides_files slides/slides_files 2>/dev/null; mv -f slides.pdf slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; cp -f *.png *.jpg slides.css slides/ 2>/dev/null; sed -i 's/slides\.pdf/r_mol_data_phylogen.pdf/g' slides/slides.html 2>/dev/null; true"
+      sh -c "mkdir -p _build/slides && mv -f slides.html _build/slides/ 2>/dev/null; mv -f slides_files _build/slides/ 2>/dev/null; mv -f slides.pdf _build/slides/r_mol_data_phylogen.pdf 2>/dev/null; rm -f slides.tex; cp -f slides.css _build/slides/ 2>/dev/null; mkdir -p _build/slides/img && cp -f img/*.png img/*.jpg _build/slides/img/ 2>/dev/null; sed -i -e 's/slides\.pdf/r_mol_data_phylogen.pdf/g' -e 's|r_mol_data_phylogen\.pdf\(.\{0,60\}>PDF</a>\)|r_mol_data_phylogen_a4.pdf\1|' -e 's|class=\(.\)bi bi-file-slides\1></i>RevealJS</a></li>|& <li><a href=\1index.html\1><i class=\1bi bi-book\1></i>HTML book</a></li>|' _build/slides/slides.html 2>/dev/null; true"
+      # slides.html ponecháváme i v kořenu – book.chapters odkazy na něj to vyžadují
+    - sh -c "mkdir -p docs; cp -rf _build/book/. docs/ 2>/dev/null; cp -rf _build/slides/. docs/ 2>/dev/null; true"
 format:
   revealjs:
     theme: solarized
@@ -16,7 +18,7 @@ format:
     slide-level: 3
     number-sections: true
     slide-number: true
-    logo: rlogo.jpg
+    logo: img/rlogo.jpg
     menu: true
     scrollable: true
     smaller: true

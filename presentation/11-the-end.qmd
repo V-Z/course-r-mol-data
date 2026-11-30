@@ -97,7 +97,7 @@ dev_mode(on = FALSE)
 - See <https://docs.metacentrum.cz/en/docs/graphical/ondemand> and <https://ondemand.grid.cesnet.cz/>
 - Applications start in `/storage/brno3-cerit/home/$USER/` --- ensure to have everything needed there
 
-![OnDemand web interface.](rstudio_ondemand.png)
+![OnDemand web interface.](img/rstudio_ondemand.png)
 
 ### Jupyter Notebook
 
@@ -107,7 +107,7 @@ dev_mode(on = FALSE)
   - Data are typically in `/storage/brno2/home/USER/`
 - Available also as part of OnDemand (previous slide), or bit experimental [CERIT hub](https://hub.cloud.e-infra.cz/), which allows to select custom storage and also custom docker image (see [documentation](https://docs.cerit.io/en/docs/web-apps/jupyterhub))
 
-![Jupyter notebook.](jupyter.png)
+![Jupyter notebook.](img/jupyter.png)
 
 ## Functions
 
@@ -229,7 +229,7 @@ plot(sapply(xx, cc)) # See the result
 
 ### Output of the if-else branching example
 
-![If-else branching example.](if-else.png)
+![If-else branching example.](img/if-else.png)
 
 <!--
 ## TODO more topics

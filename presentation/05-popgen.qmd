@@ -205,7 +205,7 @@ dev.off() # Closes graphical device - otherwise following graphs would still be 
 
 ### Graphs from previous slides
 
-![Heterozygosity etc.](heterozygosity.png)
+![Heterozygosity etc.](img/heterozygosity.png)
 
 ## Statistics
 
@@ -256,7 +256,7 @@ vignette("algo", package = "poppr")
 
 **The populations are significantly far from being clonal**
 
-![Poppr rbarD.](poppr.png)
+![Poppr rbarD.](img/poppr.png)
 
 ### Departure from Hardy-Weinberg equilibrium
 
@@ -378,7 +378,7 @@ theta.msat(hauss_loci)
 
 ### Multi locus genotypes
 
-![figure](mlg.png)
+![figure](img/mlg.png)
 
 ```{r}
 # Total number of MLGs (simple value)
@@ -396,7 +396,7 @@ Functions from poppr package - the best for microsatellites, although available 
 
 ### Inbreeding
 
-![figure](inbreeding.png)
+![figure](img/inbreeding.png)
 
 ```{r}
 # Load training data
@@ -423,11 +423,11 @@ hist(x = microbov_bar, col = "firebrick", main = "Average inbreeding in Salers c
   - Lines connect haplotypes according to their similarity
 - Suitable for less variable datasets, e.g. some mitochondrial or plastide genes (or SSRs for less variable species) --- otherwise the figure is messy
 
-  ![MSN](msn-bruvo_no_labels.png)
+  ![MSN](img/msn-bruvo_no_labels.png)
 
 ### Minimum Spanning Network
 
-![MSN](msn.png)
+![MSN](img/msn.png)
 
 ```{r}
 # See details and options...
@@ -509,7 +509,7 @@ hauss_dist_bruvo
 
 - How to deal with zero distances in original matrix? There is no really good solution...
 
-  ![(Non-)Euclidean Bruvo distance...](bruvodist.png)
+  ![(Non-)Euclidean Bruvo distance...](img/bruvodist.png)
 
 ### More distances...
 
@@ -593,7 +593,7 @@ dev.off() # Close graphical device to reset settings
 
 **The results are very different...**
 
-![Smae NJ based on different distance matrix.](distances.png)
+![Smae NJ based on different distance matrix.](img/distances.png)
 
 ### Selecting model for calculating distances among DNA sequences
 
@@ -728,13 +728,13 @@ heatmap(x = as.matrix(usflu_dist), Rowv = NA, Colv = NA, symm = TRUE)
 ?corrplot::corrplot
 ```
 
-![DNA distance displayed as heatmap.](dna-dists.png)
+![DNA distance displayed as heatmap.](img/dna-dists.png)
 
 ## Hierarchical clustering
 
 ### Heat maps
 
-![Heatmap with dendrogram.](heatmap.png)
+![Heatmap with dendrogram.](img/heatmap.png)
 
 ```{r}
 # Based on various distances
@@ -747,7 +747,7 @@ heatmap(as.matrix(hauss_dist_diss), symm = TRUE)
 
 ### Hierarchical clustering - UPGMA and others
 
-![UPGMA dendrogram.](hierclust.png)
+![UPGMA dendrogram.](img/hierclust.png)
 
 ```{r}
 # According to distance used
@@ -779,7 +779,7 @@ abline(lm(as.vector(as.dist(cophenetic(usflu_upgma))) ~ as.vector(usflu_dist)), 
 
 **All points in the right graph should be clustered along the red line...**
 
-![UPGMA and its test.](upgma.png)
+![UPGMA and its test.](img/upgma.png)
 
 ## NJ (and UPGMA) tree
 
@@ -812,7 +812,7 @@ plot.phylo(x = hauss_nj, type = "radial", edge.color = "red", edge.width = 2, ed
 
 ### Choose your tree...
 
-![NJ trees.](nj1.png)
+![NJ trees.](img/nj1.png)
 
 ### Bootstrap
 
@@ -871,7 +871,7 @@ legend(x = "topleft", legend = c("He", "Oh", "Pr", "Ne", "Sk"), border = "black"
 
 ### Choose your tree...
 
-![Nicer NJ trees.](nj2.png)
+![Nicer NJ trees.](img/nj2.png)
 
 ### Trees based on Bruvo's distance
 
@@ -897,11 +897,11 @@ tiplabels(hauss_upgma[["tip.label"]], bg = fac2col(x = hauss_genind@pop, col.pal
 
 ### Choose your tree...
 
-![NJ and UPGMA tree based on Bruvo distance.](nj-upgma-bruvo.png)
+![NJ and UPGMA tree based on Bruvo distance.](img/nj-upgma-bruvo.png)
 
 ### NJ tree of populations
 
-![Population NJ tree.](nj_pop.png)
+![Population NJ tree.](img/nj_pop.png)
 
 ```{r}
 # Populations
@@ -989,7 +989,7 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal 
 
 ### The trees
 
-![NJ trees from DNA sequences.](nj_dna.png)
+![NJ trees from DNA sequences.](img/nj_dna.png)
 
 ### NJ is death. Long live NJ!
 
@@ -1051,7 +1051,7 @@ title("Principal Coordinates Analysis") # Adds title to the graph
 
 ### PCoA II
 
-![Basic PCoA.](pcoa.png)
+![Basic PCoA.](img/pcoa.png)
 
 ```{r}
 # Based on Bruvo's distance
@@ -1066,7 +1066,7 @@ abline(v = 0, h = 0, col = "grey", lty = 2)
 
 ### PCoA --- Bruvo and colorplot
 
-![PCoA from Bruvo distance.](pcoa-dalsi.png)
+![PCoA from Bruvo distance.](img/pcoa-dalsi.png)
 
 ## AMOVA
 

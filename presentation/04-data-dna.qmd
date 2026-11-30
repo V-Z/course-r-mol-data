@@ -136,7 +136,7 @@ usflu_genlight
 
 ### Checking SNPs
 
-![Distribution of SNPs.](snpposi.png)
+![Distribution of SNPs.](img/snpposi.png)
 
 ```{r}
 # Checking SNPs
@@ -175,7 +175,7 @@ image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
 
 ### U.S. flu sequences
 
-![DNA alignment displayed by image.DNAbin.](sequences_usflu.png)
+![DNA alignment displayed by image.DNAbin.](img/sequences_usflu.png)
 
 ### Notes about using genlight (vs. genind)
 
@@ -264,15 +264,15 @@ title("DP per specimens and loci")
 
 ### DP per specimen
 
-![Boxplots of DP per sample.](vcf_dp.png)
+![Boxplots of DP per sample.](img/vcf_dp.png)
 
 ### Bar plot of mean DP
 
-![Barplots of mean DP per sample.](vcf_dp_mean.png)
+![Barplots of mean DP per sample.](img/vcf_dp_mean.png)
 
 ### Heat map of DP
 
-![Heatmap od DB per sample and SNP.](vcf_dp_heatmap.png)
+![Heatmap od DB per sample and SNP.](img/vcf_dp_heatmap.png)
 
 ### Extract the genotype quality (GQ)
 
@@ -353,7 +353,7 @@ arabidopsis_chrom_fin <- proc.chromR(x = arabidopsis_chrom_mask)
 
 ### ChromR - filtration of VCF II
 
-![ChromR object with the VCF.](chrom.png)
+![ChromR object with the VCF.](img/chrom.png)
 
 ```{r}
 # See results
@@ -388,7 +388,7 @@ print(x = arabidopsis_loci, details = TRUE)
 
 ### Convert vcfR into DNAbin
 
-![figure](vcf_dna.png)
+![figure](img/vcf_dna.png)
 
 ```{r}
 # DNAbin
@@ -448,7 +448,7 @@ points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|", cex = 2, c
 
 ### Basic information about SNP: distribution of 2$^{nd}$ allele frequencies, missing data and number of 2$^{nd}$ allele, distribution of allele frequencies, and number of missing values in each locus
 
-![SNP](flu_alleles.png)
+![SNP](img/flu_alleles.png)
 
 ## PCA and NJ
 
@@ -479,7 +479,7 @@ legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8), col.pal 
 
 ### PCA, NJ and genlight objects
 
-![PCA and NJ from SNP data](flu_pcoa_nj.png)
+![PCA and NJ from SNP data](img/flu_pcoa_nj.png)
 
 # Alignment
 
@@ -545,7 +545,7 @@ class(gunnera_muscle)
 
 ### Multiple sequence alignment with MUSCLE
 
-![MUSCLE alignment.](muscle.png)
+![MUSCLE alignment.](img/muscle.png)
 
 ```{r}
 image.DNAbin(gunnera_muscle) # Plot the alignment
@@ -613,7 +613,7 @@ as.list.DNAbin()
 
 ### Checking the alignment
 
-![Alignment check.](checkalignment.png)
+![Alignment check.](img/checkalignment.png)
 
 ## Cleanup
 

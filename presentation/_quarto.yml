@@ -1,10 +1,11 @@
 ---
-# /usr/lib/rstudio/resources/app/bin/quarto/bin/quarto render
+# Render příkazy (vše se v post-render obyčejným SH zkopíruje do jednoho adresáře docs/):
 project:
   type: book
-  output-dir: docs
+  output-dir: _build/book
   post-render:
     - python3 make_course_script.py
+    - sh -c "mkdir -p docs; cp -r _build/book/. docs/ 2>/dev/null; cp -f course_commands.r docs/ 2>/dev/null; cp -rf _build/slides/. docs/ 2>/dev/null; true"
 book:
   title: "Molecular data in R"
   output-file: r_mol_data_phylogen_a4
@@ -27,6 +28,39 @@ book:
     - 11-the-end.qmd
 format:
   html:
+    css: styles.css
+    include-after-body:
+      text: |
+        <script>
+        (function () {
+          var ul = document.querySelector('#quarto-sidebar .sidebar-menu-container > ul');
+          if (!ul) { return; }
+          var links = [
+            ['slides.html', 'Slides (revealjs)'],
+            ['r_mol_data_phylogen.pdf', 'PDF – presentation (beamer)'],
+            ['r_mol_data_phylogen_a4.pdf', 'PDF – A4 document'],
+            ['course_commands.r', 'R script (course_commands.r)']
+          ];
+          var frag = document.createDocumentFragment();
+          links.forEach(function (l) {
+            var li = document.createElement('li');
+            li.className = 'sidebar-item';
+            var cont = document.createElement('div');
+            cont.className = 'sidebar-item-container';
+            var a = document.createElement('a');
+            a.href = l[0];
+            a.className = 'sidebar-item-text sidebar-link';
+            var span = document.createElement('span');
+            span.className = 'menu-text';
+            span.textContent = l[1];
+            a.appendChild(span);
+            cont.appendChild(a);
+            li.appendChild(cont);
+            frag.appendChild(li);
+          });
+          ul.insertBefore(frag, ul.firstChild);
+        })();
+        </script>
     theme:
       light: lumen
       dark: darkly

@@ -23,7 +23,7 @@ Genes in spatial context...
 - Calculations are done according to matrix of geographic distances, or connectivity network connecting individuals/populations (created by `chooseCN`) --- carefully check its options and try several parameters
 - Pay attention which hypothesis is tested (i.e. if lower, greater or two-sided) --- similar to T-test
 
-![Connectivity network.](choosecn.png)
+![Connectivity network.](img/choosecn.png)
 
 ### Calculation of Moran's *I* I
 
@@ -63,7 +63,7 @@ moran.plot(x = hauss_pcoa$li[, 1], listw = hauss_connectivity) # PC plot
 
 ### Moran's *I* for our 1$^{st}$ axis isn't significant
 
-![Moran test for 1st axis.](moran1.png)
+![Moran test for 1st axis.](img/moran1.png)
 
 - Tested hypothesis "greater" --- **no** significant **positive** autocorrelation
 - If testing for hypothesis "less" --- significant **negative** autocorrelation --- individuals are significantly different
@@ -87,7 +87,7 @@ moran.plot(x = hauss_pcoa[["li"]][, 2], listw = hauss_connectivity) # PC plot
 
 ### Second axis is surprisingly significant
 
-![Moran test for 2nd axis.](moran2.png)
+![Moran test for 2nd axis.](img/moran2.png)
 
 - Tested hypothesis "greater" --- there **is** significant positive autocorrelation --- individuals are genetically similar over space
 
@@ -143,11 +143,11 @@ screeplot.spca(x = hauss_spca, main = NULL)
 
 ### sPCA outputs
 
-![sPCA](spca.png)
+![sPCA](img/spca.png)
 
 ### Test if global/local structure is significant
 
-![sPCA global and local structure.](spca-glob-loc.png)
+![sPCA global and local structure.](img/spca-glob-loc.png)
 
 ```{r}
 # Test if global/local structure is significant
@@ -161,11 +161,11 @@ plot(hauss_spca_loc)
 
 ### sPCA outputs II
 
-![figure](spca-pc.png)
+![figure](img/spca-pc.png)
 
 ### Loading plots - which alleles contribute the most?
 
-![sPCA loading plot.](spca-loading.png)
+![sPCA loading plot.](img/spca-loading.png)
 
 ```{r}
 # Loading plots - which alleles contribute the most?
@@ -236,7 +236,7 @@ summary(hauss_mantel_cor)
 
 ### Mantel test outputs --- strongly significant
 
-![Mantel test.](mantel.png)
+![Mantel test.](img/mantel.png)
 
 ```{r}
 # Plot it
@@ -259,7 +259,7 @@ Alternative hypothesis: greater
 
 ### Plot of Mantel Correlogram Analysis
 
-![Mantel correlogram.](mantel-cor.png)
+![Mantel correlogram.](img/mantel-cor.png)
 
 Correlation (genetic similarity) in several distance classes (positive **\[up\]** in short distance **\[left\]**, negative **\[down\]** in long **\[right\]**; **\[full\]** - significant, **\[empty\]** - not significant) - see `?mantel.correlog` for details
 
@@ -304,7 +304,7 @@ coords.monmonier(hauss_monmonier) # See result as text
 
 ### Voronoi tessellation
 
-![Voronoi tessellation](voronoi_diagram.png)
+![Voronoi tessellation](img/voronoi_diagram.png)
 
 - In simplest case, all points have certain area and all points within this area are closer to the respective "main" point than to any other "neighbor" point
 - Extreme differences among size of areas make computational problems and results are unstable --- this typically occurs when calculations are done on individual level and there are large distances among populations
@@ -312,7 +312,7 @@ coords.monmonier(hauss_monmonier) # See result as text
 
 ### Plot genetic boundaries
 
-![Monmonier plot](monmonier.png)
+![Monmonier plot](img/monmonier.png)
 
 ```{r}
 # Plot genetic boundaries
@@ -365,7 +365,7 @@ Geneland.GUI()
 - Command line is great for its repeatability...
 - Always read manual! It is not the simplest tool...
 
-![Geneland GUI and map of distribution of genetic clusters.](geneland_gui.png)
+![Geneland GUI and map of distribution of genetic clusters.](img/geneland_gui.png)
 
 ### Loading and conversions of coordinates
 
@@ -396,7 +396,7 @@ hauss_geneland_data
 
 Directory structure for Geneland:
 
-![Geneland directory structure.](genelad_dirs.png)
+![Geneland directory structure.](img/genelad_dirs.png)
 
 ### Settings MCMC
 
@@ -535,11 +535,11 @@ hauss_geneland_lpd
 
 **MCMC did not converge yet --- too few generations, the most likely solution is K=4 followed by K=5. Final product is map of distribution of genetic clusters.**
 
-![Geneland results.](geneland1.png)
+![Geneland results.](img/geneland1.png)
 
 ### Map of posterior probability of belonging into cluster 1
 
-![Frequency of genetic cluster 1.](geneland2.png)
+![Frequency of genetic cluster 1.](img/geneland2.png)
 
 ### When using Geneland, remember...
 
@@ -584,7 +584,7 @@ shadowtext(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[["lat"]
 
 ### Basic map
 
-![figure](map.png)
+![figure](img/map.png)
 
 ```{r}
 # Insert legend
@@ -620,7 +620,7 @@ for (pc in 1:5) {
 text(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[["lat"]], labels = as.vector(popNames(hauss_genind)), col = "red", cex = 2)
 ```
 
-![Plain map with pie charts.](map_pie.png)
+![Plain map with pie charts.](img/map_pie.png)
 
 ### Google map basics
 
@@ -637,7 +637,7 @@ text(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[["lat"]], lab
 - Map is first downloaded with `GetMap()` into R object, and then plotted with `PlotOnStaticMap()` or with another function
 - Many on-line map services do require (paid) API key...
 
-![Google map.](gmap.jpg)
+![Google map.](img/gmap.jpg)
 
 ### Plotting Google map
 
@@ -676,7 +676,7 @@ for (lf in 1:5) {
 
 ### Pie charts on Google map II
 
-![Google maps with pie charts.](map_pie_google.jpg)
+![Google maps with pie charts.](img/map_pie_google.jpg)
 
 ```{r}
 # Add population text labels
