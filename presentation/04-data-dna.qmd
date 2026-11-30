@@ -27,7 +27,6 @@ class(usflu_dna)
 usflu_dna
 ```
 
-
 ### Import of DNA sequence data II
 
 ```{r}
@@ -46,6 +45,7 @@ usflu_annot <- read.csv(
   TRUE, row.names = 1)
 head(usflu_annot)
 ```
+
 ### Import of DNA sequence data III
 
 - RNA or protein sequences can be handed in same way --- see `?read.dna` and `?read.FASTA`
@@ -97,7 +97,6 @@ nothofagus$req
 nothofagus_sequences <- getSequence(nothofagus$req)
 ```
 
-
 ### Query on-line sequence databases II
 
 ```{r}
@@ -112,6 +111,7 @@ closebank()
 nothofagus_dna <- as.DNAbin.list(nothofagus_sequences)
 nothofagus_dna # See it
 ```
+
 ### Query NCBI databases I
 
 ```{r}
@@ -127,7 +127,6 @@ nothofagus_search <- entrez_search(db = "nucleotide", term =
 nothofagus_search
 ```
 
-
 ### Query NCBI databases II
 
 ```{r}
@@ -141,478 +140,8 @@ write(x = nothofagus_fasta, file = "nothofagus.fasta")
 nothofagus_dna <- read.dna(file = "nothofagus.fasta", format = "fasta")
 nothofagus_dna
 ```
-### Importing large SNP {.allowframebreaks}
-
-- Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["-\-recodeA"](https://zzz.bwh.harvard.edu/plink/dataman.shtml)
-
-```{r}
-# Importing large SNP
-?read.PLINK # See it for available options
-# Extract SNP from FASTA alignment
-usflu_genlight <- fasta2genlight(file =
-  "https://adegenet.r-forge.r-project.org/files/usflu.fasta", quiet = FALSE,
-  saveNbAlleles = TRUE)
-# See result
-usflu_genlight
-# If it crashes (on Windows), try to add parameter "parallel = FALSE"
-# Function has several options to speed up reading
-?fasta2genlight
-```
-
-```{r}
-# Read SNP in Adegent format - check Adegenet tutorial first
-?read.snp
-```
-
-- Extracting SNP from alignments reads FASTA alignments and keep only SNPs. The method is relatively efficient even for large data sets with several genomes:
-- For small data sets, keep data as DNAbin or genind as they are more information-rich - genlight is more efficient for large data (\> \$\$100,000 SNPs)
-- Adegenet has custom format to store SNP as plain text file and function `read.snp` to import it into `genlight` object - check [Adegenet tutorial](https://github.com/thibautjombart/adegenet/wiki/Tutorials) **genomics**, `?read.snp`
-
-### Checking SNPs
-
-
-```{r}
-# Checking SNPs
-# Position of polymorphism within alignment - snpposi.plot() requires input
-# data in form of matrix
-snpposi.plot(x = as.matrix(usflu_dna), codon = FALSE)
-# Position of polymorphism within alignment - differentiating codons
-snpposi.plot(as.matrix(usflu_dna))
-# When converting to genind object, only polymorphic loci are kept -
-# threshold for polymorphism can be arbitrary (polyThres = ...)
-usflu_genind2 <- DNAbin2genind(x = usflu_dna, polyThres = 0.01)
-usflu_genind2 # See it
-```
-### Distribution of SNPs
-
-![Distribution of SNPs.](img/snpposi.png)
-
-### Checking sequences I
-
-```{r}
-# Test if distribution of SNP is random (1000 permutations)
-snpposi.test(x = as.matrix(usflu_dna))
-```
-
-```{r}
-# Check sequences
-# Nucleotide diversity
-pegas::nuc.div(x = usflu_dna)
-# Base frequencies
-ape::base.freq(x = usflu_dna)
-```
-
-
-### Checking sequences II
-
-```{r}
-# GC content
-ape::GC.content(x = usflu_dna)
-# Number of times any dimer/trimer/etc oligomers occur in a sequence
-seqinr::count(seq = as.character.DNAbin(gunnera_dna[["AF447749.1"]]),
-  wordsize = 3)
-# View sequences - all must be of the same length
-# Function "image.DNAbin"requires as input matrix, so that sequences must be
-# of same length (aligned) - stored as DNAbin.matrix
-image.DNAbin(x = usflu_dna)
-# Sequences must be of same length - as.matrix.DNAbin() can help
-image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
-```
-### U.S. flu sequences
-
-![DNA alignment displayed by image.DNAbin.](img/sequences_usflu.png)
-
-### Notes about using genlight (vs. genind)
-
-- Genlight is "just" version of more common genind object to store large data sets with (nearly) complete multiple genomes
-- "Large" is tricky --- there is no easy criterion (roughly, genind is inefficient since dozens or hundreds thousands of SNPs) --- try genind and when work fails because of not enough computer resources, go on with genlight
-  - Genlight is much more memory efficient, large genind can consume a lot of resources
-- Use is basically same as when working with genind --- but not all functions are able to deal with it (on the other hand, others are optimized to work well on large data sets)
-- SNPbin is version of genind/genlight to store one large genome --- serves basically as storage, no need to deal with it
-- Genlight as well as genind allow varying ploidy level
-- Functions working with genlight use to use parallelization to speed up operations --- this commonly doesn't work properly on MS Windows
-
-### Variant Call Format
-
-- Raw sequencing data from modern HTS (Illumina, Pacific Biosciences, ...) are stored in FASTQ format and pre-processed via BAM (FASTQ reads aligned to reference sequence) into VCF
-  - This is usually done with special SW and/or pipelines
-  - Raw VCF can be large, requires quality filtering etc.
-- VCF is most common format for storing pre-processed data for various downstream analysis from HTS
-- Can effectively store large WGS data
-- Keeps only SNPs --- differences of particular sample to reference
-- Contains plenty of "meta information" --- depth of coverage (ow many times was each site sequenced), mapping quality, ... used for quality filtering of SNPs
-- Can handle any ploidy level, including mixing of ploidy levels, but not every application can work with that - this can easily lead into issues
-
-### Reading VCF using vcfR {.allowframebreaks}
-
-- Download into working directory input file <https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz> and reference sequence <https://soubory.trapa.cz/rcourse/alygenomes.fasta>
-- Non-synonymous SNPs from [ASY3](https://www.arabidopsis.org/servlets/TairObject?type=locus&name=At2g46980) gene (required for meiosis) from diploids and tetraploids of *Arabidopsis arenosa* from central and northern Europe
-- Package **vcfR** has functions to manipulate and explore VCF (class `vcfR`); other option is usage of [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html) (uses different classes)
-
-```{r}
-# VCF
-# Required library
-library("vcfR")
-# Read input file
-# Download input file from
-# https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz
-arabidopsis_vcf <- read.vcfR(file = file.choose())
-# Pick up downloaded file 'arabidopsis.vcf.gz' from the disc
-# Or directly load remote file
-arabidopsis_vcf <- read.vcfR(file =
-  "https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz")
-```
-
-### Checking VCF I
-
-```{r}
-# It returns object of class vcfR-class
-?read.vcfR # See more import options
-# Another option from package pegas returns list of objects loci and
-# data.frame
-?pegas::read.vcf
-# Explore VCF
-arabidopsis_vcf
-head(arabidopsis_vcf)
-arabidopsis_vcf@fix[1:10, 1:5]
-strwrap(arabidopsis_vcf@meta[1:21])
-queryMETA(x = arabidopsis_vcf)
-queryMETA(x = arabidopsis_vcf, element = "DP")
-queryMETA(x = arabidopsis_vcf, element = "FORMAT.+DP")
-queryMETA(x = arabidopsis_vcf, element = "FORMAT = <ID = DP")
-head(x = getFIX(x = arabidopsis_vcf))
-head(x = is.polymorphic(x = arabidopsis_vcf, na.omit = TRUE))
-head(x = is.biallelic(x = arabidopsis_vcf))
-```
-
-
-
-### Checking VCF II
-
-```{r}
-arabidopsis_vcf@gt[1:10, 1:4]
-```
-### Checking VCF III
-
-```{r}
-# See description of depth of coverage (DP) slot
-strwrap(x = grep(pattern = "ID = DP, ", x = arabidopsis_vcf@meta, value =
-  TRUE))
-```
-### Checking depth of coverage (DP) I
-
-```{r}
-# Extract the depth of coverage (DP)
-arabidopsis_vcf_dp <- extract.gt(x = arabidopsis_vcf, element = "DP",
-  as.numeric = TRUE)
-# GT:GQ:DP:HQ
-# See it
-dim(arabidopsis_vcf_dp)
-head(arabidopsis_vcf_dp)
-# Boxplot of DP
-boxplot(x = arabidopsis_vcf_dp, col = "#808080", ylab = "Depth of coverage",
-  las = 3)
-title("DP per specimen")
-abline(h = seq(from = 0, to = 90, by = 10), col = "#b3b3b3")
-```
-
-
-### Checking depth of coverage (DP) II
-
-```{r}
-# Bar plot of mean DP
-barplot(apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN = mean, na.rm = TRUE),
-  las = 3)
-title("Mean DP per specimen")
-abline(h = seq(from = 0, to = 60, by = 10), col = "#b3b3b3")
-# Heatmap of DP (subset)
-heatmap.bp(x = arabidopsis_vcf_dp[1:100, 1:100], col.ramp = rainbow(n = 100,
-  start = 0.1))
-# Subset - only first 100 loci and individuals
-title("DP per specimens and loci")
-```
-### DP per specimen
-
-![Boxplots of DP per sample.](img/vcf_dp.png)
-
-### Bar plot of mean DP
-
-![Barplots of mean DP per sample.](img/vcf_dp_mean.png)
-
-### Heat map of DP
-
-![Heatmap od DB per sample and SNP.](img/vcf_dp_heatmap.png)
-
-### Extract the genotype quality (GQ)
-
-```{r}
-# Extract the genotype quality (GQ)
-arabidopsis_vcf_gq <- extract.gt(x = arabidopsis_vcf, element = "GQ",
-  as.numeric = TRUE)
-dim(arabidopsis_vcf_gq)
-arabidopsis_vcf_gq[1:10, 1:10]
-# Heatmap of GQ (subset)
-heatmap.bp(x = arabidopsis_vcf_gq[1:100, 1:100])
-# Bar plot of mean GQ
-barplot(apply(X = arabidopsis_vcf_gq, MARGIN = 2, FUN = mean, na.rm = TRUE),
-  las = 3)
-abline(h = seq(from = 0, to = 90, by = 5), col = "grey")
-# Boxplot of GQ
-boxplot(arabidopsis_vcf_gq, las = 2, main = "Genotype Quality (GQ)")
-abline(h = seq(from = 0, to = 100, by = 5), col = "grey")
-```
-
-### Missing data I
-
-```{r}
-# Basically same as work with DP...
-# Missing data
-# Extract information about missing data
-arabidopsis_vcf_miss <- apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN =
-  function(x) {
-  sum(is.na(x))
-})
-arabidopsis_vcf_miss <- arabidopsis_vcf_miss / nrow(arabidopsis_vcf)
-# Bar plot of missing data
-barplot(height = arabidopsis_vcf_miss, ylab = "Percentage of missing data",
-  las = 2)
-abline(h = seq(from = 0, to = 1, by = 0.05), col = "grey")
-```
-
-
-### Missing data II
-
-```{r}
-# Histogram of frequencies of missing data
-arabidopsis_vcf_missg <- apply(X = arabidopsis_vcf_dp, MARGIN = 1, FUN =
-  function(x) {
-  sum(is.na(x))
-})
-arabidopsis_vcf_missg <- arabidopsis_vcf_miss / ncol(arabidopsis_vcf@gt[, -
-  1])
-hist(x = arabidopsis_vcf_missg, xlab = "Missingness (%)")
-abline(h = seq(from = 0, to = 350, by = 25), col = "grey")
-# Set abline parameters according to your data
-```
-### Remove non-biallelic loci and indels
-
-- This is commonly done with SNPs as many downstream analysis are well defined only for biallelic loci (and do not work well with other loci)
-- Other than biallelic loci are often suspicious of being laboratory/computational artifact
-
-```{r}
-# Remove indels
-arabidopsis_vcf <- extract.indels(x = arabidopsis_vcf)
-# Remove non-biallelic loci
-arabidopsis_vcf <- arabidopsis_vcf[is.biallelic(x = arabidopsis_vcf), ]
-# See result
-arabidopsis_vcf
-```
-
-- vcfR has relatively limited possibilities to filter VCF when comparing to specialized software like [GATK](https://gatk.broadinstitute.org/)
-- More options are in [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html), but it uses different R class, so it's not handy for future work in this workflow
-
-### ChromR - filtration of VCF I
-
-```{r}
-# ChromR - filtration of VCF
-# Loading reference sequence
-# Download https://soubory.trapa.cz/rcourse/alygenomes.fasta into working
-# directory
-arabidopsis_dna <- read.dna(file = "alygenomes.fasta", format = "fasta")
-arabidopsis_dna
-# Conversion into chromosome object (ChromR)
-arabidopsis_chrom <- create.chromR(vcf = arabidopsis_vcf, name =
-  "Arabidopsis arenosa", seq = arabidopsis_dna)
-arabidopsis_chrom
-plot(arabidopsis_chrom)
-```
-
-
-### ChromR - filtration of VCF II
-
-```{r}
-# Masking sites with too low/high DP and/or MQ (sites are not removed yet)
-arabidopsis_chrom_mask <- masker(x = arabidopsis_chrom, min_QUAL = 1,
-  min_DP = 8, max_DP = 5000, min_MQ = 40, max_MQ = 200)
-arabidopsis_chrom_mask
-plot(arabidopsis_chrom_mask)
-variant.table(arabidopsis_chrom_mask)
-# Saving mask into new object (actually removing masked sites)
-arabidopsis_chrom_fin <- proc.chromR(x = arabidopsis_chrom_mask)
-```
-### ChromR - filtration of VCF III
-
-
-```{r}
-# See results
-arabidopsis_chrom_fin
-chromoqc(chrom = arabidopsis_chrom_fin)
-# The plot is bit empty as we have only single gene
-```
-### ChromR object with the VCF
-
-![ChromR object with the VCF.](img/chrom.png)
-
-### Convert VCF into various objects for later processing I
-
-```{r}
-# Convert VCF into various objects for later processing
-# Genind
-arabidopsis_genind <- vcfR2genind(x = arabidopsis_chrom_fin@vcf, ploidy = 4)
-# Check it
-arabidopsis_genind
-nInd(arabidopsis_genind)
-indNames(arabidopsis_genind)
-nLoc(arabidopsis_genind)
-locNames(arabidopsis_genind)
-# Genlight (suitable for huge data, not required now)
-```
-
-
-### Convert VCF into various objects for later processing II
-
-```{r}
-# Note that it introduces a lot of missing data due to variable ploidies
-arabidopsis_genlight <- vcfR2genlight(x = arabidopsis_chrom_fin@vcf,
-  n.cores = 1)
-# On Linux/macOS and with large data use higher n.cores
-# Check it
-warnings()
-# See errors - due to missing data when handling tetraploids together with
-# diploids
-arabidopsis_genlight
-# Loci
-arabidopsis_loci <- vcfR2loci(x = arabidopsis_chrom_fin)
-# Check it
-arabidopsis_loci
-print(x = arabidopsis_loci, details = TRUE)
-```
-### Convert vcfR into DNAbin
-
-
-```{r}
-# DNAbin
-?vcfR2DNAbin # There are various options how to process variants in VCF
-arabidopsis_dnabin <- vcfR2DNAbin(x = arabidopsis_chrom_fin, consensus =
-  FALSE, extract.haps = TRUE, unphased_as_NA = FALSE, asterisk_as_del =
-  FALSE)
-# Check it
-arabidopsis_dnabin
-dim(arabidopsis_dnabin)
-as.character.DNAbin(arabidopsis_dnabin[1:15, 1:12])
-image.DNAbin(arabidopsis_dnabin)
-snpposi.plot.DNAbin(arabidopsis_dnabin)
-snpposi.test.DNAbin(arabidopsis_dnabin)
-```
-
-# SNP
-### Convert vcfR into DNAbin --- plot
-
-![figure](img/vcf_dna.png)
-
-### Single Nucleotide Polymorphism
-
-- Large whole-genome sequencing data (usually from Illumina sequencing) use to be imported as VCF (and converted to `genlight`) or read from FASTA directly into `genlight` --- it's designed to efficiently store and process large datasets
-- Several special functions are available to directly work with `genlight`, taking advantage of its design, and using multiple CPU cores (on Linux and macOS)
-
-### Special functions to work with huge SNP data sets
-
-- Those tools are designed mainly for situation when having multiple (nearly) complete genomes --- not needed for smaller data sets
-- Lets keep hoping in fast development of computers...
-- **Windows users:** To speed up the processing, `gl*` functions use parallelization library **unavailable on Windows** --- add parameter `parallel=FALSE` to be able to use them
-
-```{r}
-# Plot of missing data (white) and number of 2nd alleles
-glPlot(x = usflu_genlight, legend = TRUE, posi = "topleft")
-# Sum of the number of second allele in each SNP
-usflu_freq <- glSum(usflu_genlight)
-# Plot distribution of (second) allele frequencies
-hist(x = usflu_freq, proba = TRUE, col = "gold", xlab =
-  "Allele frequencies", main =
-  "Distribution of (second) allele frequencies")
-lines(x = density(usflu_freq)$x, y = density(usflu_freq)$y * 1.5, col =
-  "red", lwd = 3)
-```
-
-### Number of missing values in each locus I
-
-```{r}
-# Mean number of second allele in each SNP
-usflu_mean <- glMean(usflu_genlight)
-usflu_mean <- c(usflu_mean, 1 - usflu_mean)
-# Plot distribution of allele frequencies - play with parameters to get nice
-# image
-hist(x = usflu_mean, proba = TRUE, col = "darkseagreen3", xlab =
-  "Allele frequencies", main = "Distribution of allele frequencies",
-  nclass = 20)
-lines(x = density(usflu_mean, bw = 0.05)$x, y = density(usflu_mean, bw =
-  0.05)$y * 2, lwd = 3)
-```
-
-```{r}
-```
-
-
-### Number of missing values in each locus II
-
-```{r}
-# Number of missing values in each locus
-usflu_na_density <- density(glNA(usflu_genlight), bw = 10)
-# Play with bw parameter to get optimal image
-# Set range of xlim parameter from 0 to the length of original alignment
-plot(x = usflu_na_density, type = "n", xlab = "Position in the alignment",
-  main = "Location of the missing values (NA)", xlim = c(0, 1701))
-polygon(c(usflu_na_density$x, rev(usflu_na_density$x)), c(
-  usflu_na_density$y, rep(0, length(usflu_na_density$x))), col = transp(
-  "blue", alpha = 0.3))
-points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|", cex =
-  2, col = "blue")
-```
-### Basic information about SNP: distribution of 2$^{nd}$ allele frequencies, missing data and number of 2$^{nd}$ allele, distribution of allele frequencies, and number of missing values in each locus
-
-![SNP](img/flu_alleles.png)
-
-### PCA, NJ and genlight objects I
-
-```{r}
-# PCA - select number of retained PC axes, about 10 here
-usflu_pca <- glPca(x = usflu_genlight, center = TRUE, scale = FALSE,
-  loadings = TRUE)
-# Plot PCA
-scatter.glPca(x = usflu_pca, posi = "topright")
-title("PCA of the US influenza data")
-# Loading plot - contribution of variables to the pattern observed
-loadingplot.glPca(x = usflu_pca)
-# Coloured plot
-colorplot(usflu_pca$scores, usflu_pca$scores, transp = TRUE, cex = 4)
-title("PCA of the US influenza data")
-abline(h = 0, v = 0, col = "grey")
-add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright", inset =
-  0.05, ratio = 0.3)
-```
-
-
-### PCA, NJ and genlight objects II
-
-```{r}
-# Calculate phylogenetic tree
-usflu_tree_genlight <- nj(dist.gene(as.matrix(usflu_genlight)))
-# Plot colored phylogenetic tree
-plot.phylo(x = usflu_tree_genlight, typ = "fan", show.tip = FALSE)
-tiplabels(pch = 20, col = num2col(usflu_annot[["year"]], col.pal =
-  usflu_pal), cex = 4)
-title("NJ tree of the US influenza data")
-# Add legend
-legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
-  col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
-```
-### PCA, NJ and genlight objects
-
 
 # Alignment
-### PCA and NJ from SNP data
-
-![PCA and NJ from SNP data](img/flu_pcoa_nj.png)
 
 ### Importance of alignment
 
@@ -674,7 +203,6 @@ gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle", quiet =
   FALSE, original.ordering = TRUE)
 ```
 
-
 ### Clustal, MUSCLE and T-Coffee from ape II
 
 ```{r}
@@ -684,6 +212,7 @@ class(gunnera_muscle)
 # See options in muscle package
 ?muscle::muscle
 ```
+
 ### Multiple sequence alignment with MUSCLE
 
 
@@ -696,6 +225,7 @@ image.DNAbin(gunnera_muscle) # Plot the alignment
 gunnera_nogaps <- del.gaps(gunnera_muscle)
 ?del.gaps # See for details
 ```
+
 ### MUSCLE alignment
 
 ![MUSCLE alignment.](img/muscle.png)
@@ -778,7 +308,6 @@ gunnera_mafft_ng <- deleteGaps(x = gunnera_mafft, gap.max = nrow(
 gunnera_mafft_ng
 ```
 
-
 ### Cleaning the alignment II
 
 ```{r}
@@ -793,6 +322,7 @@ gunnera_mafft_ng <- del.colgapsonly(x = gunnera_mafft_ng, threshold = 0.2,
   freq.only = FALSE)
 gunnera_mafft_ng
 ```
+
 ### Cleaning the alignment
 
 - "Strictness" of alignment cleaning depends on following steps --- NJ (and another distance-based methods) doesn't like more than \$\$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
@@ -821,3 +351,477 @@ lapply(X = multialign_aln_ng, FUN = image.DNAbin)
 5. Trim the alignment - delete columns/rows with too much missing data. Think about various thresholds and their implications.
 6. Compare outputs of several aligners and/or different parameters (gap penalty etc.).
 7. Obtain nice alignment suitable for any subsequent analysis.
+
+### Importing large SNP {.allowframebreaks}
+
+- Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["-\-recodeA"](https://zzz.bwh.harvard.edu/plink/dataman.shtml)
+
+```{r}
+# Importing large SNP
+?read.PLINK # See it for available options
+# Extract SNP from FASTA alignment
+usflu_genlight <- fasta2genlight(file =
+  "https://adegenet.r-forge.r-project.org/files/usflu.fasta", quiet = FALSE,
+  saveNbAlleles = TRUE)
+# See result
+usflu_genlight
+# If it crashes (on Windows), try to add parameter "parallel = FALSE"
+# Function has several options to speed up reading
+?fasta2genlight
+```
+
+```{r}
+# Read SNP in Adegent format - check Adegenet tutorial first
+?read.snp
+```
+
+- Extracting SNP from alignments reads FASTA alignments and keep only SNPs. The method is relatively efficient even for large data sets with several genomes:
+- For small data sets, keep data as DNAbin or genind as they are more information-rich - genlight is more efficient for large data (\> \$\$100,000 SNPs)
+- Adegenet has custom format to store SNP as plain text file and function `read.snp` to import it into `genlight` object - check [Adegenet tutorial](https://github.com/thibautjombart/adegenet/wiki/Tutorials) **genomics**, `?read.snp`
+
+### Checking SNPs
+
+
+```{r}
+# Checking SNPs
+# Position of polymorphism within alignment - snpposi.plot() requires input
+# data in form of matrix
+snpposi.plot(x = as.matrix(usflu_dna), codon = FALSE)
+# Position of polymorphism within alignment - differentiating codons
+snpposi.plot(as.matrix(usflu_dna))
+# When converting to genind object, only polymorphic loci are kept -
+# threshold for polymorphism can be arbitrary (polyThres = ...)
+usflu_genind2 <- DNAbin2genind(x = usflu_dna, polyThres = 0.01)
+usflu_genind2 # See it
+```
+
+### Distribution of SNPs
+
+![Distribution of SNPs.](img/snpposi.png)
+
+### Checking sequences I
+
+```{r}
+# Test if distribution of SNP is random (1000 permutations)
+snpposi.test(x = as.matrix(usflu_dna))
+```
+
+```{r}
+# Check sequences
+# Nucleotide diversity
+pegas::nuc.div(x = usflu_dna)
+# Base frequencies
+ape::base.freq(x = usflu_dna)
+```
+
+### Checking sequences II
+
+```{r}
+# GC content
+ape::GC.content(x = usflu_dna)
+# Number of times any dimer/trimer/etc oligomers occur in a sequence
+seqinr::count(seq = as.character.DNAbin(gunnera_dna[["AF447749.1"]]),
+  wordsize = 3)
+# View sequences - all must be of the same length
+# Function "image.DNAbin"requires as input matrix, so that sequences must be
+# of same length (aligned) - stored as DNAbin.matrix
+image.DNAbin(x = usflu_dna)
+# Sequences must be of same length - as.matrix.DNAbin() can help
+image.DNAbin(x = as.matrix.DNAbin(usflu_dna))
+```
+
+### U.S. flu sequences
+
+![DNA alignment displayed by image.DNAbin.](img/sequences_usflu.png)
+
+### Notes about using genlight (vs. genind)
+
+- Genlight is "just" version of more common genind object to store large data sets with (nearly) complete multiple genomes
+- "Large" is tricky --- there is no easy criterion (roughly, genind is inefficient since dozens or hundreds thousands of SNPs) --- try genind and when work fails because of not enough computer resources, go on with genlight
+  - Genlight is much more memory efficient, large genind can consume a lot of resources
+- Use is basically same as when working with genind --- but not all functions are able to deal with it (on the other hand, others are optimized to work well on large data sets)
+- SNPbin is version of genind/genlight to store one large genome --- serves basically as storage, no need to deal with it
+- Genlight as well as genind allow varying ploidy level
+- Functions working with genlight use to use parallelization to speed up operations --- this commonly doesn't work properly on MS Windows
+
+### Variant Call Format
+
+- Raw sequencing data from modern HTS (Illumina, Pacific Biosciences, ...) are stored in FASTQ format and pre-processed via BAM (FASTQ reads aligned to reference sequence) into VCF
+  - This is usually done with special SW and/or pipelines
+  - Raw VCF can be large, requires quality filtering etc.
+- VCF is most common format for storing pre-processed data for various downstream analysis from HTS
+- Can effectively store large WGS data
+- Keeps only SNPs --- differences of particular sample to reference
+- Contains plenty of "meta information" --- depth of coverage (ow many times was each site sequenced), mapping quality, ... used for quality filtering of SNPs
+- Can handle any ploidy level, including mixing of ploidy levels, but not every application can work with that - this can easily lead into issues
+
+### Reading VCF using vcfR {.allowframebreaks}
+
+- Download into working directory input file <https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz> and reference sequence <https://soubory.trapa.cz/rcourse/alygenomes.fasta>
+- Non-synonymous SNPs from [ASY3](https://www.arabidopsis.org/servlets/TairObject?type=locus&name=At2g46980) gene (required for meiosis) from diploids and tetraploids of *Arabidopsis arenosa* from central and northern Europe
+- Package **vcfR** has functions to manipulate and explore VCF (class `vcfR`); other option is usage of [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html) (uses different classes)
+
+```{r}
+# VCF
+# Required library
+library("vcfR")
+# Read input file
+# Download input file from
+# https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz
+arabidopsis_vcf <- read.vcfR(file = file.choose())
+# Pick up downloaded file 'arabidopsis.vcf.gz' from the disc
+# Or directly load remote file
+arabidopsis_vcf <- read.vcfR(file =
+  "https://soubory.trapa.cz/rcourse/arabidopsis.vcf.gz")
+```
+
+### Checking VCF I
+
+```{r}
+# It returns object of class vcfR-class
+?read.vcfR # See more import options
+# Another option from package pegas returns list of objects loci and
+# data.frame
+?pegas::read.vcf
+# Explore VCF
+arabidopsis_vcf
+head(arabidopsis_vcf)
+arabidopsis_vcf@fix[1:10, 1:5]
+strwrap(arabidopsis_vcf@meta[1:21])
+queryMETA(x = arabidopsis_vcf)
+queryMETA(x = arabidopsis_vcf, element = "DP")
+queryMETA(x = arabidopsis_vcf, element = "FORMAT.+DP")
+queryMETA(x = arabidopsis_vcf, element = "FORMAT = <ID = DP")
+head(x = getFIX(x = arabidopsis_vcf))
+head(x = is.polymorphic(x = arabidopsis_vcf, na.omit = TRUE))
+head(x = is.biallelic(x = arabidopsis_vcf))
+```
+
+### Checking VCF II
+
+```{r}
+arabidopsis_vcf@gt[1:10, 1:4]
+```
+
+### Checking VCF III
+
+```{r}
+# See description of depth of coverage (DP) slot
+strwrap(x = grep(pattern = "ID = DP, ", x = arabidopsis_vcf@meta, value =
+  TRUE))
+```
+
+### Checking depth of coverage (DP) I
+
+```{r}
+# Extract the depth of coverage (DP)
+arabidopsis_vcf_dp <- extract.gt(x = arabidopsis_vcf, element = "DP",
+  as.numeric = TRUE)
+# GT:GQ:DP:HQ
+# See it
+dim(arabidopsis_vcf_dp)
+head(arabidopsis_vcf_dp)
+# Boxplot of DP
+boxplot(x = arabidopsis_vcf_dp, col = "#808080", ylab = "Depth of coverage",
+  las = 3)
+title("DP per specimen")
+abline(h = seq(from = 0, to = 90, by = 10), col = "#b3b3b3")
+```
+
+### Checking depth of coverage (DP) II
+
+```{r}
+# Bar plot of mean DP
+barplot(apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN = mean, na.rm = TRUE),
+  las = 3)
+title("Mean DP per specimen")
+abline(h = seq(from = 0, to = 60, by = 10), col = "#b3b3b3")
+# Heatmap of DP (subset)
+heatmap.bp(x = arabidopsis_vcf_dp[1:100, 1:100], col.ramp = rainbow(n = 100,
+  start = 0.1))
+# Subset - only first 100 loci and individuals
+title("DP per specimens and loci")
+```
+
+### DP per specimen
+
+![Boxplots of DP per sample.](img/vcf_dp.png)
+
+### Bar plot of mean DP
+
+![Barplots of mean DP per sample.](img/vcf_dp_mean.png)
+
+### Heat map of DP
+
+![Heatmap od DB per sample and SNP.](img/vcf_dp_heatmap.png)
+
+### Extract the genotype quality (GQ)
+
+```{r}
+# Extract the genotype quality (GQ)
+arabidopsis_vcf_gq <- extract.gt(x = arabidopsis_vcf, element = "GQ",
+  as.numeric = TRUE)
+dim(arabidopsis_vcf_gq)
+arabidopsis_vcf_gq[1:10, 1:10]
+# Heatmap of GQ (subset)
+heatmap.bp(x = arabidopsis_vcf_gq[1:100, 1:100])
+# Bar plot of mean GQ
+barplot(apply(X = arabidopsis_vcf_gq, MARGIN = 2, FUN = mean, na.rm = TRUE),
+  las = 3)
+abline(h = seq(from = 0, to = 90, by = 5), col = "grey")
+# Boxplot of GQ
+boxplot(arabidopsis_vcf_gq, las = 2, main = "Genotype Quality (GQ)")
+abline(h = seq(from = 0, to = 100, by = 5), col = "grey")
+```
+
+### Missing data I
+
+```{r}
+# Basically same as work with DP...
+# Missing data
+# Extract information about missing data
+arabidopsis_vcf_miss <- apply(X = arabidopsis_vcf_dp, MARGIN = 2, FUN =
+  function(x) {
+  sum(is.na(x))
+})
+arabidopsis_vcf_miss <- arabidopsis_vcf_miss / nrow(arabidopsis_vcf)
+# Bar plot of missing data
+barplot(height = arabidopsis_vcf_miss, ylab = "Percentage of missing data",
+  las = 2)
+abline(h = seq(from = 0, to = 1, by = 0.05), col = "grey")
+```
+
+### Missing data II
+
+```{r}
+# Histogram of frequencies of missing data
+arabidopsis_vcf_missg <- apply(X = arabidopsis_vcf_dp, MARGIN = 1, FUN =
+  function(x) {
+  sum(is.na(x))
+})
+arabidopsis_vcf_missg <- arabidopsis_vcf_miss / ncol(arabidopsis_vcf@gt[, -
+  1])
+hist(x = arabidopsis_vcf_missg, xlab = "Missingness (%)")
+abline(h = seq(from = 0, to = 350, by = 25), col = "grey")
+# Set abline parameters according to your data
+```
+
+### Remove non-biallelic loci and indels
+
+- This is commonly done with SNPs as many downstream analysis are well defined only for biallelic loci (and do not work well with other loci)
+- Other than biallelic loci are often suspicious of being laboratory/computational artifact
+
+```{r}
+# Remove indels
+arabidopsis_vcf <- extract.indels(x = arabidopsis_vcf)
+# Remove non-biallelic loci
+arabidopsis_vcf <- arabidopsis_vcf[is.biallelic(x = arabidopsis_vcf), ]
+# See result
+arabidopsis_vcf
+```
+
+- vcfR has relatively limited possibilities to filter VCF when comparing to specialized software like [GATK](https://gatk.broadinstitute.org/)
+- More options are in [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html), but it uses different R class, so it's not handy for future work in this workflow
+
+### ChromR - filtration of VCF I
+
+```{r}
+# ChromR - filtration of VCF
+# Loading reference sequence
+# Download https://soubory.trapa.cz/rcourse/alygenomes.fasta into working
+# directory
+arabidopsis_dna <- read.dna(file = "alygenomes.fasta", format = "fasta")
+arabidopsis_dna
+# Conversion into chromosome object (ChromR)
+arabidopsis_chrom <- create.chromR(vcf = arabidopsis_vcf, name =
+  "Arabidopsis arenosa", seq = arabidopsis_dna)
+arabidopsis_chrom
+plot(arabidopsis_chrom)
+```
+
+### ChromR - filtration of VCF II
+
+```{r}
+# Masking sites with too low/high DP and/or MQ (sites are not removed yet)
+arabidopsis_chrom_mask <- masker(x = arabidopsis_chrom, min_QUAL = 1,
+  min_DP = 8, max_DP = 5000, min_MQ = 40, max_MQ = 200)
+arabidopsis_chrom_mask
+plot(arabidopsis_chrom_mask)
+variant.table(arabidopsis_chrom_mask)
+# Saving mask into new object (actually removing masked sites)
+arabidopsis_chrom_fin <- proc.chromR(x = arabidopsis_chrom_mask)
+```
+
+### ChromR - filtration of VCF III
+
+
+```{r}
+# See results
+arabidopsis_chrom_fin
+chromoqc(chrom = arabidopsis_chrom_fin)
+# The plot is bit empty as we have only single gene
+```
+
+### ChromR object with the VCF
+
+![ChromR object with the VCF.](img/chrom.png)
+
+### Convert VCF into various objects for later processing I
+
+```{r}
+# Convert VCF into various objects for later processing
+# Genind
+arabidopsis_genind <- vcfR2genind(x = arabidopsis_chrom_fin@vcf, ploidy = 4)
+# Check it
+arabidopsis_genind
+nInd(arabidopsis_genind)
+indNames(arabidopsis_genind)
+nLoc(arabidopsis_genind)
+locNames(arabidopsis_genind)
+# Genlight (suitable for huge data, not required now)
+```
+
+### Convert VCF into various objects for later processing II
+
+```{r}
+# Note that it introduces a lot of missing data due to variable ploidies
+arabidopsis_genlight <- vcfR2genlight(x = arabidopsis_chrom_fin@vcf,
+  n.cores = 1)
+# On Linux/macOS and with large data use higher n.cores
+# Check it
+warnings()
+# See errors - due to missing data when handling tetraploids together with
+# diploids
+arabidopsis_genlight
+# Loci
+arabidopsis_loci <- vcfR2loci(x = arabidopsis_chrom_fin)
+# Check it
+arabidopsis_loci
+print(x = arabidopsis_loci, details = TRUE)
+```
+
+### Convert vcfR into DNAbin
+
+
+```{r}
+# DNAbin
+?vcfR2DNAbin # There are various options how to process variants in VCF
+arabidopsis_dnabin <- vcfR2DNAbin(x = arabidopsis_chrom_fin, consensus =
+  FALSE, extract.haps = TRUE, unphased_as_NA = FALSE, asterisk_as_del =
+  FALSE)
+# Check it
+arabidopsis_dnabin
+dim(arabidopsis_dnabin)
+as.character.DNAbin(arabidopsis_dnabin[1:15, 1:12])
+image.DNAbin(arabidopsis_dnabin)
+snpposi.plot.DNAbin(arabidopsis_dnabin)
+snpposi.test.DNAbin(arabidopsis_dnabin)
+```
+
+# SNP
+
+### Convert vcfR into DNAbin --- plot
+
+![figure](img/vcf_dna.png)
+
+### Single Nucleotide Polymorphism
+
+- Large whole-genome sequencing data (usually from Illumina sequencing) use to be imported as VCF (and converted to `genlight`) or read from FASTA directly into `genlight` --- it's designed to efficiently store and process large datasets
+- Several special functions are available to directly work with `genlight`, taking advantage of its design, and using multiple CPU cores (on Linux and macOS)
+
+### Special functions to work with huge SNP data sets
+
+- Those tools are designed mainly for situation when having multiple (nearly) complete genomes --- not needed for smaller data sets
+- Lets keep hoping in fast development of computers...
+- **Windows users:** To speed up the processing, `gl*` functions use parallelization library **unavailable on Windows** --- add parameter `parallel=FALSE` to be able to use them
+
+```{r}
+# Plot of missing data (white) and number of 2nd alleles
+glPlot(x = usflu_genlight, legend = TRUE, posi = "topleft")
+# Sum of the number of second allele in each SNP
+usflu_freq <- glSum(usflu_genlight)
+# Plot distribution of (second) allele frequencies
+hist(x = usflu_freq, proba = TRUE, col = "gold", xlab =
+  "Allele frequencies", main =
+  "Distribution of (second) allele frequencies")
+lines(x = density(usflu_freq)$x, y = density(usflu_freq)$y * 1.5, col =
+  "red", lwd = 3)
+```
+
+### Number of missing values in each locus I
+
+```{r}
+# Mean number of second allele in each SNP
+usflu_mean <- glMean(usflu_genlight)
+usflu_mean <- c(usflu_mean, 1 - usflu_mean)
+# Plot distribution of allele frequencies - play with parameters to get nice
+# image
+hist(x = usflu_mean, proba = TRUE, col = "darkseagreen3", xlab =
+  "Allele frequencies", main = "Distribution of allele frequencies",
+  nclass = 20)
+lines(x = density(usflu_mean, bw = 0.05)$x, y = density(usflu_mean, bw =
+  0.05)$y * 2, lwd = 3)
+```
+
+```{r}
+```
+
+### Number of missing values in each locus II
+
+```{r}
+# Number of missing values in each locus
+usflu_na_density <- density(glNA(usflu_genlight), bw = 10)
+# Play with bw parameter to get optimal image
+# Set range of xlim parameter from 0 to the length of original alignment
+plot(x = usflu_na_density, type = "n", xlab = "Position in the alignment",
+  main = "Location of the missing values (NA)", xlim = c(0, 1701))
+polygon(c(usflu_na_density$x, rev(usflu_na_density$x)), c(
+  usflu_na_density$y, rep(0, length(usflu_na_density$x))), col = transp(
+  "blue", alpha = 0.3))
+points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|", cex =
+  2, col = "blue")
+```
+
+### Basic information about SNP: distribution of 2$^{nd}$ allele frequencies, missing data and number of 2$^{nd}$ allele, distribution of allele frequencies, and number of missing values in each locus
+
+![SNP](img/flu_alleles.png)
+
+### PCA, NJ and genlight objects I
+
+```{r}
+# PCA - select number of retained PC axes, about 10 here
+usflu_pca <- glPca(x = usflu_genlight, center = TRUE, scale = FALSE,
+  loadings = TRUE)
+# Plot PCA
+scatter.glPca(x = usflu_pca, posi = "topright")
+title("PCA of the US influenza data")
+# Loading plot - contribution of variables to the pattern observed
+loadingplot.glPca(x = usflu_pca)
+# Coloured plot
+colorplot(usflu_pca$scores, usflu_pca$scores, transp = TRUE, cex = 4)
+title("PCA of the US influenza data")
+abline(h = 0, v = 0, col = "grey")
+add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright", inset =
+  0.05, ratio = 0.3)
+```
+
+### PCA, NJ and genlight objects II
+
+```{r}
+# Calculate phylogenetic tree
+usflu_tree_genlight <- nj(dist.gene(as.matrix(usflu_genlight)))
+# Plot colored phylogenetic tree
+plot.phylo(x = usflu_tree_genlight, typ = "fan", show.tip = FALSE)
+tiplabels(pch = 20, col = num2col(usflu_annot[["year"]], col.pal =
+  usflu_pal), cex = 4)
+title("NJ tree of the US influenza data")
+# Add legend
+legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
+  col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
+```
+
+### PCA, NJ and genlight objects
+
+### PCA and NJ from SNP data
+
+![PCA and NJ from SNP data](img/flu_pcoa_nj.png)
