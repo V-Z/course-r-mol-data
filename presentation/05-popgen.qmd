@@ -36,6 +36,45 @@ write.tree(phy = hauss_nj_bruvo, file = "haussknechtii.nwk")
 # Writes tree(s) in NEXUS format
 write.nexus(hauss_nj_bruvo, file = "haussknechtii.nexus")
 ```
+
+### PCA, NJ and genlight objects I
+
+```{r}
+# PCA - select number of retained PC axes, about 10 here
+usflu_pca <- glPca(x = usflu_genlight, center = TRUE, scale = FALSE,
+  loadings = TRUE)
+# Plot PCA
+scatter.glPca(x = usflu_pca, posi = "topright")
+title("PCA of the US influenza data")
+# Loading plot - contribution of variables to the pattern observed
+loadingplot.glPca(x = usflu_pca)
+# Coloured plot
+colorplot(usflu_pca$scores, usflu_pca$scores, transp = TRUE, cex = 4)
+title("PCA of the US influenza data")
+abline(h = 0, v = 0, col = "grey")
+add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright",
+  inset = 0.05, ratio = 0.3)
+```
+
+### PCA, NJ and genlight objects II
+
+```{r}
+# Calculate phylogenetic tree
+usflu_tree_genlight <- nj(dist.gene(as.matrix(usflu_genlight)))
+# Plot colored phylogenetic tree
+plot.phylo(x = usflu_tree_genlight, typ = "fan", show.tip = FALSE)
+tiplabels(pch = 20, col = num2col(usflu_annot[["year"]],
+  col.pal = usflu_pal), cex = 4)
+title("NJ tree of the US influenza data")
+# Add legend
+legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
+  col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
+```
+
+### PCA, NJ and genlight objects
+
+![PCA and NJ from SNP data](img/flu_pcoa_nj.png)
+
 -->
 
 ## Population genetics and phylogenetics in R

@@ -182,30 +182,31 @@ class(gunnera_mafft)
 image.DNAbin(gunnera_mafft) # Plot the alignment
 ```
 
-### Clustal, MUSCLE and T-Coffee from ape I {.allowframebreaks}
+### Clustal, MUSCLE and T-Coffee from ape I
 
 - MUSCLE is available in packages `muscle` and `ape` --- first one reads classes "`*StringSet`" and writes classes "`*MultipleAlignment`" (see `?muscle::muscle`); the latter reads and writes object of class "`DNAbin`"
 - `ape` also contains functions to use Clustal and T-Coffee --- both read and write `DNAbin`
 
 ```{r}
-# Multiple sequence alignments using clustal, muscle and t-coffee are
-# available in package ape
-# Read "?clustal"and documentation of Clustal and Muscle to set correct
-# parameters
-gunnera_clustal <- ape::clustal(x = gunnera_dna, pw.gapopen = 10,
-  pw.gapext = 0.1, gapopen = 10, gapext = 0.2, exec = "/usr/bin/clustalw2",
-  quiet = FALSE, original.ordering = TRUE)
+# Multiple sequence alignments using clustal, muscle and
+# t-coffee are available in package ape
+# Read "?clustal"and documentation of Clustal and Muscle
+# to set correct parameters
 # Change "exec"to fit your path to clustal!
-gunnera_clustal # See results
-class(gunnera_clustal)
-image.DNAbin(gunnera_clustal) # Plot the alignment
-gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle",
-  quiet = FALSE, original.ordering = TRUE)
+gunnera_clustal <- ape::clustal(x = gunnera_dna, pw.gapopen = 10,
+  pw.gapext = 0.1, gapopen = 10, gapext = 0.2,
+  exec = "/usr/bin/clustalw2", quiet = FALSE, original.ordering = TRUE)
 ```
 
 ### Clustal, MUSCLE and T-Coffee from ape II
 
 ```{r}
+# See alignment results
+gunnera_clustal
+class(gunnera_clustal)
+image.DNAbin(gunnera_clustal) # Plot the alignment
+gunnera_muscle <- ape::muscle(x = gunnera_dna, exec = "muscle",
+  quiet = FALSE, original.ordering = TRUE)
 # Change "exec"to fit your path to muscle!
 gunnera_muscle # See results
 class(gunnera_muscle)
@@ -216,10 +217,8 @@ class(gunnera_muscle)
 ### Multiple sequence alignment with MUSCLE
 
 ```{r}
-image.DNAbin(gunnera_muscle) # Plot the alignment
-```
-
-```{r}
+# Plot the alignment
+image.DNAbin(gunnera_muscle)
 # Remove gaps from alignment - destroy it (not aligned anymore)
 gunnera_nogaps <- del.gaps(gunnera_muscle)
 ?del.gaps # See for details
@@ -229,6 +228,7 @@ gunnera_nogaps <- del.gaps(gunnera_muscle)
 
 ![MUSCLE alignment.](img/muscle.png)
 
+<!--
 ### Align multiple genes
 
 - NGS/HTS introduced work with hundreds and thousands of genes, it makes sense to process them in batch and not manually one-by-one
@@ -269,7 +269,12 @@ multialign_aln2
 lapply(X = multialign_aln2, FUN = class)
 ?mclapply # See more options
 ?clusterApply # See more options (parLapply should work on Windows)
+multialign_aln_ng <- lapply(X = multialign_aln, FUN = deleteGaps,
+  gap.max = 5)
+multialign_aln_ng
+lapply(X = multialign_aln_ng, FUN = image.DNAbin)
 ```
+-->
 
 ### Checking the alignment
 
@@ -322,9 +327,11 @@ gunnera_mafft_ng <- del.colgapsonly(x = gunnera_mafft_ng,
 gunnera_mafft_ng
 ```
 
-### Cleaning the alignment
+### Cleaning the alignment III
 
 - "Strictness" of alignment cleaning depends on following steps --- NJ (and another distance-based methods) doesn't like more than $\sim$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
+- Automated cleanup is useful especially if batch processing plenty of genes
+- `lapply` or `mclapply` can be used in the same way for any batch processing of alignments
 
 ```{r}
 ?ape::del.colgapsonly # See help page for details
@@ -332,14 +339,7 @@ gunnera_mafft_ng
 image.DNAbin(x = gunnera_mafft_ng)
 # See of settings of "nmax"value - threshold for gap deletion
 ?deleteGaps # "nmax = 0"deletes all columns with any gap
-multialign_aln_ng <- lapply(X = multialign_aln, FUN = deleteGaps,
-  gap.max = 5)
-multialign_aln_ng
-lapply(X = multialign_aln_ng, FUN = image.DNAbin)
 ```
-
-- Automated cleanup is useful especially if batch processing plenty of genes
-- `lapply` or `mclapply` can be used in the same way for any batch processing of alignments
 
 ### Practice alignment
 
@@ -616,6 +616,7 @@ arabidopsis_vcf
 - vcfR has relatively limited possibilities to filter VCF when comparing to specialized software like [GATK](https://gatk.broadinstitute.org/)
 - More options are in [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html), but it uses different R class, so it's not handy for future work in this workflow
 
+<!--
 ### ChromR - filtration of VCF I
 
 ```{r}
@@ -647,7 +648,6 @@ arabidopsis_chrom_fin <- proc.chromR(x = arabidopsis_chrom_mask)
 
 ### ChromR - filtration of VCF III
 
-
 ```{r}
 # See results
 arabidopsis_chrom_fin
@@ -658,13 +658,14 @@ chromoqc(chrom = arabidopsis_chrom_fin)
 ### ChromR object with the VCF
 
 ![ChromR object with the VCF.](img/chrom.png)
+-->
 
 ### Convert VCF into various objects for later processing I
 
 ```{r}
 # Convert VCF into various objects for later processing
 # Genind
-arabidopsis_genind <- vcfR2genind(x = arabidopsis_chrom_fin@vcf, ploidy = 4)
+arabidopsis_genind <- vcfR2genind(x = arabidopsis_vcf@vcf, ploidy = 4)
 # Check it
 arabidopsis_genind
 nInd(arabidopsis_genind)
@@ -679,7 +680,7 @@ locNames(arabidopsis_genind)
 ```{r}
 # Note that it introduces a lot of missing data due to variable ploidies
 arabidopsis_genlight <-
-  vcfR2genlight(x = arabidopsis_chrom_fin@vcf, n.cores = 1)
+  vcfR2genlight(x = arabidopsis_vcf@vcf, n.cores = 1)
 # On Linux/macOS and with large data use higher n.cores
 # Check it
 warnings()
@@ -687,7 +688,7 @@ warnings()
 # diploids
 arabidopsis_genlight
 # Loci
-arabidopsis_loci <- vcfR2loci(x = arabidopsis_chrom_fin)
+arabidopsis_loci <- vcfR2loci(x = arabidopsis_vcf)
 # Check it
 arabidopsis_loci
 print(x = arabidopsis_loci, details = TRUE)
@@ -698,7 +699,7 @@ print(x = arabidopsis_loci, details = TRUE)
 ```{r}
 # DNAbin
 ?vcfR2DNAbin # There are various options how to process variants in VCF
-arabidopsis_dnabin <- vcfR2DNAbin(x = arabidopsis_chrom_fin,
+arabidopsis_dnabin <- vcfR2DNAbin(x = arabidopsis_vcf,
   consensus = FALSE, extract.haps = TRUE, unphased_as_NA = FALSE,
   asterisk_as_del = FALSE)
 # Check it
@@ -774,41 +775,3 @@ points(glNA(usflu_genlight), rep(0, nLoc(usflu_genlight)), pch = "|",
 ### Basic information about SNP: distribution of 2$^{nd}$ allele frequencies, missing data and number of 2$^{nd}$ allele, distribution of allele frequencies, and number of missing values in each locus
 
 ![SNP](img/flu_alleles.png)
-
-### PCA, NJ and genlight objects I
-
-```{r}
-# PCA - select number of retained PC axes, about 10 here
-usflu_pca <- glPca(x = usflu_genlight, center = TRUE, scale = FALSE,
-  loadings = TRUE)
-# Plot PCA
-scatter.glPca(x = usflu_pca, posi = "topright")
-title("PCA of the US influenza data")
-# Loading plot - contribution of variables to the pattern observed
-loadingplot.glPca(x = usflu_pca)
-# Coloured plot
-colorplot(usflu_pca$scores, usflu_pca$scores, transp = TRUE, cex = 4)
-title("PCA of the US influenza data")
-abline(h = 0, v = 0, col = "grey")
-add.scatter.eig(usflu_pca$eig[1:40], 2, 1, 2, posi = "topright",
-  inset = 0.05, ratio = 0.3)
-```
-
-### PCA, NJ and genlight objects II
-
-```{r}
-# Calculate phylogenetic tree
-usflu_tree_genlight <- nj(dist.gene(as.matrix(usflu_genlight)))
-# Plot colored phylogenetic tree
-plot.phylo(x = usflu_tree_genlight, typ = "fan", show.tip = FALSE)
-tiplabels(pch = 20, col = num2col(usflu_annot[["year"]],
-  col.pal = usflu_pal), cex = 4)
-title("NJ tree of the US influenza data")
-# Add legend
-legend(x = "topright", fill = num2col(x = pretty(x = 1993:2008, n = 8),
-  col.pal = usflu_pal), legend = pretty(x = 1993:2008, n = 8), ncol = 1)
-```
-
-### PCA, NJ and genlight objects
-
-![PCA and NJ from SNP data](img/flu_pcoa_nj.png)
