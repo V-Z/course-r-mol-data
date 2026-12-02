@@ -267,6 +267,19 @@ data(shorebird) # Loading the data
 - Cheap, easy to sequence, but species-specific primers are required
 - Stored mostly as `loci` (package pegas) or `genind` (package adegenet) objects
 
+### Libraries
+
+- We need to load libraries to be able to use special functions to import genetic data
+
+```{r}
+# Load basic libraries needed for loading
+# data and population genetic analysis
+library("ade4")
+library("adegenet")
+library("pegas")
+library("poppr")
+```
+
 ### Load microsatellite data into loci object
 
 First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB $\textbackslash t$) and `allele.sep` (here `/`) --- **according to data formatting**.
