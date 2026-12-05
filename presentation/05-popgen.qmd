@@ -1238,6 +1238,8 @@ add.scatter.eig(orit_pca$eig[1:40], 2, 1, 2, posi = "bottomleft",
 
 ![PCA from SNP data](img/orit_pca.png)
 
+## Tasks
+
 ### Process more data
 
 - **Not all combinations and possibilities were shown...**

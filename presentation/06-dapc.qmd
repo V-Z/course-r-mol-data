@@ -1,6 +1,6 @@
 # DAPC
 
-### Discriminant Analysis of Principal components
+## Discriminant Analysis of Principal components
 
 1.  Bayesian clustering on data pre-processed by PCA
 2.  Discriminant analysis using this above clustering and original data
@@ -32,270 +32,120 @@ adegenetServer("DAPC")
 
 ![DAPC of *Nuphar lutea*.](img/dapc.png)
 
-### K-find --- Bayesian K-means clustering I
+## Bayesian K-means clustering
 
-<!--
+### K-find --- Bayesian K-means clustering
+
 ```{r}
 # Bayesian K-means clustering
-# Retain all informative PC (here about 35). According to second graph
-# select best K (here 2 or 3).
-hauss_kfind <- find.clusters(x = hauss_genind, stat = "BIC",
-  choose.n.clust = TRUE, max.n.clust = 10, n.iter = 100000,
+# Retain all informative PC (here about 80).
+# According to second graph select best K (here 5).
+# Use 100000 iterations and 100 starts for real data
+orit_kfind <- find.clusters(x = orit_genind_cor, stat = "BIC",
+  choose.n.clust = TRUE, max.n.clust = 35, n.iter = 1000000,
   n.start = 100, scale = FALSE, truenames = TRUE)
 # See results as text
-table(pop(hauss_genind), hauss_kfind$grp)
-hauss_kfind
-# Graph showing table of original and inferred populations and assignment of
-```
--->
-
-```{r}
-# Bayesian K-means clustering
-# Retain all informative PC (here about 35). According to second graph
-# select best K (here 2 or 3).
-# Use 100000 iterations and 100 starts for real data
-orit_kfind <- find.clusters(x = orit_genind, stat = "BIC",
-  choose.n.clust = TRUE, max.n.clust = 10, n.iter = 1000,
-  n.start = 10, scale = FALSE, truenames = TRUE)
-# See results as text
-table(pop(orit_genind), orit_kfind$grp)
+table(pop(orit_genind_cor), orit_kfind$grp)
 orit_kfind
-# Graph showing table of original and inferred populations and assignment of
+# Graph showing table of original and inferred populations
+# and assignment of individuals
+table.value(df = table(pop(orit_genind_cor), orit_kfind$grp),
+  col.labels = paste("Inferred\ncluster",
+  seq_along(orit_kfind$size)), grid = TRUE)
 ```
 
-### K-find --- Bayesian K-means clustering II
-
-<!--
-```{r}
-# individuals
-table.value(df = table(pop(hauss_genind), hauss_kfind$grp), col.labels =
-  paste("Inferred\ncluster", seq_along(hauss_kfind$size)), grid = TRUE)
-# For K = 3 - note parameters n.pca and n.clust - we just rerun the analysis
-# and when results are stable, no problem here
-hauss_kfind3 <- find.clusters(x = hauss_genind, n.pca = 35, n.clust = 3,
-  stat = "BIC", choose.n.clust = FALSE, n.iter = 100000, n.start = 100,
-  scale = FALSE, truenames = TRUE)
-```
--->
-
-```{r}
-# individuals
-table.value(df = table(pop(orit_genind), orit_kfind$grp), col.labels =
-  paste("Inferred\ncluster", seq_along(orit_kfind$size)), grid = TRUE)
-# For K = 3 - note parameters n.pca and n.clust - we just rerun the analysis
-# and when results are stable, no problem here
-# Use 100000 iterations and 100 starts for real data
-orit_kfind3 <- find.clusters(x = orit_genind, n.pca = 35, n.clust = 3,
-  stat = "BIC", choose.n.clust = FALSE, n.iter = 1000, n.start = 10,
-  scale = FALSE, truenames = TRUE)
-```
-
-### K-find outputs
+### K-find proces and outputs
 
 - Cumulative variance of axis
-- BIC helps to select the best K
+- BIC helps to select the best K --- be sure to set `max.n.clust` higher than number of populations 
+- Use sufficiently high number of iterations (e.g. `n.iter = 1000000`)
 - Original and inferred groups
-
-<!--
-```{r}
-# See results as text
-table(pop(hauss_genind), hauss_kfind3$grp)
-hauss_kfind3
-# Graph showing table of original and inferred populations and assignment of
-# individuals
-table.value(df = table(pop(hauss_genind), hauss_kfind3$grp), col.labels =
-  paste("Inferred\ncluster", seq_along(hauss_kfind3$size)), grid = TRUE)
-```
--->
-
-```{r}
-# See results as text
-table(pop(orit_genind), orit_kfind3$grp)
-orit_kfind3
-# Graph showing table of original and inferred populations and assignment of
-# individuals
-table.value(df = table(pop(orit_genind), orit_kfind3$grp), col.labels =
-  paste("Inferred\ncluster", seq_along(orit_kfind3$size)), grid = TRUE)
-```
+- If graph of BIC doesn't show one clear grouping, run `find.clusters` multiple times (see `?find.clusters` how to run it with fixed grouping and number of retained PC axis)
+- K-means is very universal and can process any data
 
 ### K-means clustering
 
 ![K-means clustering.](img/orit_kmeans.png)
 
+## DAPC
+
 ### DAPC code I
 
-<!--
 ```{r}
-# K = 2
 # Create DAPC
-# Number of informative PC (Here 15, adegenet recommends < N/3). Select
-# number of informative DA (here 1 - only one is available - it won't
-# produce PCA graph).
-hauss_dapc <- dapc(x = hauss_genind, pop = hauss_kfind$grp, center = TRUE,
-  scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-# Information
-hauss_dapc
-# Density functions
-scatter(x = hauss_dapc, xax = 1, yax = 1, main = "DAPC", bg = "white",
-  solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2"),
-  posi.leg = "topright")
-```
--->
-
-```{r}
-# K = 2
-# Create DAPC
-# Number of informative PC (Here 15, adegenet recommends < N/3). Select
-# number of informative DA (here 1 - only one is available - it won't
-# produce PCA graph).
-orit_dapc <- dapc(x = orit_genind, pop = orit_kfind$grp, center = TRUE,
-  scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
+# Number of informative PC (Here ca 60, adegenet recommends < N/3)
+# Select number of informative DA (here all 2)
+orit_dapc <- dapc(x = orit_genind_cor, pop = orit_kfind$grp,
+  center = TRUE, scale = FALSE, var.contrib = TRUE,
+  pca.info = TRUE, truenames = TRUE)
 # Information
 orit_dapc
 # Density functions
-scatter(x = orit_dapc, xax = 1, yax = 1, main = "DAPC", bg = "white",
-  solid = 0.5, leg = TRUE, txt.leg = c("Group 1", "Group 2"),
+scatter(x = orit_dapc, xax = 1, yax = 1, main = "DAPC",
+  bg = "white", solid = 0.5, leg = TRUE,
+  txt.leg = c("Group 1", "Group 2", "Group 3"),
   posi.leg = "topright")
 ```
-
-### DAPC code II
-
-<!--
-```{r}
-# Assignment of individuals to clusters
-assignplot(x = hauss_dapc)
-# Structure-like plot
-compoplot(x = hauss_dapc, xlab = "Individuals", leg = FALSE)
-# Loadingplot - alleles the most adding to separation of individuals
-loadingplot(x = hauss_dapc$var.contr)
-```
--->
-
-```{r}
-# Assignment of individuals to clusters
-assignplot(x = orit_dapc)
-# Structure-like plot
-compoplot(x = orit_dapc, xlab = "Individuals", leg = FALSE)
-# Loadingplot - alleles the most adding to separation of individuals
-loadingplot(x = orit_dapc$var.contr)
-```
-
-### DAPC for K=2
-
-![DAPC for K=2.](img/orit_dapc2.png)
-
-### DAPC code III
-
-- Especially graphical parameters have huge possibilities...
-
-<!--
-```{r}
-# alfa-score - according to number of PC axis
-optim.a.score(x = hauss_dapc)
-# K = 3
-# Create DAPC
-# Number of informative PC (Here 15, adegenet recommends < N/3). Select
-# number of informative DA (here 2).
-hauss_dapc3 <- dapc(x = hauss_genind, pop = hauss_kfind3$grp, center = TRUE,
-  scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-# Information
-hauss_dapc
-# A la PCA graph
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg =
-  "white", cex = 3, clab = 0, col = rainbow(3), posi.da = "bottomleft",
-  scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c(
-  "Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
--->
-
-```{r}
-# alfa-score - according to number of PC axis
-optim.a.score(x = orit_dapc)
-# K = 3
-# Create DAPC
-# Number of informative PC (Here 15, adegenet recommends < N/3). Select
-# number of informative DA (here 2).
-orit_dapc3 <- dapc(x = orit_genind, pop = orit_kfind3$grp, center = TRUE,
-  scale = FALSE, var.contrib = TRUE, pca.info = TRUE, truenames = TRUE)
-# Information
-orit_dapc
-# A la PCA graph
-scatter(x = orit_dapc3, main = "DAPC, Oritrophium peruvianum agg.", bg =
-  "white", cex = 3, clab = 0, col = rainbow(3), posi.da = "bottomleft",
-  scree.pca = TRUE, posi.pca = "bottomright", leg = TRUE, txt.leg = c(
-  "Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-- See `?scatter` and play with it...
 
 ### DAPC for K=3
 
-![DAPC for K=3.](img/orit_dapc3.png)
+![DAPC for K=3.](img/orit_dapc1.png)
 
-### DAPC code IV
+### DAPC code II
 
-<!--
-```{r}
-# Same in BW
-scatter(x = hauss_dapc3, main = "DAPC, Taraxacum haussknechtii", bg =
-  "white", pch = c(15:17), cell = 0, cstar = 0, solid = 1, cex = 2.5, clab =
-  0, col = gray.colors(3, start = 0, end = 0.8, gamma = 2, alpha = 0),
-  posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg =
-  TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-# Density functions - only for first axis here!
-scatter(x = hauss_dapc3, xax = 1, yax = 1, main = "DAPC",
-  bg = "white", solid = 0.5, leg = TRUE,
-  txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
--->
+- Especially graphical parameters have huge possibilities...
+- See `?scatter` and play with it...
 
 ```{r}
-# Same in BW
-scatter(x = orit_dapc3, main = "DAPC, Oritrophium peruvianum agg.", bg =
-  "white", pch = c(15:17), cell = 0, cstar = 0, solid = 1, cex = 2.5, clab =
-  0, col = gray.colors(3, start = 0, end = 0.8, gamma = 2, alpha = 0),
-  posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "bottomright", leg =
-  TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-# Density functions - only for first axis here!
-scatter(x = orit_dapc3, xax = 1, yax = 1, main = "DAPC",
-  bg = "white", solid = 0.5, leg = TRUE,
-  txt.leg = c("Group 1", "Group 2", "Group 3"), posi.leg = "topleft")
-```
-
-### DAPC code V
-
-<!--
-```{r}
+# DAPC outputs
 # Assignment of individuals to clusters
-assignplot(hauss_dapc3)
+assignplot(x = orit_dapc)
 # Structure-like plot
-compoplot(hauss_dapc3, xlab = "Individuals", leg = FALSE)
+compoplot(x = orit_dapc, show.lab = TRUE, xlab = "Individuals", leg = FALSE)
 # Loadingplot - alleles the most adding to separation of individuals
-loadingplot(hauss_dapc3$var.contr)
-# alfa-score - according to number of PC axis
-optim.a.score(hauss_dapc3)
+loadingplot(x = orit_dapc$var.contr)
+# Optimal number of PC axis
+optim.a.score(x = orit_dapc)
 ```
--->
 
-```{r}
-# Assignment of individuals to clusters
-assignplot(orit_dapc3)
-# Structure-like plot
-compoplot(orit_dapc3, xlab = "Individuals", leg = FALSE)
-# Loadingplot - alleles the most adding to separation of individuals
-loadingplot(orit_dapc3$var.contr)
-# alfa-score - according to number of PC axis
-optim.a.score(orit_dapc3)
-```
+### DAPC for K=3
+
+![DAPC for K=3.](img/orit_dapc2.png)
 
 ### DAPC for K=3, extra information
 
-![DAPC scatter plots.](img/orit_dapc3-extra.png)
+![DAPC extra plots.](img/orit_dapc3.png)
+
+### DAPC scatter plots
+
+```{r}
+# DAPC scatter plots
+scatter(x = orit_dapc, main = "DAPC, Oritrophium peruvianum agg.",
+  bg = "white", cex = 3, clab = 0, col = rainbow(3),
+  posi.da = "bottomleft", scree.pca = TRUE, posi.pca = "topleft",
+  leg = TRUE, txt.leg = c("Group 1", "Group 2", "Group 3"),
+  posi.leg = "topright")
+# BW scatter
+scatter(x = orit_dapc, main = "DAPC, Oritrophium peruvianum agg.",
+  bg = "white", pch = c(15:17), cell = 0, cstar = 0, solid = 1,
+  cex = 2.5, clab = 0, col = gray.colors(3, start = 0, end = 0.8,
+  gamma = 2, alpha = 0), posi.da = "bottomleft", scree.pca = TRUE,
+  posi.pca = "topleft", leg = TRUE, txt.leg = c("Group 1",
+  "Group 2", "Group 3"), posi.leg = "topright")
+# See options and change graphs
+?scatter
+```
+
+### Display of DAPC scatter plots
+
+![DAPC scatter plots.](img/orit_dapc4.png)
+
+## Tasks
 
 ### Try DAPC
 
-1. Try DAPC with `microbov` dataset (`data(microbov)`, see `?microbov`), the *Oritrophium* RAD data (the `orit_genind` object), or some other data according to your choice.
-2. Try K-means clustering as well as DAPC itself (think which highest `max.n.clust` to use - check data size and number of populations).
+1. Try DAPC with `microbov` dataset (`data(microbov)`, see `?microbov`), *Taraxacum haussknechtii* (`hauss_genind_cor`), U.S. flu dataset (`usflu_dna`,use `usflu_annot[["year"]]` as population grouping), or some other data according to your choice.
+2. Try K-means clustering as well as DAPC itself (think which highest `max.n.clust` to use --- check data size and number of populations).
 3. Try various Ks (if appropriate).
 4. Try various displays.
 5. Interpret the results.
