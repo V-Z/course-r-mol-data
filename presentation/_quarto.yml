@@ -11,7 +11,7 @@ book:
   output-file: r_mol_data_phylogen_a4
   downloads: [pdf]
   subtitle: "Course about phylogeny and evolution in R"
-  date: 2026-11-25
+  date: "December 7--11, 2026"
   author: "Vojtěch Zeisek"
   chapters:
     - index.qmd

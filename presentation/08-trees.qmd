@@ -342,13 +342,13 @@ corrplot(corr = orit_trees_d_rf, method = "number", type = "lower",
   FALSE, outline = FALSE, order = "alphabet", tl.pos = "ld", cl.pos = "n")
 ```
 
-### Topographical distances among trees V - the matrices
+### Topographical distances among trees V --- the matrices
 
 ![Matrix of topographical distances among trees.](img/orit_trees_dists.png)
 
-### PCoA from distance matrices of topographical differences among trees --- the code
+### PCoA from distance matrices of topographical differences among trees
 
-**PC plots help to identify outliers --- trees with noticeably different topology**
+PC plots help to identify outliers --- trees with noticeably different topology
 
 ```{r}
 # PCoA from distance matrices of topographical differences among trees
@@ -579,7 +579,7 @@ dev.off()
 
 ### Kronoviz --- see all trees on same scale --- plot
 
-![figure](img/kronoviz.png)
+![Kronoviz](img/kronoviz.png)
 
 ### Compare two trees I
 

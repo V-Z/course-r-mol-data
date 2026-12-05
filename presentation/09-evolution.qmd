@@ -18,6 +18,8 @@
   - Some methods match values and tips according to labels, some according to order (**!**)
   - Functions often require input in specific form
 
+## PIC
+
 ### Phylogenetic independent contrast {.allowframebreaks}
 
 - When analyzing comparative data takes phylogeny into account
@@ -63,19 +65,15 @@ add.scale.bar()
 
 ```{r}
 # Plot PIC
-plot(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, pch = 16,
-  cex = 1.5)
+plot(x = shorebird_pic_fmass, y = shorebird_pic_eggmass,
+  pch = 16, cex = 1.5)
 abline(a = 0, b = 1, lty = 2) # x = y line
 # Correlation of PIC of body mass and longevity
-cor(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, method = "pearson")
-```
-
-### Plot of PIC (on the tree) and test the correlation
-
-```{r}
+cor(x = shorebird_pic_fmass, y = shorebird_pic_eggmass,
+  method = "pearson")
 # Correlation test
-cor.test(x = shorebird_pic_fmass, y = shorebird_pic_eggmass, alternative =
-  "greater", method = "pearson")
+cor.test(x = shorebird_pic_fmass, y = shorebird_pic_eggmass,
+  alternative = "greater", method = "pearson")
 ```
 
 ### PIC plots
@@ -107,6 +105,8 @@ Coefficients:
             2.636                  9.110
 ```
 
+### PIC permutation test
+
 ```{r}
 # Permutation procedure to test PIC
 lmorigin(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass,
@@ -128,10 +128,12 @@ shorebird.pic.eggmass     9.14518   0.60274  15.173 < 2.2e-16 ***
 ```{r}
 # Intraspecific variation
 # PIC - orthonormal contrasts
-# List of numerical vectors is required as an input, otherwise usage is same
-# as with pic()
+# List of numerical vectors is required as an input,
+# otherwise usage is same as with pic()
 ?pic.ortho
 ```
+
+## Autocorrelation
 
 ### Phylogenetic autocorrelation
 
@@ -247,6 +249,8 @@ Fitting an Ornstein-Uhlenbeck Motion model in PGLS
 ```
 -->
 
+## pPCA
+
 ### Phylogenetic principal component analysis
 
 **PCA corrected for phylogeny**
@@ -290,7 +294,9 @@ plot(shorebird_ppca)
 
 ### Plot pPCA results --- global vs. local structure, decomposition of pPCA eigenvalues, PCA plot of variables and PCA scores for variables on phylogenetic tree
 
-![Phylogenetic PCA.](img/ppca.png)
+![Phylogenetic PCA.](img/ppca.png){height=75%}
+
+## PGLS
 
 ### Phylogenetic Generalized Least Squares
 
@@ -337,6 +343,8 @@ AIC(shorebird_pgls) # Akaike's information criterion (smaller = better)
 
 ![PGLS.](img/shorebirds.png)
 
+## GEE
+
 ### Generalized Estimating Equations
 
 - Extension of GLM for correlated data, usage is similar
@@ -354,13 +362,17 @@ compar.gee(formula = shorebird.data[["F.Mass"]] ~
 # corPagel, corBrownian - see manuals for differences
 ```
 
-### Phylogenetic signal {.allowframebreaks}
+## Phylosignal
+
+### Phylogenetic signal
 
 **Blomberg's K statistic of phylogenetic signal**
 
 - Direct consequence of the evolution of trait depends on evolution --- if trait variation is driven by environment, phylogenetic signal is 0
 - Blomberg's values of 1 correspond to a Brownian motion process, which implies some degree of phylogenetic signal or conservatism
 - K values closer to zero correspond to a random or convergent pattern of evolution, while K values greater than 1 indicate strong phylogenetic signal and conservatism of traits
+
+### Compute phylogenetic signal
 
 ```{r}
 library("picante")
@@ -383,8 +395,8 @@ Kcalc(x = shorebird_mmass, phy = shorebird_tree, checkdata = TRUE)
 # Test with permutations
 phylosignal(x = shorebird_mmass, phy = shorebird_tree, reps = 1000,
   checkdata = TRUE)
-# Analyze multiple traits in once with multiPhylosignal, it requires data
-# frame of numerical values
+# Analyze multiple traits in once with multiPhylosignal, it requires
+# data frame of numerical values
 multiPhylosignal(x = shorebird.data[, 2:5], phy = shorebird_tree,
   reps = 1000)
 ```
@@ -431,6 +443,8 @@ summary(pgls(formula = shorebird_mmass ~ 1, data = comparative.data(phy =
   shorebird_tree, data = as.data.frame(cbind(shorebird.data[["M.Mass"]],
   shorebird.data[["Species"]])), names.col = V2, vcv = TRUE)))
 ```
+
+## Ancestral state
 
 ### Training data I
 
@@ -487,8 +501,13 @@ library("ape")
 maples_height_ace <- ace(x = maples_height, phy = maples_tree,
   type = "continuous", method = "REML", corStruct =
   corBrownian(value = 1, phy = maples_tree))
-# See result - reconstructions are in $ace slot - to be plotted on nodes -
-# 1st column are node numbers
+```
+
+### Results of ancestral state reconstruction
+
+```{r}
+# See result - reconstructions are in $ace slot - to be plotted
+# on nodes - 1st column are node numbers
 maples_height_ace
 # Plot it
 plot.phylo(x = maples_tree, lwd = 2, cex = 0.75)
@@ -569,11 +588,11 @@ maples_height_bayes
 tail(maples_height_bayes[["mcmc"]])
 dim(maples_height_bayes[["mcmc"]])
 # Get means of ancestral states from Bayesian posterior distribution
-maples_height_bayes_anc <- colMeans(maples_height_bayes[["mcmc"]][2001:nrow(
-  maples_height_bayes[["mcmc"]]), as.character(1:maples_tree$Nnode + length(
-  maples_tree$tip.label))])
-# Plot the ancestral states from posterior distribution (it should converge
-# to certain values)
+maples_height_bayes_anc <-colMeans(
+  maples_height_bayes[["mcmc"]][2001:nrow(maples_height_bayes[["mcmc"]]),
+  as.character(1:maples_tree$Nnode + length(maples_tree$tip.label))])
+# Plot the ancestral states from posterior distribution (it should
+# converge to certain values)
 plot(maples_height_bayes)
 ```
 
@@ -592,13 +611,9 @@ tiplabels(maples_height, adj = c(1, 0), col = "blue", bg = "yellow",
 nodelabels(round(x = maples_height_bayes_anc, digits = 2), cex = 1.5)
 ```
 
-### Bayesian ancestral character estimation III
-
-**Likelihood of Bayesian posterior probability and the tree with reconstructions**
-
 ### Bayesian ancestral state reconstruction
 
-![Bayesian ancestral state reconstruction.](img/ancbayes.png)
+![Likelihood of Bayesian posterior probability and the tree with reconstructions.](img/ancbayes.png)
 
 ### Continuous map
 
@@ -620,6 +635,8 @@ plot(maples_contmap)
 ### BW continuous character map
 
 ![BW continuous character map.](img/contmapbw.png)
+
+## Phenogram
 
 ### Display more characters on a tree in a table
 
@@ -732,6 +749,8 @@ dotTree(tree = shorebird_tree, x = shorebird_mmass,
 # ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRUE, gamma = TRUE)
 ```
 -->
+
+## Tasks
 
 ### Evolutionary tasks
 

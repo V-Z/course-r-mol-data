@@ -204,19 +204,22 @@ data(shorebird) # Loading the data
 
 **We will use...**
 
+- Modified subset of RADseq and and target enrichment of *Oritrophium* s.s. from high elevations of tropical Andes by [Gorospe et al 2025](https://onlinelibrary.wiley.com/doi/10.1111/mec.70095)
+  - Population genetics --- genetic structure, characteristics and comparisons of sampled populations
+  - Spatial genetics --- genetic relationships in spatial context --- relationships among populations regarding their spatial position
+  - Phylogenomics, target enrichment (HybSeq) sequencing of multiple genes --- construction of individual gene trees, their evaluation (identification of trees with significantly different topology --- genes with different evolutionary pathway) and construction of species trees and networks
 - Modified subset of diploid microsatellite data of *Taraxacum haussknechtii* (Asteraceae) from Macedonia by [Zeisek et al 2015](https://trapa.cz/en/taraxacum-section-dioszegia)
   - Population genetics --- genetic structure, characteristics and comparisons of sampled populations
-  - Spatial genetics --- genetic relationships in spatial context - relationships among populations regarding their spatial position
+  - Spatial genetics --- genetic relationships in spatial context --- relationships among populations regarding their spatial position
 - Modified subset of triploid microsatellite data of several species of *Taraxacum* sect. *Taraxacum* (Asteraceae) --- *T. alatum*, *T. ekmanii*, *T. hemicyclum* and *T. hepaticum* from central and northern Europe by [Kirschner et al 2016](https://trapa.cz/en/identif-oligoclonal-agamospermous-microsp)
   - Population genetics
   - Species delimitation (genotyping, identification and assignment of species)
 - Small subset of population PA data of *Cardamine amara* (Brassicaceae) from Europe by [Karol Marhold](https://web.natur.cuni.cz/botanika/brassiploidy/marholdcv/) and his team
   - Population genetics
-- Small subset of non-synonymous SNPs from [ASY3](https://www.arabidopsis.org/servlets/TairObject?type=locus&name=At2g46980) gene (required for meiosis) from diploids and tetraploids of *Arabidopsis arenosa* (Brassicaceae) from central and northern Europe by [Magdalena Bohutínská](https://scholar.google.com/citations?user=kSnTudAAAAAJ) and her colleagues
-  - Population genomics
-  - Associations of various traits (physiological, ...) with particular genetic loci/alleles
+- Modified subset of diploid microsatellites of *Nuphar lutea* from Czech rivers by [Zeisek 2009](https://trapa.cz/en/node/30)
+  - Population genetics
 - Small subset of trees and taxa from phylogeny of *Oxalis* spp. (Oxalidaceae) from South Africa (the Cape region) by [Schmickl et al. 2016](https://onlinelibrary.wiley.com/doi/full/10.1111/1755-0998.12487)
-  - Phylogenomics, target enrichment (HybSeq) sequencing of multiple genes - construction of individual gene trees, their evaluation (identification of trees with significantly different topology - genes with different evolutionary pathway) and construction of species trees and networks
+  - Phylogenomics, target enrichment (HybSeq) sequencing of multiple genes --- construction of individual gene trees, their evaluation (identification of trees with significantly different topology --- genes with different evolutionary pathway) and construction of species trees and networks
 - Internal transcribed spacer sequences of *Gunnera* spp. (Gunneraceae) from [Wanntorp et al 2014](https://doi.org/10.1046/j.1365-2699.2003.00895.x) downloaded from GenBank
   - Phylogenetic relationships among species with "Gondwana" distribution (south of South America, South Africa, Australia, New Zealand, ...)
 - Maturase K (matK) plastid sequences of *Nothofagus* (Nothofagaceae) downloaded from [EMBL-EBI](https://www.ebi.ac.uk/) and/or [NCBI](https://www.ncbi.nlm.nih.gov/) (various authors; mainly from phylogenetic studies)
@@ -228,6 +231,7 @@ data(shorebird) # Loading the data
   - Morphological traits of Carnivora, `?ape::carnivora` --- life history patterns: allometric, phylogenetic and ecological associations
   - Measurements of *Iris setosa*, *I. versicolor* and *I. virginica*, `?iris` --- measurements of morphological characters, their correlations and differences among species
   - Phylogeny and morphological traits of shorebirds, `?caper::shorebird` --- comparative evolution of characters
+  - Morphological data and phylogeny of *Acer* species, `?adephylo::maples` --- comparative evolution of characters
 - Work with microsatellites is in most cases (except some methods taking advance from microsatellite mutational nature) same as with presence-absence data and methods can handle both data types in nearly same fashion
   - Examples are shown mainly with microsatellites, but another (sequencing, presence/absence, ...) data are used in same way --- try it
 - Distance-based methods are same regardless input data on the beginning (microsatellites, PA, DNA sequences, ...)
@@ -523,13 +527,14 @@ write.table(x = hauss_df, file = "haussdata.txt", quote = FALSE,
 
 ## Tasks
 
-### Import your own data
+### Import your own data {.allowframebreaks}
 
-1. Prior to import into R, **ensure your data are correct** - same decimal separator everywhere, consistent structure of CSV/TSV, no syntactic problems in FASTA/NEXUS/NEWICK/...
-2. Import some of your data into R
-  - Be inspired by previous slides - edit commands to fit your needs and process your data
+1. From <https://soubory.trapa.cz/rcourse/nuphar.tsv> import 7 SSRs loci of *Nuphar lutea* from Czech rivers and save it as `nuphar_genind` (`genind` object).  See structure of the file. Correctly assign populations (column `Pop`). All loci have repetitions of 2 bp.
+2. Prior to import into R, **ensure your data are correct** --- same decimal separator everywhere, consistent structure of CSV/TSV, no syntactic problems in FASTA/NEXUS/NEWICK/...
+3. Import some of your data into R
+  - Be inspired by previous slides --- edit commands to fit your needs and process your data
   - R is extremely flexible, but not everything is figured out within one minute...
-  - Import preferably your data - you'll later use them to perform selected analysis
-3. **Check your data after import** to ensure they were correctly read
+  - Import preferably your data --- you'll later use them to perform selected analysis
+4. **Check your data after import** to ensure they were correctly read
   - Upcoming chapters can serve like inspiration (not exhaustive) how to process your data in R, what is possible to do with them...
   - Previous examples are not covering all possibilities...

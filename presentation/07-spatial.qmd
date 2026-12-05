@@ -320,7 +320,7 @@ Correlation (genetic similarity) in several distance classes (positive **\[up\]*
 plot(orit_mantel_cor)
 ```
 
-![Mantel correlogram.](img/orit_mantel-cor.png)
+![Mantel correlogram.](img/orit_mantel-cor.png){height=60%}
 
 ### Mantel correlogram --- text output
 
@@ -336,7 +336,6 @@ D.cl.5   822.113988 1622.000000   -0.079789     0.0010      0.004995 **
 D.cl.6  1004.805985  990.000000   -0.024529     0.0719      0.143856    
 D.cl.7  1187.497983 1374.000000   -0.059075     0.0040      0.011988 *  
 D.cl.8  1370.189980 1500.000000   -0.130162     0.0010      0.007992 ** 
-D.cl.9  1552.881977 1868.000000   -0.195644     0.0010      0.008991 ** 
 ...
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
@@ -443,7 +442,6 @@ Geneland.GUI()
 
 ### Loading and conversions of coordinates I
 
-<!--
 ```{r}
 # Loading and conversions of coordinates - Geneland requires specific
 # coordinate space
@@ -458,26 +456,9 @@ hauss_geneland_coord
 dim(hauss_geneland_coord_utm)
 hauss_geneland_coord_utm # Final coordinates
 ```
--->
-
-```{r}
-# Loading and conversions of coordinates - Geneland requires specific
-# coordinate space
-orit_geneland_coord <- as.matrix(orit_coords)
-# orit_coords is DF, we need just plain matrix
-colnames(orit_geneland_coord) <- c("X", "Y")
-attr(orit_geneland_coord, "projection") <- "LL"
-attr(orit_geneland_coord, "zone") <- NA
-orit_geneland_coord_utm <- convUL(orit_geneland_coord)
-dim(orit_geneland_coord)
-orit_geneland_coord
-dim(orit_geneland_coord_utm)
-orit_geneland_coord_utm # Final coordinates
-```
 
 ### Loading and conversions of coordinates II
 
-<!--
 ```{r}
 # Load data (only haploid or diploid data are supported) - only plain table
 # with alleles
@@ -486,24 +467,6 @@ hauss_geneland_data <- read.table(file =
   na.strings = "-999", header = FALSE, sep = "\t")
 dim(hauss_geneland_data)
 hauss_geneland_data
-```
--->
-
-```{r}
-# Geneland needs plain table of alleles (only haploid or diploid data are
-# supported) - create it from the genind object: one row per individual,
-# one column per locus, each genotype as two 2-digit allele codes
-orit_geneland_df <- genind2df(x = orit_genind_cor, sep = "/", usepop = FALSE)
-orit_geneland_data <- as.data.frame(lapply(X = orit_geneland_df,
-  FUN = function(x) {
-    x <- gsub(pattern = "/", replacement = "", x = x, fixed = TRUE)
-    x <- paste0("0", substr(x, 1, 1), "0", substr(x, 2, 2))
-    x[is.na(x)] <- "-999"
-    x
-  }))
-rownames(orit_geneland_data) <- indNames(orit_genind_cor)
-dim(orit_geneland_data)
-head(orit_geneland_data[, 1:6])
 ```
 
 ### Before running MCMC
@@ -524,39 +487,20 @@ head(orit_geneland_data[, 1:6])
 - Not every generation (step) is sampled, in case of millions of iterations, sampling (thinning) can be $\sim$thousands
 - Whole MCMC step is repeated several (usually $\sim$10 times) using `for` loop (following 2 slides) to select the best run and compare them (MCMC process is by it's nature random)
 
-<!--
 ```{r}
 # Set number of independent runs
-# For real data use rather 10 or more
-hauss_geneland_nrun <- 5
+hauss_geneland_nrun <- 5 # For real data use rather 10 or more
 # Set length of burnin chain
 # For real data use ca. 20-25% of hauss_geneland_nit
 # is it is e.g. 5000000, set here at least 1000000
 hauss_geneland_burnin <- 100
-# Set maximal K (number of populations)
-# Use some value relevant from point of view of number
-# of sampling sites etc.
+# Set maximal K (number of populations) Use some value relevant
+# from point of view of number of sampling sites etc.
 hauss_geneland_maxpop <- 10
-```
--->
-
-```{r}
-# Set number of independent runs
-# For real data use rather 10 or more
-orit_geneland_nrun <- 5
-# Set length of burnin chain
-# For real data use ca. 20-25% of orit_geneland_nit
-# is it is e.g. 5000000, set here at least 1000000
-orit_geneland_burnin <- 100
-# Set maximal K (number of populations)
-# Use some value relevant from point of view of number
-# of sampling sites etc.
-orit_geneland_maxpop <- 10
 ```
 
 ### Settings MCMC II
 
-<!--
 ```{r}
 # In practice set much higher number of iterations (nit, millions),
 # appropriate sampling (thinning, thousands) and longer burnin
@@ -564,25 +508,13 @@ orit_geneland_maxpop <- 10
 # For real data use millions
 hauss_geneland_nit <- 10000
 # Sampling (thinning)
-# For real data, if hauss_geneland_nit is e.g. 5000000, use ca. 1000-10000
+# For real data, if hauss_geneland_nit is e.g. 5000000,
+# use ca. 1000-10000
 hauss_geneland_thinning <- 10
 ```
--->
 
-```{r}
-# In practice set much higher number of iterations (nit, millions),
-# appropriate sampling (thinning, thousands) and longer burnin
-# Number of iterations (MCMC steps)
-# For real data use millions
-orit_geneland_nit <- 10000
-# Sampling (thinning)
-# For real data, if orit_geneland_nit is e.g. 5000000, use ca. 1000-10000
-orit_geneland_thinning <- 10
-```
+### Running MCMC III
 
-### Running MCMC I
-
-<!--
 ```{r}
 # FOR loop will run several independent runs and produce output
 # maps of genetic clusters - outputs are written into subdirectory
@@ -600,34 +532,14 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   0.001, varnpop = TRUE, npopmin = 1, npopmax = hauss_geneland_maxpop,
   nit = hauss_geneland_nit, thinning = hauss_geneland_thinning,
   freq.model = "Uncorrelated", spatial = TRUE)
-  # Post-process chains
-```
--->
-
-```{r}
-# FOR loop will run several independent runs and produce output
-# maps of genetic clusters - outputs are written into subdirectory
-# within geneland directory
-for (orit_geneland_irun in 1:orit_geneland_nrun) {
-  orit_geneland_path_mcmc <-
-  paste("geneland/", orit_geneland_irun, "/", sep = "")
-# paste is good especially for joining several text chains into one
-  # On Windows, remove following line and create subdirectories from 1 to
-  # max K manually (creating subdirs in Windows in R is complicated)
-  system(paste("mkdir ", orit_geneland_path_mcmc)) # Creates subdirectory
-  # Inferrence - MCMC chain - see ?MCMC for details
-  MCMC(coordinates = orit_geneland_coord_utm, geno.dip.codom =
-  orit_geneland_data, path.mcmc = orit_geneland_path_mcmc, delta.coord =
-  0.001, varnpop = TRUE, npopmin = 1, npopmax = orit_geneland_maxpop,
-  nit = orit_geneland_nit, thinning = orit_geneland_thinning,
-  freq.model = "Uncorrelated", spatial = TRUE)
-  # Post-process chains
+  # Continues on next slide...
 ```
 
-### Running MCMC II
+### Running MCMC IV
 
-<!--
 ```{r}
+  # ...starts on previous slide
+  # Post-process chains
   PostProcessChain(coordinates = hauss_geneland_coord_utm,
   path.mcmc = hauss_geneland_path_mcmc, nxdom = 500, nydom = 500,
   burnin = hauss_geneland_burnin)
@@ -644,30 +556,11 @@ for (orit_geneland_irun in 1:orit_geneland_nrun) {
   dev.off() # We must close graphical device manually
 }
 ```
--->
-
-```{r}
-  PostProcessChain(coordinates = orit_geneland_coord_utm,
-  path.mcmc = orit_geneland_path_mcmc, nxdom = 500, nydom = 500,
-  burnin = orit_geneland_burnin)
-  # Output
-  # Simulated number of populations
-  Plotnpop(path.mcmc = orit_geneland_path_mcmc, printit = TRUE, file =
-  paste(orit_geneland_path_mcmc, "/geneland-number_of_clusters.pdf",
-  sep = ""), format = "pdf", burnin = orit_geneland_burnin)
-  dev.off() # We must close graphical device manually
-  # Map of estimated population membership
-  PosteriorMode(coordinates = orit_geneland_coord_utm, path.mcmc =
-  orit_geneland_path_mcmc, printit = TRUE, format = "pdf", file =
-  paste(orit_geneland_path_mcmc, "/geneland-map.pdf", sep = ""))
-  dev.off() # We must close graphical device manually
-```
 
 ### Estimate F$_{ST}$
 
 - Probably one of few implementations of F$_ST$ using Bayesian statistics (and geographically explicit model)
 
-<!--
 ```{r}
 # Prepare list to record values of Fst for all runs
 hauss_geneland_fstat <- list()
@@ -676,29 +569,13 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   hauss_geneland_path_mcmc <-
     paste("geneland/", hauss_geneland_irun, "/", sep = "")
   # F-statistics - Fis and Fst
-  hauss_geneland_fstat[[hauss_geneland_irun]] <- Fstat.output(coordinates =
-  hauss_geneland_coord_utm, genotypes = hauss_geneland_data, burnin =
-  hauss_geneland_burnin, ploidy = 2, path.mcmc = hauss_geneland_path_mcmc)
+  hauss_geneland_fstat[[hauss_geneland_irun]] <-
+    Fstat.output(coordinates = hauss_geneland_coord_utm,
+    genotypes = hauss_geneland_data, burnin =hauss_geneland_burnin,
+    ploidy = 2, path.mcmc = hauss_geneland_path_mcmc)
 }
 # Print Fst output
 hauss_geneland_fstat
-```
--->
-
-```{r}
-# Prepare list to record values of Fst for all runs
-orit_geneland_fstat <- list()
-# Estimate Fst
-for (orit_geneland_irun in 1:orit_geneland_nrun) {
-  orit_geneland_path_mcmc <-
-    paste("geneland/", orit_geneland_irun, "/", sep = "")
-  # F-statistics - Fis and Fst
-  orit_geneland_fstat[[orit_geneland_irun]] <- Fstat.output(coordinates =
-  orit_geneland_coord_utm, genotypes = orit_geneland_data, burnin =
-  orit_geneland_burnin, ploidy = 2, path.mcmc = orit_geneland_path_mcmc)
-}
-# Print Fst output
-orit_geneland_fstat
 ```
 
 <!--
@@ -719,7 +596,6 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
 
 - Maps are produced as PS (PostScript) files in output directories
 
-<!--
 ```{r}
 for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   hauss_geneland_path_mcmc <-
@@ -732,20 +608,6 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   } # We must close graphical device manually
 }
 ```
--->
-
-```{r}
-for (orit_geneland_irun in 1:orit_geneland_nrun) {
-  orit_geneland_path_mcmc <-
-    paste("geneland/", orit_geneland_irun, "/", sep = "")
-  # Maps - tesselations
-  PlotTessellation(coordinates = orit_geneland_coord_utm, path.mcmc =
-  orit_geneland_path_mcmc, printit = TRUE, path = orit_geneland_path_mcmc)
-  for (orit_geneland_irun_img in 1:orit_geneland_maxpop) {
-    dev.off()
-  } # We must close graphical device manually
-}
-```
 
 - Not every graphical software can handle PS (try for example [GIMP](https://www.gimp.org/))
 - There are as many plots as was maximal K, but only those up to inferred number of clusters have some content (the others are empty)
@@ -754,7 +616,6 @@ for (orit_geneland_irun in 1:orit_geneland_nrun) {
 
 - Each item of the `list` object `hauss.geneland.fna` (from 1 to number of runs) contains vector of estimated frequencies of null alleles for every locus
 
-<!--
 ```{r}
 # Estimate frequencies of null alleles
 hauss_geneland_fna <- list()
@@ -768,29 +629,14 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
 # See output
 hauss_geneland_fna
 ```
--->
-
-```{r}
-# Estimate frequencies of null alleles
-orit_geneland_fna <- list()
-for (orit_geneland_irun in 1:orit_geneland_nrun) {
-  orit_geneland_path_mcmc <-
-    paste("geneland/", orit_geneland_irun, "/", sep = "")
-  # Estimation
-  orit_geneland_fna[[orit_geneland_irun]] <-
-    EstimateFreqNA(path.mcmc = orit_geneland_path_mcmc)
-}
-# See output
-orit_geneland_fna
-```
 
 - Estimation on null alleles (one from two alleles is missing, behaving like homozygote --- `A-` instead of `AA`) is generally difficult, so this is nice and unique feature
 
-### Determine which run is the best {.allowframebreaks}
+### Determine which run is the best
 
 - We will use figures and F$_ST$ outputs only from the best run
+- It is useful to keep all runs especially for comparison if there are different solutions with similar posterior probability
 
-<!--
 ```{r}
 # Calculate average posterior probability
 hauss_geneland_lpd <- rep(NA, hauss_geneland_nrun)
@@ -802,43 +648,20 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   hauss_geneland_lpd[hauss_geneland_irun] <- mean(scan(
   hauss_geneland_path_lpd)[-(1:hauss_geneland_burnin)])
 }
-# Sorts runs according to decreasing posterior probability - the first one
-# is the best
+# Sort runs according to decreasing posterior probability
 order(hauss_geneland_lpd, decreasing = TRUE)
-hauss_geneland_lpd
-```
--->
-
-```{r}
-# Calculate average posterior probability
-orit_geneland_lpd <- rep(NA, orit_geneland_nrun)
-for (orit_geneland_irun in 1:orit_geneland_nrun) {
-  orit_geneland_path_mcmc <-
-    paste("geneland/", orit_geneland_irun, "/", sep = "")
-  orit_geneland_path_lpd <- paste(orit_geneland_path_mcmc,
-  "log.posterior.density.txt", sep = "")
-  orit_geneland_lpd[orit_geneland_irun] <- mean(scan(
-  orit_geneland_path_lpd)[-(1:orit_geneland_burnin)])
-}
-# Sorts runs according to decreasing posterior probability - the first one
-# is the best
-order(orit_geneland_lpd, decreasing = TRUE)
-orit_geneland_lpd
+hauss_geneland_lpd # The first one is the best
 ```
 
-- It is useful to keep all runs especially for comparison if there are different solutions with similar posterior probability
+### Geneland results --- MCMC chain, number of clusters and their map
 
-### MCMC chain, number of clusters and their map
+MCMC did not converge yet --- too few generations, the most likely solution is K=4 followed by K=5. Final product is map of distribution of genetic clusters.
 
-**MCMC did not converge yet --- too few generations, the most likely solution is K=4 followed by K=5. Final product is map of distribution of genetic clusters.**
-
-### Geneland results
-
-![Geneland results.](img/orit_geneland1.png)
+![Geneland results.](img/geneland1.png)
 
 ### Map of posterior probability of belonging into cluster 1
 
-![Frequency of genetic cluster 1.](img/orit_geneland2.png)
+![Frequency of genetic cluster 1.](img/geneland2.png)
 
 ### When using Geneland, remember...
 
@@ -870,7 +693,7 @@ library("sp")
 library("rworldmap") # Basic world maps
 library("RgoogleMaps") # Google maps
 library("mapplots") # Plot pie charts
-library("maptools") # Optimal labels etc.
+library("car") # Optimal labels etc.
 library("adegenet")
 # See range of coordinates
 summary(orit_coords)
@@ -894,8 +717,8 @@ pointLabel(x = orit_genpop@other$xy[["Lon"]],
   labels = as.vector(popNames(orit_genind_cor)),
   col = "brown", cex = 1.5, method = "SANN")
 # Insert legend
-legend(x = "topright", inset = 1 / 50, legend =
-  popNames(orit_genind_cor), col =
+legend(x = "topright", inset = 1 / 50,
+  legend = popNames(orit_genind_cor), col =
   rainbow(length(popNames(orit_genind_cor))), border = "black",
   pch = 0:25, pt.cex = 2, bty = "o", bg = "lightgrey",
   box.lwd = 1.5, cex = 2, title = "Populations")
@@ -903,7 +726,7 @@ legend(x = "topright", inset = 1 / 50, legend =
 
 ### Basic map --- plot
 
-![figure](img/orit_map.png)
+![Map of *Oritrophium* populations in the Andes.](img/orit_map.png)
 
 ### Adding pie charts to map I
 

@@ -124,7 +124,7 @@ plot(x = orit_summ$Hexp, y = orit_summ$Hobs,
 abline(0, 1, col = "red")
 ```
 
-### Descriptive statistics II {.allowframebreaks}
+### Descriptive statistics II
 
 ```{r}
 # Test normality of the vector - can we use bartlett.test() or t.test(),
@@ -135,13 +135,14 @@ shapiro.test(orit_summ$Hexp)
 bartlett.test(list(orit_summ$Hexp, orit_summ$Hobs))
 ```
 
-```	Bartlett test of homogeneity of variances
+```
+  Bartlett test of homogeneity of variances
 data:  list(orit_summ$Hexp, orit_summ$Hobs)
 Bartlett's K-squared = 29.29, df = 1, p-value = 6.231e-08
 
 ```
 
-### Descriptive statistics III {.allowframebreaks}
+### Descriptive statistics III
 
 - `t.test` and `bartlett.test` require data to have normal distribution --- if the condition is not met, it is necessary to use some weaker non-parametric test (`kruskal.test`, `wilcox.test`, ...)
 - See respective manual pages for details
@@ -153,6 +154,8 @@ Bartlett's K-squared = 29.29, df = 1, p-value = 6.231e-08
 t.test(x = orit_summ$Hexp, y = orit_summ$Hobs,
   paired = TRUE, var.equal = TRUE)
 ```
+
+### Output of paired T-test
 
 ```
 	Paired t-test
@@ -242,10 +245,6 @@ vignette("algo", package = "poppr")
 
 **The populations are significantly far from being clonal**
 
-### Poppr rbarD
-
-![Poppr rbarD.](img/orit_poppr.png)
-
 ### Multi locus genotypes and inbreeding coefficient
 
 - Especially when working with clonal species or species with low genetic structure it is beneficial to know how many unique genotypes there are and how they are distributed across populations
@@ -270,7 +269,7 @@ hist(x = orit_inbr_bar, col = "firebrick", main =
 ```
 ### Inbreeding --- plot
 
-![figure](img/orit_inbreeding.png)
+![Inbreeding level for population Ope_44.](img/orit_inbreeding.png)
 
 ### Multi locus genotypes
 
@@ -279,7 +278,8 @@ hist(x = orit_inbr_bar, col = "firebrick", main =
 mlg(gid = orit_genind_cor, quiet = FALSE)
 # MLGs shared among populations (a list)
 mlg.crosspop(gid = orit_genind_cor, df = TRUE, quiet = FALSE)
-# Detailed view on distribution of MLGs into populations (table and/or plot)
+# Detailed view on distribution of MLGs into populations
+# (table and/or plot)
 mlg.table(gid = orit_genind_cor, plot = TRUE, total = TRUE, quiet = FALSE)
 # Which individual belong to which vector (two ways of display)
 mlg.vector(orit_genind_cor)
@@ -288,7 +288,7 @@ mlg.id(orit_genind_cor)
 
 ### Multi locus genotypes --- plot
 
-![figure](img/orit_mlg.png)
+![MLG](img/orit_mlg.png)
 
 ## HWE
 
@@ -307,8 +307,9 @@ summary(orit_hwe_test)
 - Pr.exact shows significance of the departure (i.e. non-equilibrium distribution of alleles within population - calculated per loci)
 - $^2$ [test](https://en.wikipedia.org/wiki/Pearson%27s_chi-squared_test) (without or with the permutations) test the departure - if it is significant or not - not how much it is departing
 
+### HWE results per locus
+
 ```
-# HWE results per locus
              chi^2 df  Pr(chi^2 >) Pr.exact
 307_116   16.57232  1 4.682967e-05    0.001
 413_91    15.38234  1 8.780505e-05    0.003
@@ -316,9 +317,10 @@ summary(orit_hwe_test)
 2924_88  173.00000  1 0.000000e+00    0.000
 ```
 
-### Departure from HWE for each population
-
 - Calculation is always done per-locus --- see differences, possibly do statistics like `summary(orit_hwe_test)` or so
+- If there is significant departure from HWE, think about biological process (with respect to life traits of species studied) which could cause such structuring
+
+### Departure from HWE for each population
 
 ```{r}
 # According to populations
@@ -339,8 +341,6 @@ orit_hwe_pops <- mclapply(X = orit_pops_loci, FUN = hw.test, B = 1000,
 lapply(X = orit_hwe_pops, FUN = summary)
 ```
 
-- If there is significant departure from HWE, think about biological process (with respect to life traits of species studied) which could cause such structuring
-
 ## FST
 
 ### F-statistics I
@@ -353,10 +353,8 @@ lapply(X = orit_hwe_pops, FUN = summary)
 - For `Fst`, `theta.msat` and another similar functions the data object **must** contain population column (see manual of respective function)
 
 ```{r}
-# FST
-# Fit, Fst and Fis for each locus
-# For Fst, fstat and theta.msat the loci object must contain population
-# column
+# FST - Fit, Fst and Fis for each locus
+# For Fst, fstat and theta.msat the loci object must contain pop column
 Fst(x = orit_loci, pop = 1) # Calculation per locus
 summary(Fst(x = orit_loci, pop = 1)) # Summary across loci
 ?Rst # Use for microsatellite data
@@ -370,7 +368,8 @@ summary(Fst(x = orit_loci, pop = 1)) # Summary across loci
 ```{r}
 # Nei's pairwise Fst between all pairs of populations - most common
 # usage (calculated only once - it is slow with many loci)
-orit_neifst <- pairwise.neifst(dat = genind2hierfstat(dat = orit_genind_cor))
+orit_neifst <-
+  pairwise.neifst(dat = genind2hierfstat(dat = orit_genind_cor))
 head(orit_neifst)
 # Simple visualization
 heatmap(x = orit_neifst, Rowv = NA, Colv = NA)
@@ -484,7 +483,7 @@ is.euclid(hauss_dist, plot = TRUE, print = TRUE, tol = 1e-10)
 
 - How to deal with zero distances in original matrix? There is no really good solution...
 
-![(Non-)Euclidean Nei distance...](img/orit_dist.png)
+![(Non-)Euclidean Nei distance...](img/orit_dist.png){height=70%}
 
 ### Distances reflecting microsatellite repeats
 
@@ -520,7 +519,8 @@ is.euclid(distmat = hauss_dist_nei, plot = TRUE, print = TRUE, tol = 1e-10)
 hauss_dist_nei
 # Dissimilarity matrix returns a distance reflecting the
 # number of allelic differences between two individuals
-orit_dist_diss <- diss.dist(x = orit_genind_cor, percent = FALSE, mat = TRUE)
+orit_dist_diss <- diss.dist(x = orit_genind_cor, percent = FALSE,
+  mat = TRUE)
 str(orit_dist_diss)
 ```
 
@@ -537,39 +537,35 @@ orit_dist_pop <- dist.genpop(x = orit_genpop, method = 1,
 str(orit_dist_pop)
 ```
 
-### Distances in mixed-ploidy data sets and from genlight objects I
-
-**Nei's distance**
+### Nei's distances in mixed-ploidy data sets and from genlight objects I
 
 - Package [StAMPP](https://CRAN.R-project.org/package=StAMPP) implements Nei's distance and F$_{ST}$ for mixed-ploidy data
 - It is highly sensitive to missing data
 
 ```{r}
-# Distances in mixed-ploidy data sets
+# Nei's distances in mixed-ploidy data sets
 # stamppNeisD requires population factor in genlight
 # Nei's 1972 distance between individuals
 # Use pop = TRUE to calculate among populations
 orit_dist <- stamppNeisD(geno = orit_genlight_cor, pop = FALSE)
-# Check it
-head(orit_dist)
+head(orit_dist) # Check it
 dim(orit_dist)
 class(orit_dist)
 # The same on population level
 orit_dist_pop <- stamppNeisD(geno = orit_genlight_cor, pop = TRUE)
-# Check it
-head(orit_dist_pop)
+head(orit_dist_pop) # Check it
 dim(orit_dist_pop)
 class(orit_dist_pop)
 ```
 
-### Distances in mixed-ploidy data sets and from genlight objects II
+### Nei's distances in mixed-ploidy data sets and from genlight objects II
 
 - If there are plenty of missing data and/or the distance is far from being Euclidean, it will not work very well... --- sanitize missing data prior calculating distance (e.g. using `poppr::missingno`)
 - Always check created distances
 
 ```{r}
-# Export the distance matrix as Phylip format for usage in external software
-# (e.g. SplitsTree)
+# Export the distance matrix as Phylip format for usage in
+# external software (e.g. SplitsTree)
 stamppPhylip(distance.mat = orit_dist, file = "orit_dist.txt")
 # Genomic relationship matrix
 ?stamppGmatrix # Method details
@@ -595,6 +591,11 @@ is.euclid(my_dist, plot = TRUE, print = TRUE, tol = 1e-10)
 my_dist
 ```
 
+```{r}
+# See details of distance methods in package poppr
+vignette("algo", package = "poppr")
+```
+
 ### Different distances have different use case and outputs..
 
 **Different distances available in package poppr**
@@ -609,11 +610,6 @@ my_dist
 | [Reynolds 1983](https://doi.org/10.1093/genetics/106.3.575) | `reynolds.dist` | Genetic Drift | Yes |
 | [Rogers 1972](https://en.wikipedia.org/wiki/Genetic_distance#Roger's_Distance_1972) | `rogers.dist` | \- | Yes |
 | [Bruvo 2004](https://doi.org/10.1111/j.1365-294X.2004.02209.x) | `bruvo.dist` | Step-wise Mutation | **No** |
-
-```{r}
-# See details of distance methods in package poppr
-vignette("algo", package = "poppr")
-```
 
 ### Comparison of different matrices I
 
@@ -921,17 +917,20 @@ orit_aboot <- aboot(x = orit_genind_cor, tree = nj, distance = nei.dist,
 ```{r}
 # Plot the tree, don't display node labels
 ?plot.phylo
-plot.phylo(x = orit_aboot, show.tip.label = FALSE, show.node.label = FALSE)
+plot.phylo(x = orit_aboot, show.tip.label = FALSE,
+  show.node.label = FALSE)
 # Coloured labels - create vector of colors according to population
 # information in genind object
-nj_rainbow <- colorRampPalette(rainbow(length(popNames(orit_genind_cor))))
+nj_rainbow <-
+  colorRampPalette(rainbow(length(popNames(orit_genind_cor))))
 # Colored tips
 tiplabels(text = indNames(orit_genind_cor),
   bg = fac2col(x = pop(orit_genind_cor), col.pal = nj_rainbow))
 # Add axis with distances
 axisPhylo()
 # From node labels let's remove unneeded frame
-nodelabels(text = round(orit_aboot[["node.label"]] / 10), frame = "none", bg = "white", col = "red")
+nodelabels(text = round(orit_aboot[["node.label"]] / 10),
+  frame = "none", bg = "white", col = "red")
 ```
 
 ### Nicer trees
@@ -968,11 +967,14 @@ hauss_nj_bruvo <- bruvo.boot(pop = hauss_genind, replen = rep(2, 12),
   sample = 1000, tree = "nj", showtree = TRUE, cutoff = 1, quiet = FALSE)
 plot.phylo(x = hauss_nj_bruvo, type = "unrooted", show.tip = FALSE,
   edge.width = 3, main = "Neighbor-Joining tree")
-# Coloured labels - creates vector of colors according to population information in genind object
-hauss_nj_rainbow <- colorRampPalette(rainbow(length(popNames(hauss_genind))))
+# Coloured labels - creates vector of colors according
+# to population information in genind object
+hauss_nj_rainbow <-
+  colorRampPalette(rainbow(length(popNames(hauss_genind))))
 # Colored tips
 nodelabels(hauss_nj_bruvo[["node.labels"]])
-tiplabels(text = indNames(hauss_genind), bg = fac2col(x = pop(hauss_genind), col.pal = hauss_nj_rainbow))
+tiplabels(text = indNames(hauss_genind),
+  bg = fac2col(x = pop(hauss_genind), col.pal = hauss_nj_rainbow))
 ```
 
 ### Choose your tree...
@@ -1072,7 +1074,7 @@ axisPhylo()
 - FastME functions (package `ape`) perform the minimum evolution algorithm and aim to be replacement of NJ --- read `?fastme` before use
 - All those functions read distance matrix and their usage is same as with "classical" `nj()` (read manual pages before using them) --- it is also from package `ape`
 
-### Replacements of NJ
+### Replacements of NJ and export of trees
 
 ```{r}
 # Usage is same as nj() Check
@@ -1082,11 +1084,6 @@ axisPhylo()
 ?NJ
 ?UNJ
 ?FastME
-```
-
-### Export trees
-
-```{r}
 # Export trees (objects of class phylo)
 # Write tree(s) in NEWICK format
 write.tree(phy = orit_nj, file = "oritrophium.nwk")
@@ -1178,13 +1175,7 @@ orit_amova
 ```
 
 ```
-	Analysis of Molecular Variance
 ...
-               SSD         MSD  df
-orit_pop 4.6208724 0.184834898  25
-Error    0.3862643 0.002524603 153
-Total    5.0071367 0.028129982 178
-
 Variance components:
             sigma2 P.value
 orit_pop 0.0265348       0 # From here we can calculate the percentage
@@ -1245,7 +1236,7 @@ add.scatter.eig(orit_pca$eig[1:40], 2, 1, 2, posi = "bottomleft",
 - **Not all combinations and possibilities were shown...**
 - Most of examples of basic analysis were shown with the *Oritrophium peruvianum agg.* RAD SNP dataset.
 
-1. Try some of the above analysis with `usflu_dna` (use `usflu_annot[["year"]]` as population grouping) or `hauss_genind_cor`.
+1. Try some of the above analysis with `usflu_dna` (use `usflu_annot[["year"]]` as population grouping), `hauss_genind_cor`, or `nuphar_genind`.
 2. See `data(package = "adegenet")`, choose some training dataset and perform some of the above analysis.
 3. Try some of the introduced analysis with your own custom imported data
 4. Try at least 2--3 analysis according to your interests

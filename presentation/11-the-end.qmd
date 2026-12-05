@@ -4,7 +4,7 @@
 
 ### Direct saving of plots to disk
 
-**Useful e.g. if plot should be bigger than screen, requires special settings, if done in batch, script, etc.**
+Useful e.g. if plot should be bigger than screen, requires special settings, if done in batch, script, etc.
 
 ```{r}
 # Output figure will be saved to the disk as OutputFile.png
@@ -18,8 +18,7 @@ dev.off()
 # svg(), pdf(), ... followed by any function like plot() to write the
 # file(s) to the disk
 # filename = "OutFiles_%03d.png"# Returns list of files named
-# OutFiles_001.png, OutFiles_002.png, ... Useful for functions returning
-# more graphs.
+# OutFiles_001.png, OutFiles_002.png, ... Useful for functions more graphs.
 ?png # These functions have various possibilities to set size, whatever.
 ?svg # Exact possibilities of all 3 functions vary from system to system
 ?pdf # according to graphical libraries available in the computer.
@@ -35,6 +34,8 @@ dev.off()
   - They have enormous possibilities, it is large topic for another long course...
 - `par()` sets graphical parameters for following plots (splitting into panes, style of lines, points, text - see `pch`, `lwd`, `lty`, `cex`, `mai`, `mar`, `mfcol`, `mfrow`, ...) --- see help pages...
 - Most important low-level functions are `points`, `lines`, `text`, `abline`, `legend`, `axis`, `axes`, `arrows`, `box` --- see help pages...
+
+## GitHub
 
 ### Install package from GitHub
 
@@ -52,6 +53,8 @@ install_github("thibautjombart/adegenet")
 dev_mode(on = FALSE)
 ```
 
+## Scripts
+
 ### R script and its running from command line {.allowframebreaks}
 
 - R script is just plain `TXT` file with `.r` (e.g. `myscript.r`) extension containing list of R commands
@@ -65,6 +68,8 @@ dev_mode(on = FALSE)
   - Use UNIX command line utilities `dos2unix myscript.r` or `unix2dos myscript.r` to get correct ends of lines for target system
   - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 --- use advanced text editor ([slide](#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
 
+## MetaCentrum
+
 ### CESNET and MetaCentrum {.allowframebreaks}
 
 - [CESNET](https://www.cesnet.cz/en) ([česky](https://www.cesnet.cz/)) is organization of Czech universities, Academy of Science and other organizations taking care about Czech backbone Internet, one of world leading institutions of this type
@@ -77,7 +82,7 @@ dev_mode(on = FALSE)
 - Information about MetaCentrum <https://www.metacentrum.cz/en/> ([česky](https://www.metacentrum.cz/cs/)) and documentation <https://docs.metacentrum.cz/> (main information for users containing all needed documentation)
 - Check my special course <https://soubory.trapa.cz/linuxcourse/>
 
-### Running R tasks on MetaCentrum
+### Running R tasks on MetaCentrum {.allowframebreaks}
 
 - There are only some R packages, to get more create own package library and use it in scripts (see e.g. `.libPaths()` within `R`)
 - **Be careful about paths!**
@@ -112,6 +117,8 @@ dev_mode(on = FALSE)
 
 ![Jupyter notebook.](img/jupyter.png)
 
+## Functions
+
 ### Simple function
 
 - Functions pack sets of commands for more comfortable repeated usage
@@ -134,7 +141,9 @@ mf_res <- my_function(9, 15)
 mf_res # See it works
 ```
 
-### Simple loop - for cycles
+## Loops
+
+### Simple loop --- for cycles
 
 - Loops repeat one task given number of times
 - Variable `i` has changing value for every repetition --- useful for working with indexes (within lists, matrices, ...)
@@ -186,6 +195,8 @@ while (q < 5) {
   print(q <- q + 1)
 }
 ```
+
+## If-else branching
 
 ### If-else branching I
 
@@ -288,6 +299,8 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 ```
 -->
 
+## Solving problems
+
 ### Most common problems and their solutions {.allowframebreaks}
 
 - Something was not found (object, function, file, ...)
@@ -367,6 +380,8 @@ Before asking, **ensure your question is in answerable form** --- [slide](#how-t
 - Do not hesitate to ask on the forum or contact author of package with which you have problem, preferably through some public forum or mailing list, they usually respond quickly and helpfully... --- they wish their packages to be working and useful
 - [Uncle Google](https://rseek.org/) is your friend here (*"how to XXX in R*")...
 
+## Resources
+
 ### Citations
 
 - To correctly cite R launch `citation()` and see information there --- it is slightly different for every version of R
@@ -379,22 +394,10 @@ Before asking, **ensure your question is in answerable form** --- [slide](#how-t
 
 **The most important books for our topics**
 
-Emmanuel Paradis Analysis of Phylogenetics and Evolution with R, second edition Springer, 2012
-
-```
-Michael J. Crawley
- The R Book, second edition
- Wiley, 2012
-
-Paurush Praveen Sinha
- Bioinformatics with R Cookbook
- Packt Publishing, 2014
-
-Anthony R. Ives
- Mixed and Phylogenetic Models: A Conceptual Introduction to Correlated Data
- Leanpub, 2018
- <https://leanpub.com/correlateddata> (free to read on-line)
-```
+- Emmanuel Paradis: Analysis of Phylogenetics and Evolution with R, second edition Springer, 2012.
+- Michael J. Crawley: The R Book, second edition, Wiley, 2012.
+- Paurush Praveen Sinha: Bioinformatics with R Cookbook, Packt Publishing, 2014.
+- Anthony R. Ives: Mixed and Phylogenetic Models: A Conceptual Introduction to Correlated Data, Leanpub, 2018, <https://leanpub.com/correlateddata> (free to read on-line)
 
 ### Learning resources {.allowframebreaks}
 
@@ -452,6 +455,7 @@ Anthony R. Ives
 - [ape](https://CRAN.R-project.org/package=ape): analysis of phylogenetics and evolution
 - [BiocManager](https://CRAN.R-project.org/package=BiocManager): access the Bioconductor project package repository
 - [caper](https://CRAN.R-project.org/package=caper): phylogenetic comparative analysis
+- [car](https://CRAN.R-project.org/package=car): various functions to help plotting etc.
 - [corrplot](https://CRAN.R-project.org/package=corrplot): graphical display of a correlation or general matrix
 - [devtools](https://CRAN.R-project.org/package=devtools): package development tools, access to GitHub
 - [gee](https://CRAN.R-project.org/package=gee): generalized estimation equation solver
@@ -705,6 +709,8 @@ And more... R is continuously evolving and new packages are arising...
 - Follow news on R sites, mailing lists, journal articles introducing new packages, etc.
 - Be open for new tools, explore, try, share your experience
 
+## The end
+
 ### The methods are over
 
 - We went in more or less details through plenty of methods to work with molecular data to analyze phylogeny, population genetics, evolution and so on in R
@@ -723,4 +729,4 @@ And more... R is continuously evolving and new packages are arising...
 
 ... any final questions?
 
-[Typesetting](https://en.wikipedia.org/wiki/XeTeX) using on [openSUSE](https://www.opensuse.org/) [GNU](https://en.wikipedia.org/wiki/GNU)/[Linux](https://en.wikipedia.org/wiki/Linux), .
+Typesetting using [Quarto](https://quarto.org/) and [XeLaTeX](https://en.wikipedia.org/wiki/XeTeX) on [openSUSE](https://www.opensuse.org/) [GNU](https://en.wikipedia.org/wiki/GNU)/[Linux](https://en.wikipedia.org/wiki/Linux), `r format(Sys.Date(), "%d. %m. %Y")`.

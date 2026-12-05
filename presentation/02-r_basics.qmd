@@ -584,9 +584,9 @@ update.packages(ask = FALSE)
 # Installation of multiple packages may sometimes fail - install then
 # packages in smaller groups or one by one
 install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
-  "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools",
-  "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", 
-  "lattice", "mapdata", "mapplots", "mapproj", "maps", "maptools",
+  "adespatial", "ape", "BiocManager", "caper", "car", "corrplot",
+  "devtools", "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips",
+  "kdetrees", "lattice", "mapdata", "mapplots", "mapproj", "maps",
   "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy",
   "phylobase", "phytools", "picante", "plotrix", "poppr", "raster",
   "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra",
@@ -625,6 +625,9 @@ if (!"devtools" %in% installed.packages()) {
 }
 # Install Geneland itself
 devtools::install_github("gilles-guillot/Geneland")
+# If installation fails, try installation without PDF manual
+devtools::install_github("gilles-guillot/Geneland",
+  build_vignettes = FALSE)
 ```
 
 ### Install package phyloch from custom web

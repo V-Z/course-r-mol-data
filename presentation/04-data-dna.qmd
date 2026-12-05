@@ -352,7 +352,7 @@ image.DNAbin(x = orit_clustal)
 
 ![DNA alignment displayed by image.DNAbin.](img/orit_sequences.png)
 
-### Practice alignment {.allowframebreaks}
+### Practice alignment
 
 1. Work with imported `gunnera_dna`.
   1. Check the imported data.
@@ -414,21 +414,26 @@ image.DNAbin(x = orit_mafft_ng)
 
 - Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["-\-recodeA"](https://zzz.bwh.harvard.edu/plink/dataman.shtml)
 - Extracting SNP from alignments reads FASTA alignments and keep only SNPs. The method is relatively efficient even for large data sets with several genomes
-- For small data sets, keep data as DNAbin or genind as they are more information-rich - genlight is more efficient for large data (over $\sim$100,000 SNPs)
+- Data must be aligned prior the import
+- For small data sets, keep data as DNAbin or genind as they are more information-rich --- genlight is more efficient for large data (over $\sim$100,000 SNPs)
 - Adegenet has custom format to store SNP as plain text file and function `read.snp` to import it into `genlight` object - check [Adegenet tutorial](https://github.com/thibautjombart/adegenet/wiki/Tutorials) **genomics**, `?read.snp`
+
+### Importing large SNP --- code
 
 ```{r}
 # Importing large SNP in FASTA
 ?read.PLINK # See it for available options
 # Extract SNP from FASTA alignment
+# If it crashes (on Windows), try to add parameter "parallel = FALSE"
 orit_rad_genlight <- fasta2genlight(file =
   "https://soubory.trapa.cz/rcourse/oritrophium_rad.fasta",
   quiet = FALSE, saveNbAlleles = TRUE)
 # See result
 orit_rad_genlight
-# If it crashes (on Windows), try to add parameter "parallel = FALSE"
-?fasta2genlight # Function has several options to speed up reading
-?read.snp # Read SNP in Adegent format - check Adegenet tutorial first
+# Function has several options to speed up reading
+?fasta2genlight
+# Read SNP in Adegent format - check Adegenet tutorial first
+?read.snp
 ```
 
 ### Special functions to work with huge SNP data sets
@@ -456,8 +461,8 @@ lines(x = density(orit_freq)$x, y = density(orit_freq)$y * 1.5,
 # Mean number of second allele in each SNP
 orit_mean <- glMean(orit_rad_genlight)
 orit_mean <- c(orit_mean, 1 - orit_mean)
-# Plot distribution of allele frequencies - play with parameters to get nice
-# image
+# Plot distribution of allele frequencies - play with parameters
+# to get nice image
 hist(x = orit_mean, proba = TRUE, col = "darkseagreen3", xlab =
   "Allele frequencies", main = "Distribution of allele frequencies",
   nclass = 20)
@@ -478,8 +483,8 @@ plot(x = orit_na_density, type = "n", xlab = "Position in the alignment",
 polygon(c(orit_na_density$x, rev(orit_na_density$x)), c(
   orit_na_density$y, rep(0, length(orit_na_density$x))),
   col = transp("blue", alpha = 0.3))
-points(glNA(orit_rad_genlight), rep(0, nLoc(orit_rad_genlight)), pch = "|",
-  cex = 2, col = "blue")
+points(glNA(orit_rad_genlight), rep(0, nLoc(orit_rad_genlight)),
+  pch = "|", cex = 2, col = "blue")
 ```
 
 ### Basic information about SNP: distribution of 2$^{nd}$ allele frequencies, missing data and number of 2$^{nd}$ allele, distribution of allele frequencies, and number of missing values in each locus
@@ -510,7 +515,7 @@ orit_cpdna_genind # Check it
 ## Tasks
 
 1. Do the checking and display operations with `usflu_dna` (`DNAbin`, U.S. flu dataset from various years).
-2. Import <https://adegenet.r-forge.r-project.org/files/usflu.fasta> as `genlight` and do the same plots as with `orit_genlight`.
+2. Import <https://adegenet.r-forge.r-project.org/files/usflu.fasta> as `usflu_genlight` (`genlight` object) and do the same plots as with `orit_genlight`.
 
 ## Variant Call Format
 
@@ -801,7 +806,7 @@ snpposi.plot.DNAbin(orit_dnabin)
 
 ### Convert vcfR into DNAbin --- plot
 
-![figure](img/orit_vcf_dna.png)
+![DNA alignment exported from VCF.](img/orit_vcf_dna.png)
 
 ## Export
 
