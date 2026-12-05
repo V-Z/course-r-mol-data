@@ -378,10 +378,10 @@ image.DNAbin(x = orit_clustal)
 snpposi.plot(x = as.matrix(orit_mafft_ng), codon = FALSE)
 # Position of polymorphism within alignment - differentiating codons
 snpposi.plot(x = as.matrix(orit_mafft_ng))
-# When converting to genind object, only polymorphic loci are kept -
-# threshold for polymorphism can be arbitrary (polyThres = ...)
-orit_genind <- DNAbin2genind(x = orit_mafft_ng, polyThres = 0.01)
-orit_genind # See it
+# When converting to genind object, only polymorphic loci are kept
+# Threshold for polymorphism can be arbitrary (polyThres = ...)
+orit_cpdna_genind <- DNAbin2genind(x = orit_mafft_ng, polyThres = 0.01)
+orit_cpdna_genind # See it
 ```
 
 ### Distribution of SNPs
@@ -421,11 +421,11 @@ image.DNAbin(x = orit_mafft_ng)
 # Importing large SNP in FASTA
 ?read.PLINK # See it for available options
 # Extract SNP from FASTA alignment
-orit_genlight <- fasta2genlight(file =
+orit_rad_genlight <- fasta2genlight(file =
   "https://soubory.trapa.cz/rcourse/oritrophium_rad.fasta",
   quiet = FALSE, saveNbAlleles = TRUE)
 # See result
-orit_genlight
+orit_rad_genlight
 # If it crashes (on Windows), try to add parameter "parallel = FALSE"
 ?fasta2genlight # Function has several options to speed up reading
 ?read.snp # Read SNP in Adegent format - check Adegenet tutorial first
@@ -439,9 +439,9 @@ orit_genlight
 
 ```{r}
 # Plot of missing data (white) and number of 2nd alleles
-glPlot(x = orit_genlight, legend = TRUE, posi = "topleft")
+glPlot(x = orit_rad_genlight, legend = TRUE, posi = "topleft")
 # Sum of the number of second allele in each SNP
-orit_freq <- glSum(orit_genlight)
+orit_freq <- glSum(orit_rad_genlight)
 # Plot distribution of (second) allele frequencies
 hist(x = orit_freq, proba = TRUE, col = "gold", xlab =
   "Allele frequencies", main =
@@ -454,7 +454,7 @@ lines(x = density(orit_freq)$x, y = density(orit_freq)$y * 1.5,
 
 ```{r}
 # Mean number of second allele in each SNP
-orit_mean <- glMean(orit_genlight)
+orit_mean <- glMean(orit_rad_genlight)
 orit_mean <- c(orit_mean, 1 - orit_mean)
 # Plot distribution of allele frequencies - play with parameters to get nice
 # image
@@ -469,16 +469,16 @@ lines(x = density(orit_mean, bw = 0.05)$x, y = density(orit_mean,
 
 ```{r}
 # Number of missing values in each locus
-orit_na_density <- density(glNA(orit_genlight), bw = 10)
+orit_na_density <- density(glNA(orit_rad_genlight), bw = 10)
 # Play with bw parameter to get optimal image
 # Set range of xlim parameter from 0 to the length of original alignment
 plot(x = orit_na_density, type = "n", xlab = "Position in the alignment",
   main = "Location of the missing values (NA)",
-  xlim = c(0, nLoc(orit_genlight)))
+  xlim = c(0, nLoc(orit_rad_genlight)))
 polygon(c(orit_na_density$x, rev(orit_na_density$x)), c(
   orit_na_density$y, rep(0, length(orit_na_density$x))),
   col = transp("blue", alpha = 0.3))
-points(glNA(orit_genlight), rep(0, nLoc(orit_genlight)), pch = "|",
+points(glNA(orit_rad_genlight), rep(0, nLoc(orit_rad_genlight)), pch = "|",
   cex = 2, col = "blue")
 ```
 
@@ -716,9 +716,15 @@ chromoqc(chrom = arabidopsis_chrom_fin)
 ![ChromR object with the VCF.](img/chrom.png)
 -->
 
-### Convert VCF into genind
+### Remove missing data and convert VCF into genind
+
+- Filtration of missing data can be done in `vcfR`, `DNAbin`, `genlight` or `genind` --- be sure to do it
 
 ```{r}
+# Allow only 15% of missing data
+orit_vcf_cor <- orit_vcf[which(apply(extract.gt(orit_vcf,
+ element = "GT"), 1, function(x) mean(is.na(x))) <= 0.15), ]
+orit_vcf_cor
 # Convert VCF into various objects for later processing
 # Genind
 orit_genind <- vcfR2genind(x = orit_vcf, ploidy = 2)
@@ -762,12 +768,16 @@ orit_genind
 orit_genind_cor <- missingno(pop = orit_genind, type = "loci",
   cutoff = 0.15, quiet = FALSE)
 orit_genind_cor
-# Create loci object out of vcfR
-orit_loci <- vcfR2loci(x = orit_vcf)
+# Create loci object out of genind
+orit_loci <- genind2loci(x = orit_genind_cor)
 orit_loci
 # Convert vcfR into genlight
 orit_genlight <- vcfR2genlight(x = orit_vcf, n.cores = 1)
 orit_genlight
+# Allow only 15% of missing data
+orit_genlight_cor <- orit_genlight[, which(apply(as.matrix(
+  orit_genlight), 2, function(x) mean(is.na(x))) <= 0.2)]
+orit_genlight_cor
 ```
 
 ### Convert vcfR into DNAbin
@@ -789,3 +799,22 @@ snpposi.plot.DNAbin(orit_dnabin)
 ### Convert vcfR into DNAbin --- plot
 
 ![figure](img/orit_vcf_dna.png)
+
+## Export
+
+### Export data
+
+```{r}
+# Export of DNA sequences into FASTA format
+write.dna(x = orit_mafft_ng, file = "oritrophium.fasta",
+  format = "fasta", append = FALSE, nbcol = 6)
+# Similar option from seqinr package
+seqinr::write.fasta(sequences = as.character.DNAbin(orit_mafft_ng),
+  names = names(orit_mafft_ng), file.out = "oritrophium.fasta",
+  open = "w")
+# Export DNA sequnces as NEXUS
+write.nexus.data(x = orit_mafft_ng, file = "oritrophium.nexus",
+  format = "dna")
+# Export VCF
+vcfR::write.vcf(x = orit_vcf_cor, file = "oritrophium.vcf.gz")
+```
