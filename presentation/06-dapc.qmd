@@ -3,7 +3,7 @@
 ## Discriminant Analysis of Principal components
 
 1.  Bayesian clustering on data pre-processed by PCA
-2.  Discriminant analysis using this above clustering and original data
+2.  Discriminant analysis using the above clustering and original data
 
 ### DAPC
 
@@ -11,9 +11,9 @@
 - Runs K-means Bayesian clustering on data transformed with PCA (reduces number of variables, speeds up process)
 - User selects best **K** --- number of clusters; according to scores shown
 - Finally it runs discriminant analysis (DA) to maximize differences among groups
-- Various modes of displaying of results --- "Structure-like", "PCA-like" and more
+- Various modes of displaying results --- "Structure-like", "PCA-like" and more
 - More information at <https://adegenet.r-forge.r-project.org/>
-- If following commands would seem too complicated, try web interface
+- If following commands would seem too complicated, try the web interface
 
 ```{r}
 # Needed library
@@ -54,13 +54,13 @@ table.value(df = table(pop(orit_genind_cor), orit_kfind$grp),
   seq_along(orit_kfind$size)), grid = TRUE)
 ```
 
-### K-find proces and outputs
+### K-find process and outputs
 
 - Cumulative variance of axis
 - BIC helps to select the best K --- be sure to set `max.n.clust` higher than number of populations 
 - Use sufficiently high number of iterations (e.g. `n.iter = 1000000`)
 - Original and inferred groups
-- If graph of BIC doesn't show one clear grouping, run `find.clusters` multiple times (see `?find.clusters` how to run it with fixed grouping and number of retained PC axis)
+- If graph of BIC doesn't show one clear grouping, run `find.clusters` multiple times (see `?find.clusters` how to run it with fixed grouping and number of retained PC axes)
 - K-means is very universal and can process any data
 
 ### K-means clustering
@@ -103,9 +103,9 @@ assignplot(x = orit_dapc)
 # Structure-like plot
 compoplot(x = orit_dapc, show.lab = TRUE, xlab = "Individuals",
   leg = FALSE)
-# Loadingplot - alleles the most adding to separation of individuals
+# Loadingplot - alleles adding the most to separation of individuals
 loadingplot(x = orit_dapc$var.contr)
-# Optimal number of PC axis
+# Optimal number of PC axes
 optim.a.score(x = orit_dapc)
 ```
 
@@ -150,5 +150,5 @@ scatter(x = orit_dapc, main = "DAPC, Oritrophium peruvianum agg.",
 3. Try various Ks (if appropriate).
 4. Try various displays.
 5. Interpret the results.
-6. When is DAPC good tool and when should you avoid it?
+6. When is DAPC a good tool and when should you avoid it?
 7. Which data can you cluster using K-means clustering?

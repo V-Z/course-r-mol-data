@@ -3,10 +3,10 @@
 ### About R
 
 - Project for Statistical Computing
-- Open-source --- freely available with source code --- anyone can use and modify it and contribute its development
-- Development is organized by non-governmental non-profit organization from Vienna
+- Open-source --- freely available with source code --- anyone can use and modify it and contribute to its development
+- Development is organized by a non-governmental non-profit organization from Vienna
 - Thousands of packages extending its functionality are available --- all fields of computations in any scientific discipline
-- Provides only command line interface --- full control over the analysis, easy to rerun and/or modify analysis in the future, easy creation of scripts for batch analysis etc.
+- Provides only a command line interface --- full control over the analysis, easy to rerun and/or modify analysis in the future, easy creation of scripts for batch analysis etc.
 - Several projects provide convenient graphical user interfaces (GUI, [slide](#graphical-user-interfaces-gui))
 - More details: <https://www.r-project.org/>
 
@@ -16,22 +16,22 @@
 - Provide more comfortable interface for work with scripts (source code highlight, ...), overview of loaded packages and variables, easier work with figures, ...
 - RStudio <https://posit.co/products/open-source/rstudio/> --- probably the most common, multi-platform, very powerful
   - For Linux it is commonly available in distribution repository
-- RKWard <https://rkward.kde.org/> - feature very rich, developed mainly for Linux, available also for another operating systems
+- RKWard <https://rkward.kde.org/> - feature-rich, developed mainly for Linux, available also for other operating systems
   - RKWard must be compiled for the same version of R as you use
   - If downloading for Windows or macOS, check your version of R and download respective version of RKWard
   - On Linux, do not mix package repositories, ensure RKWard is compiled for your R version (typically install both from same resource)
-- R commander (Rcmdr) <https://www.john-fox.ca/RCommander/> - multi-platform, not so rich as previous
+- R commander (Rcmdr) <https://www.john-fox.ca/RCommander/> - multi-platform, not as rich as the previous one
 - Java GUI for R <https://rforge.net/JGR/> - Java (multi-platform, but with all Java issues like memory consumption)
 - Tinn-R (Windows only) <https://sourceforge.net/projects/tinn-r/> and <https://tinn-r.org/en/>
 - [Emacs speaks statistics](https://ess.r-project.org/), [R Tools for MS Visual Studio](https://code.visualstudio.com/docs/languages/r), [Rattle](https://rattle.togaware.com/), [Radiant](https://radiant-rstats.github.io/docs/), ...
 - And more...
-- Pick one you like (from above list or any else) and install it...
+- Pick one you like (from above list or any other) and install it...
 
 ### RKWard
 
 ![RKWard](img/rkward.jpg){height=70%}
 
-### When using RKWard, consider change of settings of text editor for more comfortable work
+### When using RKWard, consider changing the settings of the text editor for more comfortable work
 
 ![Recommended RKWard settings.](img/rkward_settings.png){height=60%}
 
@@ -39,7 +39,7 @@
 
 ![RStudio](img/rstudio.jpg){height=70%}
 
-### When using RStudio, turn on soft line wrap, select Czech mirror to download packages and consider change of appearance for more comfortable work
+### When using RStudio, turn on soft line wrap, select Czech mirror to download packages and consider changing the appearance for more comfortable work
 
 ![Recommended RStudio settings.](img/rstudio_settings.png){height=60%}
 
@@ -50,7 +50,7 @@
 - Go to <https://CRAN.R-project.org/>
 - Download appropriate version and install as usual
 - Download and install selected GUI (not required, but highly recommended)
-- Most of packages are available as pre-compiled and can be immediately installed from R --- it is convenient, but usually not tuned for particular computer architecture (type of CPU)
+- Most of the packages are available as pre-compiled and can be immediately installed from R --- it is convenient, but usually not tuned for particular computer architecture (type of CPU)
 - Usually there are some problems every time new version of OS is released --- it takes time to modify and recompile packages for new version of OS
 - You have to check for new version of R manually
 - RStudio is available from its [download page](https://posit.co/products/open-source/rstudio/)
@@ -60,7 +60,7 @@
 
 - R, and usually also GUI, is available in repositories --- use standard package management according to distribution
 - Linux repositories provide automatic updates
-- Packages are also partially available in repositories and can be installed and updated as usual application or from R
+- Packages are also partially available in repositories and can be installed and updated as a usual application or from R
 - Packages commonly have to be compiled --- R will do it automatically, but install basic Linux packages for building of C, C++, FORTRAN, ...
 - Compilation takes longer time and there are sometimes issues with missing dependencies (tools required by particular packages), but it can then provide higher performance...
 
@@ -108,7 +108,7 @@
 - Bioconductor <https://bioconductor.org/> --- mainly bioinformatics packages, genomic data (over 2,400 packages)
 - R-Forge <https://r-forge.r-project.org/> (over 2,100 packages)
 - RForge <https://www.rforge.net/> (much smaller)
-- And more ([GitHub](https://github.com/)), custom webs, ...
+- And more ([GitHub](https://github.com/)), custom websites, ...
 - Some packages are available from more resources
 - Same name for function can be used in different packages (there is no central index) - to distinguish them call functions like this: `muscle::read.fasta()` vs. `seqinr::read.fasta()` - call function `read.fasta()` from package `muscle` **or** `seqinr` (and their parameters can be different...) - see further
 
@@ -122,13 +122,13 @@
 
 ### First steps in R
 
-**Recommended is usage of GUI (e.g. RKWard or RStudio)**
+**Recommended is the usage of a GUI (e.g. RKWard or RStudio)**
 
 - Linux (UNIX): open any terminal, type `R` and hit Enter
 - Windows and Mac: find it as normal application in menu
 - Type commands to work...
 - **Ever wished to be Harry Potter? Secret spells make magic operations :-)**
-- Learning new language is always hard...
+- Learning a new language is always hard...
 - Use arrows up and down to navigate in history
 - `Ctrl+R` works as reverse search --- searches text in history
 
@@ -139,7 +139,7 @@
 ### How it works
 
 - New/modified object (with data, ...) is on the left: "`<-`" says to insert result of the function `some_function` on the right into the object `new_object` on the left
-- Functions have various parameters/arguments (in brackets, separated by comas): `argument = its_value`
+- Functions have various parameters/arguments (in brackets, separated by commas): `argument = its_value`
 - Some arguments are required, some optional
 
 ```{r}
@@ -168,7 +168,7 @@ help(rep) # Help for particular function (package must be loaded)
 help.search("analysis of variance")
 ```
 
-`?` shows help for questioned function (in console type `q` to close it):
+`?` shows help for queried function (in console type `q` to close it):
 
 ::: {.columns}
 ::: {.column}
@@ -193,14 +193,14 @@ help.search("analysis of variance")
 - Very important point to get familiar with paths in R
 - Default place to load/save, import/export data/results
   - It changes paths --- one of the most common mistakes --- something (input file, ...) is not found because of wrong path
-  - Private folder for particular R project (task) prevents unwanted inferences with another tools/projects
+  - Private folder for particular R project (task) prevents unwanted interference with other tools/projects
 - Without saving and loading the R data next time, it is not possible to do any longer work or to check the work in the future
-- **Get used that R always work in some directory and by default saves/loads files there** (R usually starts in user's home directory)
+- **Get used to the fact that R always works in some directory and by default saves/loads files there** (R usually starts in user's home directory)
 - RStudio and RKWard also save session information (list of opened files, ...) --- very convenient
-- Regularly save your work to prevent looses in case of crash or any other accident
+- Regularly save your work to prevent losses in case of crash or any other accident
 - **There must not be any space or accented characters in the path/directory name!**
 
-### Where we are?
+### Where are we?
 
 - In Linux/UNIX, R starts in current directory (use `cd` to change it before launching R)
 
@@ -236,8 +236,8 @@ ls() # Lists currently available R objects
   - Commonly called "**S3**" and "**S4**" objects in R terminology
   - Technically commonly just lists putting together various information
   - We will meet many of them...
-- Functions require particular object types --- take care about it
-- To get information about content of each data type see e.g. `getClassDef("data.frame")` (or any other class name of loaded package) --- there are information about slots within that classes you can access
+- Functions require particular object types --- take care of it
+- To get information about content of each data type see e.g. `getClassDef("data.frame")` (or any other class name of loaded package) --- there is information about slots within those classes you can access
 
 ### Popular object classes (we are going to use) {.allowframebreaks}
 
@@ -264,10 +264,10 @@ ls() # Lists currently available R objects
 - `treeshape` --- derived from hclust
 - `vcfR` --- imported (and possibly edited) VCF
 - and more... common task is converting among formats...
-- ... not all formats are (easily) convertible among each other...
-- To get information about content of each data type see e.g. `getClassDef("data.frame")` (Or any other class name of loaded package) --- there are information about slots within that classes you can access
+- ... not all formats are (easily) convertible with each other...
+- To get information about content of each data type see e.g. `getClassDef("data.frame")` (or any other class name of loaded package) --- there is information about slots within those classes you can access
 - Common task is conversion among various formats --- functions commonly require different input format
-  - Wrong class as input is common error...
+  - Wrong class as input is a common error...
 
 ### Conversions among data types I
 
@@ -346,12 +346,12 @@ ls() # Lists currently available R objects
 
 ### Basic operations with data I
 
-**R doesn't ask neither notifies when overwriting or removing objects! Be careful!**
+**R neither asks nor notifies when overwriting or removing objects! Be careful!**
 
 ```{r}
 x <- c(5, 6, 7, 8, 9) # Creates vector (see also ?rep)
 x # Print "x" content
-c() # Is generic function to concatenate objects into new one
+c() # Is a generic function to concatenate objects into new one
 length(x) # Length of the object - for matrices and DF use dim()
 str(x) # Information about structure of the object
 mode(x) # Gets type of storage mode of the object
@@ -360,7 +360,7 @@ x[2] # Shows second element of the object
 x <- x[-5] # Removes fifth element
 x # See modified object
 y <- matrix(data = 5:20, nrow = 4, ncol = 4) # Creates a matrix
-# Is it matrix? Try is.<TAB><TAB> TAB key shows available
+# Is it a matrix? Try is.<TAB><TAB> TAB key shows available
 #  functions and objects starting by typed text
 is.matrix(y)
 ```
@@ -373,14 +373,14 @@ dim(y) # Dimensions of "y"
 y[, 2] # Prints second column
 y[3, ] # Prints third row
 y[4, 3] # Prints element from fourth row and third column
-c(x, y[4, ]) # Concatenate "x"and 4th row of "y"
-x2 <- c(x, 3, 2, 1) # Concatenate "x"and values "3", "2"and "1"
-# Replaces "x"by second row of "y"(no warning) - R doesn't ask
-# neither notifies when overwriting objects! Be careful!
+c(x, y[4, ]) # Concatenate "x" and 4th row of "y"
+x2 <- c(x, 3, 2, 1) # Concatenate "x" and values "3", "2" and "1"
+# Replaces "x" by second row of "y" (no warning) - R doesn't ask
+# nor notifies when overwriting objects! Be careful!
 x <- y[2, ] 
 x # See modified object
 rm(x) # Deletes x (no warning)
-y[, 1:3] # Prints first through third column of the matrix
+y[, 1:3] # Prints first through third columns of the matrix
 y[3, ] <- rep(x = 20, each = 4) # Replaces third line by value of 20
 y # See modified object
 y[y == 20] <- 10 # If value of y's element is 20, replace it by 10
@@ -397,14 +397,14 @@ colnames(y) <- c("A", "B", "C", "D")
 colnames(y) # Prints column names, use rownames() in same way
 y # See modified object
 y[, "C"] # Prints column C (R is case sensitive!)
-y[, c("C", "B")] # Extract columns "C"and "B"
+y[, c("C", "B")] # Extract columns "C" and "B"
 t(y) # Transposes the matrix
 diag(y) # Get diagonal of the matrix
 # Replace diagonal by repetition of values 50 and 100
 diag(y) <- rep(x = c(50, 100), times = 2)
 y # See modified object
 y <- as.data.frame(y) # Turns into DF (see other functions as.*)
-class(y) # Is it data frame now?
+class(y) # Is it a data frame now?
 ```
 
 ### Basic operations with data IV
@@ -464,7 +464,7 @@ abline(h = mean(setosa$Sepal.Width) - sd(setosa$Sepal.Width), col = "green",
 
 ### Analysis of Variance (ANOVA) of *Iris* I
 
-- [ANOVA](https://en.wikipedia.org/wiki/Analysis_of_variance) tells us if there is significant difference among means of samples (here sepal lengths among species)
+- [ANOVA](https://en.wikipedia.org/wiki/Analysis_of_variance) tells us if there is a significant difference among means of samples (here sepal lengths among species)
 
 ```{r}
 # ANOVA - basic analysis of variance
@@ -526,15 +526,15 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 ### Packages, repositories and their management
 
-- Standalone plain R doesn't have enough tools for most of scientific disciplines --- only basic methods and tools for programmers, including for package management
-- Users/developers contribute by making extra packages extending computational possibilities --- one of biggest R advantages --- it then has unlimited possibilities
+- Standalone plain R doesn't have enough tools for most scientific disciplines --- only basic methods and tools for programmers, including for package management
+- Users/developers contribute by making extra packages extending computational possibilities --- one of the biggest R advantages --- it then has unlimited possibilities
 - R has infrastructure for maintaining (for developers) and installing (for users) packages --- the [CRAN](https://CRAN.R-project.org/) repository (comprehensive R archive network)
-- For various reasons, some people build their own infrastructures to maintain and install R packages - compatible with R, bud separated (not in CRAN)
+- For various reasons, some people build their own infrastructures to maintain and install R packages - compatible with R, but separated (not in CRAN)
 - User has basically 3 options
   1. Set all repositories in R and use basic commands to install packages ([slide](#set-repositories))
   2. Specify non-CRAN repository every time installing from it (e.g. [slide](#bioconductor-and-others---differences-from-another-repositories))
   3. Use special tools (e.g. for [Bioconductor](https://bioconductor.org/install/) --- [slide](#bioconductor))
-- Repositories work in similar way as various app stores in Android, iOS, ...
+- Repositories work in a similar way to various app stores in Android, iOS, ...
 
 ### Repositories
 
@@ -545,7 +545,7 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 
 ### Set repositories
 
-- **Keep newest version of R and and newest versions of packages!**
+- **Keep newest version of R and newest versions of packages!**
 
 ```{r}
 # Set repositories for the current R session
@@ -557,21 +557,21 @@ options() # Generic function to modify various settings
 ?options # Gives details
 ```
 
-- Installation of multiple packages may sometimes fail --- install then packages in smaller groups or one by one --- check output and examine why installation failed --- commonly due to missing external dependency (read installation output and look for notes about missing libraries, etc.)
+- Installation of multiple packages may sometimes fail --- then install the packages in smaller groups or one by one --- check output and examine why installation failed --- commonly due to missing external dependency (read installation output and look for notes about missing libraries, etc.)
 - Avoid mixing of several R versions
 - After upgrade of R (e.g. from 4.5 to 4.6), user **must** reinstall all packages
 
 ### Install packages
 
-- If repositories from [slide](#set-repositories) are not set, it is possible to install in several steps packages from main repository (CRAN) and from another sources (following slides)
-- This is the basic and default the most common usage
+- If repositories from [slide](#set-repositories) are not set, it is possible to install in several steps packages from main repository (CRAN) and from other sources (following slides)
+- This is the basic and default, the most common usage
 - After upgrade of R (e.g. from 4.5 to 4.6), all packages must be reinstalled
 
 ```{r}
 # Simplest package installation
 install.packages("PackageName") # Case sensitive!
 install.packages(pkgs = c("pkg1", "pkg2", ...), dependencies = "Imports")
-# Installed packages are "inactive" - the must by loaded to use them:
+# Installed packages are "inactive" - they must be loaded to use them:
 library("PackageName") # Loads installed package (we will do it on the fly)
 # Updates installed packages (by default from CRAN)
 update.packages(ask = FALSE)
@@ -581,7 +581,7 @@ update.packages(ask = FALSE)
 
 ```{r}
 # Install packages
-# Installation of multiple packages may sometimes fail - install then
+# Installation of multiple packages may sometimes fail - then install
 # packages in smaller groups or one by one
 install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
   "adespatial", "ape", "BiocManager", "caper", "car", "corrplot",
@@ -603,7 +603,7 @@ install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
 
 ```{r}
 # Install package Geneland (since version 4 not available in CRAN anymore)
-# Geneland reguires some packages to be installed - install them first
+# Geneland requires some packages to be installed - install them first
 # Needed is PBSmapping or mapproj for conversion of coordinates
 # GUI uses for parallelization snow and Rmpi
 # RgoogleMaps can be used to plot output on top of Google map, sf and
@@ -684,7 +684,7 @@ BiocManager::available() # List everything
 
 ### Bioconductor and others - differences from another repositories
 
-Bioconductor has its own installation method, little comparison
+Bioconductor has its own installation method, a little comparison
 
 ```{r}
 # Standard installation

@@ -11,13 +11,13 @@
     - Mainly for population genetics (very popular), relationships among closely related species
     - Similarly ISSRs (Inter Simple Sequence Repeats)
 - **Presence/absence (1/0) data**
-  - The allele **is** or **is not** present --- it is impossible to distinguish heterozygots from dominant homozygots
-  - [AFLP](https://en.wikipedia.org/wiki/Amplified_fragment_length_polymorphism) (Amplified Fragment Length Polymorphism) --- very variable, technically complicated, nowadays bit expensive and outdated
+  - The allele **is** or **is not** present --- it is impossible to distinguish heterozygotes from dominant homozygots
+  - [AFLP](https://en.wikipedia.org/wiki/Amplified_fragment_length_polymorphism) (Amplified Fragment Length Polymorphism) --- very variable, technically complicated, nowadays a bit expensive and outdated
   - Datasets of various [repetitive DNA](https://en.wikipedia.org/wiki/Repeated_sequence_(DNA)), [transposable elements](https://en.wikipedia.org/wiki/Transposable_element), etc. are commonly coded as presence/absence
   - Practically any data can be recoded as `0/1` --- commonly used as a "fallback" in case of any issues (e.g. polyploid microsatellites and unclear allele dosage)
-  - Same mathematical tools are used regardless input data --- universal, versatile
+  - Same mathematical tools are used regardless of the input data --- universal, versatile
 - **Protein sequences** --- not used in the course
-  - Apart similar usage as with DNA/RNA (sequence analysis) it is possible to work with the structure and conformation of the proteins
+  - Apart from similar usage as with DNA/RNA (sequence analysis) it is possible to work with the structure and conformation of the proteins
   - R (especially [Bioconductor](https://bioconductor.org/)) has plenty of packages for specialized protein analysis and more
 - [**Nucleic acid sequences**](https://en.wikipedia.org/wiki/Nucleic_acid_sequence) (in nearly any form) --- DNA or RNA
   - From "classical" Sanger sequencing --- long individual reads (of single/few genes)
@@ -26,10 +26,10 @@
     - There are special tools to process raw data from the machines --- not part of the course
     - Modern methods are quickly developing and able to produce $\sim$10$^{12}$ bp per run and multiplex many individuals
   - Whole sequences (probes/loci or longer assembled regions) or [SNPs](https://en.wikipedia.org/wiki/Single-nucleotide_polymorphism) ([Single Nucleotide Polymorphism](https://en.wikipedia.org/wiki/SNP_genotyping) --- only polymorphic sites are retained)
-- Most of methods are mathematically well defined for haploids and/or diploids, higher ploidies or mixing of ploidies is not always possible
+- Most of the methods are mathematically well defined for haploids and/or diploids, higher ploidies or mixing of ploidies is not always possible
 - Most of methods shown in the course work with more data types --- not every variant is shown
   - Explore more options yourselves
-- For details about the molecular markers check specialized course like [Use of molecular markers in plant systematics and population biology](https://is.cuni.cz/studium/eng/predmety/index.php?do=predmet&kod=MB120P44) ([česky](https://is.cuni.cz/studium/predmety/index.php?do=predmet&kod=MB120P44))
+- For details about the molecular markers check a specialized course like [Use of molecular markers in plant systematics and population biology](https://is.cuni.cz/studium/eng/predmety/index.php?do=predmet&kod=MB120P44) ([česky](https://is.cuni.cz/studium/predmety/index.php?do=predmet&kod=MB120P44))
 
 ### Our data and R
 
@@ -41,7 +41,7 @@
 - SNPs in small VCF $\rightarrow$ `vcfR` $\rightarrow$ `genind`
 - SNPs in large VCF $\rightarrow$ `vcfR` $\rightarrow$ `genlight`
 - Phylogenetic tree(s) in NEWICK or NEXUS file(s) $\rightarrow$ `phylo` (phylogenomics, evolutionary studies, drawing trees with another data, ...)
-- Any generic data (spatial coordinates, morphological, ecologial or physiological traits, ...) $\rightarrow$ `data.frame` (used together with any of the above)
+- Any generic data (spatial coordinates, morphological, ecological or physiological traits, ...) $\rightarrow$ `data.frame` (used together with any of the above)
 
 ### Examples of data and formats I --- PA (presence/absence) gel and microsatellites from sequencing machine
 
@@ -131,7 +131,7 @@ scaffold_4      22846289        .       C       A       91.5...
 - **[FASTA](https://en.wikipedia.org/wiki/FASTA_format)**
   - Simple and popular text format to store genetic sequences (DNA, RNA, proteins)
   - Each file contains one or more sequences
-  - **Line 1** of every records starts with `>` and contain name/description of the sequence (e.g. `> Seq 1`), **line 2+** contain(s) the sequence (`ATCG...`) --- until end of file or next line starting with `>`
+  - **Line 1** of every record starts with `>` and contains name/description of the sequence (e.g. `> Seq 1`), **line 2+** contain(s) the sequence (`ATCG...`) --- until end of file or next line starting with `>`
   - Each sequence can be on single line, or on multiple lines
   - Can store also alignments (practically sequences of same length, with marked gaps and missing data)
   - Larger sequences are sometimes compressed (mostly by gzip --- `*.gz`)
@@ -147,7 +147,7 @@ scaffold_4      22846289        .       C       A       91.5...
   - Every line contains one tree represented by brackets, optionally with numbers (separated by `:`) labeling nodes and/or branches (bootstrap supports, likelihoods, branch lengths, ages, ...)
   - File can contain one or more trees
   - E.g. `(A,B,(C,D)E)F;` or `(A:0.1,B:0.2,(C:0.3,D:0.4):0.5);`
-  - Simple logic, but very hard to read by human
+  - Simple logic, but very hard to read by humans
   - Extension usually `*.newick`, `*.nwk`, `*.tre`, ...
 - **[NEXUS](https://en.wikipedia.org/wiki/Nexus_file)**
   - Popular plain text format used by software like [Mesquite](https://www.mesquiteproject.org/), [MrBayes](https://nbisweden.github.io/MrBayes/), [PAUP\*](https://paup.phylosolutions.com/), [SplitsTree](https://uni-tuebingen.de/en/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/algorithms-in-bioinformatics/software/splitstree/), ...
@@ -168,7 +168,7 @@ scaffold_4      22846289        .       C       A       91.5...
 
 ### R training data
 
-- R packages commonly contain training data to illustrate its abilities
+- R packages commonly contain training data to illustrate their abilities
 - We will use some of them during the course (we already used `iris`)
 
 ```{r}
@@ -203,7 +203,7 @@ data(shorebird) # Loading the data
 
 **We will use...**
 
-- Modified subset of RADseq and and target enrichment of *Oritrophium* s.s. from high elevations of tropical Andes by [Gorospe et al 2025](https://onlinelibrary.wiley.com/doi/10.1111/mec.70095)
+- Modified subset of RADseq and target enrichment of *Oritrophium* s.s. from high elevations of tropical Andes by [Gorospe et al 2025](https://onlinelibrary.wiley.com/doi/10.1111/mec.70095)
   - Population genetics --- genetic structure, characteristics and comparisons of sampled populations
   - Spatial genetics --- genetic relationships in spatial context --- relationships among populations regarding their spatial position
   - Phylogenomics, target enrichment (HybSeq) sequencing of multiple genes --- construction of individual gene trees, their evaluation (identification of trees with significantly different topology --- genes with different evolutionary pathway) and construction of species trees and networks
@@ -229,13 +229,13 @@ data(shorebird) # Loading the data
   - Morphological traits of Carnivora, `?ape::carnivora` --- life history patterns: allometric, phylogenetic and ecological associations
   - Measurements of *Iris setosa*, *I. versicolor* and *I. virginica*, `?iris` --- measurements of morphological characters, their correlations and differences among species
   - Phylogeny and morphological traits of shorebirds, `?caper::shorebird` --- comparative evolution of characters
-- Work with microsatellites is in most cases (except some methods taking advance from microsatellite mutational nature) same as with presence-absence data and methods can handle both data types in nearly same fashion
-  - Examples are shown mainly with microsatellites, but another (sequencing, presence/absence, ...) data are used in same way --- try it
-- Distance-based methods are same regardless input data on the beginning (microsatellites, PA, DNA sequences, ...)
-- Extraction of SNP from DNA is useful in case of huge data sets --- for smaller data sets it is not necessary
+- Work with microsatellites is in most cases (except some methods taking advantage of microsatellite mutational nature) same as with presence-absence data and methods can handle both data types in nearly same fashion
+  - Examples are shown mainly with microsatellites, but other (sequencing, presence/absence, ...) data are used in the same way --- try it
+- Distance-based methods are the same regardless of the input data on the beginning (microsatellites, PA, DNA sequences, ...)
+- Extraction of SNPs from DNA is useful in case of huge data sets --- for smaller data sets it is not necessary
 - Many methods can process (nearly) any input data type
 
-**We will use data objects during whole course - all the time save your workspace!** Use possibilities of your GUI or `save`/`load` functions.
+**We will use data objects during the whole course - all the time save your workspace!** Use possibilities of your GUI or `save`/`load` functions.
 
 ### Notes about paths to import the data {.allowframebreaks}
 
@@ -243,27 +243,27 @@ data(shorebird) # Loading the data
 - If unsure where you are, open any file manager, go to the R working directory (verify with `getwd()` and `dir()`) and verify where everything is
 - Web locations start with `https://`, `http://` or `ftp://`, e.g. `file_parameter = "https://server.cz/directory/file.txt"`
 - Local paths (within one computer) can be absolute or relative
-  - Absolute paths start from the top of files hierarchy: on UNIX (Linux, macOS, ...) it use to look like `/home/USER/...`, on Windows like `C:/...` (e.g. `file_parameter = "/path/to/some/file.txt"`)
+  - Absolute paths start from the top of files hierarchy: on UNIX (Linux, macOS, ...) it usually looks like `/home/USER/...`, on Windows like `C:/...` (e.g. `file_parameter = "/path/to/some/file.txt"`)
   - Relative paths start in current directory (so **no** with `/` or `C:`)
-    - In the easiest case the input file is in same directory as is R's working directory --- verify by `getwd()` and `dir()` --- you then need to specify only the filename (e.g. `file_parameter = "some_file.txt"`)
+    - In the easiest case the input file is in the same directory as R's working directory --- verify by `getwd()` and `dir()` --- you then need to specify only the filename (e.g. `file_parameter = "some_file.txt"`)
     - For subdirectory start with its name (**no** with `/` or `C:`), e.g. `file_parameter = "subdirectory/another/dir/file.txt"`
-    - When going directory up, use one `..` for each level, e.g. `file_parameter = "../upper/directory/file.txt"`
-    - On UNIX (macOS, Linux, ...) tilde $\sim$ means user's home directory (e.g.`/home/USER/`), so `file_parameter = "~/some/file.txt"`is same as`file_parameter = "/home/USER/some/file.txt"`
-  - If loading data from computer, carefully check the paths or **use function** `file.choose()` to interactively pick up the file anywhere in the computer --- it can replace nearly any filename parameter (e.g. `file_parameter = file.choose()`)
+    - When going up a directory, use one `..` for each level, e.g. `file_parameter = "../upper/directory/file.txt"`
+    - On UNIX (macOS, Linux, ...) tilde $\sim$ means user's home directory (e.g.`/home/USER/`), so `file_parameter = "~/some/file.txt"` is the same as `file_parameter = "/home/USER/some/file.txt"`
+  - If loading data from a computer, carefully check the paths or **use function** `file.choose()` to interactively pick up the file anywhere in the computer --- it can replace nearly any filename parameter (e.g. `file_parameter = file.choose()`)
 - Some R functions have problems with spaces and special (non-alphanumeric and accented) characters - Avoid them!
-- One of the most common source of errors --- **when the command fails, double check paths** (and Internet connection, if applicable) --- for another common problems see [slide](#most-common-problems-and-their-solutions)
+- One of the most common sources of errors --- **when the command fails, double check paths** (and Internet connection, if applicable) --- for other common problems see [slide](#most-common-problems-and-their-solutions)
 
-**R** always work in some directory (see by `getwd()`) and by default load input files from there (see them by `dir()`) and save output there --- relative paths starts there. This is common source of confusion and errors for beginners.
+**R** always works in some directory (see by `getwd()`) and by default loads input files from there (see them by `dir()`) and save output there --- relative paths start there. This is a common source of confusion and errors for beginners.
 
 ## Microsatellites
 
 ### Microsatellites
 
-- Microsatellites are short (1--3 bp) tandem repeats (in plants typically AT) very commonly occurring in Eucaryotic genomes
+- Microsatellites are short (1--3 bp) tandem repeats (in plants typically AT) very commonly occurring in Eukaryotic genomes
 - Defined by number of repeats (ca. 25--250$\times$), usually recorded as length of whole region
-- On the beginning and end of microsatellite region there is unique primer sequence (ca. 20 bp) --- unique primers must be designed for each species
-- Generally considered as evolutionary neutral, but sometimes associated with gene expression regulations or diseases
-- Commonly used in population genetics due to their very high mutation rate (high diversity) and possibility to distinguish heterozygots from dominant homozygots
+- At the beginning and end of microsatellite region there is unique primer sequence (ca. 20 bp) --- unique primers must be designed for each species
+- Generally considered as evolutionarily neutral, but sometimes associated with gene expression regulations or diseases
+- Commonly used in population genetics due to their very high mutation rate (high diversity) and possibility to distinguish heterozygotes from dominant homozygots
 - Suitable for fine-scale population genetics, relationships among closely related species, not for phylogeny
 - Cheap, easy to sequence, but species-specific primers are required
 - Stored mostly as `loci` (package pegas) or `genind` (package adegenet) objects
@@ -283,7 +283,7 @@ library("poppr")
 
 ### Load microsatellite data into loci object
 
-First line starts with empty cell (if `header` is presented), there can be any extra column, take care about `col.loci`. `row.names` are individual names (first column). Take care about `loci.sep` (here TAB $\textbackslash t$) and `allele.sep` (here `/`) --- **according to data formatting**.
+First line starts with empty cell (if `header` is presented), there can be any extra column, take care of `col.loci`. `row.names` are individual names (first column). Take care of `loci.sep` (here TAB $\textbackslash t$) and `allele.sep` (here `/`) --- **according to data formatting**.
 
 ```
 # Source data
@@ -319,14 +319,14 @@ hauss_coord <- read.csv(
 hauss_coord
 ```
 
-- Take care about parameters of `read.csv()`! See `?read.csv`
-- `pegas::geod` calculates geodesic distances (on Earth surface)
+- Take care of the parameters of `read.csv()`! See `?read.csv`
+- `pegas::geod` calculates geodesic distances (on the Earth's surface)
 - Coordinates can be in any projection or scale --- according to aim
 
 ### Prepare genind object for analysis and adding coordinates
 
 ```{r}
-# Conversion of loci to genind - used for many analysis
+# Conversion of loci to genind - used for many analyses
 hauss_genind <- loci2genind(hauss_loci)
 # See population names
 pop(hauss_genind)
@@ -347,7 +347,7 @@ hauss_genpop <- genind2genpop(hauss_genind, process.other = TRUE)
 hauss_genpop
 ```
 
-### Remove missing data from gening object and export corrected object
+### Remove missing data from genind object and export corrected object
 
 ```{r}
 # Removes missing data - see ?missingno for types of dealing with them
@@ -364,9 +364,9 @@ write.loci(hauss_loci_cor, file = "hauss_loci_cor.txt", loci.sep = "\t",
 
 ### Import of polyploid microsatellites
 
-- `adegenet`, `poppr` and related packages can for most of functions handle any ploidy level (including mixing of ploidy levels, but not for all analysis)
+- `adegenet`, `poppr` and related packages can for most of functions handle any ploidy level (including mixing of ploidy levels, but not for all analyses)
 - `polysat` package can handle mixed ploidy levels for microsatellites, but range of methods is limited
-- As for PA, we need two files: the data matrix and individual's populations (it can be combined in one file --- next slide)
+- As for PA, we need two files: the data matrix and individuals' populations (it can be combined in one file --- next slide)
 
 **Triploid microsatellite** data of *Taraxacum* sect. *Taraxacum*:
 
@@ -381,7 +381,7 @@ ala4 124/124/124 237/237/237 164/164/172 136/136/138 ...
 ### How to import polyploid microsatellites
 
 ```{r}
-# Import of triploid (polyploid) microsattelites
+# Import of triploid (polyploid) microsatellites
 tarax3n_table <- read.table("https://soubory.trapa.cz/rcourse/tarax3n.txt",
   header = TRUE, sep = "\t", quote = "", row.names = 1)
 # Check the data
@@ -398,7 +398,7 @@ summary(tarax3n_genind)
 
 ## Presence/absence data
 
-### Import of presence/absence) data --- background
+### Import of presence/absence data --- background
 
 Two files - PA data with individual names, and populations
 
@@ -420,9 +420,9 @@ popZ
 
 ### PA (AFLP) data of *Cardamine amara* group
 
-**Individual's populations:**
+**Individuals' populations:**
 
-Just list of populations for respective individuals...
+Just a list of populations for respective individuals...
 
 - Use any names, just keep one word (no spaces) and don't use special characters
 - Keep names of loci as simple as possible, there are some issues when they contain dots
@@ -439,7 +439,7 @@ amara_aflp <- read.table(
   header = TRUE, sep = "\t", quote = "")
 amara_aflp
 dim(amara_aflp)
-class(amara_aflp) # Must be matrix or data frame
+class(amara_aflp) # Must be a matrix or data frame
 # Populations - just one column with population names for all inds
 amara_pop <- read.table(
   file = "https://soubory.trapa.cz/rcourse/amara_pop.txt",
@@ -448,7 +448,7 @@ amara_pop
 dim(amara_pop)
 ```
 
-### Conversion of imported PA data.frame into gening
+### Conversion of imported PA data.frame into genind
 
 ```{r}
 # Create genind object - ind.names and loc.names are taken from X
@@ -467,7 +467,7 @@ summary(amara_aflp)
 
 ### Import existing data set from popular software
 
-All these functions (including e.g. `read.loci()` and `read.csv()`) are only modifications of `read.table()`. You can use it directly to import any data. Look at `?read.table` and play with it. Take care about parameters. Does the table use quotes to mark cell (e.g. `quote=" ""`)? How are columns separated (e.g. `sep=" t"`)? Is there a header with names of populations/loci/whatever (`header=T/F`)? What is decimal separator (e.g. `dec="."`)? Are there row names (used typically as names of individuals; e.g. `row.names=1`)? **Always check data after import!**
+All these functions (including e.g. `read.loci()` and `read.csv()`) are only modifications of `read.table()`. You can use it directly to import any data. Look at `?read.table` and play with it. Take care of the parameters. Does the table use quotes to mark cell (e.g. `quote=" ""`)? How are columns separated (e.g. `sep=" t"`)? Is there a header with names of populations/loci/whatever (`header=T/F`)? What is decimal separator (e.g. `dec="."`)? Are there row names (used typically as names of individuals; e.g. `row.names=1`)? **Always check data after import!**
 
 ```{r}
 # Read data sets from various software
@@ -493,30 +493,30 @@ All these functions (including e.g. `read.loci()` and `read.csv()`) are only mod
 ?alleles2loci # pegas - transforms a matrix of alleles into "loci"
 ```
 
-- SNPs can be into genind imported in same way as PA
-- `alleles2loci()` is very useful when each allele is in separated columns (not like in our case where one column contains one loci with all alleles) --- saves time needed to change input file formatting
+- SNPs can be imported into genind in same way as PA
+- `alleles2loci()` is very useful when each allele is in separate columns (not like in our case where one column contains one locus with all alleles) --- saves time needed to change input file formatting
 
 ### Notes about getting data into R
 
 - When importing fragmentation, character, etc. data, we somehow use function `read.table()` --- it is important to understand it
-- I recommend to use TAB (TSV --- tab separated values; encoded as `t` in R) to separate columns (no quotation marks, no commas)
+- I recommend using TAB (TSV --- tab separated values; encoded as `t` in R) to separate columns (no quotation marks, no commas)
 - When importing microsatellites, all alleles **must** have same number of digits (use trailing zeros). Separate alleles by "`/`", "`|`" or something similar and correctly specify it in `read.loci()` or `df2genind()` (or read the data with `read.table()`, convert into matrix and use `alleles2loci()`)
 - **Do not use** dashes (minuses) ("`-`") to name objects in R --- only numbers, Latin letters, underscores or dots
 - `read.loci()` sometimes doesn't work correctly on PA or polyploid microsatellites --- try `read.table()` instead...
-- Genind object is able to store mixed ploidy data, but not all analysis are able to handle it
+- Genind object is able to store mixed ploidy data, but not all analyses are able to handle it
 
 ## Export
 
 ### Export data
 
-Set output format --- parameters of `write.table` --- according to your need
+Set output format --- parameters of `write.table` --- according to your needs
 
 ```{r}
 # Convert genind into DF using genind2df()
 hauss_df <- genind2df(x = hauss_genind, pop = NULL, sep = "/",
   usepop = TRUE, oneColPerAll = FALSE)
 # Save microsatellites to disk - check settings of write.table
-# There are plenty of options how the output data can be formatted
+# There are plenty of options for how the output data can be formatted
 write.table(x = hauss_df, file = "haussdata.txt", quote = FALSE,
   sep = "\t", na = "NA", dec = ".", row.names = TRUE, col.names = TRUE)
 ?write.table # See export options
@@ -526,12 +526,12 @@ write.table(x = hauss_df, file = "haussdata.txt", quote = FALSE,
 
 ### Import your own data {.allowframebreaks}
 
-1. From <https://soubory.trapa.cz/rcourse/nuphar.tsv> import 7 SSRs loci of *Nuphar lutea* from Czech rivers and save it as `nuphar_genind` (`genind` object).  See structure of the file. Correctly assign populations (column `Pop`). All loci have repetitions of 2 bp.
-2. Prior to import into R, **ensure your data are correct** --- same decimal separator everywhere, consistent structure of CSV/TSV, no syntactic problems in FASTA/NEXUS/NEWICK/...
+1. From <https://soubory.trapa.cz/rcourse/nuphar.tsv> import 7 SSR loci of *Nuphar lutea* from Czech rivers and save it as `nuphar_genind` (`genind` object).  See structure of the file. Correctly assign populations (column `Pop`). All loci have repetitions of 2 bp.
+2. Prior to importing into R, **ensure your data are correct** --- same decimal separator everywhere, consistent structure of CSV/TSV, no syntactic problems in FASTA/NEXUS/NEWICK/...
 3. Import some of your data into R
   - Be inspired by previous slides --- edit commands to fit your needs and process your data
   - R is extremely flexible, but not everything is figured out within one minute...
-  - Import preferably your data --- you'll later use them to perform selected analysis
+  - Import preferably your data --- you'll later use them to perform the selected analyses
 4. **Check your data after import** to ensure they were correctly read
-  - Upcoming chapters can serve like inspiration (not exhaustive) how to process your data in R, what is possible to do with them...
+  - Upcoming chapters can serve as inspiration (not exhaustive) how to process your data in R, what is possible to do with them...
   - Previous examples are not covering all possibilities...

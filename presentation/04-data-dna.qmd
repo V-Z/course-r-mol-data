@@ -7,7 +7,7 @@
 - DNA/RNA sequences from "traditional" Sanger sequencing
 - Probably most common genetic data
 - Genes of various lengths and mutation rate --- from variable introns suitable for population genetics to conservative genes suitable for phylogenies
-- Examples are shown for DNA, but same apply for RNA and mostly also for protein sequences (use class `AAbin` instead of `DNAbin`)
+- Examples are shown for DNA, but the same applies to RNA and mostly also for protein sequences (use class `AAbin` instead of `DNAbin`)
 - Same methods are used for single nucleotide polymorphism extracted from larger-scale sequencing, including from modern sequencing methods (Illumina etc.)
 - Data use to be stored in FASTA or NEXUS format - can contain any sequences of any origin
 - Outputs of modern high-throughput sequencing use to be stored in FASTQ and later BAM and VCF (see next chapter)
@@ -17,7 +17,7 @@
 - Data from [GenBank](https://www.ncbi.nlm.nih.gov/nuccore?term=popset+representative+uid+22854787%5Bword%5D), *Gunnera* spp., phylogenetic study of [Wanntorp et al. 2002](https://doi.org/10.1046/j.1365-2699.2003.00895.x)
 
 ```{r}
-# Load library to import form GenBank
+# Load library to import from GenBank
 library("ape")
 # Importing DNA sequences from GeneBank - according to sequence ID, data
 # from https://www.ncbi.nlm.nih.gov/popset/22854787
@@ -30,7 +30,7 @@ gunnera_dna
 class(gunnera_dna)
 ```
 
-- To be converted into `genind` (useful for many population genetic analysis), sequences in `DNAbin` must be aligned (from [slide](#multiple-sequence-alignment))
+- To be converted into `genind` (useful for many population genetic analyses), sequences in `DNAbin` must be aligned (from [slide](#multiple-sequence-alignment))
 - To query on-line database as through web we use [seqinr](https://CRAN.R-project.org/package=seqinr) (next slide) or [rentrez](https://CRAN.R-project.org/package=rentrez) (slide after)
 
 ### Query on-line sequence databases I
@@ -40,7 +40,7 @@ class(gunnera_dna)
 library("seqinr")
 choosebank() # Genetic banks available for seqinr
 choosebank("embl", timeout = 20) # Choose some bank
-# Query selected database - there are much possibilities
+# Query selected database - there are many possibilities
 ?query # See how to construct the query
 nothofagus <- query(listname = "nothofagus",
   query = "SP=Nothofagus AND K=rbcL", verbose = TRUE)
@@ -73,7 +73,7 @@ library("rentrez")
 entrez_dbs() # Genetic banks available for rentrez
 entrez_db_summary("nucleotide") # Brief description of the selected database
 entrez_db_searchable("nucleotide")
-# Set of search terms that can used with this database
+# Set of search terms that can be used with this database
 # Search the database and get IDs of matched records
 nothofagus_search <- entrez_search(db = "nucleotide",
   term = "Nothofagus[ORGN] AND rbcL[GENE]")
@@ -121,13 +121,13 @@ library("adegenet")
 ?fasta2DNAbin
 usflu_dna <- fasta2DNAbin(file =
   "https://adegenet.r-forge.r-project.org/files/usflu.fasta")
-# Option "snpOnly" controls if to discard invariant positions
+# Option "snpOnly" controls whether to discard invariant positions
 # Check the object
 class(usflu_dna)
 usflu_dna
 as.character(usflu_dna)[1:5, 1:10]
 dim(usflu_dna) # Does it have correct size?
-# Read anotations - column "year" can be used for population grouping
+# Read annotations - column "year" can be used for population grouping
 usflu_annot <- read.csv(
   "https://adegenet.r-forge.r-project.org/files/usflu.annot.csv",
   header = TRUE, row.names = 1)
@@ -137,7 +137,7 @@ head(usflu_annot)
 ### Import of DNA FASTA sequences (aligned or not)
 
 ```{r}
-# Reading FASTA (reads also another formats, see ?read.dna)
+# Reading FASTA (reads also other formats, see ?read.dna)
 # Chloroplast DNA sequences of Oritrophium peruvianum agg. from the Andes
 orit_cpdna <- read.dna(file =
   "https://soubory.trapa.cz/rcourse/oritrophium_cpdna.fasta",
@@ -146,7 +146,7 @@ orit_cpdna
 # The sequences are not aligned yet (see further)
 ```
 
-- RNA or protein sequences can be handed in same way --- see `?read.dna` and `?read.FASTA`
+- RNA or protein sequences can be handled in the same way --- see `?read.dna` and `?read.FASTA`
 - For nucleic acid sequences there is R class `DNAbin`, for protein sequences `AAbin` --- they are handled in same way
 
 ## Alignment
@@ -156,12 +156,12 @@ orit_cpdna
 
 ### Multiple sequence alignment {.allowframebreaks}
 
-- Aligned sequences commonly require post-processing --- trimming, ... as especially e.g. distance-based analysis are sensitive to missing data
+- Aligned sequences commonly require post-processing --- trimming, ... as especially e.g. distance-based analyses are sensitive to missing data
 - Good alignment is basic condition for any analysis of DNA sequences
-- DNA/RNA and protein sequences must be aligned prior any subsequent analysis (tree building, ...)
+- DNA/RNA and protein sequences must be aligned prior to any subsequent analysis (tree building, ...)
 - R doesn't have any possibility for visual editing of alignments (use rather software like [Unipro UGENE](https://ugene.net/), [Geneious](https://www.geneious.com/) or [CLC Genomics Workbench](https://digitalinsights.qiagen.com/products-overview/analysis-and-visualization/qiagen-clc-genomics-workbench/))
 - R can automatically (in batch) run multiple sequence alignments of multiple genes (there are several possibilities)
-  - Simple scripts for this task can be written in any scripting language like BASH, Perl or Python - only matters what user likes, knows and wish to do with the results...
+  - Simple scripts for this task can be written in any scripting language like BASH, Perl or Python - only matters what user likes, knows and wishes to do with the results...
   - See e.g. <https://github.com/V-Z/hybseq-scripts/blob/master/bin/hybseq_4_alignment_3_run.r> from my [HybSeq scripts](https://github.com/V-Z/hybseq-scripts)
 - R packages use common alignment software: [MAFFT](https://mafft.cbrc.jp/alignment/software/), [MUSCLE](https://www.drive5.com/muscle/), [Clustal](http://clustal.org/), ...
   - User must install this software manually - R is just using external applications (in the examples shown)
@@ -250,7 +250,7 @@ lapply(X = multialign_aln, FUN = class)
 - There are plenty of implementations of parallelization and using of computer clusters, see <https://CRAN.R-project.org/web/views/HighPerformanceComputing.html>
 
 ```{r}
-# Do the same in parallel (mclapply do the tasks in parallel, not one-by-one
+# Do the same in parallel (mclapply does the tasks in parallel, not one-by-one
 # like lapply)
 library("parallel")
 multialign_aln2 <- mclapply(X = multialign, FUN = ape::muscle,
@@ -290,7 +290,7 @@ checkAlignment(x = as.matrix.DNAbin(x = orit_nrdna),
 ?as.list.DNAbin()
 ```
 
-- **Task:** Do the same with another results
+- **Task:** Do the same with other results
 
 ### Checking the alignment
 
@@ -302,7 +302,7 @@ checkAlignment(x = as.matrix.DNAbin(x = orit_nrdna),
 # Library needed to cleanup alignment
 library("ips")
 # Delete all columns/rows containing only gaps or missing data (N, ?, -)
-orit_mafft # See the state on the beginning
+orit_mafft # See the state at the beginning
 orit_mafft <- deleteEmptyCells(DNAbin = orit_mafft)
 orit_mafft
 ?ips::deleteEmptyCells # See help page for details
@@ -334,7 +334,7 @@ checkAlignment(x = orit_mafft_ng, check.gaps = TRUE, plot = TRUE,
 
 ### Cleaning the alignment III
 
-- "Strictness" of alignment cleaning depends on following steps --- NJ (and another distance-based methods) doesn't like more than $\sim$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
+- "Strictness" of alignment cleaning depends on following steps --- NJ (and other distance-based methods) doesn't like more than $\sim$10--15% of missing data, but some tree builders (MrBayes, IQ-TREE, ...) are able to work with gaps - check their documentation...
 - Automated cleanup is useful especially if batch processing plenty of genes
 - `lapply` or `mclapply` can be used in the same way for any batch processing of alignments
 
@@ -342,7 +342,7 @@ checkAlignment(x = orit_mafft_ng, check.gaps = TRUE, plot = TRUE,
 ?ape::del.colgapsonly # See help page for details
 # Display the result
 image.DNAbin(x = orit_clustal)
-# See of settings of "nmax"value - threshold for gap deletion
+# See the settings of "nmax" value - threshold for gap deletion
 ?deleteGaps # "nmax = 0"deletes all columns with any gap
 ```
 
@@ -401,7 +401,7 @@ pegas::nuc.div(x = orit_mafft_ng)
 ape::base.freq(x = orit_mafft_ng)
 # GC content
 ape::GC.content(x = orit_mafft_ng)
-# Number of times any dimer/trimer/etc oligomers occur in a sequence
+# Number of times any dimer/trimer/etc oligomers occurs in a sequence
 seqinr::count(seq = as.character.DNAbin(orit_mafft_ng[1, ]),
   wordsize = 3) # Just the 1st sequence
 # View sequences - all must be of the same length
@@ -413,8 +413,8 @@ image.DNAbin(x = orit_mafft_ng)
 ### Importing large SNP
 
 - Import from [PLINK](https://zzz.bwh.harvard.edu/plink/index.shtml) requires saving of data with option ["-\-recodeA"](https://zzz.bwh.harvard.edu/plink/dataman.shtml)
-- Extracting SNP from alignments reads FASTA alignments and keep only SNPs. The method is relatively efficient even for large data sets with several genomes
-- Data must be aligned prior the import
+- Extracting SNP from alignments reads FASTA alignments and keeps only SNPs. The method is relatively efficient even for large data sets with several genomes
+- Data must be aligned prior to the import
 - For small data sets, keep data as DNAbin or genind as they are more information-rich --- genlight is more efficient for large data (over $\sim$100,000 SNPs)
 - Adegenet has custom format to store SNP as plain text file and function `read.snp` to import it into `genlight` object - check [Adegenet tutorial](https://github.com/thibautjombart/adegenet/wiki/Tutorials) **genomics**, `?read.snp`
 
@@ -439,7 +439,7 @@ orit_rad_genlight
 ### Special functions to work with huge SNP data sets
 
 - Those tools are designed mainly for situation when having multiple (nearly) complete genomes --- not needed for smaller data sets
-- Lets keep hoping in fast development of computers...
+- Let's keep hoping in fast development of computers...
 - **Windows users:** To speed up the processing, `gl*` functions use parallelization library **unavailable on Windows** --- add parameter `parallel=FALSE` to be able to use them
 
 ```{r}
@@ -525,13 +525,13 @@ orit_cpdna_genind # Check it
 - VCF is most common format for storing pre-processed data for various downstream analysis from HTS
 - Can effectively store large WGS data
 - Keeps only SNPs --- differences of particular sample to reference
-- Contains plenty of "meta information" --- depth of coverage (ow many times was each site sequenced), mapping quality, ... used for quality filtering of SNPs
+- Contains plenty of "meta information" --- depth of coverage (how many times was each site sequenced), mapping quality, ... used for quality filtering of SNPs
 - Can handle any ploidy level, including mixing of ploidy levels, but not every application can work with that - this can easily lead into issues
 
 ### Reading VCF using vcfR
 
 - RAD SNPs from *Oritrophium peruvianum* agg. (Asteraceae) from the Andes
-- Package **vcfR** has functions to manipulate and explore VCF (class `vcfR`); other option is usage of [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html) (uses different classes)
+- Package **vcfR** has functions to manipulate and explore VCF (class `vcfR`); another option is the use of [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html) (uses different classes)
 
 ```{r}
 # VCF
@@ -662,7 +662,7 @@ abline(h = seq(from = 0, to = 40, by = 5), col = "grey")
 
 ### Remove non-biallelic loci and indels
 
-- This is commonly done with SNPs as many downstream analysis are well defined only for biallelic loci (and do not work well with other loci)
+- This is commonly done with SNPs as many downstream analyses are well defined only for biallelic loci (and do not work well with other loci)
 - Other than biallelic loci are often suspicious of being laboratory/computational artifact
 
 ```{r}
@@ -674,7 +674,7 @@ orit_vcf <- orit_vcf[is.biallelic(x = orit_vcf), ]
 orit_vcf
 ```
 
-- vcfR has relatively limited possibilities to filter VCF when comparing to specialized software like [GATK](https://gatk.broadinstitute.org/)
+- vcfR has relatively limited possibilities to filter VCF when compared to specialized software like [GATK](https://gatk.broadinstitute.org/)
 - More options are in [VariantAnnotation](https://bioconductor.org/packages/release/bioc/html/VariantAnnotation.html), but it uses different R class, so it's not handy for future work in this workflow
 
 <!--
@@ -772,7 +772,7 @@ library("poppr")
 orit_genind
 orit_genind_cor <- missingno(pop = orit_genind, type = "loci",
   cutoff = 0.15, quiet = FALSE)
-# ONLY FOR TEST DATA - REPPLACE MISSING VALUES BY POP MEANS
+# ONLY FOR TEST DATA - REPLACE MISSING VALUES BY POP MEANS
 orit_genind_cor <- missingno(pop = orit_genind_cor, type = "mean",
   cutoff = 0.01, quiet = FALSE) # NOTE USE WITH CAUTION
 orit_genind_cor
@@ -820,7 +820,7 @@ write.dna(x = orit_mafft_ng, file = "oritrophium.fasta",
 seqinr::write.fasta(sequences = as.character.DNAbin(orit_mafft_ng),
   names = names(orit_mafft_ng), file.out = "oritrophium.fasta",
   open = "w")
-# Export DNA sequnces as NEXUS
+# Export DNA sequences as NEXUS
 write.nexus.data(x = orit_mafft_ng, file = "oritrophium.nexus",
   format = "dna")
 # Export VCF

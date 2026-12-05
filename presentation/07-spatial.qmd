@@ -40,9 +40,9 @@ orit_connectivity
 
 - "Only" autocorrelation index --- no genetic/evolutionary model involved --- sometimes criticized as biologically irrelevant mechanism
 - Used in many variants for plenty of applications
-- This (or similar) approach can be used to test correlation between another characteristics (typically used in ecology or evolutionary studies)
+- This (or similar) approach can be used to test correlation between other characteristics (typically used in ecology or evolutionary studies)
 - Calculations are done according to matrix of geographic distances, or connectivity network connecting individuals/populations (created by `chooseCN`) --- carefully check its options and try several parameters
-- Pay attention which hypothesis is tested (i.e. if lower, greater or two-sided) --- similar to T-test
+- Pay attention to which hypothesis is tested (i.e. if lower, greater or two-sided) --- similar to T-test
 
 ### Calculate Moran's *I* I
 
@@ -74,7 +74,7 @@ orit_pcoa1_mctest <- moran.mc(x = orit_pcoa[["li"]][, 1],
   nsim = 1000)
 orit_pcoa1_mctest
 # Plot the results, 2nd axis
-plot(orit_pcoa1_mctest) # Plot of densitiy of permutations
+plot(orit_pcoa1_mctest) # Plot of density of permutations
 moran.plot(x = orit_pcoa$li[, 1], listw = orit_connectivity,
   labels = FALSE)
 ```
@@ -117,7 +117,7 @@ orit_pcoa2_mctest <- moran.mc(x = orit_pcoa$li[, 2],
   nsim = 1000)
 # See results
 orit_pcoa2_mctest
-plot(orit_pcoa2_mctest) # Plot of densitiy of permutations
+plot(orit_pcoa2_mctest) # Plot of density of permutations
 moran.plot(x = orit_pcoa[["li"]][, 2], listw = orit_connectivity,
   labels = FALSE)
 ```
@@ -130,7 +130,7 @@ moran.plot(x = orit_pcoa[["li"]][, 2], listw = orit_connectivity,
 
 - 1$^st$ and 2$^nd$ PC axes are orthogonal to each other, so they show different patterns
 - Moran's *I* shows single index over all data (whole space), but different processes might be ongoing on large or small scale --- commonly negative autocorrelation on large scale (distant individuals are significantly dissimilar) and positive autocorrelation on small scale (individuals, which are close to each other are significantly similar)
-- Single number isn't always the best description of complex biological situation...
+- Single number isn't always the best description of a complex biological situation...
 - Calculations using `moran.test` are done in connectivity network created by `chooseCN` --- it's crucial to select connectivity network reflecting biological features of studied species and its geographic situation --- different networks lead into different results...
 
 ## sPCA
@@ -154,7 +154,7 @@ library("adespatial")
 # Note: use the imputed object (no NAs) for sPCA
 orit_spca <- spca(obj = orit_genind_cor, cn = orit_connectivity,
   scale = TRUE, scannf = TRUE)
-# Plot eigenvalues of sPCA - gobal vs. local structure
+# Plot eigenvalues of sPCA - global vs. local structure
 barplot(height = orit_spca$eig, main = "Eigenvalues of sPCA",
   col = spectral(length(orit_spca[["eig"]])))
 legend("topright", fill = spectral(2),
@@ -173,7 +173,7 @@ summary.spca(orit_spca)
 # Shows connectivity network, 3 different scores,
 # barplot of eigenvalues and eigenvalues decomposition
 plot.spca(orit_spca)
-# Display of scores in color canals (two analogous variants)
+# Display of scores in color channels (two analogous variants)
 colorplot.spca(orit_spca, cex = 3)
 title("sPCA - colorplot of PC 1 and 2 (lagged scores)",
   line = 1, cex = 1.5)
@@ -252,7 +252,7 @@ filled.contour(hauss_spca_temp, color.pal = colorRampPalette(lightseasun(100)), 
 ### Mantel test
 
 - Originally created for biomedicine to test correlation between treatment and diseases
-- It is universal method usable for plenty of tasks
+- It is a universal method usable for plenty of tasks
 - "Only" correlation of two matrices --- no biologically relevant underlying model --- because of that it is heavily criticized (mainly in ecology)
 - Test of spatial and genetic relationships is probably one of few biologically relevant applications
 - Package [vegan](https://CRAN.R-project.org/package=vegan) (set of ecological tools) has implementation to test genetic similarity in various distance classes --- not only overall result --- very useful
@@ -320,7 +320,7 @@ Correlation (genetic similarity) in several distance classes (positive **\[up\]*
 plot(orit_mantel_cor)
 ```
 
-![Mantel correlogram.](img/orit_mantel-cor.png){height=60%}
+![Mantel correlogram.](img/orit_mantel-cor.png){height=50%}
 
 ### Mantel correlogram --- text output
 
@@ -365,8 +365,8 @@ coords.monmonier(orit_monmonier) # See result as text
 
 ::: {.columns}
 ::: {.column}
-- In simplest case, all points have certain area and all points within this area are closer to the respective "main" point than to any other "neighbor" point
-- Extreme differences among size of areas make computational problems and results are unstable --- this typically occurs when calculations are done on individual level and there are large distances among populations
+- In the simplest case, all points have certain area and all points within this area are closer to the respective "main" point than to any other "neighbor" point
+- Extreme differences in size of areas make computational problems and results are unstable --- this typically occurs when calculations are done on individual level and there are large distances among populations
 - The more similar sizes of polygons and the more even distribution of samples, the more stable and reliable results we get
 :::
 ::: {.column}
@@ -398,7 +398,7 @@ legend("bottomright", legend = "Genetic boundaries\namong populations")
 
 ### Monmonier notes
 
-- Sometimes it is needed to get rid of (random) noise in data. To do so use as parameter `dist` of `monmonier()` table from PCA (`pcaObject$li`) by something like:
+- Sometimes it is needed to get rid of (random) noise in data. To do so use as parameter `dist` of `monmonier()` table from PCA (`pcaObject$li`) with something like:
 
 ```
 monmonier(..., dist=dudi.pco(d=dist.gene(x=GenindObject$tab),
@@ -418,11 +418,11 @@ monmonier(..., dist=dudi.pco(d=dist.gene(x=GenindObject$tab),
 - Works with haploid and diploid co-dominant markers (microsatellites or SNPs)
 - Spatially explicit Bayesian clustering
 - Produces maps of distribution of inferred genetic clusters
-- Relative complicated tool with various modeling options
+- Relatively complicated tool with various modeling options
 - For more information see <https://github.com/gilles-guillot/Geneland>
 
 ```{r}
-# Haploid and diploid codominant markers (microsattelites or SNPs)
+# Haploid and diploid codominant markers (microsatellites or SNPs)
 # Load needed libraries
 library("PBSmapping") # Required to transform coordinates
 library("Geneland")
@@ -472,8 +472,8 @@ hauss_geneland_data
 ### Before running MCMC
 
 - Monte Carlo Markov Chains (MCMC) require usually **millions** of generations (iterations, `nit)` to find optimal solution
-- Beginning ($\sim$10--25%) of the steps (`burnin`) use to be very unstable and useless for following analysis and it is discarded
-- Geneland allows to set density of sampling among generations (`thinning`) --- it is not necessary to sample (save) every generation
+- Beginning ($\sim$10--25%) of the steps (`burnin`) tends to be very unstable and useless for following analysis and it is discarded
+- Geneland allows you to set density of sampling among generations (`thinning`) --- it is not necessary to sample (save) every generation
 - Within millions of generations we can sample every 1000--10000$^th$ generation
 - Denser sampling produces smoother data, but can consume too much disk space...
 
@@ -483,16 +483,16 @@ hauss_geneland_data
 
 ### Settings MCMC I
 
-- For real analysis, Baysian tools require millions of MCMC steps (generations, iterations) --- Here we use only 10000 to speed up processing
+- For real analysis, Bayesian tools require millions of MCMC steps (generations, iterations) --- Here we use only 10000 to speed up processing
 - Not every generation (step) is sampled, in case of millions of iterations, sampling (thinning) can be $\sim$thousands
-- Whole MCMC step is repeated several (usually $\sim$10 times) using `for` loop (following 2 slides) to select the best run and compare them (MCMC process is by it's nature random)
+- Whole MCMC step is repeated several (usually $\sim$10 times) using `for` loop (following 2 slides) to select the best run and compare them (MCMC process is by its nature random)
 
 ```{r}
 # Set number of independent runs
 hauss_geneland_nrun <- 5 # For real data use rather 10 or more
 # Set length of burnin chain
 # For real data use ca. 20-25% of hauss_geneland_nit
-# is it is e.g. 5000000, set here at least 1000000
+# if it is e.g. 5000000, set here at least 1000000
 hauss_geneland_burnin <- 100
 # Set maximal K (number of populations) Use some value relevant
 # from point of view of number of sampling sites etc.
@@ -526,7 +526,7 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   # On Windows, remove following line and create subdirectories from 1 to
   # max K manually (creating subdirs in Windows in R is complicated)
   system(paste("mkdir ", hauss_geneland_path_mcmc)) # Creates subdirectory
-  # Inferrence - MCMC chain - see ?MCMC for details
+  # Inference - MCMC chain - see ?MCMC for details
   MCMC(coordinates = hauss_geneland_coord_utm, geno.dip.codom =
   hauss_geneland_data, path.mcmc = hauss_geneland_path_mcmc, delta.coord =
   0.001, varnpop = TRUE, npopmin = 1, npopmax = hauss_geneland_maxpop,
@@ -600,7 +600,7 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
 for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
   hauss_geneland_path_mcmc <-
     paste("geneland/", hauss_geneland_irun, "/", sep = "")
-  # Maps - tesselations
+  # Maps - tessellations
   PlotTessellation(coordinates = hauss_geneland_coord_utm, path.mcmc =
   hauss_geneland_path_mcmc, printit = TRUE, path = hauss_geneland_path_mcmc)
   for (hauss_geneland_irun_img in 1:hauss_geneland_maxpop) {
@@ -630,7 +630,7 @@ for (hauss_geneland_irun in 1:hauss_geneland_nrun) {
 hauss_geneland_fna
 ```
 
-- Estimation on null alleles (one from two alleles is missing, behaving like homozygote --- `A-` instead of `AA`) is generally difficult, so this is nice and unique feature
+- Estimation on null alleles (one from two alleles is missing, behaving like homozygote --- `A-` instead of `AA`) is generally difficult, so this is a nice and unique feature
 
 ### Determine which run is the best
 
@@ -665,7 +665,7 @@ MCMC did not converge yet --- too few generations, the most likely solution is K
 
 ### When using Geneland, remember...
 
-- Within `MCMC()`, there must be at least hundreds thousands or millions of generations (`nit`) and appropriate sampling (thousands or higher, `thinning` --- not to fill whole disk)
+- Within `MCMC()`, there must be at least hundreds of thousands or millions of generations (`nit`) and appropriate sampling (thousands or higher, `thinning` --- not to fill whole disk)
 - To analyze geo-referenced data with a non-spatial prior set in `MCMC()` `spatial=FALSE`
 - To analyze non-spatial data remove parameter `coordinates` from `MCMC()` function
 - To obtain structure-like plots, file `proba.pop.membership.indiv.txt` in Geneland output directory can be used as input file for [distruct](https://web.stanford.edu/group/rosenberglab/distruct.html)
@@ -680,7 +680,7 @@ MCMC did not converge yet --- too few generations, the most likely solution is K
 - It is possible to use various on-line maps
 - [Shapefiles](https://en.wikipedia.org/wiki/Shapefile) (SHP) used in specialized GIS software can be used as base layer to plot points etc. to that map
 - Interactive maps can be created with libraries like [leaflet](https://CRAN.R-project.org/package=leaflet)
-- It is possible to plot to maps not only point and/or text labels, but also pie charts, bar charts, or e.g. [plot phylogeny to the map](https://blog.phytools.org/2019/03/projecting-phylogenetic-tree-onto-map.html)
+- It is possible to plot on maps not only point and/or text labels, but also pie charts, bar charts, or e.g. [plot phylogeny to the map](https://blog.phytools.org/2019/03/projecting-phylogenetic-tree-onto-map.html)
 - Much more options are available in specialized mapping packages, especially with connections with GIS (e.g. [QGIS](https://qgis.org/) or [GRASS GIS](https://grass.osgeo.org/))
 
 ## Maps
@@ -734,9 +734,6 @@ legend(x = "topright", inset = 1 / 50,
 # Pie charts on a map
 # Prepare matrix with proportions of the DAPC
 # clusters in each population
-
-k <- nlevels(orit_kfind$grp)
-
 orit_pie <- unclass(table(pop(orit_genind_cor), orit_kfind$grp))
 class(orit_pie) # matrix
 # Add column names according to data displayed
@@ -762,7 +759,7 @@ for (pc in 1:nrow(orit_pie)) {
   labels = NULL, radius = 0.5,
   col = topo.colors(ncol(orit_pie)))
 }
-?add.pie # As usually, play with colors and display options...
+?add.pie # As usual, play with colors and display options...
 pointLabel(x = orit_genpop@other$xy[["Lon"]],
   y = orit_genpop@other$xy[["Lat"]],
   labels = as.vector(popNames(orit_genind_cor)),
@@ -820,7 +817,7 @@ PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["Lat"]],
 # Pie charts on Google map
 # Prepare list to store recalculated coordinates
 orit_gmap_coord <- list()
-# Calcualtion of coordinates to form required by Google Maps
+# Calculation of coordinates to form required by Google Maps
 for (lc in 1:nrow(orit_genpop@other$xy)) {
   orit_gmap_coord[[lc]] <-
   LatLon2XY.centered(MyMap = orit_gmap,
@@ -934,9 +931,9 @@ legend(x = "topright", inset = 1/50, legend = c("He", "Oh", "Pr", "Ne", "Sk"), c
 
 ### Practicing work with spatial data
 
-1. Try some of the above analysis with *Taraxacum haussknechtii* dataset `hauss_genind_cor`
+1. Try some of the above analyses with *Taraxacum haussknechtii* dataset `hauss_genind_cor`
 2. Try some spatial analysis with adegenet's alpine *Rupicapra* dataset (see `?adegenet::rupica`), human microsatellites (see `?adegenet::eHGDP`),  or cats from Nancy (see `?adegenet::nancycats` *(Note it has coordinates only for populations, not for individuals.)*), or with any other (your) data.
 3. Plot some of the above dataset, or some your data to map. Try several mapping options.
-4. Which problems can you encounter when doing spatial analysis or plotting maps over large spatial scale (level of continents and above), close to equator or in polar regions?
+4. Which problems can you encounter when doing spatial analysis or plotting maps over a large spatial scale (level of continents and above), close to the equator or in polar regions?
 5. What are possible problems when computing distances among sampling sites?
-6. Search the Internet for another options how to plot maps in R which could be suitable for your data.
+6. Search the Internet for other options how to plot maps in R which could be suitable for your data.

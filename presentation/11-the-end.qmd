@@ -4,7 +4,7 @@
 
 ### Direct saving of plots to disk
 
-Useful e.g. if plot should be bigger than screen, requires special settings, if done in batch, script, etc.
+Useful e.g. if the plot should be bigger than the screen, requires special settings, if done in batch, script, etc.
 
 ```{r}
 # Output figure will be saved to the disk as OutputFile.png
@@ -28,12 +28,12 @@ dev.off()
 
 - Basic plotting functions in R are very limited...
   - The usage is simple, but anything more complicated requires extensive coding (plenty of examples were shown in the course)...
-  - It can be tricky to get desired figure --- some magic use to be needed (search the Internet)...
+  - It can be tricky to get desired figure --- some magic used to be needed (search the Internet)...
 - There are plenty of graphical packages...
-- Advanced functions we used internally by used packages are [lattice](https://CRAN.R-project.org/package=lattice) ([web](https://lattice.r-forge.r-project.org/)), [gplot](https://CRAN.R-project.org/package=gplots) and [ggplot2](https://CRAN.R-project.org/package=ggplot2) ([web](https://ggplot2.tidyverse.org/))
-  - They have enormous possibilities, it is large topic for another long course...
+- Advanced functions used internally by the packages we used are [lattice](https://CRAN.R-project.org/package=lattice) ([web](https://lattice.r-forge.r-project.org/)), [gplot](https://CRAN.R-project.org/package=gplots) and [ggplot2](https://CRAN.R-project.org/package=ggplot2) ([web](https://ggplot2.tidyverse.org/))
+  - They have enormous possibilities, it is a large topic for another long course...
 - `par()` sets graphical parameters for following plots (splitting into panes, style of lines, points, text - see `pch`, `lwd`, `lty`, `cex`, `mai`, `mar`, `mfcol`, `mfrow`, ...) --- see help pages...
-- Most important low-level functions are `points`, `lines`, `text`, `abline`, `legend`, `axis`, `axes`, `arrows`, `box` --- see help pages...
+- The most important low-level functions are `points`, `lines`, `text`, `abline`, `legend`, `axis`, `axes`, `arrows`, `box` --- see help pages...
 
 ## GitHub
 
@@ -58,21 +58,21 @@ dev_mode(on = FALSE)
 ### R script and its running from command line {.allowframebreaks}
 
 - R script is just plain `TXT` file with `.r` (e.g. `myscript.r`) extension containing list of R commands
-- Mark all user comments with `#` on the beginning
+- Mark all user comments with `#` at the beginning
 - In command line (Linux/macOS/Windows/...) use
   - `Rscript myscript.r` to work **interactively** --- all output is written to the terminal (screen; as usual), user can be asked for some values, ...
   - `R CMD BATCH myscript.r` to let it run **non-interactively** --- all output is written into file `myscript.Rout`, terminal (screen) is clean and user can not influence the script anyhow --- e.g. on [MetaCentrum](https://www.metacentrum.cz/) --- be sure the script doesn't require user input and works correctly
-- Script ends when there is any error or on the end of the file
+- Script ends when there is any error or at the end of the file
 - When working on both Windows and macOS/Linux, take care about end of lines, and in case of usage of accented characters (e.g. for labels) also about encoding
   - Windows and UNIX (Linux, macOS, ...) have different internal symbol for [new line](https://en.wikipedia.org/wiki/Newline)
   - Use UNIX command line utilities `dos2unix myscript.r` or `unix2dos myscript.r` to get correct ends of lines for target system
-  - Linux and macOS use to use UTF-8, Windows use regional encoding, e.g. Czech CP-1250 --- use advanced text editor ([slide](#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
+  - Linux and macOS usually use UTF-8, Windows uses regional encoding, e.g. Czech CP-1250 --- use advanced text editor ([slide](#importance-of-good-text-editor)) to convert the encoding, or use some command line tool, like `iconv`
 
 ## MetaCentrum
 
 ### CESNET and MetaCentrum {.allowframebreaks}
 
-- [CESNET](https://www.cesnet.cz/en) ([česky](https://www.cesnet.cz/)) is organization of Czech universities, Academy of Science and other organizations taking care about Czech backbone Internet, one of world leading institutions of this type
+- [CESNET](https://www.cesnet.cz/en) ([česky](https://www.cesnet.cz/)) is organization of Czech universities, Academy of Science and other organizations taking care of Czech backbone Internet, one of world leading institutions of this type
 - CESNET provides various [services](https://www.cesnet.cz/en/services) ([česky](https://www.cesnet.cz/sluzby/))
   - Massive computations --- [MetaCentrum](https://www.cesnet.cz/en/services/computing-2/metacentrum-10) ([česky](https://www.cesnet.cz/sluzby/vypocty-2/narocne-vypocty-metacentrum-10))
   - Large [data storage](https://www.cesnet.cz/en/services/data-storage-3) ([česky](https://www.cesnet.cz/sluzby/datova-uloziste-3/datova-uloziste-13))
@@ -84,11 +84,11 @@ dev_mode(on = FALSE)
 
 ### Running R tasks on MetaCentrum {.allowframebreaks}
 
-- There are only some R packages, to get more create own package library and use it in scripts (see e.g. `.libPaths()` within `R`)
+- There are only some R packages, to get more create your own package library and use it in scripts (see e.g. `.libPaths()` within `R`)
 - **Be careful about paths!**
 - In the `metacentrum.sh` script load R, e.g. `module add r/4.1.3-gcc-10.2.1-6xt26dl` and start there R script as usually `R CMD BATCH script.r`
 1. Login to selected front node via SSH and load R module
-2. Create somewhere new directory for R packages `mkdir rpkgs` (or use default `$$/R/`)
+2. Create a new directory for R packages somewhere `mkdir rpkgs` (or use default `$$/R/`)
 3. Start R `R` and install **all** R packages needed for the task - install them into the `rpkgs` directory `install.packages(pkgs=..., lib="rpkgs")`
 4. In the R script `*.r` load the packages from the `rpkgs` directory `library(package=..., lib.loc="/storage/.../rpkgs")`
 5. Ensure all needed outputs are saved from the R script
@@ -97,9 +97,9 @@ dev_mode(on = FALSE)
 
 **Applications in web browser**
 
-- It allows to run selected interactive applications in web browser
+- It allows you to run selected interactive applications in a web browser
 - See <https://docs.metacentrum.cz/en/docs/graphical/ondemand> and <https://ondemand.grid.cesnet.cz/>
-- Applications start in `/storage/brno3-cerit/home/$USER/` --- ensure to have everything needed there
+- Applications start in `/storage/brno3-cerit/home/$USER/` --- ensure you have everything needed there
 
 ### OnDemand web interface
 
@@ -107,11 +107,11 @@ dev_mode(on = FALSE)
 
 ### Jupyter Notebook
 
-- Web service allowing to record code as well as its output for languages like BASH, R, Python, ...
+- Web service allowing you to record code as well as its output for languages like BASH, R, Python, ...
 - Convenient for recording and sharing code, interactive work, ...
 - Use [Jupyter Hub](https://docs.metacentrum.cz/en/docs/software/sw-list/jupyter) for MetaCentrum users
   - Data are typically in `/storage/brno2/home/USER/`
-- Available also as part of OnDemand (previous slide), or bit experimental [CERIT hub](https://hub.cloud.e-infra.cz/), which allows to select custom storage and also custom docker image (see [documentation](https://docs.cerit.io/en/docs/web-apps/jupyterhub))
+- Available also as part of OnDemand (previous slide), or a bit experimental [CERIT hub](https://hub.cloud.e-infra.cz/), which allows you to select custom storage and also custom docker image (see [documentation](https://docs.cerit.io/en/docs/web-apps/jupyterhub))
 
 ### Jupyter notebook
 
@@ -169,7 +169,7 @@ for (i in 1:10) {
   print("Loop turn") # Some message for user
   print(i) # Print number of turn - note how it is increasing
   xf <- xf + i
-# Rise value of "xf"by current value of "i"(see previous line)
+# Increase the value of "xf"by current value of "i"(see previous line)
   print(paste("Variable value:", xf)) # Print current value of "xf"
 }
 for (i in 10:5) {
@@ -236,7 +236,7 @@ cc <- function(aa) {
 }
 cc
 # Previously, "yy"contained values to plot made by the for loop, here
-# "cc"contains function to by used by sapply() when plotting
+# "cc"contains function to be used by sapply() when plotting
 plot(sapply(xx, cc)) # See the result
 ```
 
@@ -321,22 +321,22 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 - Some functions are not (without extra work) usable on all operating systems, some don't work correctly in GUI
   - Check manual and/or some on-line forum ([slide](#where-to-look-for-the-help) and onward)
 - R and packages are more or less changing from version to version
-  - Old methods can became outdated and not working anymore
+  - Old methods can become outdated and not working anymore
   - Check release notes and change logs for new versions, manual pages and on-line forums ([slide](#where-to-look-for-the-help) and onward)
   - Generally, follow news for your topic (appropriate mailing list, ...)
   - Unmaintained packages are archived, new created...
 
 ### How to ask for help {.allowframebreaks}
 
-- **Never ever** ask simple silly lazy questions you can quickly find in manual or web
+- **Never ever** ask simple silly lazy questions you can quickly find in the manual or on the web
 - People on mailing lists and forums respond voluntarily in their spare free time --- do not waste it --- be polite, brief and informative
 - Be as specific and exact as possible
   - Write **exactly** what you did ("It doesn't work!" is useless...)
-  - Copy/paste your commands and their output, especially error messages --- they are keys to solve the problem
-  - Try to search web for the error messages (or their parts)
-  - Try to provide minimal working example --- add at least part of your data (if applicable) so that the problem is reproducible
-  - Specify version(s) of R/packages, operating system and/or another important details - authors will commonly insist on newest versions: add outputs of `sessionInfo()` and `packageVersion("PackageName")`
-  - Try to find forum most appropriate for your question (does package have dedicate forum?)
+  - Copy/paste your commands and their output, especially error messages --- they are keys to solving the problem
+  - Try to search the web for the error messages (or their parts)
+  - Try to provide a minimal working example --- add at least part of your data (if applicable) so that the problem is reproducible
+  - Specify version(s) of R/packages, operating system and/or other important details - authors will commonly insist on newest versions: add outputs of `sessionInfo()` and `packageVersion("PackageName")`
+  - Try to find forum most appropriate for your question (does the package have a dedicated forum?)
 - **R is free as freedom of speech - not as free beer!**
   - As soon as you don't pay for support, you can't blame anyone for lack of responses
   - There are plenty of reasons some package/function doesn't work --- usage/data author didn't expect, unsupported operating system, author's mistake, user's mistake, ...
@@ -355,7 +355,7 @@ polysat_test2 <- deleteLoci(polysat_test2, "loc2")
 - Good for adaptation of existing code for user's needs
 - Limited usage to generate new code --- can misunderstand request, code can be technically wrong, but not well working, can be incomplete or limited in corner-cases
 - Without at least basic understanding of subject it is hard to realize if ChatGPT solution is correct - user should be at least basically able to work without AI, otherwise there is high risk of failures
-- One should never rely on tool with unclear functionality and problematic usage of of users' data and copyrighted content
+- One should never rely on tool with unclear functionality and problematic usage of users' data and copyrighted content
 
 ### Where to look for the help {.allowframebreaks}
 
@@ -377,7 +377,7 @@ Before asking, **ensure your question is in answerable form** --- [slide](#how-t
 - Biostars --- general bioinformatics forum <https://www.biostars.org/>
 - Biology --- general forum about biology at StackExchange <https://biology.stackexchange.com/>
 - Bioinformatics at StackExchange <https://bioinformatics.stackexchange.com/>
-- Do not hesitate to ask on the forum or contact author of package with which you have problem, preferably through some public forum or mailing list, they usually respond quickly and helpfully... --- they wish their packages to be working and useful
+- Do not hesitate to ask on the forum or contact author of package with which you have a problem, preferably through some public forum or mailing list, they usually respond quickly and helpfully... --- they wish their packages to be working and useful
 - [Uncle Google](https://rseek.org/) is your friend here (*"how to XXX in R*")...
 
 ## Resources
@@ -713,7 +713,7 @@ And more... R is continuously evolving and new packages are arising...
 
 ### The methods are over
 
-- We went in more or less details through plenty of methods to work with molecular data to analyze phylogeny, population genetics, evolution and so on in R
+- We went into more or less detail about plenty of methods to work with molecular data to analyze phylogeny, population genetics, evolution and so on in R
 - There are many more methods to try...
 - It is nearly impossible to go in reasonable time through all relevant R tools --- a lot of space for you
 

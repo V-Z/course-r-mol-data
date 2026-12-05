@@ -4,7 +4,7 @@
 
 - To import one or more tree(s) in [NEWICK](https://en.wikipedia.org/wiki/Newick_format) (`*.tre`, `*.nwk`, ...) use `read.tree()`, for trees in [NEXUS](https://en.wikipedia.org/wiki/Nexus_file) (`*.nex`, `*.nexus`, ...) use `read.nexus()`
 - To export tree(s) in NEWICK use `write.tree()`, in NEXUS use `write.nexus()`
-- Another tree (ape's class `phylo`) formats can be imported/exported/manipulated with e.g. functions from [treeio](https://bioconductor.org/packages/release/bioc/html/treeio.html) package
+- Other tree (ape's class `phylo`) formats can be imported/exported/manipulated with e.g. functions from [treeio](https://bioconductor.org/packages/release/bioc/html/treeio.html) package
 - Some functions manipulating trees can work only with single tree (class `phylo`), some can work with multiple trees (class `multiPhylo`)
 - [ape](https://CRAN.R-project.org/package=ape) has plenty of `*.multiPhylo` functions to handle tree sets (e.g. `root.phylo` vs. `root.multiPhylo`)
 - If the function needed does not work with multiple trees, use `lapply()` (see further examples)
@@ -12,7 +12,7 @@
   - Calculation of individual phylogenetic trees --- NJ, MP, ML, ...
   - Plotting, including various highlights and information on tips, nodes, labels, ...
   - Plotting two or more trees together to compare topologies (trees from various methods/genes, tree of plants vs. pollinators, ...)
-  - Preparing trees for subsequent analysis (e.g. character evolution) --- removal of outgroup(s), binding of trees (e.g. crown group from one gene and and stem lineages from another), removal of certain taxa, ...
+  - Preparing trees for subsequent analysis (e.g. character evolution) --- removal of outgroup(s), binding of trees (e.g. crown group from one gene and stem lineages from another), removal of certain taxa, ...
   - Comparison and evaluation of multiple gene trees, identification of trees with outlying topology
   - Construction of species tree or network from set of multiple gene trees
   - And more...
@@ -55,14 +55,14 @@ orit_nj_rooted <- root.phylo(phy = orit_nj, interactive = TRUE)
 plot.phylo(orit_nj_rooted)
 # Unroot the tree
 ?unroot.phylo
-# root(), unroot() and is.rooted() works with single
+# root(), unroot() and is.rooted() work with single
 # or multiple trees (class phylo or multiPhylo)
 ```
 
 ### Rotation of clades, ladderize tree
 
 - Rotation does not change anything, only improves display
-- Trees are printed in exactly same order of tips as is written in source file --- common tasks are various rearrangements for better display
+- Trees are printed in exactly the same order of tips as is written in source file --- common tasks are various rearrangements for better display
 
 ```{r}
 # Rotate (swap) clade
@@ -81,7 +81,7 @@ plot.phylo(orit_nj_ladderized)
 ### Drop fossil (extinct) tips
 
 ```{r}
-# Drop "extinct"tips - those who don't reach end the tree
+# Drop "extinct"tips - those who don't reach the end of the tree
 # tolerance is respective to the used metrics
 plot.phylo(orit_nj_rooted)
 axisPhylo()
@@ -197,7 +197,7 @@ plot(x = orit_trees_drop)
 # tips to node 0? It is required for some analysis
 is.ultrametric(orit_trees)
 # Fitting a chronogram to a phylogenetic tree whose branch lengths are
-# in number of substitution per sites - force tree to be ultrametric
+# in number of substitutions per site - force tree to be ultrametric
 ?chronos
 # Compute branch lengths for trees without branch lengths
 ?compute.brlen
@@ -210,11 +210,11 @@ is.ultrametric(orit_trees)
 
 ### Maximum parsimony --- theory
 
-- [Maximum parsimony](https://en.wikipedia.org/wiki/Maximum_parsimony) finds optimal topology of the phylogenetic tree by minimizing of the total number of character-state changes
+- [Maximum parsimony](https://en.wikipedia.org/wiki/Maximum_parsimony) finds optimal topology of the phylogenetic tree by minimizing the total number of character-state changes
 - It minimizes homoplasy (convergent evolution, parallel evolution, evolutionary reversals)
-- Very simple criterion, easy to score the tree, but not to find it --- exhaustive search to explore all possible trees is realistic until $\sim$9 taxa, branch-and-bound swapping (guaranteeing finding the best tree) until $\sim$20 taxa, for more taxa heuristic search is needed --- it doesn't always guarantee to find the most probable (parsimonious) tree
+- Very simple criterion, easy to score the tree, but not to find it --- exhaustive search to explore all possible trees is realistic until $\sim$9 taxa, branch-and-bound swapping (guaranteeing finding the best tree) until $\sim$20 taxa, for more taxa, a heuristic search is needed --- it doesn't always guarantee to find the most probable (parsimonious) tree
 - To speed up calculations, initial tree (usually NJ --- [slide](#neighbor-joining-tree)) is used to start the search
-- With rising performance of computers, it uses to be replaced maximum likelihood or Bayesian methods
+- With rising performance of computers, it tends to be replaced by maximum likelihood or Bayesian methods
 - Still underlying plenty of analysis, not only reconstruction of phylogeny
 
 ### Number of possible tree topologies
@@ -259,32 +259,32 @@ plot.phylo(x = orit_tre_pars, type = "cladogram", edge.width = 2)
 title("Maximum-parsimony tree of Oritrophium spp.")
 ```
 
-### Maxim parsimony tree
+### Maximum parsimony tree
 
-![Maxim parsimony tree.](img/parsimony.png)
+![Maximum parsimony tree.](img/parsimony.png)
 
 ## Seeing trees in the forest
 
 ### Topographical distances among trees I --- implementations {.allowframebreaks}
 
-- Comparing plenty of individual gene trees, finding different topologies, construction of consensual species tree topology
+- Comparing plenty of individual gene trees, finding different topologies, construction of consensus species tree topology
 - Robinsons-Foulds distance in `phytools::multiRF`
   - The index adds 1 for each difference between pair of trees
   - Well defined only for fully bifurcating trees --- if not fulfilled, some results might be misleading
   - Allow comparison of trees created by different methods
-  - If the difference is very close to root, RF value can be large, even there are not much differences in the tree at all --- `dist.multiPhylo` from package [distory](https://CRAN.R-project.org/package=distory) can be an alternative, although interpretation of that geodesic distance is sometimes not so straightforward as simple logic of RF
+  - If the difference is very close to root, RF value can be large, even if there are not many differences in the tree at all --- `dist.multiPhylo` from package [distory](https://CRAN.R-project.org/package=distory) can be an alternative, although interpretation of that geodesic distance is sometimes not so straightforward as simple logic of RF
 - Methods implemented in `ape::dist.topo` allow comparison of trees with polytomies (`method="PH85"`) or use of squared lengths of internal branches (`method="score"`)
 - Final matrices are commonly not [Euclidean](https://en.wikipedia.org/wiki/Euclidean_distance_matrix) --- may be problematic for usage in methods like PCoA
-  - Test it with `ade4::is.euclid`, can be scaled (forced to became Euclidean) by functions like `quasieuclid` or `cailliez` in `ade4` --- carefully, it can damage meaning of the data
-  - We get matrix of pairwise differences among trees (from multiple genes), we need display and analyze it
+  - Test it with `ade4::is.euclid`, can be scaled (forced to become Euclidean) by functions like `quasieuclid` or `cailliez` in `ade4` --- carefully, it can damage meaning of the data
+  - We get matrix of pairwise differences among trees (from multiple genes), we need to display and analyze it
 - Set of tools for identifying discordant phylogenetic trees are e.g. in package [kdetrees](https://github.com/V-Z/kdetrees)
 - Filtered trees (with removed outlying topologies) are input for further species tree reconstruction method
-- Other approach are phylogenetic networks searching consensus among phylogenetic trees
-- In any case, there are plenty of options how to display the differences among the trees
+- Other approaches are phylogenetic networks searching consensus among phylogenetic trees
+- In any case, there are plenty of options for how to display the differences among the trees
 
 ### Topographical distances among trees II
 
-**We have plenty of trees. How much are their topologies different?**
+**We have plenty of trees. How different are their topologies?**
 
 ```{r}
 library("gplots")
@@ -298,8 +298,8 @@ dim(as.matrix(orit_trees_d))
 head.matrix(as.matrix(orit_trees_d))
 ```
 
-- There are more options how to display the differences and identify (and possibly exclude) outlying trees --- heatmap, PCoA, hierarchical clustering (e.g. package [dbscan](https://CRAN.R-project.org/package=dbscan)), ...
-- Sources of incongruencies among trees: low-quality DNA/laboratory mistake, problem with alignment/gene tree reconstruction, gene duplication and [paralogy](https://en.wikipedia.org/wiki/Sequence_homology) (e.g. in polyploids), [ILS](https://en.wikipedia.org/wiki/Incomplete_lineage_sorting), [HGT](https://en.wikipedia.org/wiki/Horizontal_gene_transfer), ... --- such problems must be inspected
+- There are more options for how to display the differences and identify (and possibly exclude) outlying trees --- heatmap, PCoA, hierarchical clustering (e.g. package [dbscan](https://CRAN.R-project.org/package=dbscan)), ...
+- Sources of incongruences among trees: low-quality DNA/laboratory mistake, problem with alignment/gene tree reconstruction, gene duplication and [paralogy](https://en.wikipedia.org/wiki/Sequence_homology) (e.g. in polyploids), [ILS](https://en.wikipedia.org/wiki/Incomplete_lineage_sorting), [HGT](https://en.wikipedia.org/wiki/Horizontal_gene_transfer), ... --- such problems must be inspected
 
 ### Topographical distances among trees III
 
@@ -439,7 +439,7 @@ write.tree(phy = orit_trees_good, file = "trees_good.nwk")
 - There is no underlying model, only comparison of topologies
 
 ```{r}
-# Consenus tree (50% rule)
+# Consensus tree (50% rule)
 orit_tree_con <- ape::consensus(orit_trees_rooted, p = 0.5,
   check.labels = TRUE)
 print.phylo(orit_tree_con)
@@ -505,7 +505,7 @@ title("Parsimony super tree")
 phybase, STAR, STEAC --- Package [phybase](https://github.com/lliu1871/phybase) ([citation](https://academic.oup.com/bioinformatics/article/26/7/962/212978)) implements several methods of building of species tree ouf of list of gene trees (and some functions to manipulate trees, data, etc.) --- we try [STAR](https://www.liebertpub.com/doi/abs/10.1089/cmb.2012.0101) and [STEAC](https://academic.oup.com/sysbio/article/58/5/468/1635625)
 -->
 
-### Phylogenetic betworks
+### Phylogenetic networks
 
 ```{r}
 # Phylogenetic networks
@@ -560,10 +560,10 @@ densiTree(x = orit_trees_ultra[1:10], scaleX = TRUE,
 ```{r}
 # Another version for comparing several trees
 densityTree(trees = orit_trees_ultra[1:10], fix.depth = TRUE,
-  use.gradient = TRUE, alpha = 0.5, lwd = 4) # Probably to much noise... :-?
+  use.gradient = TRUE, alpha = 0.5, lwd = 4) # Probably too much noise... :-?
 ```
 
-![Density tree.](img/orit_density_phytools.png)
+![Density tree.](img/orit_density_phytools.png){height=75%}
 
 ### Kronoviz --- see all trees on same scale
 
@@ -575,7 +575,7 @@ dev.off()
 ```
 
 - The plot can be very long and it can be hard to see details
-- But one can get impression if all trees are more or less in same scale (have comparable length) or not
+- But one can get an impression if all trees are more or less on the same scale (have comparable length) or not
 
 ### Kronoviz --- see all trees on same scale --- plot
 
@@ -652,7 +652,7 @@ dev.off() # Close graphical device to cancel par() settings
 ### Highlighted labels
 
 ```{r}
-# Nice tiplabels and higlighted tiplabel
+# Nice tiplabels and highlighted tiplabel
 # Load tree in text format
 trape <- read.tree(text = "((Homo, Pan), Gorilla);")
 # Plot the tree
@@ -667,16 +667,16 @@ add.scale.bar()
 # Note vectors for tip/node labels
 ```
 
-### Higlight tip labels
+### Highlight tip labels
 
-![Higlight tip labels.](img/highlight.png)
+![Highlight tip labels.](img/highlight.png)
 
 ## Tasks
 
 ### Trees tasks
 
 1. Import/export some tree(s), preferably your data you are working with. Try various plotting options.
-2. Load set of trees of South African *Oxalis* spp. <https://soubory.trapa.cz/rcourse/oxalis.nwk>, save it as `oxalis_trees` and try some of the above analysis with it.
+2. Load a set of trees of South African *Oxalis* spp. <https://soubory.trapa.cz/rcourse/oxalis.nwk>, save it as `oxalis_trees` and try some of the above analyses with it.
 3. Try various displays of some tree(s) from phytools dataset (see `data(package="phytools")`).
-4. Use some method to analyze Apicomplexa trees (see `?kdetrees::apicomplexa`) or some your data. Find discordant trees and try to construct species tree from the set of gene trees.
-5. Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your or test data.
+4. Use some method to analyze Apicomplexa trees (see `?kdetrees::apicomplexa`) or some of your data. Find discordant trees and try to construct species tree from the set of gene trees.
+5. Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your own test data.

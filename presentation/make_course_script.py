@@ -43,11 +43,15 @@ import re
 
 HEADER = """
 ############################################################################
-# Molecular data in R - course script
-# Vojtech Zeisek, Department of Botany, Charles University
 #
-# Generated automatically from the book .qmd sources - manual edits will
-# be overwritten on the next render.
+# Molecular data in R - course script
+# Vojtěch Zeisek
+#
+# Course information: <https://soubory.trapa.cz/rcourse/>
+# 
+# NOTE Edit it according to your needs
+# TODO Write notes as comments directly into this file
+# 
 ############################################################################
 """.strip("\n")
 

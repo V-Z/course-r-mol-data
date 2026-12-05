@@ -5,7 +5,7 @@
 - Testing if there is correlation between evolution of two or more characters (if they evolve together)
 - Testing if there is correlation between one character and phylogenetic history (if trait changes follow evolution)
 - Reconstruction of ancestral states of character
-- For some methods, taxonomic level can be taken into account (if there is significant evolutionary signal on the trait evolution on e.g. level of genus or family)
+- For some methods, taxonomic level can be taken into account (if there is significant evolutionary signal on the trait evolution at e.g. the level of genus or family)
 - Generally available for continuous as well as discrete characters (not all methods)
 - Some methods can handle more observations per accession
 - There are various methods how to display everything
@@ -13,7 +13,7 @@
   - Different experts commonly disagree what is the best method...
   - General methods are not usable everywhere (e.g. evolution of genome size must take into account polyploidization --- [chromEvol](https://chromevol.evolseq.net/))
   - Usage is better to be consulted with some relevant expert
-  - This is very difficult chapter by meaning of how to find the best method to analyze particular data...
+  - This is very difficult chapter in terms of how to find the best method to analyze particular data...
 - Always read manual and original papers explaining the methods
   - Some methods match values and tips according to labels, some according to order (**!**)
   - Functions often require input in specific form
@@ -22,7 +22,7 @@
 
 ### Phylogenetic independent contrast {.allowframebreaks}
 
-- When analyzing comparative data takes phylogeny into account
+- It takes phylogeny into account when analyzing comparative data
 - If we assume that a continuous trait evolves randomly in any direction (i.e. following [Brownian motion](https://en.wikipedia.org/wiki/Brownian_motion) model), then the "[contrast](https://en.wikipedia.org/wiki/Contrast_(statistics))" between two species is expected to have a normal distribution with mean zero, and variance proportional to the time since divergence
 
 ```{r}
@@ -35,7 +35,7 @@ head(shorebird.data)
 # See the phylogeny
 shorebird.tree
 plot.phylo(shorebird.tree)
-# The tree must be fully bifurcating for most of methods
+# The tree must be fully bifurcating for most of the methods
 # multi2di randomly splits polytomies into bifurcating topology
 shorebird_tree <- multi2di(phy = shorebird.tree)
 shorebird_tree$edge.length[shorebird_tree$edge.length == 0] <- 1e-8
@@ -95,7 +95,7 @@ Coefficients:
 ```
 
 ```{r}
-# Because PICs have expected mean zero - such linear regressions should be
+# Because PICs have an expected mean of zero - such linear regressions should be
 # done through the origin (i.e. the intercept is set to zero)
 lm(formula = shorebird_pic_fmass ~ shorebird_pic_eggmass - 1)
 ```
@@ -123,14 +123,14 @@ shorebird.pic.eggmass     9.14518   0.60274  15.173 < 2.2e-16 ***
 ### Intraspecific variation
 
 - `pic.ortho()` requires list of measurements (numeric vectors) for all taxa --- their lengths can differ
-- We must for each `list` item provide numeric vector (construct by something like `values <- list(taxon1, taxon2, taxon3, ...)`), otherwise usage is same as with `pic()` --- plotting, tests, etc.
+- We must for each `list` item provide numeric vector (construct by something like `values <- list(taxon1, taxon2, taxon3, ...)`), otherwise usage is the same as with `pic()` --- plotting, tests, etc.
 - Transforming data into required form can require considerable work...
 
 ```{r}
 # Intraspecific variation
 # PIC - orthonormal contrasts
 # List of numerical vectors is required as an input,
-# otherwise usage is same as with pic()
+# otherwise usage is the same as with pic()
 ?pic.ortho
 ```
 
@@ -262,7 +262,7 @@ Fitting an Ornstein-Uhlenbeck Motion model in PGLS
 - Together with nodes (taxa), PCA scores for PC axes are plotted --- **not** the characters --- it shows trends of character evolution on the tree, not positions of taxa in PC space
 - Other graphs show global vs. local structure, eigenvalues decomposition and positions of characters in virtual space (if they correlate or not)
 - From package [adephylo](https://doi.org/10.1093/bioinformatics/btq292) by [Jombart et al. 2010](https://doi.org/10.1016/j.jtbi.2010.03.038)
-- It doesn't contain any test, it is more method of data exploration or dealing with big data sets, it is not for verifying hypothesis
+- It doesn't contain any test, it is more method of data exploration or dealing with big data sets, it is not for verifying a hypothesis
 
 ### Phylogenetic principal component analysis --- the code I
 
@@ -295,7 +295,7 @@ plot(shorebird_ppca)
 
 ### Plot pPCA results --- global vs. local structure, decomposition of pPCA eigenvalues, PCA plot of variables and PCA scores for variables on phylogenetic tree
 
-![Phylogenetic PCA.](img/ppca.png){height=75%}
+![Phylogenetic PCA.](img/ppca.png){height=50%}
 
 ## PGLS
 
@@ -388,16 +388,16 @@ names(shorebird.data[["M.Mass"]]) <- rownames(shorebird.data)
 shorebird.data[["M.Mass"]]
 ```
 
-### Analyze, including multiple traits in once
+### Analyze, including multiple traits at once
 
 ```{r}
-# Bloomberg's K statistics
+# Blomberg's K statistics
 Kcalc(x = shorebird.data[["M.Mass"]], phy = shorebird_tree, checkdata = TRUE)
 # Test with permutations
 phylosignal(x = shorebird.data[["M.Mass"]], phy = shorebird_tree, reps = 1000,
   checkdata = TRUE)
-# Analyze multiple traits in once with multiPhylosignal, it requires
-# data frame of numerical values
+# Analyze multiple traits at once with multiPhylosignal, it requires
+# a data frame of numerical values
 multiPhylosignal(x = shorebird.data[, 2:5], phy = shorebird_tree,
   reps = 1000)
 ```
@@ -421,27 +421,28 @@ Cl.size  0.673523     8.397776e-03          3.323744e-02    0.000999001...
 library("phytools")
 ?phylosig # See for details
 # Test for phylogenetic signal (here without SE)
-phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]], method = "K",
-  test = TRUE, nsim = 1000)
-plot(phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]], method = "K",
-  test = TRUE, nsim = 1000))
-phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]], method = "lambda",
-  test = TRUE)
+phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]],
+  method = "K", test = TRUE, nsim = 1000)
+plot(phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]],
+  method = "K", test = TRUE, nsim = 1000))
+phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]],
+  method = "lambda", test = TRUE)
 ```
 
 ### Alternative testing for phylogenetic signal with GLM
 
 - It is possible to use intercept-only (`model/formula` will be something like `variable $$ 1` instead of `variable1 $$ variable2`) GLM to quantify phylogenetic signal in trait
-- It is tricky to select the best correlation structure --- AIC can help with selections (`AIC(pgls(...))`)
+- It is tricky to select the best correlation structure --- AIC can help with selection (`AIC(pgls(...))`)
 
 ```{r}
 # phylosig() can be used as an alternative to phylosignal() - the functions
 # are similar in basic usage
 # Examples of usage of GLS for testing of phylogenetic signal
-summary(gls(model = shorebird.data[["M.Mass"]] ~ 1, correlation =
-  corBrownian(value = 1, phy = shorebird_tree)))
-summary(pgls(formula = shorebird.data[["M.Mass"]] ~ 1, data = comparative.data(phy =
-  shorebird_tree, data = as.data.frame(cbind(shorebird.data[["M.Mass"]],
+summary(gls(model = shorebird.data[["M.Mass"]] ~ 1,
+  correlation = corBrownian(value = 1, phy = shorebird_tree)))
+summary(pgls(formula = shorebird.data[["M.Mass"]] ~ 1,
+  data = comparative.data(phy = shorebird_tree,
+  data = as.data.frame(cbind(shorebird.data[["M.Mass"]],
   shorebird.data[["Species"]])), names.col = V2, vcv = TRUE)))
 ```
 
@@ -668,22 +669,22 @@ ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRU
 ### Display 2 continuous characters in space and 3D tree connecting them
 
 ```{r}
-# 2 characters on 2 axis
+# 2 characters on 2 axes
 phylomorphospace(tree = shorebird_tree, X = shorebird.data[, 2:3],
    label = "horizontal", lwd = 2)
-# 3D - 3 characters it a rotating cube
+# 3D - 3 characters in a rotating cube
 phylomorphospace3d(tree = shorebird_tree, X = shorebird.data[, 2:4],
   label = TRUE)
 ```
 
-### Two character and the phylogeny
+### Two characters and the phylogeny
 
-![Two character and the phylogeny.](img/phylomorphospace.png)
+![Two characters and the phylogeny.](img/phylomorphospace.png)
 
 ### Combine phenograms and ancestral state reconstructions
 
 ```{r}
-# 3 characters on 2 axis and ancestral state reconstruction for all of them
+# 3 characters on 2 axes and ancestral state reconstruction for all of them
 fancyTree(tree = shorebird_tree, type = "scattergram",
   X = shorebird.data[, 2:4], res = 500, ftype = "i")
 # See manuals for more settings
@@ -741,4 +742,4 @@ dotTree(tree = shorebird_tree, x = shorebird_mmass,
 ### Evolutionary tasks
 
 1. Browse <https://blog.phytools.org/> and see if you find some interesting method to display your data. If so, try it with any suitable data.
-2. See relevant training datasets `data(package=c("adephylo", "caper", "geiger","phytools"))` and select some training data set (or use your own data) to try at least 1--2 of the above methods.
+2. See relevant training datasets `data(package=c("adephylo", "caper", "geiger","phytools"))` and select a training data set (or use your own data) to try at least 1--2 of the above methods.
