@@ -19,113 +19,97 @@
 - Plenty of packages available...
 - Users of [ggplot2](https://ggplot2.tidyverse.org/) can e.g. use [ggtree](https://bioconductor.org/packages/release/bioc/html/ggtree.html)
 
+## Basic manipulations
+
+### Rooting and unrooting trees
+
 ```{r}
 # Library
 library("ape")
-```
-
-### Rooting and unrooting trees I
-
-```{r}
 # Root the tree
-plot.phylo(hauss_nj)
-print.phylo(hauss_nj)
+plot.phylo(orit_nj)
+print.phylo(orit_nj)
 tiplabels() # Shows tip numbers
 # root.phylo accepts either tip number or tip label
-# resolve.root = TRUE ensures root will be bifurcating (without this
-# parameter it sometimes doesn't work)
+# resolve.root = TRUE ensures root will be bifurcating
+# (without this parameter it sometimes doesn't work)
 # outgroup can be single value or vector of multiple tips
-hauss_nj_rooted <- root.phylo(phy = hauss_nj, resolve.root = TRUE,
-  outgroup = 16)
+orit_nj_rooted <- root.phylo(phy = orit_nj, resolve.root = TRUE,
+  outgroup ="Novenia_acaulis") # Or
+orit_nj_rooted <- root.phylo(phy = orit_nj, resolve.root = TRUE,
+  outgroup = 1) # See orit_nj[["tip.label"]]
+orit_nj_rooted
+plot.phylo(orit_nj_rooted)
 ```
 
-### Rooting and unrooting trees II
-
-```{r}
-# Or
-hauss_nj_rooted <- root.phylo(phy = hauss_nj, resolve.root = TRUE,
-  outgroup = "H16")
-# Or
-hauss_nj_rooted <- root.phylo(phy = hauss_nj, resolve.root = TRUE,
-  outgroup = c("H42", "H43"))
-# root.multiPhylo() is an alias for root.phylo() for class multiPhylo
-print.phylo(hauss_nj_rooted)
-plot.phylo(hauss_nj_rooted)
-```
-
-### Rooting and unrooting trees II & swap clade
+### Rooting and unrooting trees & swap clade
 
 ```{r}
 # Check if it is rooted - returns TRUE/FALSE
-is.rooted(hauss_nj_rooted)
-is.rooted(hauss_nj)
+is.rooted(orit_nj_rooted)
+is.rooted(orit_nj)
 # Root the tree interactively
-plot.phylo(hauss_nj)
-hauss_nj_rooted <- root.phylo(phy = hauss_nj, interactive = TRUE)
+plot.phylo(orit_nj)
+orit_nj_rooted <- root.phylo(phy = orit_nj, interactive = TRUE)
 # Click to selected tip
-plot.phylo(hauss_nj_rooted)
+plot.phylo(orit_nj_rooted)
 # Unroot the tree
 ?unroot.phylo
+# root(), unroot() and is.rooted() works with single
+# or multiple trees (class phylo or multiPhylo)
 ```
 
-### Rooting and unrooting trees III & swap clade
+### Rotation of clades, ladderize tree
 
-```{r}
-# root(), unroot() and is.rooted() works with single or multiple trees
-# (class phylo or multiPhylo)
-# Rotate (swap) clade
-# plot.phylo plots tree in exact order as it is in the phylo object
-plot.phylo(hauss_nj)
-nodelabels()
-hauss_nj_rotated <- ape::rotate(phy = hauss_nj, node = 74)
-plot.phylo(hauss_nj_rotated)
-nodelabels()
-```
-
-### Ladderize tree, drop fossil (extinct) tips
-
+- Rotation does not change anything, only improves display
 - Trees are printed in exactly same order of tips as is written in source file --- common tasks are various rearrangements for better display
 
 ```{r}
+# Rotate (swap) clade
+# plot.phylo plots tree in exact order as it is in the phylo object
+plot.phylo(orit_nj)
+nodelabels()
+orit_nj_rotated <- ape::rotate(phy = orit_nj, node = 35)
+plot.phylo(orit_nj_rotated)
+nodelabels()
 # Ladderize the tree - step-wise rotation of nodes
-plot.phylo(hauss_nj)
-hauss_nj_ladderized <- ladderize(hauss_nj)
-plot.phylo(hauss_nj_ladderized)
+plot.phylo(orit_nj)
+orit_nj_ladderized <- ladderize(orit_nj)
+plot.phylo(orit_nj_ladderized)
+```
+
+### Drop fossil (extinct) tips
+
+```{r}
 # Drop "extinct"tips - those who don't reach end the tree
 # tolerance is respective to the used metrics
-plot.phylo(hauss_nj)
+plot.phylo(orit_nj_rooted)
 axisPhylo()
-hauss_nj_fossil <- drop.fossil(phy = hauss_nj, tol = 0.4)
-plot.phylo(hauss_nj_fossil)
+orit_nj_fossil <- drop.fossil(phy = orit_nj, tol = 3.5)
+plot.phylo(orit_nj_fossil)
 # See details
 ?drop.fossil
 ```
 
-### Extract clade, part of tree I
+### Extract clade, part of tree
 
 ```{r}
 # Extract clade, part of tree
 # Plot source tree
-plot.phylo(hauss_nj)
-# See node labels (numbers) - needed for some tasks
-nodelabels()
-# Non-interactively extract clade
-hauss_nj_extracted <- extract.clade(phy = hauss_nj, node = 60)
+plot.phylo(orit_nj_rooted)
+nodelabels() # See node labels (numbers) - needed for some tasks
+# Non-interactively extract clade - only crown group
+orit_nj_extracted <- extract.clade(phy = orit_nj_rooted, node = 48)
 # See new extracted tree
-plot.phylo(hauss_nj_extracted)
+plot.phylo(orit_nj_extracted)
 # Interactive extraction
-plot.phylo(hauss_nj)
-```
-
-### Extract clade, part of tree II
-
-```{r}
+plot.phylo(orit_nj_rooted)
 # Select clade to extract by clicking on it
-hauss_nj_extracted <- extract.clade(phy = hauss_nj, interactive = TRUE)
+orit_nj_extracted <- extract.clade(phy = orit_nj_rooted,
+  interactive = TRUE)
 # See new extracted tree
-plot.phylo(hauss_nj_extracted)
-# See more options
-?extract.clade
+plot.phylo(orit_nj_extracted)
+?extract.clade# See more options
 ?keep.tip # Does the opposite - keeps only selected tip(s)
 ```
 
@@ -135,20 +119,20 @@ plot.phylo(hauss_nj_extracted)
 # Bind two trees into one
 # Bind donor "y"tree to a given position of the "x"tree
 ?bind.tree # See options
-plot.phylo(hauss_nj_fossil)
+plot.phylo(orit_nj_fossil)
 nodelabels()
-plot.phylo(hauss_nj_extracted)
+plot.phylo(orit_nj_extracted)
 nodelabels()
-hauss_nj_bind <- bind.tree(x = hauss_nj_fossil, y = hauss_nj_extracted,
+orit_nj_bind <- bind.tree(x = orit_nj_fossil, y = orit_nj_extracted,
   where = "root", position = 0, interactive = FALSE)
-plot.phylo(hauss_nj_bind)
+plot.phylo(orit_nj_bind)
 # Bind two trees interactively
 # Plot tree receiving the new one
-plot.phylo(hauss_nj_fossil)
+plot.phylo(orit_nj_fossil)
 # Select where to bind new tree to
-hauss_nj_bind <- bind.tree(x = hauss_nj_fossil, y = hauss_nj_extracted,
+orit_nj_bind <- bind.tree(x = orit_nj_fossil, y = orit_nj_extracted,
   interactive = TRUE)
-plot.phylo(hauss_nj_bind)
+plot.phylo(orit_nj_bind)
 ```
 
 ### Work with multiple trees I
@@ -156,53 +140,52 @@ plot.phylo(hauss_nj_bind)
 ```{r}
 # Work with multiple trees
 # Read tree(s) in NEWICK format - single or multiple tree(s)
-oxalis_trees <- read.tree(file =
-  "https://soubory.trapa.cz/rcourse/oxalis.nwk")
-oxalis_trees
-lapply(X = oxalis_trees, FUN = print.phylo)
-plot(x = oxalis_trees) # See all trees
-summary(oxalis_trees)
-length(oxalis_trees)
-names(oxalis_trees)
+orit_trees <- read.tree(file =
+  "https://soubory.trapa.cz/rcourse/oritrophium_genetrees.newick")
+# The gene trees have no names in the file - assign them
+names(orit_trees) <- paste0("T", seq_along(orit_trees))
+orit_trees
+lapply(X = orit_trees, FUN = print.phylo)
+plot.multiPhylo(x = orit_trees) # See all trees
+length(orit_trees)
+names(orit_trees)
+# Export trees in NEWICK format
+write.tree(phy = orit_trees, file = "trees.nwk")
+# Export trees in NEXUS format
+write.nexus(orit_trees, file = "trees.nexus")
 ```
 
 ### Work with multiple trees II
 
 ```{r}
-# Export trees in NEWICK format
-write.tree(phy = oxalis_trees, file = "trees.nwk")
-# Export trees in NEXUS format
-write.nexus(oxalis_trees, file = "trees.nexus")
 # Root all trees
-oxalis_trees_rooted <- root(phy = oxalis_trees,
-  outgroup = "O._fibrosa_S159", resolve.root = TRUE)
-lapply(X = oxalis_trees_rooted, FUN = print.phylo)
-plot(x = oxalis_trees) # See all trees
+orit_trees_rooted <- root.multiPhylo(phy = orit_trees,
+  outgroup = "Linochilus-rupestris_DIx003xX", resolve.root = TRUE)
+orit_trees_rooted
+lapply(X = orit_trees_rooted, FUN = print.phylo)
+plot(x = orit_trees_rooted) # See all trees
 ```
 
 ### Drop a tip
 
 ```{r}
 # Drop a tip
-plot.phylo(hauss_nj)
-hauss_nj[["tip.label"]]
+plot.phylo(orit_nj)
+orit_nj[["tip.label"]]
 tiplabels()
-hauss_nj_drop <- drop.tip(phy = hauss_nj, tip = 47) # Or
-hauss_nj_drop <- drop.tip(phy = hauss_nj, tip = "H31") # Or
-hauss_nj_drop <- drop.tip(phy = hauss_nj, tip = c("H18", "H29", "H31"))
-plot.phylo(hauss_nj_drop)
-```
-
-```{r}
+orit_nj_drop <- drop.tip(phy = orit_nj, tip = 5) # Or
+orit_nj_drop <- drop.tip(phy = orit_nj,
+  tip = "Novenia_acaulis") # Or
+orit_nj_drop <- drop.tip(phy = orit_nj,
+  tip = c("O._callacallense_ORx045xB",
+  "O._blepharophyllum_10503", "O._venezuelense_10556"))
+plot.phylo(orit_nj_drop)
 # Drop a tip from multiPhylo
-plot(x = oxalis_trees)
-# See tip labels
-oxalis_trees[[1]][["tip.label"]]
-oxalis_trees_drop <- lapply(X = oxalis_trees, FUN = drop.tip, tip =
-  "O._callosa_S15")
-class(oxalis_trees_drop) <- "multiPhylo"
-plot(x = oxalis_trees_drop)
-lapply(X = oxalis_trees_drop, FUN = print.phylo)
+orit_trees[[1]][["tip.label"]] # See tip labels
+orit_trees_drop <- lapply(X = orit_trees, FUN = drop.tip,
+  tip = "Oritrophium-peruvianum_ORx003xx")
+class(orit_trees_drop) <- "multiPhylo" # Fix a class
+plot(x = orit_trees_drop)
 ```
 
 ### Branch lengths and ultrametricity of the tree
@@ -212,7 +195,7 @@ lapply(X = oxalis_trees_drop, FUN = print.phylo)
 ```{r}
 # Check if the tree is ultrametric - is variance of distances of all
 # tips to node 0? It is required for some analysis
-is.ultrametric(oxalis_trees)
+is.ultrametric(orit_trees)
 # Fitting a chronogram to a phylogenetic tree whose branch lengths are
 # in number of substitution per sites - force tree to be ultrametric
 ?chronos
@@ -222,6 +205,8 @@ is.ultrametric(oxalis_trees)
 # (aka node ages or heights)
 ?compute.brtime
 ```
+
+## MP
 
 ### Maximum parsimony --- theory
 
@@ -257,24 +242,28 @@ for (i in seq(from = 5, to = 90, by = 5)) {
 ```{r}
 library("phangorn")
 # Conversion to phyDat for phangorn
-gunnera_phydat <- as.phyDat(gunnera_mafft_ng)
+orit_phydat <- as.phyDat(orit_mafft_ng)
 # Prepare starting tree
-gunnera_tre_ini <- nj(dist.dna(x = gunnera_mafft_ng, model = "raw"))
-# Parsimony details
-?parsimony
+orit_tre_ini <- nj(dist.dna(x = orit_mafft_ng, model = "raw"))
+?parsimony # Parsimony details
 # Returns maximum parsimony score
-parsimony(tree = gunnera_tre_ini, data = gunnera_phydat)
+parsimony(tree = orit_tre_ini, data = orit_phydat)
 # Optimisation - returns maximum parsimony tree
-gunnera_tre_pars <- optim.parsimony(tree = gunnera_tre_ini,
-  data = gunnera_phydat)
+orit_tre_pars <- optim.parsimony(tree = orit_tre_ini,
+  data = orit_phydat)
+# Rooting
+orit_tre_pars <- root.phylo(phy = orit_tre_pars,
+  outgroup = "Linochilus_rupestris", resolve.root = TRUE)
 # Draw a tree
-plot.phylo(x = gunnera_tre_pars, type = "cladogram", edge.width = 2)
-title("Maximum-parsimony tree of Gunnera spp.")
+plot.phylo(x = orit_tre_pars, type = "cladogram", edge.width = 2)
+title("Maximum-parsimony tree of Oritrophium spp.")
 ```
 
 ### Maxim parsimony tree
 
 ![Maxim parsimony tree.](img/parsimony.png)
+
+## Seeing trees in the forest
 
 ### Topographical distances among trees I --- implementations {.allowframebreaks}
 
@@ -303,10 +292,10 @@ library("corrplot")
 library("phytools")
 # Compute matrix of topological distances among phylogenetic trees
 ?dist.topo # See details of available computing methods
-oxalis_trees_d <- dist.topo(x = oxalis_trees, method = "score")
+orit_trees_d <- dist.topo(x = orit_trees, method = "score")
 # Basic information about the distance matrix
-dim(as.matrix(oxalis_trees_d))
-head.matrix(as.matrix(oxalis_trees_d))
+dim(as.matrix(orit_trees_d))
+head.matrix(as.matrix(orit_trees_d))
 ```
 
 - There are more options how to display the differences and identify (and possibly exclude) outlying trees --- heatmap, PCoA, hierarchical clustering (e.g. package [dbscan](https://CRAN.R-project.org/package=dbscan)), ...
@@ -321,12 +310,12 @@ head.matrix(as.matrix(oxalis_trees_d))
 
 ```{r}
 # Create heatmaps using heatmap.2 function from gplots package
-heatmap.2(x = as.matrix(x = oxalis_trees_d), Rowv = FALSE, Colv = "Rowv",
+heatmap.2(x = as.matrix(x = orit_trees_d), Rowv = FALSE, Colv = "Rowv",
   dendrogram = "none", symm = TRUE, scale = "none", na.rm = TRUE,
   revC = FALSE, col = rainbow(15), cellnote = round(x = as.matrix(x =
-  oxalis_trees_d), digits = 2), notecex = 1, notecol = "white", trace =
-  "row", linecol = "black", labRow = names(oxalis_trees), labCol =
-  names(oxalis_trees), key = TRUE, keysize = 2, density.info = "density",
+  orit_trees_d), digits = 2), notecex = 1, notecol = "white", trace =
+  "row", linecol = "black", labRow = names(orit_trees), labCol =
+  names(orit_trees), key = TRUE, keysize = 2, density.info = "density",
   symkey = FALSE, main = "Correlation matrix of topographical distances",
   xlab = "Trees", ylab = "Trees")
 ```
@@ -338,16 +327,16 @@ heatmap.2(x = as.matrix(x = oxalis_trees_d), Rowv = FALSE, Colv = "Rowv",
 ```{r}
 # Robinsons-Foulds distance
 ?multiRF # See help first...
-oxalis_trees_d_rf <- multiRF(oxalis_trees)
+orit_trees_d_rf <- multiRF(orit_trees)
 # Add names of columns and rows
-colnames(oxalis_trees_d_rf) <- names(oxalis_trees)
-rownames(oxalis_trees_d_rf) <- names(oxalis_trees)
+colnames(orit_trees_d_rf) <- names(orit_trees)
+rownames(orit_trees_d_rf) <- names(orit_trees)
 # Create heatmap using corrplot function from corrplot package
-corrplot(corr = oxalis_trees_d_rf, method = "circle", type = "upper", col =
+corrplot(corr = orit_trees_d_rf, method = "circle", type = "upper", col =
   rainbow(15), title = "Correlation matrix of topographical distances",
   is.corr = FALSE, diag = FALSE, outline = TRUE, order = "alphabet",
   tl.pos = "lt", tl.col = "black")
-corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower",
+corrplot(corr = orit_trees_d_rf, method = "number", type = "lower",
   add = TRUE, col = rainbow(15), title =
   "Correlation matrix of topographical distances", is.corr = FALSE, diag =
   FALSE, outline = FALSE, order = "alphabet", tl.pos = "ld", cl.pos = "n")
@@ -355,9 +344,9 @@ corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower",
 
 ### Topographical distances among trees V - the matrices
 
-![Matrix of topographical distances among trees.](img/oxalis-dist.png)
+![Matrix of topographical distances among trees.](img/orit_trees_dists.png)
 
-### PCoA from distance matrices of topographical differences among trees --- the code {.allowframebreaks}
+### PCoA from distance matrices of topographical differences among trees --- the code
 
 **PC plots help to identify outliers --- trees with noticeably different topology**
 
@@ -365,41 +354,39 @@ corrplot(corr = oxalis_trees_d_rf, method = "number", type = "lower",
 # PCoA from distance matrices of topographical differences among trees
 # Test if the distance matrix is Euclidean or not
 library("ade4")
-is.euclid(distmat = oxalis_trees_d, plot = TRUE)
+is.euclid(distmat = orit_trees_d, plot = TRUE)
 # Calculate the PCoA
-oxalis_trees_pcoa <- dudi.pco(d = oxalis_trees_d, scannf = TRUE,
+orit_trees_pcoa <- dudi.pco(d = orit_trees_d, scannf = TRUE,
   full = TRUE)
 # Plot PCoA
-s.label(dfxy = oxalis_trees_pcoa$li)
+s.label(dfxy = orit_trees_pcoa$li)
 # Add kernel densities
-s.kde2d(dfxy = oxalis_trees_pcoa$li, cpoint = 0, add.plot = TRUE)
+s.kde2d(dfxy = orit_trees_pcoa$li, cpoint = 0, add.plot = TRUE)
 # Add histogram of eigenvalues
-add.scatter.eig(oxalis_trees_pcoa[["eig"]], 3, 1, 2, posi = "topleft")
+add.scatter.eig(orit_trees_pcoa[["eig"]], 3, 1, 2, posi = "bottomright")
 # Add title to the plot
 title("PCoA of matrix of pairwise trees distances")
-# Alternative function to plot PCA plot
-scatter(x = oxalis_trees_pcoa, posieig = "topleft")
 ```
 
-### PCoA from distance matrices of topographical differences among trees --- the plot
+### PCoA from topographical distances
+
+![PCoA from topographical distances.](img/pcoa-trees.png)
+
+### PCoA from distance matrices of topographical differences among trees --- remove outliers
 
 ```{r}
 # See current state
-oxalis_trees
+orit_trees
 # Remove outlying trees
-oxalis_trees[c("T471", "T639", "T654")] <- NULL
+orit_trees[c("T377", "T432", "T487")] <- NULL
 # See after removal
-oxalis_trees
+orit_trees
 ```
 
 - Of course, think what could cause observed difference...
   - Problem in lab?
   - Paralog? ILS? HGT? ... ?
   - Try to BLAST the gene
-
-### PCoA from topographical distances
-
-![PCoA from topographical distances.](img/pcoa-trees.png)
 
 ### kdetrees --- identification of outlying trees I
 
@@ -413,12 +400,12 @@ oxalis_trees
 library("kdetrees")
 ?kdetrees # See options
 # Run main function - play with parameter k
-oxalis_kde <- kdetrees(trees = oxalis_trees, k = 0.4,
+orit_kde <- kdetrees(trees = orit_trees, k = 0.9,
   distance = "dissimilarity", topo.only = FALSE, greedy = TRUE)
 # See results
-oxalis_kde
-plot(oxalis_kde)
-hist(oxalis_kde)
+orit_kde
+plot(orit_kde)
+hist(orit_kde)
 ```
 
 ### kdetrees --- identification of outlying trees II
@@ -431,19 +418,19 @@ hist(oxalis_kde)
 
 ```{r}
 # See removed trees
-plot(oxalis_kde[["outliers"]])
+plot(orit_kde[["outliers"]])
 # Save removed trees
-write.tree(phy = oxalis_kde[["outliers"]],
-  file = "oxalis_trees_outliers.nwk")
+write.tree(phy = orit_kde[["outliers"]],
+  file = "orit_trees_outliers.nwk")
 # Save kdetrees report
-write.table(x = as.data.frame(x = oxalis_kde),
-  file = "oxalis_trees_scores.tsv", quote = FALSE, sep = "\t")
+write.table(x = as.data.frame(x = orit_kde),
+  file = "orit_trees_scores.tsv", quote = FALSE, sep = "\t")
 # Extract passing trees
-oxalis_trees_good <- oxalis_trees[names(oxalis_trees) %in%
-  names(oxalis_kde[["outliers"]]) == FALSE]
-oxalis_trees_good
+orit_trees_good <- orit_trees[names(orit_trees) %in%
+  names(orit_kde[["outliers"]]) == FALSE]
+orit_trees_good
 # Save passing trees
-write.tree(phy = oxalis_trees_good, file = "trees_good.nwk")
+write.tree(phy = orit_trees_good, file = "trees_good.nwk")
 ```
 
 ### Consensus tree
@@ -453,40 +440,37 @@ write.tree(phy = oxalis_trees_good, file = "trees_good.nwk")
 
 ```{r}
 # Consenus tree (50% rule)
-oxalis_tree_con <- ape::consensus(oxalis_trees_rooted, p = 0.5,
+orit_tree_con <- ape::consensus(orit_trees_rooted, p = 0.5,
   check.labels = TRUE)
-print.phylo(oxalis_tree_con)
+print.phylo(orit_tree_con)
 # Plot the tree
-plot.phylo(oxalis_tree_con, edge.width = 2, label.offset = 0.3)
+plot.phylo(orit_tree_con, edge.width = 2, label.offset = 0.3)
 axisPhylo(side = 1)
 ```
-
-### Simple consensus tree
-
-![Simple consensus tree.](img/oxalis-cons.png)
 
 ### Species tree --- all trees must be ultrametric
 
 ```{r}
 # Species tree
-# All trees must be ultrametric - chronos scale them
-oxalis_trees_ultra <- lapply(X = oxalis_trees_rooted, FUN = chronos,
-  model = "correlated")
-class(oxalis_trees_ultra) <- "multiPhylo"
+# All trees must be ultrametric - chronos() fails on trees with
+# zero-length branches, force.ultrametric() is robust
+orit_trees_ultra <- lapply(X = orit_trees_rooted,
+  FUN = force.ultrametric, method = "extend")
+class(orit_trees_ultra) <- "multiPhylo"
 # Mean distances
 ?speciesTree # See underlying method
-oxalis_tree_sp_mean <- speciesTree(x = oxalis_trees_ultra, FUN = mean)
-print.phylo(oxalis_tree_sp_mean)
+orit_tree_sp_mean <- speciesTree(x = orit_trees_ultra, FUN = mean)
+print.phylo(orit_tree_sp_mean)
 # Plot the tree
-plot.phylo(oxalis_tree_sp_mean, edge.width = 2, label.offset = 0.01)
-edgelabels(text = round(oxalis_tree_sp_mean[["edge.length"]], digits = 2),
+plot.phylo(orit_tree_sp_mean, edge.width = 2, label.offset = 0.01)
+edgelabels(text = round(orit_tree_sp_mean[["edge.length"]], digits = 2),
   frame = "none", col = "red", bg = "none")
 axisPhylo(side = 1)
 ```
 
 ### Species tree
 
-![Species tree.](img/oxalis-sp.png)
+![Species tree.](img/orit-sp.png)
 
 ### Parsimony super tree
 
@@ -494,15 +478,23 @@ axisPhylo(side = 1)
 # Parsimony super tree
 library("phytools")
 ?mrp.supertree # See details
-oxalis_tree_sp <- mrp.supertree(tree = oxalis_trees_rooted,
+orit_tree_sp <- mrp.supertree(tree = orit_trees_rooted,
   method = "optim.parsimony", rooted = TRUE)
-print.phylo(oxalis_tree_sp)
-plot.phylo(oxalis_tree_sp, edge.width = 2, label.offset = 0.01)
+orit_tree_sp <- root.phylo(phy = orit_tree_sp,
+  outgroup = "Linochilus-rupestris_DIx003xX", resolve.root = TRUE)
+print.phylo(orit_tree_sp)
+plot.phylo(orit_tree_sp, edge.width = 2, label.offset = 0.01)
 axisPhylo(side = 1)
-?phangorn::superTree # Similar function
-?phangorn::coalSpeciesTree
+title("Parsimony super tree")
+# Similar function
+?phangorn::superTree
 # Has coalescence model to handle multiple individuals per species
+?phangorn::coalSpeciesTree
 ```
+
+### Parsimony super tree
+
+![Parsimony super tree](img/orit-pars.png)
 
 <!--
 # TODO STAR and STEAC species trees
@@ -513,88 +505,71 @@ axisPhylo(side = 1)
 phybase, STAR, STEAC --- Package [phybase](https://github.com/lliu1871/phybase) ([citation](https://academic.oup.com/bioinformatics/article/26/7/962/212978)) implements several methods of building of species tree ouf of list of gene trees (and some functions to manipulate trees, data, etc.) --- we try [STAR](https://www.liebertpub.com/doi/abs/10.1089/cmb.2012.0101) and [STEAC](https://academic.oup.com/sysbio/article/58/5/468/1635625)
 -->
 
-### Parsimony super tree
-
-![Parsimony super tree](img/oxalis-pars.png)
-
-### Networks
+### Phylogenetic betworks
 
 ```{r}
-# Networks
+# Phylogenetic networks
 # All tips must be in all trees
 library("phangorn")
-oxalis_tree_net <- consensusNet(oxalis_trees_rooted, prob = 0.25)
-plot(x = oxalis_tree_net, planar = FALSE, type = "2D", use.edge.length =
-  TRUE, show.tip.label = TRUE, show.edge.label = TRUE, show.node.label =
-  TRUE, show.nodes = TRUE, edge.color = "black", tip.color = "blue")
+orit_tree_net <- consensusNet(orit_trees_rooted, prob = 0.25)
 # 2D
-plot(x = oxalis_tree_net, planar = FALSE, type = "3D", use.edge.length =
-  TRUE, show.tip.label = TRUE, show.edge.label = TRUE, show.node.label =
-  TRUE, show.nodes = TRUE, edge.color = "black", tip.color = "blue")
+plot(x = orit_tree_net, planar = FALSE, type = "2D",
+  use.edge.length = TRUE, show.tip.label = TRUE,
+  show.edge.label = TRUE, show.node.label = TRUE,
+  show.nodes = TRUE, edge.color = "black", tip.color = "blue")
 # 3D
+plot(x = orit_tree_net, planar = FALSE, type = "3D",
+  use.edge.length = TRUE, show.tip.label = TRUE,
+  show.edge.label = TRUE, show.node.label = TRUE,
+  show.nodes = TRUE, edge.color = "black", tip.color = "blue")
 ```
 
 ### Phylogenetic network
 
-![Phylogenetic network.](img/oxalis-net.png)
+![Phylogenetic network.](img/orit-net.png)
+
+## Comparisons
 
 ### Density tree I
 
 ```{r}
 # Density tree
 # Prepare list of trees to show
-hauss_nj_trees <- list(hauss_nj, hauss_nj_bruvo, hauss_nj_rooted)
-hauss_nj_trees <- lapply(X = hauss_nj_trees, FUN = compute.brlen)
-hauss_nj_trees <- lapply(X = hauss_nj_trees, FUN = chronos)
-class(hauss_nj_trees) <- "multiPhylo"
 # The trees should be (otherwise plotting works, but may be more ugly)...
-is.rooted(hauss_nj_trees) # rooted,
-is.ultrametric(hauss_nj_trees) # ultrametric and
-is.binary(hauss_nj_trees) # binary bifurcating.
-```
-
-### Density tree II
-
-```{r}
+is.rooted(orit_trees_ultra) # rooted,
+is.ultrametric(orit_trees_ultra) # ultrametric and
+is.binary(orit_trees_ultra) # binary bifurcating.
 # Plotting has various options, play with it
-phangorn::densiTree(x = hauss_nj_trees, direction = "downwards",
-  scaleX = TRUE, col = rainbow(3), width = 5, cex = 1.5)
-densiTree(x = hauss_nj_trees, direction = "upwards", scaleX = TRUE,
-  width = 5)
-densiTree(x = hauss_nj_trees, scaleX = TRUE, width = 5, cex = 1.5)
+densiTree(x = orit_trees_ultra[1:10], direction = "downwards",
+  scaleX = TRUE, col = rainbow(10), width = 5, cex = 1.5, alpha = 0.1)
+densiTree(x = orit_trees_ultra[1:10], direction = "upwards",
+  scaleX = TRUE, width = 5, alpha = 0.1)
+densiTree(x = orit_trees_ultra[1:10], scaleX = TRUE,
+  width = 5, cex = 1.5, alpha = 0.1)
+# The trees are extremely discordant...
 ?phangorn::densiTree
 ?phytools::densityTree
 ```
 
 ### Density tree III
 
-![Density trees.](img/oxalis_density_phangorn.png)
+![Density trees.](img/orit_density_phangorn.png)
 
 ### Density tree IV
 
 ```{r}
 # Another version for comparing several trees
-phytools::densityTree(trees = oxalis_trees_ultra, fix.depth = TRUE,
-  use.gradient = TRUE, alpha = 0.5, lwd = 4)
-# Probably to much noise... :-?
-phytools::densityTree(trees = oxalis_trees_ultra[1:3],
-  fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4)
-# Nice selection
-phytools::densityTree(trees = oxalis_trees_ultra[c(2, 4, 6, 7)],
-  fix.depth = TRUE, use.gradient = TRUE, alpha = 0.5, lwd = 4)
-# Nice selection
+densityTree(trees = orit_trees_ultra[1:10], fix.depth = TRUE,
+  use.gradient = TRUE, alpha = 0.5, lwd = 4) # Probably to much noise... :-?
 ```
 
-### Density tree
-
-![Density tree.](img/oxalis_density_phytools.png)
+![Density tree.](img/orit_density_phytools.png)
 
 ### Kronoviz --- see all trees on same scale
 
 ```{r}
-# Plot all trees on same scale
-kronoviz(x = oxalis_trees_rooted, layout = length(oxalis_trees_rooted),
-  horiz = TRUE)
+# Plot trees on same scale (first 30 - all would not fit the device)
+kronoviz(x = orit_trees_rooted[1:20], horiz = TRUE)
 # Close graphical device to cancel division of plotting device
 dev.off()
 ```
@@ -610,14 +585,14 @@ dev.off()
 
 ```{r}
 # Compare topology of the species trees - basically outputs TRUE/FALSE
-all.equal.phylo(oxalis_tree_sp, oxalis_tree_sp_mean,
+all.equal.phylo(orit_tree_sp, orit_tree_sp_mean,
   use.edge.length = FALSE)
 ?all.equal.phylo # Use to see comparison possibilities
 # Plot two trees with connecting lines
 # We need 2 column matrix with tip labels
-tips_labels <- matrix(data = c(sort(oxalis_tree_sp[["tip.label"]]),
-  sort(oxalis_tree_sp_mean[["tip.label"]])),
-  nrow = length(oxalis_tree_sp[["tip.label"]]), ncol = 2)
+tips_labels <- matrix(data = c(sort(orit_tree_sp[["tip.label"]]),
+  sort(orit_tree_sp_mean[["tip.label"]])),
+  nrow = length(orit_tree_sp[["tip.label"]]), ncol = 2)
 tips_labels
 ```
 
@@ -626,41 +601,33 @@ tips_labels
 ```{r}
 # Draw a tree - play with graphical parameters and use rotate = TRUE
 # to be able to adjust fit manually
-cophyloplot(x = ladderize(oxalis_tree_sp), y = ladderize(
-  oxalis_tree_sp_mean), assoc = tips_labels, use.edge.length = FALSE,
+cophyloplot(x = ladderize(orit_tree_sp), y = ladderize(
+  orit_tree_sp_mean), assoc = tips_labels, use.edge.length = FALSE,
   space = 60, length.line = 1, gap = 2, type = "phylogram",
   rotate = TRUE, col = "red", lwd = 1.5, lty = 2)
 title("Comparing the trees\nParsimony super tree\tSpecies tree")
-legend("topleft", legend = "Red lines\nconnect tips", text.col = "red",
-  cex = 0.75, bty = "n", x.intersp = -2, y.intersp = -2)
 ```
 
-### Cophyloplot comparing two trees
+### Cophyloplot plot
 
-- `ladderize()` pre-sorts tips in the tree --- it can help to `cophyloplot()` to reduce crossings
-- `cophyloplot()` has not any optimization to plot the lines
-- Automatic plot is usually not perfect --- there use to be unneeded crossing lines --- `rotate = TRUE` is recommended to can fix this manually by clicking to the nodes
-- `cophyloplot()` has similar parameters like `plot.phylo()` --- play with it and/or adjust in graphical editor
-- Other options are in package [dendextend](https://CRAN.R-project.org/package=dendextend)
-
-### Cophylo plot
-
-![Cophylo plot.](img/cophyloplot.png)
+![Cophyloplot (ape).](img/cophyloplot.png)
 
 ### Alternative implementation --- phytools::cophylo
 
 ```{r}
 # Alternative implementation
-oxalis_cophylo <- cophylo(tr1 = oxalis_tree_sp, tr2 = oxalis_tree_sp_mean,
-  assoc = (cbind(sort(oxalis_tree_sp$tip.label),
-  sort(oxalis_tree_sp$tip.label))), rotate = TRUE)
-plot.cophylo(x = oxalis_cophylo, lwd = 2, link.type = "curved")
+orit_cophylo <- cophylo(tr1 = orit_tree_sp, tr2 = orit_tree_sp_mean,
+  assoc = (cbind(sort(orit_tree_sp$tip.label),
+  sort(orit_tree_sp$tip.label))), rotate = TRUE)
+plot.cophylo(x = orit_cophylo, lwd = 2, link.type = "curved")
 title("Comparisson of species tree (left) and parsimony supertree (right)")
 ```
 
 ### Phytools cophylo plot
 
 ![Phytools cophylo plot.](img/cophylo.png)
+
+## Notes about plotting the trees
 
 ### Change orientation of plots
 
@@ -671,9 +638,9 @@ title("Comparisson of species tree (left) and parsimony supertree (right)")
 ?par
 ?points
 par(mfrow = c(1, 2)) # Plot two plots in one row
-plot.phylo(x = hauss_nj, type = "cladogram", use.edge.length = FALSE,
+plot.phylo(x = orit_nj, type = "cladogram", use.edge.length = FALSE,
   direction = "rightwards")
-plot.phylo(x = hauss_nj, type = "cladogram", use.edge.length = FALSE,
+plot.phylo(x = orit_nj, type = "cladogram", use.edge.length = FALSE,
   direction = "leftwards")
 dev.off() # Close graphical device to cancel par() settings
 ```
@@ -704,9 +671,12 @@ add.scale.bar()
 
 ![Higlight tip labels.](img/highlight.png)
 
+## Tasks
+
 ### Trees tasks
 
 1. Import/export some tree(s), preferably your data you are working with. Try various plotting options.
-2. Try various displays of some tree(s) from phytools dataset (see `data(package="phytools")`).
-3. Use some method to analyze Apicomplexa trees (see `?kdetrees::apicomplexa`) or some your data. Find discordant trees and try to construct species tree from the set of gene trees.
-4. Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your or test data.
+2. Load set of trees of South African *Oxalis* spp. <https://soubory.trapa.cz/rcourse/oxalis.nwk>, save it as `oxalis_trees` and try some of the above analysis with it.
+3. Try various displays of some tree(s) from phytools dataset (see `data(package="phytools")`).
+4. Use some method to analyze Apicomplexa trees (see `?kdetrees::apicomplexa`) or some your data. Find discordant trees and try to construct species tree from the set of gene trees.
+5. Browse <https://blog.phytools.org/> for a while. Do you find there some interesting/useful display? Try something with your or test data.
