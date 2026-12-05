@@ -38,6 +38,7 @@ plot.phylo(shorebird.tree)
 # The tree must be fully bifurcating for most of methods
 # multi2di randomly splits polytomies into bifurcating topology
 shorebird_tree <- multi2di(phy = shorebird.tree)
+shorebird_tree$edge.length[shorebird_tree$edge.length == 0] <- 1e-8
 # See result
 plot.phylo(shorebird_tree)
 ```
@@ -382,18 +383,18 @@ library("picante")
 # while K values greater than 1 indicate strong phylogenetic signal and
 # conservatism of traits.
 # It requires named vector of trait values
-shorebird_mmass <- shorebird.data[["M.Mass"]]
-names(shorebird_mmass) <- rownames(shorebird.data)
-shorebird_mmass
+shorebird.data[["M.Mass"]] <- shorebird.data[["M.Mass"]]
+names(shorebird.data[["M.Mass"]]) <- rownames(shorebird.data)
+shorebird.data[["M.Mass"]]
 ```
 
 ### Analyze, including multiple traits in once
 
 ```{r}
 # Bloomberg's K statistics
-Kcalc(x = shorebird_mmass, phy = shorebird_tree, checkdata = TRUE)
+Kcalc(x = shorebird.data[["M.Mass"]], phy = shorebird_tree, checkdata = TRUE)
 # Test with permutations
-phylosignal(x = shorebird_mmass, phy = shorebird_tree, reps = 1000,
+phylosignal(x = shorebird.data[["M.Mass"]], phy = shorebird_tree, reps = 1000,
   checkdata = TRUE)
 # Analyze multiple traits in once with multiPhylosignal, it requires
 # data frame of numerical values
@@ -420,11 +421,11 @@ Cl.size  0.673523     8.397776e-03          3.323744e-02    0.000999001...
 library("phytools")
 ?phylosig # See for details
 # Test for phylogenetic signal (here without SE)
-phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "K",
+phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]], method = "K",
   test = TRUE, nsim = 1000)
-plot(phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "K",
+plot(phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]], method = "K",
   test = TRUE, nsim = 1000))
-phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "lambda",
+phylosig(tree = shorebird_tree, x = shorebird.data[["M.Mass"]], method = "lambda",
   test = TRUE)
 ```
 
@@ -437,55 +438,36 @@ phylosig(tree = shorebird_tree, x = shorebird_mmass, method = "lambda",
 # phylosig() can be used as an alternative to phylosignal() - the functions
 # are similar in basic usage
 # Examples of usage of GLS for testing of phylogenetic signal
-summary(gls(model = shorebird_mmass ~ 1, correlation =
+summary(gls(model = shorebird.data[["M.Mass"]] ~ 1, correlation =
   corBrownian(value = 1, phy = shorebird_tree)))
-summary(pgls(formula = shorebird_mmass ~ 1, data = comparative.data(phy =
+summary(pgls(formula = shorebird.data[["M.Mass"]] ~ 1, data = comparative.data(phy =
   shorebird_tree, data = as.data.frame(cbind(shorebird.data[["M.Mass"]],
   shorebird.data[["Species"]])), names.col = V2, vcv = TRUE)))
 ```
 
 ## Ancestral state
 
-### Training data I
+### Training data
 
 ```{r}
-# Loading data - morphological characteristics of Acer species
-# Ackerly & Donoghue (1998) https://doi.org/10.1086/286208
-data(maples, package = "adephylo")
-?adephylo::maples
-# Process the phylogenetic tree
-# maples data provide tree as plain text in NEWICK,
-# must be imported into the phylo object
-maples_tree <- read.tree(text = maples[["tre"]])
-maples_tree
-plot.phylo(maples_tree)
-# For plenty of analysis it must be fully resolved (bifurcating),
-# rooting and ultrametricity often helps
-is.binary.phylo(maples_tree)
-is.rooted.phylo(maples_tree)
-is.ultrametric.phylo(maples_tree)
-```
-
-### Training data II
-
-```{r}
-# See the character matrix
-head(maples[["tab"]])
-maples_data <- maples[["tab"]][, 1:30]
-head(maples_data)
-summary(maples_data)
-# Maples mature height (m)
-maples_height <- maples[["tab"]][["MatHt"]]
-names(maples_height) <- rownames(maples[["tab"]])
-maples_height
-# Maples seed size (mg)
-maples_sdsz <- maples[["tab"]][["SdSz"]]
-names(maples_sdsz) <- rownames(maples[["tab"]])
-maples_sdsz
-# Maples leaf + petiole length (mm)
-maples_lfpt <- maples[["tab"]][["LfPt"]]
-names(maples_lfpt) <- rownames(maples[["tab"]])
-maples_lfpt
+# Shorebird male mass (g)
+shorebird_mmass <- shorebird.data[["M.Mass"]]
+names(shorebird_mmass) <- shorebird.data[["Species"]]
+# Sort the values in the order of tips in the tree
+shorebird_mmass <- shorebird_mmass[shorebird_tree[["tip.label"]]]
+shorebird_mmass
+# Shorebird female mass (g)
+shorebird_fmass <- shorebird.data[["F.Mass"]]
+names(shorebird_fmass) <- shorebird.data[["Species"]]
+# Sort the values in the order of tips in the tree
+shorebird_fmass <- shorebird_fmass[shorebird_tree[["tip.label"]]]
+shorebird_fmass
+# Shorebird egg mass (g)
+shorebird_eggmass <- shorebird.data[["Egg.Mass"]]
+names(shorebird_eggmass) <- shorebird.data[["Species"]]
+# Sort the values in the order of tips in the tree
+shorebird_eggmass <- shorebird_eggmass[shorebird_tree[["tip.label"]]]
+shorebird_eggmass
 ```
 
 ### Ancestral state reconstruction
@@ -494,13 +476,13 @@ maples_lfpt
 - `ace()` can handle continuous as well as discrete data
 
 ```{r}
-# By default performs estimation for continuous characters assuming a
-# Brownian motion model fit by maximum likelihood
+# By default performs estimation for continuous characters
+# assuming a Brownian motion model fit by maximum likelihood
 library("ape")
 ?ace # See for possible settings
-maples_height_ace <- ace(x = maples_height, phy = maples_tree,
-  type = "continuous", method = "REML", corStruct =
-  corBrownian(value = 1, phy = maples_tree))
+shorebird_ace_mmass <- ace(x = shorebird_mmass, phy = shorebird_tree,
+  type = "continuous", method = "REML",
+  corStruct = corBrownian(value = 1, phy = shorebird_tree))
 ```
 
 ### Results of ancestral state reconstruction
@@ -508,12 +490,12 @@ maples_height_ace <- ace(x = maples_height, phy = maples_tree,
 ```{r}
 # See result - reconstructions are in $ace slot - to be plotted
 # on nodes - 1st column are node numbers
-maples_height_ace
+shorebird_ace_mmass
 # Plot it
-plot.phylo(x = maples_tree, lwd = 2, cex = 0.75)
-tiplabels(maples_height, adj = c(1, 0), frame = "none", col = "blue",
+plot.phylo(x = shorebird_tree, lwd = 2, cex = 0.75)
+tiplabels(shorebird_mmass, adj = c(1, 0), frame = "none", col = "blue",
   cex = 0.75)
-nodelabels(round(maples_height_ace[["ace"]], digits = 2),
+nodelabels(round(shorebird_ace_mmass[["ace"]], digits = 2),
   frame = "none", col = "red", cex = 0.75)
 ```
 
@@ -545,13 +527,13 @@ nodelabels(round(maples_height_ace[["ace"]], digits = 2),
 ```{r}
 # ML estimation of a continuous trait
 ?fastAnc
-maples_height_fa <- fastAnc(tree = maples_tree,
-  x = maples_height, vars = FALSE, CI = TRUE)
-maples_height_fa
-plot.phylo(x = maples_tree, edge.width = 2, cex = 0.75)
-tiplabels(maples_height, adj = c(1, 0), frame = "none",
+shorebird_mmass_fa <- fastAnc(tree = shorebird_tree,
+  x = shorebird_mmass, vars = FALSE, CI = TRUE)
+shorebird_mmass_fa
+plot.phylo(x = shorebird_tree, edge.width = 2, cex = 0.75)
+tiplabels(shorebird_mmass, adj = c(1, 0), frame = "none",
   col = "blue", cex = 0.75)
-nodelabels(round(maples_height_fa[["ace"]], digits = 2),
+nodelabels(round(shorebird_mmass_fa[["ace"]], digits = 2),
   frame = "none", col = "red", cex = 0.75)
 ```
 
@@ -560,14 +542,14 @@ nodelabels(round(maples_height_fa[["ace"]], digits = 2),
 ```{r}
 # ACE for Brownian evolution with directional trend
 ?anc.trend
-maples_height_ac <- anc.trend(tree = maples_tree, x = maples_height,
-  maxit = 1000000)
-maples_height_ac
+shorebird_mmass_ac <- anc.trend(tree = shorebird_tree,
+  x = shorebird_mmass, maxit = 1000000)
+shorebird_mmass_ac
 # ACE for Brownian evolution using likelihood
 ?anc.ML
-maples_height_ml <- anc.ML(tree = maples_tree, x = maples_height,
-  maxit = 1000000, model = "BM")
-maples_height_ml
+shorebird_mmass_ml <- anc.ML(tree = shorebird_tree,
+  x = shorebird_mmass, maxit = 1000000, model = "BM")
+shorebird_mmass_ml
 ```
 
 ### Ancestral state reconstruction by phytools
@@ -579,36 +561,39 @@ maples_height_ml
 ```{r}
 # Bayesian ancestral character estimation
 ?anc.Bayes
-maples_height_bayes <- anc.Bayes(tree = maples_tree, x = maples_height,
-  ngen = 1000000)
+shorebird_mmass_bayes <- anc.Bayes(tree = shorebird_tree,
+  x = shorebird_mmass, ngen = 1000000)
 # Use more MCMC generations
-maples_height_bayes
+shorebird_mmass_bayes
 # Get end (discard ca. first 20%) of ancestral states from Bayesian
 # posterior distribution (it should converge to certain values)
-tail(maples_height_bayes[["mcmc"]])
-dim(maples_height_bayes[["mcmc"]])
+tail(shorebird_mmass_bayes[["mcmc"]])
+dim(shorebird_mmass_bayes[["mcmc"]])
 # Get means of ancestral states from Bayesian posterior distribution
-maples_height_bayes_anc <-colMeans(
-  maples_height_bayes[["mcmc"]][2001:nrow(maples_height_bayes[["mcmc"]]),
-  as.character(1:maples_tree$Nnode + length(maples_tree$tip.label))])
+shorebird_mmass_bayes_anc <-colMeans(
+  shorebird_mmass_bayes[["mcmc"]][2001:nrow(shorebird_mmass_bayes[["mcmc"]]),
+  as.character(1:shorebird_tree$Nnode +
+  length(shorebird_tree$tip.label))])
 # Plot the ancestral states from posterior distribution (it should
 # converge to certain values)
-plot(maples_height_bayes)
+plot(shorebird_mmass_bayes)
 ```
 
 ### Bayesian ancestral character estimation II
 
 ```{r}
-maples_height_bayes_anc
+shorebird_mmass_bayes_anc
 # Statistics of reconstructed values
-summary(maples_height_bayes[["mcmc"]][2001:nrow(maples_height_bayes[[
-  "mcmc"]]), as.character(1:maples_tree$Nnode + length(
-  maples_tree$tip.label))])
+summary(
+  shorebird_mmass_bayes[["mcmc"]][2001:nrow(
+  shorebird_mmass_bayes[["mcmc"]]),
+  as.character(1:shorebird_tree$Nnode +
+  length(shorebird_tree$tip.label))])
 # Plot the tree and reconstructed ancestral states
-plot.phylo(x = maples_tree, edge.width = 2, cex = 2)
-tiplabels(maples_height, adj = c(1, 0), col = "blue", bg = "yellow",
-  cex = 1.5)
-nodelabels(round(x = maples_height_bayes_anc, digits = 2), cex = 1.5)
+plot.phylo(x = shorebird_tree, edge.width = 2)
+tiplabels(shorebird_mmass, adj = c(1, 0), col = "blue",
+  bg = "yellow")
+nodelabels(round(x = shorebird_mmass_bayes_anc, digits = 2))
 ```
 
 ### Bayesian ancestral state reconstruction
@@ -620,11 +605,11 @@ nodelabels(round(x = maples_height_bayes_anc, digits = 2), cex = 1.5)
 ```{r}
 # Continuous map
 ?contMap
-contMap(tree = maples_tree, x = maples_height)
+contMap(tree = shorebird_tree, x = shorebird_mmass)
 # Change colors with setMap()
-maples_contmap <- setMap(x = contMap(tree = maples_tree,
-  x = maples_height), colors = c("white", "black"))
-plot(maples_contmap)
+shorebird_contmap <- setMap(x = contMap(tree = shorebird_tree,
+  x = shorebird_mmass), colors = c("white", "black"))
+plot(shorebird_contmap)
 # See ?par for more settings
 ```
 
@@ -642,10 +627,10 @@ plot(maples_contmap)
 
 ```{r}
 library("adephylo")
-table.phylo4d(x = phylo4d(x = maples_tree, tip.data = maples_data),
+table.phylo4d(x = phylo4d(x = shorebird_tree, tip.data = shorebird.data),
   treetype = "cladogram", symbol = "circles", scale = FALSE,
   ratio.tree = 0.5)
-table.phylo4d(x = phylo4d(x = maples_tree, tip.data = maples_data),
+table.phylo4d(x = phylo4d(x = shorebird_tree, tip.data = shorebird.data),
   treetype = "cladogram", symbol = "circles", scale = TRUE,
   ratio.tree = 0.5)
 ```
@@ -659,11 +644,16 @@ table.phylo4d(x = phylo4d(x = maples_tree, tip.data = maples_data),
 **Vertical axis shows character values**
 
 ```{r}
-phenogram(tree = maples_tree, x = maples_height, ftype = "i",
-  colors = "red", main = "Maples adult heights")
-fancyTree(tree = maples_tree, type = "phenogram95", x = maples_height,
-  ftype = "i", main = "95-percentile of Maples adult heights")
+phenogram(tree = shorebird_tree, x = shorebird_mmass, ftype = "i",
+  colors = "red", main = "Shorebird male mass")
+fancyTree(tree = shorebird_tree, type = "phenogram95",
+  x = shorebird_mmass, ftype = "i",
+  main = "95-percentile of shorebird male mass")
 ```
+
+### Phenograms
+
+![Phenograms.](img/phenogram.png)
 
 <!--
 ```{r}
@@ -674,10 +664,6 @@ dtt(phy = shorebird_tree, data = primates.body, nsim = 1000)
 ltt(tree = shorebird_tree, plot = TRUE, drop.extinct = FALSE, log.lineages = TRUE, gamma = TRUE)
 ```
 -->
-
-### Phenograms
-
-![Phenograms.](img/phenogram.png)
 
 ### Display 2 continuous characters in space and 3D tree connecting them
 

@@ -197,7 +197,6 @@ data(shorebird) # Loading the data
 ?adegenet::rupica
 ?caper::shorebird
 ?ape::carnivora
-?adephylo::maples
 ```
 
 ### Our data... {.allowframebreaks}
@@ -227,11 +226,9 @@ data(shorebird) # Loading the data
   - Sequence of influenza from USA sampled in several years (package adegenet, part of its vignette)
   - SSRs genotypes of cattle breeds, `?adegenet::microbov` --- population genetics (genetic structure)
   - *Rupicapra rupicapra* (Bovidae) SSRs genotypes from French Bauges mountains, `?adegenet::rupica` --- spatial genetics (spatial distribution of genotypes and their relationships)
-  - Morphological traits and phylogeny of 17 *Acer* species, `?adephylo::maples` --- phylogeny and correlated evolution of characters
   - Morphological traits of Carnivora, `?ape::carnivora` --- life history patterns: allometric, phylogenetic and ecological associations
   - Measurements of *Iris setosa*, *I. versicolor* and *I. virginica*, `?iris` --- measurements of morphological characters, their correlations and differences among species
   - Phylogeny and morphological traits of shorebirds, `?caper::shorebird` --- comparative evolution of characters
-  - Morphological data and phylogeny of *Acer* species, `?adephylo::maples` --- comparative evolution of characters
 - Work with microsatellites is in most cases (except some methods taking advance from microsatellite mutational nature) same as with presence-absence data and methods can handle both data types in nearly same fashion
   - Examples are shown mainly with microsatellites, but another (sequencing, presence/absence, ...) data are used in same way --- try it
 - Distance-based methods are same regardless input data on the beginning (microsatellites, PA, DNA sequences, ...)
