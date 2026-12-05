@@ -586,12 +586,13 @@ update.packages(ask = FALSE)
 install.packages(pkgs = c("ade4", "adegenet", "adegraphics", "adephylo",
   "adespatial", "ape", "BiocManager", "caper", "corrplot", "devtools",
   "gee", "geiger", "ggplot2", "gplots", "hierfstat", "ips", "kdetrees", 
-  "lattice", "mapdata", "mapplots", "mapproj", "maps", "nlme", "PBSmapping",
-  "pegas", "permute", "phangorn", "philentropy", "phylobase", "phytools",
-  "picante", "plotrix", "poppr", "raster", "rentrez", "rgl", "RgoogleMaps",
-  "Rmpi", "rworldmap", "rworldxtra", "seqinr", "sf", "shapefiles", "snow",
-  "sp", "spdep", "splancs", "StAMPP", "TeachingDemos", "tripack", "vcfR",
-  "vegan"), repos = "https://cloud.r-project.org", dependencies = "Imports")
+  "lattice", "mapdata", "mapplots", "mapproj", "maps", "maptools",
+  "nlme", "PBSmapping", "pegas", "permute", "phangorn", "philentropy",
+  "phylobase", "phytools", "picante", "plotrix", "poppr", "raster",
+  "rentrez", "rgl", "RgoogleMaps", "Rmpi", "rworldmap", "rworldxtra",
+  "seqinr", "sf", "shapefiles", "snow", "sp", "spdep", "splancs",
+  "StAMPP", "tripack", "vcfR", "vegan"),
+  repos = "https://cloud.r-project.org", dependencies = "Imports")
 ?install.packages # See for more options
 ```
 

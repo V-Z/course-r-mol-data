@@ -767,6 +767,9 @@ library("poppr")
 orit_genind
 orit_genind_cor <- missingno(pop = orit_genind, type = "loci",
   cutoff = 0.15, quiet = FALSE)
+# ONLY FOR TEST DATA - REPPLACE MISSING VALUES BY POP MEANS
+orit_genind_cor <- missingno(pop = orit_genind_cor, type = "mean",
+  cutoff = 0.01, quiet = FALSE) # NOTE USE WITH CAUTION
 orit_genind_cor
 # Create loci object out of genind
 orit_loci <- genind2loci(x = orit_genind_cor)
@@ -774,15 +777,15 @@ orit_loci
 # Convert vcfR into genlight
 orit_genlight <- vcfR2genlight(x = orit_vcf, n.cores = 1)
 orit_genlight
-# Allow only 15% of missing data
-orit_genlight_cor <- orit_genlight[, which(apply(as.matrix(
-  orit_genlight), 2, function(x) mean(is.na(x))) <= 0.2)]
-orit_genlight_cor
 ```
 
 ### Convert vcfR into DNAbin
 
 ```{r}
+# Allow only 15% of missing data
+orit_genlight_cor <- orit_genlight[, which(apply(as.matrix(
+  orit_genlight), 2, function(x) mean(is.na(x))) <= 0.2)]
+orit_genlight_cor
 # VCFr to DNAbin
 ?vcfR2DNAbin # There are various options how to process variants in VCF
 orit_dnabin <- vcfR2DNAbin(x = orit_vcf,

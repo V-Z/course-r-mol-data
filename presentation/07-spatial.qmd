@@ -13,6 +13,29 @@ Genes in spatial context...
 - Plenty of options with plotting maps, including interactive maps (e.g. with [R Leaflet](https://rstudio.github.io/leaflet/))
 - There are unlimited possibilities with connections with GIS software - check specialized courses and literature...
 
+### Prepare connectivity network
+
+- Plenty of implementations calculated along connectivity network
+
+```{r}
+# Load required libraries
+library("adegenet")
+library("spdep")
+# Creates connection network
+orit_connectivity <- chooseCN(xy = orit_genind_cor$other$xy,
+  type = 5, d1 = 0, d2 = 15, plot.nb = TRUE,
+  result.type = "listw", edit.nb = FALSE)
+orit_connectivity
+# See various methods of construction of the connectivity network
+?chooseCN
+```
+
+### Connectivity network
+
+![Connectivity network.](img/orit_choosecn.png)
+
+## Moran's index
+
 ### Moran's *I*
 
 - "Only" autocorrelation index --- no genetic/evolutionary model involved --- sometimes criticized as biologically irrelevant mechanism
@@ -21,184 +44,83 @@ Genes in spatial context...
 - Calculations are done according to matrix of geographic distances, or connectivity network connecting individuals/populations (created by `chooseCN`) --- carefully check its options and try several parameters
 - Pay attention which hypothesis is tested (i.e. if lower, greater or two-sided) --- similar to T-test
 
-### Connectivity network
-
-![Connectivity network.](img/orit_choosecn.png)
-
-### Calculation of Moran's *I* I
-
-<!--
-```{r}
-# Load required libraries
-library("adegenet")
-library("spdep")
-# Creates connection network
-hauss_connectivity <- chooseCN(xy = hauss_genind$other$xy, type = 5,
-  d1 = 0, d2 = 1, plot.nb = TRUE, result.type = "listw", edit.nb = FALSE)
-hauss_connectivity
-# Test of Moran's I for 1st PCoA axis
-moran.test(x = hauss_pcoa$li[, 1], listw = hauss_connectivity,
-  alternative = "greater", randomisation = TRUE)
-```
--->
+### Calculate Moran's *I* I
 
 ```{r}
-# Load required libraries
-library("adegenet")
-library("spdep")
-# Creates connection network
-orit_connectivity <- chooseCN(xy = orit_genind$other$xy, type = 5,
-  d1 = 0, d2 = 1, plot.nb = TRUE, result.type = "listw", edit.nb = FALSE)
-# moran.plot() needs region IDs for labels
-attr(orit_connectivity, "region.id") <- indNames(orit_genind)
-orit_connectivity
 # Test of Moran's I for 1st PCoA axis
 moran.test(x = orit_pcoa$li[, 1], listw = orit_connectivity,
   alternative = "greater", randomisation = TRUE)
 ```
 
-<!--
-```
-Moran I test under randomisation
-data:  hauss_pcoa$li[, 1]
-Moran I statistic standard deviate = -18.514, p-value = 1
-alternative hypothesis: greater
-sample estimates:
-Moran I statistic       Expectation          Variance
-    -0.5232003724     -0.0217391304      0.0007336276
-```
--->
+- Not significant --- we tested for **positive** correlation
 
 ```
-Moran I test under randomisation
-data:  orit_pcoa$li[, 1]
-Moran I statistic standard deviate = -18.514, p-value = 1
+	Moran I test under randomisation
+data:  orit_pcoa$li[, 1]  
+weights: orit_connectivity    
+Moran I statistic standard deviate = -25.089, p-value = 1
 alternative hypothesis: greater
 sample estimates:
-Moran I statistic       Expectation          Variance
-    -0.5232003724     -0.0217391304      0.0007336276
+Moran I statistic       Expectation          Variance 
+    -9.271437e-02     -5.617978e-03      1.205154e-05
 ```
 
 ### Calculation of Moran's *I* II
 
-<!--
 ```{r}
 # Plot the test for the 1st axis
-hauss_pcoa1_mctest <- moran.mc(x = hauss_pcoa[["li"]][, 1], listw =
-  hauss_connectivity, alternative = "greater", nsim = 1000)
-```
--->
-
-```{r}
-# Plot the test for the 1st axis
-orit_pcoa1_mctest <- moran.mc(x = orit_pcoa[["li"]][, 1], listw =
-  orit_connectivity, alternative = "greater", nsim = 1000)
-```
-
-<!--
-```
-hauss_pcoa1_mctest # Output:
-  Monte-Carlo simulation of Moran I
-data:  hauss_pcoa$li[, 1]
-weights: hauss_connectivity
-number of simulations + 1: 1001
-statistic = -0.5163, observed rank = 1, p-value = 0.999
-alternative hypothesis: greater
-```
--->
-
-```
-orit_pcoa1_mctest # Output:
-  Monte-Carlo simulation of Moran I
-data:  orit_pcoa$li[, 1]
-weights: orit_connectivity
-number of simulations + 1: 1001
-statistic = -0.5163, observed rank = 1, p-value = 0.999
-alternative hypothesis: greater
-```
-
-<!--
-```{r}
-# Plot the results, 2nd axis
-plot(hauss_pcoa1_mctest) # Plot of densitiy of permutations
-moran.plot(x = hauss_pcoa$li[, 1], listw = hauss_connectivity) # PC plot
-```
--->
-
-```{r}
+orit_pcoa1_mctest <- moran.mc(x = orit_pcoa[["li"]][, 1],
+  listw = orit_connectivity, alternative = "greater",
+  nsim = 1000)
+orit_pcoa1_mctest
 # Plot the results, 2nd axis
 plot(orit_pcoa1_mctest) # Plot of densitiy of permutations
 moran.plot(x = orit_pcoa$li[, 1], listw = orit_connectivity,
-  labels = FALSE) # PC plot
+  labels = FALSE)
 ```
-
-### Moran's *I* for our 1$^{st}$ axis isn't significant
 
 - Tested hypothesis "greater" --- **no** significant **positive** autocorrelation
 - If testing for hypothesis "less" --- significant **negative** autocorrelation --- individuals are significantly different
+- The data is species complex with unclear amount of gene flow among taxa
 
 ### Moran test for 1st axis
 
 ![Moran test for 1st axis.](img/orit_moran1.png)
 
-### Calculation of Moran's *I* (2$^{nd}$ axis)
+### Calculation of Moran's *I* (2$^{nd}$ PC axis)
 
-<!--
-```{r}
-# Test of Moran's I for 2nd PCoA axis
-moran.test(x = hauss_pcoa$li[, 2], listw = hauss_connectivity,
-  alternative = "greater", randomisation = TRUE)
-hauss_pcoa2_mctest <- moran.mc(x = hauss_pcoa$li[, 2], listw =
-  hauss_connectivity, alternative = "greater", nsim = 1000)
-```
--->
+- 2$^{nd}$ PC axis is orthogonal to the 1$^{st}$ PC axis --- it can show different trend in the data
 
 ```{r}
 # Test of Moran's I for 2nd PCoA axis
 moran.test(x = orit_pcoa$li[, 2], listw = orit_connectivity,
   alternative = "greater", randomisation = TRUE)
-orit_pcoa2_mctest <- moran.mc(x = orit_pcoa$li[, 2], listw =
-  orit_connectivity, alternative = "greater", nsim = 1000)
 ```
 
-<!--
 ```
-hauss_pcoa2_mctest # Output:
-  Monte-Carlo simulation of Moran I
-data:  hauss_pcoa$li[, 2]
-weights: hauss_connectivity
-number of simulations + 1: 1001
-statistic = 0.0545, observed rank = 1001, p-value = 0.000999
+	Moran I test under randomisation
+data:  orit_pcoa$li[, 2]  
+weights: orit_connectivity    
+Moran I statistic standard deviate = -8.6667, p-value = 1
 alternative hypothesis: greater
-```
--->
-
-```
-orit_pcoa2_mctest # Output:
-  Monte-Carlo simulation of Moran I
-data:  orit_pcoa$li[, 2]
-weights: orit_connectivity
-number of simulations + 1: 1001
-statistic = 0.0545, observed rank = 1001, p-value = 0.000999
-alternative hypothesis: greater
+sample estimates:
+Moran I statistic       Expectation          Variance 
+    -3.578741e-02     -5.617978e-03      1.211794e-05 
 ```
 
-<!--
-```{r}
-plot(hauss_pcoa2_mctest) # Plot of densitiy of permutations
-moran.plot(x = hauss_pcoa[["li"]][, 2], listw = hauss_connectivity)# PC plot
-```
--->
+### Second axis also is not significant
 
 ```{r}
+# Moran test of 2nd PC axis
+orit_pcoa2_mctest <- moran.mc(x = orit_pcoa$li[, 2],
+  listw = orit_connectivity, alternative = "greater",
+  nsim = 1000)
+# See results
+orit_pcoa2_mctest
 plot(orit_pcoa2_mctest) # Plot of densitiy of permutations
 moran.plot(x = orit_pcoa[["li"]][, 2], listw = orit_connectivity,
-  labels = FALSE) # PC plot
+  labels = FALSE)
 ```
-
-### Second axis is surprisingly significant
-
-- Tested hypothesis "greater" --- there **is** significant positive autocorrelation --- individuals are genetically similar over space
 
 ### Moran test for 2nd axis
 
@@ -211,7 +133,9 @@ moran.plot(x = orit_pcoa[["li"]][, 2], listw = orit_connectivity,
 - Single number isn't always the best description of complex biological situation...
 - Calculations using `moran.test` are done in connectivity network created by `chooseCN` --- it's crucial to select connectivity network reflecting biological features of studied species and its geographic situation --- different networks lead into different results...
 
-### Spatial Analysis of Principal Components (sPCA) {.allowframebreaks}
+## sPCA
+
+### Spatial Analysis of Principal Components (sPCA)
 
 - Implemented in adegenet, see `adegenetTutorial("spca")`
 - Analyzes matrix of relative allele frequencies of genotypes/populations and spatial weighting matrix
@@ -219,49 +143,22 @@ moran.plot(x = orit_pcoa[["li"]][, 2], listw = orit_connectivity,
 - When using `chooseCN()`, look at the documentation and try various methods with changing settings to see differences
 
 ```{r}
-# Explore various networks
-data(rupica)
 # Part of sPCA calculations are in adespatial package, load it
 library("adespatial")
-# Try various settings for chooseCN (type = X) - type 1-4 as there are
-# identical coordinates (multiple sampling from same locality)
-?chooseCN # See for more details - select the best "type"for your data
-chooseCN(xy = rupica$other$xy, ask = TRUE, type = 5 / 6 / 7, plot.nb = TRUE,
-  edit.nb = FALSE, ...)
-# Task: play with settings little bit...
 ```
 
-### Calculations of sPCA I
-
-<!--
-```{r}
-# Calculates sPCA - here is only 1 positive and 3 negative factors
-hauss_spca <- spca(obj = hauss_genind, cn = hauss_connectivity, scale =
-  TRUE, scannf = TRUE)
-# Plot eigenvalues of sPCA - gobal vs. local structure
-barplot(height = hauss_spca$eig, main = "Eigenvalues of sPCA", col =
-  spectral(length(hauss_spca[["eig"]])))
-legend("topright", fill = spectral(2), legend = c("Global structures",
-  "Local structures"))
-# Add legend
-abline(h = 0, col = "grey") # Add line showing zero
-# Information about sPCA
-print.spca(hauss_spca)
-# Summary of sPCA results
-summary.spca(hauss_spca)
-```
--->
+### Calculations of sPCA
 
 ```{r}
 # Calculates sPCA - here is only 1 positive and 3 negative factors
 # Note: use the imputed object (no NAs) for sPCA
-orit_spca <- spca(obj = orit_genind_cor, cn = orit_connectivity, scale =
-  TRUE, scannf = TRUE)
+orit_spca <- spca(obj = orit_genind_cor, cn = orit_connectivity,
+  scale = TRUE, scannf = TRUE)
 # Plot eigenvalues of sPCA - gobal vs. local structure
-barplot(height = orit_spca$eig, main = "Eigenvalues of sPCA", col =
-  spectral(length(orit_spca[["eig"]])))
-legend("topright", fill = spectral(2), legend = c("Global structures",
-  "Local structures"))
+barplot(height = orit_spca$eig, main = "Eigenvalues of sPCA",
+  col = spectral(length(orit_spca[["eig"]])))
+legend("topright", fill = spectral(2),
+  legend = c("Global structures", "Local structures"))
 # Add legend
 abline(h = 0, col = "grey") # Add line showing zero
 # Information about sPCA
@@ -270,34 +167,16 @@ print.spca(orit_spca)
 summary.spca(orit_spca)
 ```
 
-### Calculations of sPCA II
-
-<!--
-```{r}
-# Shows connectivity network, 3 different scores, barplot of eigenvalues and
-# eigenvalues decomposition
-plot.spca(hauss_spca)
-# Display of scores in color canals (two analogous variants)
-colorplot.spca(hauss_spca, cex = 3)
-title("sPCA - colorplot of PC 1 and 2 (lagged scores)", line = 1, cex = 1.5)
-colorplot(x = hauss_genind$other$xy, hauss_spca$ls,
-  axes = seq_along(hauss_spca$li), cex = 3)
-title("sPCA - colorplot of PC 1 and 2 (lagged scores)", line = 1, cex = 1.5)
-# Spatial and variance components of the eigenvalues
-screeplot.spca(x = hauss_spca, main = NULL)
-```
--->
+### Plot sPCA
 
 ```{r}
-# Shows connectivity network, 3 different scores, barplot of eigenvalues and
-# eigenvalues decomposition
+# Shows connectivity network, 3 different scores,
+# barplot of eigenvalues and eigenvalues decomposition
 plot.spca(orit_spca)
 # Display of scores in color canals (two analogous variants)
 colorplot.spca(orit_spca, cex = 3)
-title("sPCA - colorplot of PC 1 and 2 (lagged scores)", line = 1, cex = 1.5)
-colorplot(x = orit_genind$other$xy, orit_spca$ls,
-  axes = seq_along(orit_spca$li), cex = 3)
-title("sPCA - colorplot of PC 1 and 2 (lagged scores)", line = 1, cex = 1.5)
+title("sPCA - colorplot of PC 1 and 2 (lagged scores)",
+  line = 1, cex = 1.5)
 # Spatial and variance components of the eigenvalues
 screeplot.spca(x = orit_spca, main = NULL)
 ```
@@ -308,22 +187,9 @@ screeplot.spca(x = orit_spca, main = NULL)
 
 ### Test if global/local structure is significant
 
-<!--
 ```{r}
 # Test if global/local structure is significant
-hauss_spca_glo <- global.rtest(X = hauss_genind$tab,
-  listw = hauss_spca$lw, nperm = 999)
-hauss_spca_glo
-plot(hauss_spca_glo)
-hauss_spca_loc <- local.rtest(X = hauss_genind$tab,
-  listw = hauss_spca$lw, nperm = 999)
-hauss_spca_loc
-plot(hauss_spca_loc)
-```
--->
-
-```{r}
-# Test if global/local structure is significant (use imputed data - no NAs)
+# Very sensitive to missing data
 orit_spca_glo <- global.rtest(X = orit_genind_cor$tab,
   listw = orit_spca$lw, nperm = 999)
 orit_spca_glo
@@ -334,29 +200,13 @@ orit_spca_loc
 plot(orit_spca_loc)
 ```
 
+<!--
 ### sPCA global and local structure
 
 ![sPCA global and local structure.](img/orit_spca-glob-loc.png)
-
-### sPCA outputs II
-
-![figure](img/orit_spca-pc.png)
-
-### Loading plots - which alleles contribute the most?
-
-<!--
-```{r}
-# Loading plots - which alleles contribute the most?
-hauss_spca_loadings <- hauss_spca$c1[, 1]^2
-names(hauss_spca_loadings) <- rownames(hauss_spca$c1)
-loadingplot(x = hauss_spca_loadings, xlab = "Alleles",
-  ylab = "Weight of the alleles", main =
-  "Contribution of alleles to the first sPCA axis")
-boxplot(formula = hauss_spca_loadings ~ hauss_genind$loc.fac,
-  las = 3, ylab = "Contribution", xlab = "Marker", main =
-  "Contribution by markers into the first global score", col = "gray")
-```
 -->
+
+### Loading plots --- which alleles contribute the most?
 
 ```{r}
 # Loading plots - which alleles contribute the most?
@@ -365,10 +215,14 @@ names(orit_spca_loadings) <- rownames(orit_spca$c1)
 loadingplot(x = orit_spca_loadings, xlab = "Alleles",
   ylab = "Weight of the alleles", main =
   "Contribution of alleles to the first sPCA axis")
-boxplot(formula = orit_spca_loadings ~ orit_genind$loc.fac,
+boxplot(formula = orit_spca_loadings ~ orit_genind_cor$loc.fac,
   las = 3, ylab = "Contribution", xlab = "Marker", main =
   "Contribution by markers into the first global score", col = "gray")
 ```
+
+### sPCA loading plot
+
+![sPCA loading plot.](img/orit_spca-loading.png)
 
 <!--
 ### Map of genetic clines
@@ -393,9 +247,7 @@ filled.contour(hauss_spca_temp, color.pal = colorRampPalette(lightseasun(100)), 
 ```
 -->
 
-### sPCA loading plot
-
-![sPCA loading plot.](img/orit_spca-loading.png)
+## Mantel
 
 ### Mantel test
 
@@ -411,127 +263,88 @@ filled.contour(hauss_spca_temp, color.pal = colorRampPalette(lightseasun(100)), 
 library("pegas")
 ```
 
-### Mantel test - isolation by distance I
-
-<!--
-```{r}
-# Geographical distance
-hauss_gdist <- as.dist(m = geod(lon = hauss_genind$other$xy$lon,
-  lat = hauss_genind$other$xy$lat), diag = TRUE, upper = TRUE)
-# Mantel test
-hauss_mantel <- mantel.randtest(m1 = hauss_dist, m2 = hauss_gdist,
-  nrepet = 1000)
-hauss_mantel # See text output
-plot(hauss_mantel, nclass = 30)
-# Libraries required by mantel.correlog:
-library("permute")
-library("lattice")
-library("vegan")
-```
--->
+### Mantel test --- isolation by distance
 
 ```{r}
 # Geographical distance
-orit_gdist <- as.dist(m = geod(lon = orit_genind$other$xy$lon,
-  lat = orit_genind$other$xy$lat), diag = TRUE, upper = TRUE)
+orit_gdist <- as.dist(m =
+  geod(lon = orit_genind_cor$other$xy$Lon,
+  lat = orit_genind_cor$other$xy$Lat),
+  diag = TRUE, upper = TRUE)
 # Mantel test
-orit_mantel <- mantel.randtest(m1 = orit_dist, m2 = orit_gdist,
-  nrepet = 1000)
-orit_mantel # See text output
-plot(orit_mantel, nclass = 30)
-# Libraries required by mantel.correlog:
-library("permute")
-library("lattice")
-library("vegan")
-```
-
-### Mantel test - isolation by distance II
-
-<!--
-```{r}
-# Different implementation of Mantel test testing distance classes
-hauss_mantel_cor <- mantel.correlog(D.eco = hauss_dist, D.geo =
-  hauss_gdist, XY = NULL, n.class = 0, break.pts = NULL, cutoff = FALSE,
-  r.type = "pearson", nperm = 1000, mult = "holm", progressive = TRUE)
-# See results for respective classes
-hauss_mantel_cor
-summary(hauss_mantel_cor)
-```
--->
-
-```{r}
-# Different implementation of Mantel test testing distance classes
-orit_mantel_cor <- mantel.correlog(D.eco = orit_dist, D.geo =
-  orit_gdist, XY = NULL, n.class = 0, break.pts = NULL, cutoff = FALSE,
-  r.type = "pearson", nperm = 1000, mult = "holm", progressive = TRUE)
-# See results for respective classes
-orit_mantel_cor
-summary(orit_mantel_cor)
+orit_mantel <- mantel.randtest(m1 = as.dist(orit_dist),
+  m2 = orit_gdist, nrepet = 1000)
+# See text output
+orit_mantel
 ```
 
 ### Mantel test outputs --- strongly significant
 
-<!--
-```{r}
-# Plot it
-plot(hauss_mantel_cor)
 ```
--->
-
-```{r}
-# Plot it
-plot(orit_mantel_cor)
-```
-
-```
-hauss.mantel # See output
 Monte-Carlo test
-Call: mantel.randtest(m1 =
-  hauss.dist, m2 =
-  hauss.gdist, nrepet = 1000)
-Observation: 0.35409
+Call: mantel.randtest(m1 = as.dist(orit_dist),
+  m2 = orit_gdist, nrepet = 1000)
+
+Observation: 0.4117815 
+
 Based on 1000 replicates
-Simulated p-value: 0.000999001
-Alternative hypothesis: greater
-    Std.Obs Expectation  Variance
-7.61967545 0.001687140 0.0021389
+Simulated p-value: 0.000999001 
+Alternative hypothesis: greater 
+
+      Std.Obs   Expectation      Variance 
+11.4081560244 -0.0002618752  0.0013045326 
 ```
 
-### Mantel test
+### Mantel test --- correlogram
 
-![Mantel test.](img/orit_mantel.png)
+```{r}
+# Libraries required by mantel.correlog
+library("permute")
+library("lattice")
+library("vegan")
+# Different implementation of Mantel test testing distance classes
+orit_mantel_cor <- mantel.correlog(D.eco = orit_dist,
+  D.geo = orit_gdist, XY = NULL, n.class = 0,
+  break.pts = NULL, cutoff = FALSE,
+  r.type = "pearson", nperm = 1000, mult = "holm",
+  progressive = TRUE)
+# See results for respective classes
+orit_mantel_cor
+```
 
 ### Plot of Mantel Correlogram Analysis
 
 Correlation (genetic similarity) in several distance classes (positive **\[up\]** in short distance **\[left\]**, negative **\[down\]** in long **\[right\]**; **\[full\]** - significant, **\[empty\]** - not significant) - see `?mantel.correlog` for details
 
-### Mantel correlogram
+```{r}
+plot(orit_mantel_cor)
+```
 
 ![Mantel correlogram.](img/orit_mantel-cor.png)
 
-### Mantel correlogram --- text output {.allowframebreaks}
+### Mantel correlogram --- text output
 
 ```
-hauss.mantel.cor # See the text output:
 Mantel Correlogram Analysis
-Call:
-mantel.correlog(D.eco = hauss.dist, D.geo = hauss.gdist, XY = NULL,
-  n.class = 0, break.pts = NULL, cutoff = FALSE, r.type = "pearson",
-  nperm = 1000, mult = "holm", progressive = TRUE)
-        class.index     n.dist Mantel.cor Pr(Mantel) Pr(corrected)
-D.cl.1     4.697165 532.000000   0.400101     0.0010      0.000999 ***
-D.cl.2    14.091494   0.000000         NA         NA            NA
-D.cl.3    23.485823   0.000000         NA         NA            NA
-D.cl.4    32.880153  52.000000   0.079433     0.0490      0.048951 *
-D.cl.5    42.274482 466.000000  -0.128236     0.0010      0.002997 **
-D.cl.6    51.668811   0.000000         NA         NA            NA
-D.cl.7    61.063140  36.000000  -0.027890     0.2547      0.254745
-    ...          ...        ...        ...        ...           ...
+...
+        class.index      n.dist  Mantel.cor Pr(Mantel) Pr(corrected)    
+D.cl.1    91.345999 7418.000000    0.529038     0.0010      0.000999 ***
+D.cl.2   274.037996 6188.000000   -0.014594     0.1898      0.189810    
+D.cl.3   456.729993 5260.000000   -0.072768     0.0010      0.002997 ** 
+D.cl.4   639.421991 2510.000000   -0.128472     0.0010      0.003996 ** 
+D.cl.5   822.113988 1622.000000   -0.079789     0.0010      0.004995 ** 
+D.cl.6  1004.805985  990.000000   -0.024529     0.0719      0.143856    
+D.cl.7  1187.497983 1374.000000   -0.059075     0.0040      0.011988 *  
+D.cl.8  1370.189980 1500.000000   -0.130162     0.0010      0.007992 ** 
+D.cl.9  1552.881977 1868.000000   -0.195644     0.0010      0.008991 ** 
+...
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```
 
-### Monmonier's algorithm - genetic boundaries
+## Monmonier
+
+### Monmonier's algorithm --- genetic boundaries
 
 - Finds boundaries of maximum differences between contiguous polygons of a tessellation
 - Detects genetic boundaries among georeferenced genotypes (or populations)
@@ -539,65 +352,40 @@ Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’
 - Requires every point to have unique coordinates --- in case of population data it is better to work with populations, not individuals (but it is not ideal)
 - It uses [Voronoi tessellation](https://en.wikipedia.org/wiki/Voronoi_diagram) --- it is used by a lot of spatial analysis, especially by tools relying on Bayesian statistics (like Geneland, [slide](#install-geneland-package))
 
-<!--
 ```{r}
 # It requires every point to have unique coordinates (one can use jitter()
-# or difference in scale of meters). Example here is on population level,
-# which is not ideal.
 # Calculates Monmonier's function (for threshold use 'd')
-hauss_monmonier <- monmonier(xy = hauss_genpop$other$xy, dist = rogers.dist(
-  x = hauss_genpop), cn = chooseCN(hauss_genpop$other$xy, ask = FALSE,
-  type = 6, k = 2, plot.nb = FALSE, edit.nb = FALSE), nrun = 1)
-coords.monmonier(hauss_monmonier) # See result as text
-```
--->
-
-```{r}
-# It requires every point to have unique coordinates (one can use jitter()
-# or difference in scale of meters). Example here is on population level,
-# which is not ideal.
-# Calculates Monmonier's function (for threshold use 'd')
-orit_monmonier <- monmonier(xy = orit_genpop$other$xy, dist = rogers.dist(
-  x = orit_genpop_cor), cn = chooseCN(orit_genpop$other$xy, ask = FALSE,
-  type = 6, k = 2, plot.nb = FALSE, edit.nb = FALSE), nrun = 1)
+orit_monmonier <- monmonier(xy = orit_genpop$other$xy, dist =
+  as.dist(orit_dist_pop), cn = chooseCN(orit_genpop$other$xy,
+  ask = FALSE, type = 6, k = 5, plot.nb = FALSE, edit.nb = FALSE),
+  nrun = 1)
 coords.monmonier(orit_monmonier) # See result as text
 ```
 
 ### Voronoi tessellation
 
+::: {.columns}
+::: {.column}
 - In simplest case, all points have certain area and all points within this area are closer to the respective "main" point than to any other "neighbor" point
 - Extreme differences among size of areas make computational problems and results are unstable --- this typically occurs when calculations are done on individual level and there are large distances among populations
 - The more similar sizes of polygons and the more even distribution of samples, the more stable and reliable results we get
-
-### Voronoi tessellation
-
-![Voronoi tessellation](img/orit_voronoi_diagram.png)
+:::
+::: {.column}
+![Voronoi tessellation](img/voronoi_diagram.png)
+:::
+:::
 
 ### Plot genetic boundaries
 
-<!--
-```{r}
-# Plot genetic boundaries
-plot.monmonier(hauss_monmonier, add.arrows = FALSE, bwd = 10, 
-  sub = "Monmonier plot", csub = 2)
-points(hauss_genpop$other$xy, cex = 2.5, pch = 20, col = "red")
-text(x = hauss_genpop$other$xy$lon, y = hauss_genpop$other$xy$lat,
-  labels = popNames(hauss_genpop), cex = 3)
-legend("bottomright", legend = "Genetic boundaries\namong populations")
-# For plotting see
-?points
-?text
-?legend
-```
--->
+- Result highly depends on chosen connectivity network and value of threshold --- run `monmonier` multiple times with different parameters and see what changes
 
 ```{r}
 # Plot genetic boundaries
 plot.monmonier(orit_monmonier, add.arrows = FALSE, bwd = 10, 
   sub = "Monmonier plot", csub = 2)
 points(orit_genpop$other$xy, cex = 2.5, pch = 20, col = "red")
-text(x = orit_genpop$other$xy$lon, y = orit_genpop$other$xy$lat,
-  labels = popNames(orit_genpop), cex = 3)
+text(x = orit_genpop$other$xy$Lon, y = orit_genpop$other$xy$Lat,
+  labels = popNames(orit_genpop), col = "green")
 legend("bottomright", legend = "Genetic boundaries\namong populations")
 # For plotting see
 ?points
@@ -614,14 +402,16 @@ legend("bottomright", legend = "Genetic boundaries\namong populations")
 - Sometimes it is needed to get rid of (random) noise in data. To do so use as parameter `dist` of `monmonier()` table from PCA (`pcaObject$li`) by something like:
 
 ```
-monmonier(..., dist=dudi.pco(d=dist.gene(x=GenindObject$tab), scannf=FALSE,
-  nf=1)$li, ...)
+monmonier(..., dist=dudi.pco(d=dist.gene(x=GenindObject$tab),
+  scannf=FALSE, nf=1)$li, ...)
 ```
 
 - Generally (when dataset is bigger and more diverse) it is recommended to run it several times (parameter `nrun`) - there will be several iterations
 - When running `monmonier(...)` when it asks for threshold of sorted local distances, try several values and see differences in output
 - See `?plot.monmonier` for various graphical parameters to customize the plot
 - Use `points()` to add for example colored symbols of samples and/or `text()` to add text labels
+
+## Geneland
 
 ### About Geneland
 
@@ -703,7 +493,7 @@ hauss_geneland_data
 # Geneland needs plain table of alleles (only haploid or diploid data are
 # supported) - create it from the genind object: one row per individual,
 # one column per locus, each genotype as two 2-digit allele codes
-orit_geneland_df <- genind2df(x = orit_genind, sep = "/", usepop = FALSE)
+orit_geneland_df <- genind2df(x = orit_genind_cor, sep = "/", usepop = FALSE)
 orit_geneland_data <- as.data.frame(lapply(X = orit_geneland_df,
   FUN = function(x) {
     x <- gsub(pattern = "/", replacement = "", x = x, fixed = TRUE)
@@ -711,7 +501,7 @@ orit_geneland_data <- as.data.frame(lapply(X = orit_geneland_df,
     x[is.na(x)] <- "-999"
     x
   }))
-rownames(orit_geneland_data) <- indNames(orit_genind)
+rownames(orit_geneland_data) <- indNames(orit_genind_cor)
 dim(orit_geneland_data)
 head(orit_geneland_data[, 1:6])
 ```
@@ -1070,55 +860,45 @@ orit_geneland_lpd
 - It is possible to plot to maps not only point and/or text labels, but also pie charts, bar charts, or e.g. [plot phylogeny to the map](https://blog.phytools.org/2019/03/projecting-phylogenetic-tree-onto-map.html)
 - Much more options are available in specialized mapping packages, especially with connections with GIS (e.g. [QGIS](https://qgis.org/) or [GRASS GIS](https://grass.osgeo.org/))
 
+## Maps
+
 ### Very basic mapping in R I
 
 ```{r}
-# Load libraries
+# Load libraries for mapping
 library("sp")
 library("rworldmap") # Basic world maps
-library("TeachingDemos") # To be able to move text little bit
 library("RgoogleMaps") # Google maps
 library("mapplots") # Plot pie charts
+library("maptools") # Optimal labels etc.
 library("adegenet")
+# See range of coordinates
+summary(orit_coords)
 # Plot basic map with state boundaries within selected range
-plot(x = getMap(resolution = "high"), xlim = c(-82, -65), ylim = c(-18, 10),
-  asp = 1, lwd = 1.5)
+plot(x = getMap(resolution = "high"), xlim = c(-82, -65),
+  ylim = c(-18, 10), asp = 1, lwd = 1.5)
 box() # Add frame around the map
 ```
 
 ### Very basic mapping in R II
 
-<!--
 ```{r}
 # Plot location points
-points(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[[
-  "lat"]], pch = 15:19, col = "red", cex = 4)
-# Add text descriptions for points. Text is aside and with background
-shadowtext(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[[
-  "lat"]], labels = as.vector(popNames(hauss_genind)), col = "black",
-  bg = "white", theta = seq(pi / 4, 2 * pi, length.out = 8), r = 0.15,
-  pos = c(1, 3, 2, 4, 4), offset = 0.75, cex = 1.5)
-```
--->
-
-```{r}
-# Plot location points
-points(x = orit_genpop@other$xy[["lon"]], y = orit_genpop@other$xy[[
-  "lat"]], pch = 15:19, col = "red", cex = 4)
-# Add text descriptions for points. Text is aside and with background
-shadowtext(x = orit_genpop@other$xy[["lon"]], y = orit_genpop@other$xy[[
-  "lat"]], labels = as.vector(popNames(orit_genind)), col = "black",
-  bg = "white", theta = seq(pi / 4, 2 * pi, length.out = 8), r = 0.15,
-  pos = c(1, 3, 2, 4, 4), offset = 0.75, cex = 1.5)
-```
-
-### Basic map
-
-```{r}
+points(x = orit_genpop@other$xy[["Lon"]],
+  y = orit_genpop@other$xy[["Lat"]], pch = 0:25,
+  col = rainbow(length(popNames(orit_genind_cor))), cex = 2)
+# Add text descriptions for points
+# Text is automatically placed to avoid overlaps
+pointLabel(x = orit_genpop@other$xy[["Lon"]],
+  y = orit_genpop@other$xy[["Lat"]],
+  labels = as.vector(popNames(orit_genind_cor)),
+  col = "brown", cex = 1.5, method = "SANN")
 # Insert legend
-legend(x = "topright", inset = 1 / 50, legend = popNames(orit_genind)[1:5],
-  col = "red", border = "black", pch = 15:19, pt.cex = 2, bty = "o",
-  bg = "lightgrey", box.lwd = 1.5, cex = 1.5, title = "Populations")
+legend(x = "topright", inset = 1 / 50, legend =
+  popNames(orit_genind_cor), col =
+  rainbow(length(popNames(orit_genind_cor))), border = "black",
+  pch = 0:25, pt.cex = 2, bty = "o", bg = "lightgrey",
+  box.lwd = 1.5, cex = 2, title = "Populations")
 ```
 
 ### Basic map --- plot
@@ -1127,83 +907,43 @@ legend(x = "topright", inset = 1 / 50, legend = popNames(orit_genind)[1:5],
 
 ### Adding pie charts to map I
 
-<!--
 ```{r}
 # Pie charts on a map
-# Prepare matrix with some data (exemplary distribution of haplotypes)
-hauss_pie <- cbind(c(20, 30, 15, 40, 10), c(30, 10, 25, 5, 45),
-  c(10, 20, 20, 15, 5))
-rownames(hauss_pie) <- popNames(hauss_genpop)
-# Add row names according to populations
-colnames(hauss_pie) <- c("HapA", "HapB", "HapC")
-# Add column names according to data displayed
-class(hauss_pie) # Check it is matrix
-hauss_pie # See resulting matrix
-```
--->
+# Prepare matrix with proportions of the DAPC
+# clusters in each population
 
-```{r}
-# Pie charts on a map
-# Prepare matrix with proportions of the 3 DAPC clusters (inferred in
-# 06-dapc.qmd) in each population
-orit_pie <- t(sapply(X = popNames(orit_genpop), FUN = function(p) {
-  grp <- orit_kfind3$grp[pop(orit_genind) == p]
-  c(sum(grp == 1), sum(grp == 2), sum(grp == 3))
-}))
+k <- nlevels(orit_kfind$grp)
+
+orit_pie <- unclass(table(pop(orit_genind_cor), orit_kfind$grp))
+class(orit_pie) # matrix
 # Add column names according to data displayed
-colnames(orit_pie) <- c("Cluster 1", "Cluster 2", "Cluster 3")
-class(orit_pie) # Check it is matrix
-orit_pie # See resulting matrix
+colnames(orit_pie) <-
+  paste("Cluster", seq_len(nlevels(orit_kfind$grp)))
+# See resulting matrix
+head(orit_pie)
+dim(orit_pie)
 ```
 
 ### Adding pie charts to map II
 
-<!--
 ```{r}
 # Plot basic map with state boundaries within selected range
-plot(x = getMap(resolution = "high"), xlim = c(-78, -69), ylim = c(-14, 1),
-  asp = 1, lwd = 1.5)
-box() # Add frame around the map
-# Plot the pie charts
-for (pc in 1:5) {
-  add.pie(z = hauss_pie[pc, ], x = as.vector(hauss_genpop@other$xy[[
-  "lon"]])[pc], y = as.vector(hauss_genpop@other$xy[["lat"]])[pc],
-  labels = names(hauss_pie[pc, ]), radius = 0.1, col = topo.colors(3))
-}
-```
--->
-
-```{r}
-# Plot basic map with state boundaries within selected range
-plot(x = getMap(resolution = "high"), xlim = c(-78, -69), ylim = c(-14, 1),
-  asp = 1, lwd = 1.5)
+plot(x = getMap(resolution = "high"), xlim = c(-80, -67),
+  ylim = c(-17, 8.5), asp = 1, lwd = 1.5)
 box() # Add frame around the map
 # Plot the pie charts
 for (pc in 1:nrow(orit_pie)) {
-  add.pie(z = orit_pie[pc, ], x = as.vector(orit_genpop@other$xy[[
-  "lon"]])[pc], y = as.vector(orit_genpop@other$xy[["lat"]])[pc],
-  labels = names(orit_pie[pc, ]), radius = 0.1, col = topo.colors(3))
+  add.pie(z = orit_pie[pc, ],
+  x = as.vector(orit_genpop@other$xy[["Lon"]])[pc],
+  y = as.vector(orit_genpop@other$xy[["Lat"]])[pc],
+  labels = NULL, radius = 0.5,
+  col = topo.colors(ncol(orit_pie)))
 }
-```
-
-### Adding pie charts to map III
-
-- As usually, play with colors and display options...
-
-<!--
-```{r}
-?add.pie # See more options
-# Add population labels
-text(x = hauss_genpop@other$xy[["lon"]], y = hauss_genpop@other$xy[["lat"]],
-  labels = as.vector(popNames(hauss_genind)), col = "red", cex = 2)
-```
--->
-
-```{r}
-?add.pie # See more options
-# Add population labels
-text(x = orit_genpop@other$xy[["lon"]], y = orit_genpop@other$xy[["lat"]],
-  labels = as.vector(popNames(orit_genind)), col = "red", cex = 2)
+?add.pie # As usually, play with colors and display options...
+pointLabel(x = orit_genpop@other$xy[["Lon"]],
+  y = orit_genpop@other$xy[["Lat"]],
+  labels = as.vector(popNames(orit_genind_cor)),
+  col = "brown", cex = 1.5, method = "SANN")
 ```
 
 ### Plain map with pie charts
@@ -1226,134 +966,79 @@ text(x = orit_genpop@other$xy[["lon"]], y = orit_genpop@other$xy[["lat"]],
 - Map is first downloaded with `GetMap()` into R object, and then plotted with `PlotOnStaticMap()` or with another function
 - Many on-line map services do require (paid) API key...
 
+### Plotting Google map
+
+```{r}
+# Download map
+orit_gmap <- GetMap(center = c(lat = -3, lon = -77), size = c(640, 640),
+  destfile = "gmap.png", zoom = 5, maptype = "satellite")
+# Plot saved map, with extra data
+PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["Lat"]],
+  lon = orit_genpop@other$xy[["Lon"]], FUN = points, pch = 19,
+  col = "blue", cex = 4)
+PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["Lat"]],
+  lon = orit_genpop@other$xy[["Lon"]], add = TRUE, FUN = points,
+  pch = 19, col = "red", cex = 2)
+PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["Lat"]],
+  lon = orit_genpop@other$xy[["Lon"]], add = TRUE, FUN = pointLabel,
+  labels = as.vector(popNames(orit_genind_cor)), method = "SANN",
+  cex = 2, col = "white")
+```
+
 ### Google map
 
 ![Google map.](img/gmap.jpg)
 
-### Plotting Google map
-
-<!--
-```{r}
-# Download map
-hauss_gmap <- GetMap(center = c(lat = 41, lon = 21), size = c(640, 640),
-  destfile = "gmap.png", zoom = 8, maptype = "satellite")
-# Plot saved map, with extra data
-PlotOnStaticMap(MyMap = hauss_gmap, lat = hauss_genpop@other$xy[["lat"]],
-  lon = hauss_genpop@other$xy[["lon"]], FUN = points, pch = 19, col =
-  "blue", cex = 5)
-PlotOnStaticMap(MyMap = hauss_gmap, lat = hauss_genpop@other$xy[["lat"]],
-  lon = hauss_genpop@other$xy[["lon"]], add = TRUE, FUN = points,
-  pch = 19, col = "red", cex = 3)
-PlotOnStaticMap(MyMap = hauss_gmap, lat = hauss_genpop@other$xy[["lat"]],
-  lon = hauss_genpop@other$xy[["lon"]], add = TRUE, FUN = text, labels =
-  as.vector(popNames(hauss_genind)), pos = 4, cex = 3, col = "white")
-```
--->
-
-```{r}
-# Download map
-orit_gmap <- GetMap(center = c(lat = 41, lon = 21), size = c(640, 640),
-  destfile = "gmap.png", zoom = 8, maptype = "satellite")
-# Plot saved map, with extra data
-PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["lat"]],
-  lon = orit_genpop@other$xy[["lon"]], FUN = points, pch = 19, col =
-  "blue", cex = 5)
-PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["lat"]],
-  lon = orit_genpop@other$xy[["lon"]], add = TRUE, FUN = points,
-  pch = 19, col = "red", cex = 3)
-PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["lat"]],
-  lon = orit_genpop@other$xy[["lon"]], add = TRUE, FUN = text, labels =
-  as.vector(popNames(orit_genind)), pos = 4, cex = 3, col = "white")
-```
-
 ### Pie charts on Google map I
 
-<!--
 ```{r}
-# Google maps have their own internal scaling, adding of points by standard
-# functions will not work correctly
-# Pie charts on Google map
-# Prepare list to store recalculated coordinates
-hauss_gmap_coord <- list()
-# Calcualtion of coordinates to form required by Google Maps
-for (lc in 1:5) {
-  hauss_gmap_coord[[lc]] <- LatLon2XY.centered(MyMap = hauss_gmap,
-  lat = as.vector(hauss_genpop@other$xy[["lat"]])[lc],
-  lon = as.vector(hauss_genpop@other$xy[["lon"]])[lc], zoom = 8)
-}
-hauss_gmap_coord # See result
-# Plot plain map
-PlotOnStaticMap(MyMap = hauss_gmap)
-```
--->
-
-```{r}
-# Google maps have their own internal scaling, adding of points by standard
-# functions will not work correctly
+# Google maps have their own internal scaling, adding
+# of points by standard functions will not work correctly
 # Pie charts on Google map
 # Prepare list to store recalculated coordinates
 orit_gmap_coord <- list()
 # Calcualtion of coordinates to form required by Google Maps
-for (lc in 1:5) {
-  orit_gmap_coord[[lc]] <- LatLon2XY.centered(MyMap = orit_gmap,
-  lat = as.vector(orit_genpop@other$xy[["lat"]])[lc],
-  lon = as.vector(orit_genpop@other$xy[["lon"]])[lc], zoom = 8)
+for (lc in 1:nrow(orit_genpop@other$xy)) {
+  orit_gmap_coord[[lc]] <-
+  LatLon2XY.centered(MyMap = orit_gmap,
+  lat = as.vector(orit_genpop@other$xy[["Lat"]])[lc],
+  lon = as.vector(orit_genpop@other$xy[["Lon"]])[lc],
+  zoom = 5)
 }
 orit_gmap_coord # See result
-# Plot plain map
-PlotOnStaticMap(MyMap = orit_gmap)
 ```
 
 ### Pie charts on Google map II
 
-<!--
 ```{r}
+# Plot plain map
+PlotOnStaticMap(MyMap = orit_gmap)
 # Plot pie charts
-for (lp in 1:5) {
-  add.pie(z = hauss_pie[lp, ], x = hauss_gmap_coord[[lp]]$newX,
-  y = hauss_gmap_coord[[lp]]$newY, labels = names(hauss_pie[lp, ]),
-  radius = 25, col = topo.colors(n = 3, alpha = 0.7))
+for (lp in 1:nrow(orit_pie)) {
+  add.pie(z = orit_pie[lp, ],
+  x = orit_gmap_coord[[lp]]$newX,
+  y = orit_gmap_coord[[lp]]$newY,
+  labels = names(orit_pie[lp, ]),
+  radius = 15, col = topo.colors(n = 3, alpha = 0.7))
 }
 # Alternative option to plot pie charts
-for (lf in 1:5) {
-  plotrix::floating.pie(xpos = hauss_gmap_coord[[lf]]$newX,
-  ypos = hauss_gmap_coord[[lf]]$newY, x = hauss_pie[lf, ],
-  radius = 30, col = heat.colors(n = 3, alpha = 0.5))
-}
-```
--->
-
-```{r}
-# Plot pie charts
-for (lp in 1:5) {
-  add.pie(z = orit_pie[lp, ], x = orit_gmap_coord[[lp]]$newX,
-  y = orit_gmap_coord[[lp]]$newY, labels = names(orit_pie[lp, ]),
-  radius = 25, col = topo.colors(n = 3, alpha = 0.7))
-}
-# Alternative option to plot pie charts
-for (lf in 1:5) {
+for (lf in 1:nrow(orit_pie)) {
   plotrix::floating.pie(xpos = orit_gmap_coord[[lf]]$newX,
   ypos = orit_gmap_coord[[lf]]$newY, x = orit_pie[lf, ],
-  radius = 30, col = heat.colors(n = 3, alpha = 0.5))
+  radius = 10, col = heat.colors(n = 3, alpha = 0.5))
 }
 ```
 
 ### Pie charts on Google map III
 
-<!--
 ```{r}
 # Add population text labels
-PlotOnStaticMap(MyMap = hauss_gmap, lat = hauss_genpop@other$xy[["lat"]],
-  lon = hauss_genpop@other$xy[["lon"]], add = TRUE, FUN = text,
-  labels = as.vector(popNames(hauss_genind)), cex = 2.5, col = "white")
-```
--->
-
-```{r}
-# Add population text labels
-PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["lat"]],
-  lon = orit_genpop@other$xy[["lon"]], add = TRUE, FUN = text,
-  labels = as.vector(popNames(orit_genind)), cex = 2.5, col = "white")
+PlotOnStaticMap(MyMap = orit_gmap,
+  lat = orit_genpop@other$xy[["Lat"]],
+  lon = orit_genpop@other$xy[["Lon"]],
+  add = TRUE, FUN = pointLabel,
+  labels = as.vector(popNames(orit_genind_cor)),
+  method = "SANN", cex = 1.25, col = "white")
 ```
 
 ### Google maps with pie charts
@@ -1362,38 +1047,24 @@ PlotOnStaticMap(MyMap = orit_gmap, lat = orit_genpop@other$xy[["lat"]],
 
 ### Datasets from mapproj
 
-<!--
-```{r}
-library("maps") # Various mapping tools (plotting, ...)
-library("mapdata")
-# More detailed maps, but political boundaries often outdated, see
-# https://CRAN.R-project.org/package = mapdata
-library("mapproj") # Converts latitude/longitude into projected coordinates
-# Plot a map, check parameters, among others projection and ?mapproject for
-# its details
-map(database = "world", boundary = TRUE, interior = TRUE, fill = TRUE,
-  col = "lightgrey", plot = TRUE, xlim = c(-82, -65), ylim = c(-18, 10))
-# If you'd use projection, use - mapproject() to convert also coordinates!
-# See ?mapproject for details
-points(x = hauss_genpop@other$xy[["lon"]], y =
-  hauss_genpop@other$xy[["lat"]], pch = 15:19, col = "red", cex = 3)
-```
--->
+- See <https://CRAN.R-project.org/package=mapdata>
 
 ```{r}
-library("maps") # Various mapping tools (plotting, ...)
-library("mapdata")
-# More detailed maps, but political boundaries often outdated, see
-# https://CRAN.R-project.org/package = mapdata
-library("mapproj") # Converts latitude/longitude into projected coordinates
-# Plot a map, check parameters, among others projection and ?mapproject for
-# its details
-map(database = "world", boundary = TRUE, interior = TRUE, fill = TRUE,
-  col = "lightgrey", plot = TRUE, xlim = c(-82, -65), ylim = c(-18, 10))
+# Various mapping tools (plotting, ..
+library("maps") .)
+library("mapdata") # More detailed maps
+# Converts latitude/longitude into projected coordinates
+library("mapproj")
+# Plot a map, check parameters, among others projection
+# and ?mapproject for its details
+map(database = "world", boundary = TRUE, interior = TRUE,
+  fill = TRUE, col = "lightgrey", plot = TRUE,
+  xlim = c(-82, -65), ylim = c(-18, 10))
 # If you'd use projection, use - mapproject() to convert also coordinates!
 # See ?mapproject for details
-points(x = orit_genpop@other$xy[["lon"]], y =
-  orit_genpop@other$xy[["lat"]], pch = 15:19, col = "red", cex = 3)
+points(x = orit_genpop@other$xy[["Lon"]],
+  y = orit_genpop@other$xy[["Lat"]], pch = 0:25, col = "red", cex = 2)
+# And then plot whatever you need...
 ```
 
 <!--
@@ -1440,8 +1111,9 @@ legend(x = "topright", inset = 1/50, legend = c("He", "Oh", "Pr", "Ne", "Sk"), c
 
 ### Practicing work with spatial data
 
-1. Try some spatial analysis with adegenet's alpine *Rupicapra* dataset (see `?adegenet::rupica`), or cats from Nancy (see `?adegenet::nancycats` *(Note it has coordinates only for populations, not for individuals.)*), or with any other (your) data.
-2. Plot some of the above dataset, or some your data to map. Try several mapping options.
-3. Which problems can you encounter when doing spatial analysis or plotting maps over large spatial scale (level of continents and above), close to equator or in polar regions?
-4. What are possible problems when computing distances among sampling sites?
-5. Search the Internet for another options how to plot maps in R which could be suitable for your data.
+1. Try some of the above analysis with *Taraxacum haussknechtii* dataset `hauss_genind_cor`
+2. Try some spatial analysis with adegenet's alpine *Rupicapra* dataset (see `?adegenet::rupica`), human microsatellites (see `?adegenet::eHGDP`),  or cats from Nancy (see `?adegenet::nancycats` *(Note it has coordinates only for populations, not for individuals.)*), or with any other (your) data.
+3. Plot some of the above dataset, or some your data to map. Try several mapping options.
+4. Which problems can you encounter when doing spatial analysis or plotting maps over large spatial scale (level of continents and above), close to equator or in polar regions?
+5. What are possible problems when computing distances among sampling sites?
+6. Search the Internet for another options how to plot maps in R which could be suitable for your data.

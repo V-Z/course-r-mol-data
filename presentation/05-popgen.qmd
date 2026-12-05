@@ -1246,8 +1246,9 @@ add.scatter.eig(orit_pca$eig[1:40], 2, 1, 2, posi = "bottomleft",
 - Most of examples of basic analysis were shown with the *Oritrophium peruvianum agg.* RAD SNP dataset.
 
 1. Try some of the above analysis with `usflu_dna` (use `usflu_annot[["year"]]` as population grouping) or `hauss_genind_cor`.
-2. Try some of the introduced analysis with your own custom imported data
-3. Try at least 2--3 analysis according to your interests
+2. See `data(package = "adegenet")`, choose some training dataset and perform some of the above analysis.
+3. Try some of the introduced analysis with your own custom imported data
+4. Try at least 2--3 analysis according to your interests
 
 - Of course, following chapters will show more possible analysis...
 - Previous examples are not covering all possibilities...

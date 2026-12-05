@@ -144,7 +144,7 @@ scatter(x = orit_dapc, main = "DAPC, Oritrophium peruvianum agg.",
 
 ### Try DAPC
 
-1. Try DAPC with `microbov` dataset (`data(microbov)`, see `?microbov`), *Taraxacum haussknechtii* (`hauss_genind_cor`), U.S. flu dataset (`usflu_dna`,use `usflu_annot[["year"]]` as population grouping), or some other data according to your choice.
+1. Try DAPC with `microbov` dataset (`data(microbov)`, see `?microbov`), *Taraxacum haussknechtii* (`hauss_genind_cor`), U.S. flu dataset (`usflu_dna`,use `usflu_annot[["year"]]` as population grouping), human microsatellites (see `?adegenet::eHGDP`), or some other data according to your choice.
 2. Try K-means clustering as well as DAPC itself (think which highest `max.n.clust` to use --- check data size and number of populations).
 3. Try various Ks (if appropriate).
 4. Try various displays.
